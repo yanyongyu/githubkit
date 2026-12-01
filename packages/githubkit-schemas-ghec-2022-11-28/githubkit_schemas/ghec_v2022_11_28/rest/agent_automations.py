@@ -33,12 +33,18 @@ if TYPE_CHECKING:
         AgentsReposOwnerRepoAutomationsAutomationIdPatchResponse200,
         AgentsReposOwnerRepoAutomationsAutomationIdRevisionsGetResponse200,
         AgentsReposOwnerRepoAutomationsAutomationIdRevisionsRevisionIdGetResponse200,
+        AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdDeleteResponse200,
+        AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdPutResponse200,
         AgentsReposOwnerRepoAutomationsAutomationIdTasksGetResponse200,
         AgentsReposOwnerRepoAutomationsAutomationIdTasksPostResponse202,
         AgentsReposOwnerRepoAutomationsAvailableToolsGetResponse200,
         AgentsReposOwnerRepoAutomationsAvailableTriggersGetResponse200Items,
         AgentsReposOwnerRepoAutomationsGetResponse200,
         AgentsReposOwnerRepoAutomationsPostResponse201,
+        AgentsReposOwnerRepoAutomationTagsGetResponse200,
+        AgentsReposOwnerRepoAutomationTagsPostResponse201,
+        AgentsReposOwnerRepoAutomationTagsTagIdGetResponse200,
+        AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse200,
     )
     from ..types import (
         AgentsAutomationsGetResponse200ItemsTypeForResponse,
@@ -48,6 +54,9 @@ if TYPE_CHECKING:
         AgentsReposOwnerRepoAutomationsAutomationIdPatchResponse200TypeForResponse,
         AgentsReposOwnerRepoAutomationsAutomationIdRevisionsGetResponse200TypeForResponse,
         AgentsReposOwnerRepoAutomationsAutomationIdRevisionsRevisionIdGetResponse200TypeForResponse,
+        AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdDeleteResponse200TypeForResponse,
+        AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdPutBodyType,
+        AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdPutResponse200TypeForResponse,
         AgentsReposOwnerRepoAutomationsAutomationIdTasksGetResponse200TypeForResponse,
         AgentsReposOwnerRepoAutomationsAutomationIdTasksPostBodyType,
         AgentsReposOwnerRepoAutomationsAutomationIdTasksPostResponse202TypeForResponse,
@@ -57,6 +66,12 @@ if TYPE_CHECKING:
         AgentsReposOwnerRepoAutomationsPostBodyPropTriggersType,
         AgentsReposOwnerRepoAutomationsPostBodyType,
         AgentsReposOwnerRepoAutomationsPostResponse201TypeForResponse,
+        AgentsReposOwnerRepoAutomationTagsGetResponse200TypeForResponse,
+        AgentsReposOwnerRepoAutomationTagsPostBodyType,
+        AgentsReposOwnerRepoAutomationTagsPostResponse201TypeForResponse,
+        AgentsReposOwnerRepoAutomationTagsTagIdGetResponse200TypeForResponse,
+        AgentsReposOwnerRepoAutomationTagsTagIdPatchBodyType,
+        AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse200TypeForResponse,
     )
 
 
@@ -225,6 +240,1014 @@ class AgentAutomationsClient:
             },
         )
 
+    def list_repo_automation_tags(
+        self,
+        owner: str,
+        repo: str,
+        *,
+        page: Missing[int] = UNSET,
+        per_page: Missing[int] = UNSET,
+        headers: Mapping[str, str] | None = None,
+        stream: bool = False,
+    ) -> Response[
+        AgentsReposOwnerRepoAutomationTagsGetResponse200,
+        AgentsReposOwnerRepoAutomationTagsGetResponse200TypeForResponse,
+    ]:
+        """agent-automations/list-repo-automation-tags
+
+        GET /agents/repos/{owner}/{repo}/automation-tags
+
+        > [!NOTE]
+        > This endpoint is in public preview and is subject to change.
+
+        Lists active automation tags the authenticated caller can see in a repository.
+        Visibility filtering happens before `total_count` and pagination, so neither
+        includes hidden tags. Tags are ordered by stable ID. An empty catalog returns
+        `tags: []` and `total_count: 0`.
+
+        Follow the `Link` header to retrieve subsequent pages. Offset pages are not
+        snapshots across concurrent writes. This operation does not change automation
+        membership or the flat automation list; untagged automations remain valid.
+
+        **Fine-grained access tokens for "List automation tags in a repository"**
+
+        This endpoint works with the following fine-grained token types:
+
+        * [GitHub App user access tokens](https://docs.github.com/enterprise-cloud@latest/en/apps/creating-github-apps/authenticating-with-a-github-app/generating-a-user-access-token-for-a-github-app)
+        * [Fine-grained personal access tokens](https://docs.github.com/enterprise-cloud@latest/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens#creating-a-fine-grained-personal-access-token)
+
+        The fine-grained token must have the following permission set:
+
+        * "Agent tasks" repository permissions (read)
+
+        GitHub App installation access tokens are not supported for this endpoint.
+
+
+        See also: https://docs.github.com/enterprise-cloud@latest/rest/agent-automations/agent-automations#list-automation-tags-in-a-repository
+        """
+
+        from ..models import (
+            AgentsReposOwnerRepoAutomationTagsGetResponse200,
+            AgentsReposOwnerRepoAutomationTagsGetResponse400,
+            AgentsReposOwnerRepoAutomationTagsGetResponse401,
+            AgentsReposOwnerRepoAutomationTagsGetResponse403,
+            AgentsReposOwnerRepoAutomationTagsGetResponse404,
+            AgentsReposOwnerRepoAutomationTagsGetResponse408,
+            AgentsReposOwnerRepoAutomationTagsGetResponse422,
+            AgentsReposOwnerRepoAutomationTagsGetResponse429,
+            AgentsReposOwnerRepoAutomationTagsGetResponse503,
+        )
+
+        url = f"/agents/repos/{owner}/{repo}/automation-tags"
+
+        params = {
+            "page": page,
+            "per_page": per_page,
+        }
+
+        headers = {"X-GitHub-Api-Version": self._REST_API_VERSION, **(headers or {})}
+
+        return self._github.request(
+            "GET",
+            url,
+            params=exclude_unset(parse_query_params(params)),
+            headers=exclude_unset(headers),
+            stream=stream,
+            response_model=AgentsReposOwnerRepoAutomationTagsGetResponse200,
+            error_models={
+                "400": AgentsReposOwnerRepoAutomationTagsGetResponse400,
+                "401": AgentsReposOwnerRepoAutomationTagsGetResponse401,
+                "403": AgentsReposOwnerRepoAutomationTagsGetResponse403,
+                "404": AgentsReposOwnerRepoAutomationTagsGetResponse404,
+                "408": AgentsReposOwnerRepoAutomationTagsGetResponse408,
+                "422": AgentsReposOwnerRepoAutomationTagsGetResponse422,
+                "429": AgentsReposOwnerRepoAutomationTagsGetResponse429,
+                "503": AgentsReposOwnerRepoAutomationTagsGetResponse503,
+            },
+        )
+
+    async def async_list_repo_automation_tags(
+        self,
+        owner: str,
+        repo: str,
+        *,
+        page: Missing[int] = UNSET,
+        per_page: Missing[int] = UNSET,
+        headers: Mapping[str, str] | None = None,
+        stream: bool = False,
+    ) -> Response[
+        AgentsReposOwnerRepoAutomationTagsGetResponse200,
+        AgentsReposOwnerRepoAutomationTagsGetResponse200TypeForResponse,
+    ]:
+        """agent-automations/list-repo-automation-tags
+
+        GET /agents/repos/{owner}/{repo}/automation-tags
+
+        > [!NOTE]
+        > This endpoint is in public preview and is subject to change.
+
+        Lists active automation tags the authenticated caller can see in a repository.
+        Visibility filtering happens before `total_count` and pagination, so neither
+        includes hidden tags. Tags are ordered by stable ID. An empty catalog returns
+        `tags: []` and `total_count: 0`.
+
+        Follow the `Link` header to retrieve subsequent pages. Offset pages are not
+        snapshots across concurrent writes. This operation does not change automation
+        membership or the flat automation list; untagged automations remain valid.
+
+        **Fine-grained access tokens for "List automation tags in a repository"**
+
+        This endpoint works with the following fine-grained token types:
+
+        * [GitHub App user access tokens](https://docs.github.com/enterprise-cloud@latest/en/apps/creating-github-apps/authenticating-with-a-github-app/generating-a-user-access-token-for-a-github-app)
+        * [Fine-grained personal access tokens](https://docs.github.com/enterprise-cloud@latest/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens#creating-a-fine-grained-personal-access-token)
+
+        The fine-grained token must have the following permission set:
+
+        * "Agent tasks" repository permissions (read)
+
+        GitHub App installation access tokens are not supported for this endpoint.
+
+
+        See also: https://docs.github.com/enterprise-cloud@latest/rest/agent-automations/agent-automations#list-automation-tags-in-a-repository
+        """
+
+        from ..models import (
+            AgentsReposOwnerRepoAutomationTagsGetResponse200,
+            AgentsReposOwnerRepoAutomationTagsGetResponse400,
+            AgentsReposOwnerRepoAutomationTagsGetResponse401,
+            AgentsReposOwnerRepoAutomationTagsGetResponse403,
+            AgentsReposOwnerRepoAutomationTagsGetResponse404,
+            AgentsReposOwnerRepoAutomationTagsGetResponse408,
+            AgentsReposOwnerRepoAutomationTagsGetResponse422,
+            AgentsReposOwnerRepoAutomationTagsGetResponse429,
+            AgentsReposOwnerRepoAutomationTagsGetResponse503,
+        )
+
+        url = f"/agents/repos/{owner}/{repo}/automation-tags"
+
+        params = {
+            "page": page,
+            "per_page": per_page,
+        }
+
+        headers = {"X-GitHub-Api-Version": self._REST_API_VERSION, **(headers or {})}
+
+        return await self._github.arequest(
+            "GET",
+            url,
+            params=exclude_unset(parse_query_params(params)),
+            headers=exclude_unset(headers),
+            stream=stream,
+            response_model=AgentsReposOwnerRepoAutomationTagsGetResponse200,
+            error_models={
+                "400": AgentsReposOwnerRepoAutomationTagsGetResponse400,
+                "401": AgentsReposOwnerRepoAutomationTagsGetResponse401,
+                "403": AgentsReposOwnerRepoAutomationTagsGetResponse403,
+                "404": AgentsReposOwnerRepoAutomationTagsGetResponse404,
+                "408": AgentsReposOwnerRepoAutomationTagsGetResponse408,
+                "422": AgentsReposOwnerRepoAutomationTagsGetResponse422,
+                "429": AgentsReposOwnerRepoAutomationTagsGetResponse429,
+                "503": AgentsReposOwnerRepoAutomationTagsGetResponse503,
+            },
+        )
+
+    @overload
+    def create_repo_automation_tag(
+        self,
+        owner: str,
+        repo: str,
+        *,
+        headers: Mapping[str, str] | None = None,
+        stream: bool = False,
+        data: AgentsReposOwnerRepoAutomationTagsPostBodyType,
+    ) -> Response[
+        AgentsReposOwnerRepoAutomationTagsPostResponse201,
+        AgentsReposOwnerRepoAutomationTagsPostResponse201TypeForResponse,
+    ]: ...
+
+    @overload
+    def create_repo_automation_tag(
+        self,
+        owner: str,
+        repo: str,
+        *,
+        data: UnsetType = UNSET,
+        headers: Mapping[str, str] | None = None,
+        stream: bool = False,
+        name: str,
+        description: Missing[str] = UNSET,
+        idempotency_key: str,
+    ) -> Response[
+        AgentsReposOwnerRepoAutomationTagsPostResponse201,
+        AgentsReposOwnerRepoAutomationTagsPostResponse201TypeForResponse,
+    ]: ...
+
+    def create_repo_automation_tag(
+        self,
+        owner: str,
+        repo: str,
+        *,
+        headers: Mapping[str, str] | None = None,
+        stream: bool = False,
+        data: Missing[AgentsReposOwnerRepoAutomationTagsPostBodyType] = UNSET,
+        **kwargs,
+    ) -> Response[
+        AgentsReposOwnerRepoAutomationTagsPostResponse201,
+        AgentsReposOwnerRepoAutomationTagsPostResponse201TypeForResponse,
+    ]:
+        """agent-automations/create-repo-automation-tag
+
+        POST /agents/repos/{owner}/{repo}/automation-tags
+
+        > [!NOTE]
+        > This endpoint is in public preview and is subject to change.
+
+        Creates an automation tag in a repository without assigning an automation or
+        changing automation permissions.
+
+        Supply an `idempotency_key` for each logical create. A retry by the same caller
+        with the same key returns the stored tag with status `201` and its current
+        display fields. Different display fields in a retry do not update the tag.
+        Completed creates can be replayed subject to the same authentication,
+        authorization, and discovery checks.
+
+        Display names are not unique. A new key creates a new tag even when the name
+        matches. Reusing a key after its tag was deleted returns `409`.
+
+        **Fine-grained access tokens for "Create an automation tag in a repository"**
+
+        This endpoint works with the following fine-grained token types:
+
+        * [GitHub App user access tokens](https://docs.github.com/enterprise-cloud@latest/en/apps/creating-github-apps/authenticating-with-a-github-app/generating-a-user-access-token-for-a-github-app)
+        * [Fine-grained personal access tokens](https://docs.github.com/enterprise-cloud@latest/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens#creating-a-fine-grained-personal-access-token)
+
+        The fine-grained token must have the following permission set:
+
+        * "Agent tasks" repository permissions (write)
+
+        GitHub App installation access tokens are not supported for this endpoint.
+
+
+        See also: https://docs.github.com/enterprise-cloud@latest/rest/agent-automations/agent-automations#create-an-automation-tag-in-a-repository
+        """
+
+        from ..models import (
+            AgentsReposOwnerRepoAutomationTagsPostBody,
+            AgentsReposOwnerRepoAutomationTagsPostResponse201,
+            AgentsReposOwnerRepoAutomationTagsPostResponse400,
+            AgentsReposOwnerRepoAutomationTagsPostResponse401,
+            AgentsReposOwnerRepoAutomationTagsPostResponse403,
+            AgentsReposOwnerRepoAutomationTagsPostResponse404,
+            AgentsReposOwnerRepoAutomationTagsPostResponse408,
+            AgentsReposOwnerRepoAutomationTagsPostResponse409,
+            AgentsReposOwnerRepoAutomationTagsPostResponse422,
+            AgentsReposOwnerRepoAutomationTagsPostResponse429,
+            AgentsReposOwnerRepoAutomationTagsPostResponse500,
+            AgentsReposOwnerRepoAutomationTagsPostResponse503,
+        )
+
+        url = f"/agents/repos/{owner}/{repo}/automation-tags"
+
+        headers = {
+            "Content-Type": "application/json",
+            "X-GitHub-Api-Version": self._REST_API_VERSION,
+            **(headers or {}),
+        }
+
+        json = kwargs if data is UNSET else data
+        if self._github.config.rest_api_validate_body:
+            json = type_validate_python(
+                AgentsReposOwnerRepoAutomationTagsPostBody, json
+            )
+        json = model_dump(json) if isinstance(json, BaseModel) else json
+
+        return self._github.request(
+            "POST",
+            url,
+            json=exclude_unset(json),
+            headers=exclude_unset(headers),
+            stream=stream,
+            response_model=AgentsReposOwnerRepoAutomationTagsPostResponse201,
+            error_models={
+                "400": AgentsReposOwnerRepoAutomationTagsPostResponse400,
+                "401": AgentsReposOwnerRepoAutomationTagsPostResponse401,
+                "403": AgentsReposOwnerRepoAutomationTagsPostResponse403,
+                "404": AgentsReposOwnerRepoAutomationTagsPostResponse404,
+                "408": AgentsReposOwnerRepoAutomationTagsPostResponse408,
+                "409": AgentsReposOwnerRepoAutomationTagsPostResponse409,
+                "422": AgentsReposOwnerRepoAutomationTagsPostResponse422,
+                "429": AgentsReposOwnerRepoAutomationTagsPostResponse429,
+                "500": AgentsReposOwnerRepoAutomationTagsPostResponse500,
+                "503": AgentsReposOwnerRepoAutomationTagsPostResponse503,
+            },
+        )
+
+    @overload
+    async def async_create_repo_automation_tag(
+        self,
+        owner: str,
+        repo: str,
+        *,
+        headers: Mapping[str, str] | None = None,
+        stream: bool = False,
+        data: AgentsReposOwnerRepoAutomationTagsPostBodyType,
+    ) -> Response[
+        AgentsReposOwnerRepoAutomationTagsPostResponse201,
+        AgentsReposOwnerRepoAutomationTagsPostResponse201TypeForResponse,
+    ]: ...
+
+    @overload
+    async def async_create_repo_automation_tag(
+        self,
+        owner: str,
+        repo: str,
+        *,
+        data: UnsetType = UNSET,
+        headers: Mapping[str, str] | None = None,
+        stream: bool = False,
+        name: str,
+        description: Missing[str] = UNSET,
+        idempotency_key: str,
+    ) -> Response[
+        AgentsReposOwnerRepoAutomationTagsPostResponse201,
+        AgentsReposOwnerRepoAutomationTagsPostResponse201TypeForResponse,
+    ]: ...
+
+    async def async_create_repo_automation_tag(
+        self,
+        owner: str,
+        repo: str,
+        *,
+        headers: Mapping[str, str] | None = None,
+        stream: bool = False,
+        data: Missing[AgentsReposOwnerRepoAutomationTagsPostBodyType] = UNSET,
+        **kwargs,
+    ) -> Response[
+        AgentsReposOwnerRepoAutomationTagsPostResponse201,
+        AgentsReposOwnerRepoAutomationTagsPostResponse201TypeForResponse,
+    ]:
+        """agent-automations/create-repo-automation-tag
+
+        POST /agents/repos/{owner}/{repo}/automation-tags
+
+        > [!NOTE]
+        > This endpoint is in public preview and is subject to change.
+
+        Creates an automation tag in a repository without assigning an automation or
+        changing automation permissions.
+
+        Supply an `idempotency_key` for each logical create. A retry by the same caller
+        with the same key returns the stored tag with status `201` and its current
+        display fields. Different display fields in a retry do not update the tag.
+        Completed creates can be replayed subject to the same authentication,
+        authorization, and discovery checks.
+
+        Display names are not unique. A new key creates a new tag even when the name
+        matches. Reusing a key after its tag was deleted returns `409`.
+
+        **Fine-grained access tokens for "Create an automation tag in a repository"**
+
+        This endpoint works with the following fine-grained token types:
+
+        * [GitHub App user access tokens](https://docs.github.com/enterprise-cloud@latest/en/apps/creating-github-apps/authenticating-with-a-github-app/generating-a-user-access-token-for-a-github-app)
+        * [Fine-grained personal access tokens](https://docs.github.com/enterprise-cloud@latest/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens#creating-a-fine-grained-personal-access-token)
+
+        The fine-grained token must have the following permission set:
+
+        * "Agent tasks" repository permissions (write)
+
+        GitHub App installation access tokens are not supported for this endpoint.
+
+
+        See also: https://docs.github.com/enterprise-cloud@latest/rest/agent-automations/agent-automations#create-an-automation-tag-in-a-repository
+        """
+
+        from ..models import (
+            AgentsReposOwnerRepoAutomationTagsPostBody,
+            AgentsReposOwnerRepoAutomationTagsPostResponse201,
+            AgentsReposOwnerRepoAutomationTagsPostResponse400,
+            AgentsReposOwnerRepoAutomationTagsPostResponse401,
+            AgentsReposOwnerRepoAutomationTagsPostResponse403,
+            AgentsReposOwnerRepoAutomationTagsPostResponse404,
+            AgentsReposOwnerRepoAutomationTagsPostResponse408,
+            AgentsReposOwnerRepoAutomationTagsPostResponse409,
+            AgentsReposOwnerRepoAutomationTagsPostResponse422,
+            AgentsReposOwnerRepoAutomationTagsPostResponse429,
+            AgentsReposOwnerRepoAutomationTagsPostResponse500,
+            AgentsReposOwnerRepoAutomationTagsPostResponse503,
+        )
+
+        url = f"/agents/repos/{owner}/{repo}/automation-tags"
+
+        headers = {
+            "Content-Type": "application/json",
+            "X-GitHub-Api-Version": self._REST_API_VERSION,
+            **(headers or {}),
+        }
+
+        json = kwargs if data is UNSET else data
+        if self._github.config.rest_api_validate_body:
+            json = type_validate_python(
+                AgentsReposOwnerRepoAutomationTagsPostBody, json
+            )
+        json = model_dump(json) if isinstance(json, BaseModel) else json
+
+        return await self._github.arequest(
+            "POST",
+            url,
+            json=exclude_unset(json),
+            headers=exclude_unset(headers),
+            stream=stream,
+            response_model=AgentsReposOwnerRepoAutomationTagsPostResponse201,
+            error_models={
+                "400": AgentsReposOwnerRepoAutomationTagsPostResponse400,
+                "401": AgentsReposOwnerRepoAutomationTagsPostResponse401,
+                "403": AgentsReposOwnerRepoAutomationTagsPostResponse403,
+                "404": AgentsReposOwnerRepoAutomationTagsPostResponse404,
+                "408": AgentsReposOwnerRepoAutomationTagsPostResponse408,
+                "409": AgentsReposOwnerRepoAutomationTagsPostResponse409,
+                "422": AgentsReposOwnerRepoAutomationTagsPostResponse422,
+                "429": AgentsReposOwnerRepoAutomationTagsPostResponse429,
+                "500": AgentsReposOwnerRepoAutomationTagsPostResponse500,
+                "503": AgentsReposOwnerRepoAutomationTagsPostResponse503,
+            },
+        )
+
+    def get_repo_automation_tag(
+        self,
+        owner: str,
+        repo: str,
+        tag_id: str,
+        *,
+        headers: Mapping[str, str] | None = None,
+        stream: bool = False,
+    ) -> Response[
+        AgentsReposOwnerRepoAutomationTagsTagIdGetResponse200,
+        AgentsReposOwnerRepoAutomationTagsTagIdGetResponse200TypeForResponse,
+    ]:
+        """agent-automations/get-repo-automation-tag
+
+        GET /agents/repos/{owner}/{repo}/automation-tags/{tag_id}
+
+        > [!NOTE]
+        > This endpoint is in public preview and is subject to change.
+
+        Returns one active automation tag the authenticated caller can see in a repository.
+        Missing, deleted, hidden, out-of-scope, and feature-disabled tags all return `404`,
+        so the response does not reveal whether a hidden tag exists.
+
+        **Fine-grained access tokens for "Get an automation tag in a repository"**
+
+        This endpoint works with the following fine-grained token types:
+
+        * [GitHub App user access tokens](https://docs.github.com/enterprise-cloud@latest/en/apps/creating-github-apps/authenticating-with-a-github-app/generating-a-user-access-token-for-a-github-app)
+        * [Fine-grained personal access tokens](https://docs.github.com/enterprise-cloud@latest/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens#creating-a-fine-grained-personal-access-token)
+
+        The fine-grained token must have the following permission set:
+
+        * "Agent tasks" repository permissions (read)
+
+        GitHub App installation access tokens are not supported for this endpoint.
+
+
+        See also: https://docs.github.com/enterprise-cloud@latest/rest/agent-automations/agent-automations#get-an-automation-tag-in-a-repository
+        """
+
+        from ..models import (
+            AgentsReposOwnerRepoAutomationTagsTagIdGetResponse200,
+            AgentsReposOwnerRepoAutomationTagsTagIdGetResponse400,
+            AgentsReposOwnerRepoAutomationTagsTagIdGetResponse401,
+            AgentsReposOwnerRepoAutomationTagsTagIdGetResponse403,
+            AgentsReposOwnerRepoAutomationTagsTagIdGetResponse404,
+            AgentsReposOwnerRepoAutomationTagsTagIdGetResponse408,
+            AgentsReposOwnerRepoAutomationTagsTagIdGetResponse422,
+            AgentsReposOwnerRepoAutomationTagsTagIdGetResponse429,
+            AgentsReposOwnerRepoAutomationTagsTagIdGetResponse503,
+        )
+
+        url = f"/agents/repos/{owner}/{repo}/automation-tags/{tag_id}"
+
+        headers = {"X-GitHub-Api-Version": self._REST_API_VERSION, **(headers or {})}
+
+        return self._github.request(
+            "GET",
+            url,
+            headers=exclude_unset(headers),
+            stream=stream,
+            response_model=AgentsReposOwnerRepoAutomationTagsTagIdGetResponse200,
+            error_models={
+                "400": AgentsReposOwnerRepoAutomationTagsTagIdGetResponse400,
+                "401": AgentsReposOwnerRepoAutomationTagsTagIdGetResponse401,
+                "403": AgentsReposOwnerRepoAutomationTagsTagIdGetResponse403,
+                "404": AgentsReposOwnerRepoAutomationTagsTagIdGetResponse404,
+                "408": AgentsReposOwnerRepoAutomationTagsTagIdGetResponse408,
+                "422": AgentsReposOwnerRepoAutomationTagsTagIdGetResponse422,
+                "429": AgentsReposOwnerRepoAutomationTagsTagIdGetResponse429,
+                "503": AgentsReposOwnerRepoAutomationTagsTagIdGetResponse503,
+            },
+        )
+
+    async def async_get_repo_automation_tag(
+        self,
+        owner: str,
+        repo: str,
+        tag_id: str,
+        *,
+        headers: Mapping[str, str] | None = None,
+        stream: bool = False,
+    ) -> Response[
+        AgentsReposOwnerRepoAutomationTagsTagIdGetResponse200,
+        AgentsReposOwnerRepoAutomationTagsTagIdGetResponse200TypeForResponse,
+    ]:
+        """agent-automations/get-repo-automation-tag
+
+        GET /agents/repos/{owner}/{repo}/automation-tags/{tag_id}
+
+        > [!NOTE]
+        > This endpoint is in public preview and is subject to change.
+
+        Returns one active automation tag the authenticated caller can see in a repository.
+        Missing, deleted, hidden, out-of-scope, and feature-disabled tags all return `404`,
+        so the response does not reveal whether a hidden tag exists.
+
+        **Fine-grained access tokens for "Get an automation tag in a repository"**
+
+        This endpoint works with the following fine-grained token types:
+
+        * [GitHub App user access tokens](https://docs.github.com/enterprise-cloud@latest/en/apps/creating-github-apps/authenticating-with-a-github-app/generating-a-user-access-token-for-a-github-app)
+        * [Fine-grained personal access tokens](https://docs.github.com/enterprise-cloud@latest/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens#creating-a-fine-grained-personal-access-token)
+
+        The fine-grained token must have the following permission set:
+
+        * "Agent tasks" repository permissions (read)
+
+        GitHub App installation access tokens are not supported for this endpoint.
+
+
+        See also: https://docs.github.com/enterprise-cloud@latest/rest/agent-automations/agent-automations#get-an-automation-tag-in-a-repository
+        """
+
+        from ..models import (
+            AgentsReposOwnerRepoAutomationTagsTagIdGetResponse200,
+            AgentsReposOwnerRepoAutomationTagsTagIdGetResponse400,
+            AgentsReposOwnerRepoAutomationTagsTagIdGetResponse401,
+            AgentsReposOwnerRepoAutomationTagsTagIdGetResponse403,
+            AgentsReposOwnerRepoAutomationTagsTagIdGetResponse404,
+            AgentsReposOwnerRepoAutomationTagsTagIdGetResponse408,
+            AgentsReposOwnerRepoAutomationTagsTagIdGetResponse422,
+            AgentsReposOwnerRepoAutomationTagsTagIdGetResponse429,
+            AgentsReposOwnerRepoAutomationTagsTagIdGetResponse503,
+        )
+
+        url = f"/agents/repos/{owner}/{repo}/automation-tags/{tag_id}"
+
+        headers = {"X-GitHub-Api-Version": self._REST_API_VERSION, **(headers or {})}
+
+        return await self._github.arequest(
+            "GET",
+            url,
+            headers=exclude_unset(headers),
+            stream=stream,
+            response_model=AgentsReposOwnerRepoAutomationTagsTagIdGetResponse200,
+            error_models={
+                "400": AgentsReposOwnerRepoAutomationTagsTagIdGetResponse400,
+                "401": AgentsReposOwnerRepoAutomationTagsTagIdGetResponse401,
+                "403": AgentsReposOwnerRepoAutomationTagsTagIdGetResponse403,
+                "404": AgentsReposOwnerRepoAutomationTagsTagIdGetResponse404,
+                "408": AgentsReposOwnerRepoAutomationTagsTagIdGetResponse408,
+                "422": AgentsReposOwnerRepoAutomationTagsTagIdGetResponse422,
+                "429": AgentsReposOwnerRepoAutomationTagsTagIdGetResponse429,
+                "503": AgentsReposOwnerRepoAutomationTagsTagIdGetResponse503,
+            },
+        )
+
+    def delete_repo_automation_tag(
+        self,
+        owner: str,
+        repo: str,
+        tag_id: str,
+        *,
+        expected_tag_version: str,
+        headers: Mapping[str, str] | None = None,
+        stream: bool = False,
+    ) -> Response:
+        """agent-automations/delete-repo-automation-tag
+
+        DELETE /agents/repos/{owner}/{repo}/automation-tags/{tag_id}
+
+        > [!NOTE]
+        > This endpoint is in public preview and is subject to change.
+
+        Deletes an automation tag after removing its stored memberships and associated
+        data. Automations and their history are preserved. Associated data may remain
+        recoverable for a limited period according to the configured retention policy.
+        Supply the catalog version returned by a tag read as the `expected_tag_version`
+        query parameter.
+
+        A `503` response can mean cleanup is incomplete; it does not confirm deletion.
+        The initiating caller or tag creator can retry with the original request
+        version or the current version returned by a tag read. A completed deletion
+        can also be retried by these callers, subject to authorization.
+        Success is reported only after membership and associated data cleanup.
+
+        **Fine-grained access tokens for "Delete an automation tag in a repository"**
+
+        This endpoint works with the following fine-grained token types:
+
+        * [GitHub App user access tokens](https://docs.github.com/enterprise-cloud@latest/en/apps/creating-github-apps/authenticating-with-a-github-app/generating-a-user-access-token-for-a-github-app)
+        * [Fine-grained personal access tokens](https://docs.github.com/enterprise-cloud@latest/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens#creating-a-fine-grained-personal-access-token)
+
+        The fine-grained token must have the following permission set:
+
+        * "Agent tasks" repository permissions (write)
+
+        GitHub App installation access tokens are not supported for this endpoint.
+
+
+        See also: https://docs.github.com/enterprise-cloud@latest/rest/agent-automations/agent-automations#delete-an-automation-tag-in-a-repository
+        """
+
+        from ..models import (
+            AgentsReposOwnerRepoAutomationTagsTagIdDeleteResponse400,
+            AgentsReposOwnerRepoAutomationTagsTagIdDeleteResponse401,
+            AgentsReposOwnerRepoAutomationTagsTagIdDeleteResponse403,
+            AgentsReposOwnerRepoAutomationTagsTagIdDeleteResponse404,
+            AgentsReposOwnerRepoAutomationTagsTagIdDeleteResponse408,
+            AgentsReposOwnerRepoAutomationTagsTagIdDeleteResponse409,
+            AgentsReposOwnerRepoAutomationTagsTagIdDeleteResponse422,
+            AgentsReposOwnerRepoAutomationTagsTagIdDeleteResponse429,
+            AgentsReposOwnerRepoAutomationTagsTagIdDeleteResponse500,
+            AgentsReposOwnerRepoAutomationTagsTagIdDeleteResponse503,
+        )
+
+        url = f"/agents/repos/{owner}/{repo}/automation-tags/{tag_id}"
+
+        params = {
+            "expected_tag_version": expected_tag_version,
+        }
+
+        headers = {"X-GitHub-Api-Version": self._REST_API_VERSION, **(headers or {})}
+
+        return self._github.request(
+            "DELETE",
+            url,
+            params=exclude_unset(parse_query_params(params)),
+            headers=exclude_unset(headers),
+            stream=stream,
+            error_models={
+                "400": AgentsReposOwnerRepoAutomationTagsTagIdDeleteResponse400,
+                "401": AgentsReposOwnerRepoAutomationTagsTagIdDeleteResponse401,
+                "403": AgentsReposOwnerRepoAutomationTagsTagIdDeleteResponse403,
+                "404": AgentsReposOwnerRepoAutomationTagsTagIdDeleteResponse404,
+                "408": AgentsReposOwnerRepoAutomationTagsTagIdDeleteResponse408,
+                "409": AgentsReposOwnerRepoAutomationTagsTagIdDeleteResponse409,
+                "422": AgentsReposOwnerRepoAutomationTagsTagIdDeleteResponse422,
+                "429": AgentsReposOwnerRepoAutomationTagsTagIdDeleteResponse429,
+                "500": AgentsReposOwnerRepoAutomationTagsTagIdDeleteResponse500,
+                "503": AgentsReposOwnerRepoAutomationTagsTagIdDeleteResponse503,
+            },
+        )
+
+    async def async_delete_repo_automation_tag(
+        self,
+        owner: str,
+        repo: str,
+        tag_id: str,
+        *,
+        expected_tag_version: str,
+        headers: Mapping[str, str] | None = None,
+        stream: bool = False,
+    ) -> Response:
+        """agent-automations/delete-repo-automation-tag
+
+        DELETE /agents/repos/{owner}/{repo}/automation-tags/{tag_id}
+
+        > [!NOTE]
+        > This endpoint is in public preview and is subject to change.
+
+        Deletes an automation tag after removing its stored memberships and associated
+        data. Automations and their history are preserved. Associated data may remain
+        recoverable for a limited period according to the configured retention policy.
+        Supply the catalog version returned by a tag read as the `expected_tag_version`
+        query parameter.
+
+        A `503` response can mean cleanup is incomplete; it does not confirm deletion.
+        The initiating caller or tag creator can retry with the original request
+        version or the current version returned by a tag read. A completed deletion
+        can also be retried by these callers, subject to authorization.
+        Success is reported only after membership and associated data cleanup.
+
+        **Fine-grained access tokens for "Delete an automation tag in a repository"**
+
+        This endpoint works with the following fine-grained token types:
+
+        * [GitHub App user access tokens](https://docs.github.com/enterprise-cloud@latest/en/apps/creating-github-apps/authenticating-with-a-github-app/generating-a-user-access-token-for-a-github-app)
+        * [Fine-grained personal access tokens](https://docs.github.com/enterprise-cloud@latest/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens#creating-a-fine-grained-personal-access-token)
+
+        The fine-grained token must have the following permission set:
+
+        * "Agent tasks" repository permissions (write)
+
+        GitHub App installation access tokens are not supported for this endpoint.
+
+
+        See also: https://docs.github.com/enterprise-cloud@latest/rest/agent-automations/agent-automations#delete-an-automation-tag-in-a-repository
+        """
+
+        from ..models import (
+            AgentsReposOwnerRepoAutomationTagsTagIdDeleteResponse400,
+            AgentsReposOwnerRepoAutomationTagsTagIdDeleteResponse401,
+            AgentsReposOwnerRepoAutomationTagsTagIdDeleteResponse403,
+            AgentsReposOwnerRepoAutomationTagsTagIdDeleteResponse404,
+            AgentsReposOwnerRepoAutomationTagsTagIdDeleteResponse408,
+            AgentsReposOwnerRepoAutomationTagsTagIdDeleteResponse409,
+            AgentsReposOwnerRepoAutomationTagsTagIdDeleteResponse422,
+            AgentsReposOwnerRepoAutomationTagsTagIdDeleteResponse429,
+            AgentsReposOwnerRepoAutomationTagsTagIdDeleteResponse500,
+            AgentsReposOwnerRepoAutomationTagsTagIdDeleteResponse503,
+        )
+
+        url = f"/agents/repos/{owner}/{repo}/automation-tags/{tag_id}"
+
+        params = {
+            "expected_tag_version": expected_tag_version,
+        }
+
+        headers = {"X-GitHub-Api-Version": self._REST_API_VERSION, **(headers or {})}
+
+        return await self._github.arequest(
+            "DELETE",
+            url,
+            params=exclude_unset(parse_query_params(params)),
+            headers=exclude_unset(headers),
+            stream=stream,
+            error_models={
+                "400": AgentsReposOwnerRepoAutomationTagsTagIdDeleteResponse400,
+                "401": AgentsReposOwnerRepoAutomationTagsTagIdDeleteResponse401,
+                "403": AgentsReposOwnerRepoAutomationTagsTagIdDeleteResponse403,
+                "404": AgentsReposOwnerRepoAutomationTagsTagIdDeleteResponse404,
+                "408": AgentsReposOwnerRepoAutomationTagsTagIdDeleteResponse408,
+                "409": AgentsReposOwnerRepoAutomationTagsTagIdDeleteResponse409,
+                "422": AgentsReposOwnerRepoAutomationTagsTagIdDeleteResponse422,
+                "429": AgentsReposOwnerRepoAutomationTagsTagIdDeleteResponse429,
+                "500": AgentsReposOwnerRepoAutomationTagsTagIdDeleteResponse500,
+                "503": AgentsReposOwnerRepoAutomationTagsTagIdDeleteResponse503,
+            },
+        )
+
+    @overload
+    def update_repo_automation_tag(
+        self,
+        owner: str,
+        repo: str,
+        tag_id: str,
+        *,
+        headers: Mapping[str, str] | None = None,
+        stream: bool = False,
+        data: AgentsReposOwnerRepoAutomationTagsTagIdPatchBodyType,
+    ) -> Response[
+        AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse200,
+        AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse200TypeForResponse,
+    ]: ...
+
+    @overload
+    def update_repo_automation_tag(
+        self,
+        owner: str,
+        repo: str,
+        tag_id: str,
+        *,
+        data: UnsetType = UNSET,
+        headers: Mapping[str, str] | None = None,
+        stream: bool = False,
+        name: Missing[str] = UNSET,
+        description: Missing[str] = UNSET,
+        expected_tag_version: str,
+    ) -> Response[
+        AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse200,
+        AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse200TypeForResponse,
+    ]: ...
+
+    def update_repo_automation_tag(
+        self,
+        owner: str,
+        repo: str,
+        tag_id: str,
+        *,
+        headers: Mapping[str, str] | None = None,
+        stream: bool = False,
+        data: Missing[AgentsReposOwnerRepoAutomationTagsTagIdPatchBodyType] = UNSET,
+        **kwargs,
+    ) -> Response[
+        AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse200,
+        AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse200TypeForResponse,
+    ]:
+        """agent-automations/update-repo-automation-tag
+
+        PATCH /agents/repos/{owner}/{repo}/automation-tags/{tag_id}
+
+        > [!NOTE]
+        > This endpoint is in public preview and is subject to change.
+
+        Updates display fields without changing the stable ID or authoring scope. Supply
+        the catalog version returned by a tag read as expected_tag_version in the JSON
+        body.
+
+        **Fine-grained access tokens for "Update an automation tag in a repository"**
+
+        This endpoint works with the following fine-grained token types:
+
+        * [GitHub App user access tokens](https://docs.github.com/enterprise-cloud@latest/en/apps/creating-github-apps/authenticating-with-a-github-app/generating-a-user-access-token-for-a-github-app)
+        * [Fine-grained personal access tokens](https://docs.github.com/enterprise-cloud@latest/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens#creating-a-fine-grained-personal-access-token)
+
+        The fine-grained token must have the following permission set:
+
+        * "Agent tasks" repository permissions (write)
+
+        GitHub App installation access tokens are not supported for this endpoint.
+
+
+        See also: https://docs.github.com/enterprise-cloud@latest/rest/agent-automations/agent-automations#update-an-automation-tag-in-a-repository
+        """
+
+        from ..models import (
+            AgentsReposOwnerRepoAutomationTagsTagIdPatchBody,
+            AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse200,
+            AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse400,
+            AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse401,
+            AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse403,
+            AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse404,
+            AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse408,
+            AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse409,
+            AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse422,
+            AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse429,
+            AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse500,
+            AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse503,
+        )
+
+        url = f"/agents/repos/{owner}/{repo}/automation-tags/{tag_id}"
+
+        headers = {
+            "Content-Type": "application/json",
+            "X-GitHub-Api-Version": self._REST_API_VERSION,
+            **(headers or {}),
+        }
+
+        json = kwargs if data is UNSET else data
+        if self._github.config.rest_api_validate_body:
+            json = type_validate_python(
+                AgentsReposOwnerRepoAutomationTagsTagIdPatchBody, json
+            )
+        json = model_dump(json) if isinstance(json, BaseModel) else json
+
+        return self._github.request(
+            "PATCH",
+            url,
+            json=exclude_unset(json),
+            headers=exclude_unset(headers),
+            stream=stream,
+            response_model=AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse200,
+            error_models={
+                "400": AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse400,
+                "401": AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse401,
+                "403": AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse403,
+                "404": AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse404,
+                "408": AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse408,
+                "409": AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse409,
+                "422": AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse422,
+                "429": AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse429,
+                "500": AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse500,
+                "503": AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse503,
+            },
+        )
+
+    @overload
+    async def async_update_repo_automation_tag(
+        self,
+        owner: str,
+        repo: str,
+        tag_id: str,
+        *,
+        headers: Mapping[str, str] | None = None,
+        stream: bool = False,
+        data: AgentsReposOwnerRepoAutomationTagsTagIdPatchBodyType,
+    ) -> Response[
+        AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse200,
+        AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse200TypeForResponse,
+    ]: ...
+
+    @overload
+    async def async_update_repo_automation_tag(
+        self,
+        owner: str,
+        repo: str,
+        tag_id: str,
+        *,
+        data: UnsetType = UNSET,
+        headers: Mapping[str, str] | None = None,
+        stream: bool = False,
+        name: Missing[str] = UNSET,
+        description: Missing[str] = UNSET,
+        expected_tag_version: str,
+    ) -> Response[
+        AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse200,
+        AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse200TypeForResponse,
+    ]: ...
+
+    async def async_update_repo_automation_tag(
+        self,
+        owner: str,
+        repo: str,
+        tag_id: str,
+        *,
+        headers: Mapping[str, str] | None = None,
+        stream: bool = False,
+        data: Missing[AgentsReposOwnerRepoAutomationTagsTagIdPatchBodyType] = UNSET,
+        **kwargs,
+    ) -> Response[
+        AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse200,
+        AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse200TypeForResponse,
+    ]:
+        """agent-automations/update-repo-automation-tag
+
+        PATCH /agents/repos/{owner}/{repo}/automation-tags/{tag_id}
+
+        > [!NOTE]
+        > This endpoint is in public preview and is subject to change.
+
+        Updates display fields without changing the stable ID or authoring scope. Supply
+        the catalog version returned by a tag read as expected_tag_version in the JSON
+        body.
+
+        **Fine-grained access tokens for "Update an automation tag in a repository"**
+
+        This endpoint works with the following fine-grained token types:
+
+        * [GitHub App user access tokens](https://docs.github.com/enterprise-cloud@latest/en/apps/creating-github-apps/authenticating-with-a-github-app/generating-a-user-access-token-for-a-github-app)
+        * [Fine-grained personal access tokens](https://docs.github.com/enterprise-cloud@latest/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens#creating-a-fine-grained-personal-access-token)
+
+        The fine-grained token must have the following permission set:
+
+        * "Agent tasks" repository permissions (write)
+
+        GitHub App installation access tokens are not supported for this endpoint.
+
+
+        See also: https://docs.github.com/enterprise-cloud@latest/rest/agent-automations/agent-automations#update-an-automation-tag-in-a-repository
+        """
+
+        from ..models import (
+            AgentsReposOwnerRepoAutomationTagsTagIdPatchBody,
+            AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse200,
+            AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse400,
+            AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse401,
+            AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse403,
+            AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse404,
+            AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse408,
+            AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse409,
+            AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse422,
+            AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse429,
+            AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse500,
+            AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse503,
+        )
+
+        url = f"/agents/repos/{owner}/{repo}/automation-tags/{tag_id}"
+
+        headers = {
+            "Content-Type": "application/json",
+            "X-GitHub-Api-Version": self._REST_API_VERSION,
+            **(headers or {}),
+        }
+
+        json = kwargs if data is UNSET else data
+        if self._github.config.rest_api_validate_body:
+            json = type_validate_python(
+                AgentsReposOwnerRepoAutomationTagsTagIdPatchBody, json
+            )
+        json = model_dump(json) if isinstance(json, BaseModel) else json
+
+        return await self._github.arequest(
+            "PATCH",
+            url,
+            json=exclude_unset(json),
+            headers=exclude_unset(headers),
+            stream=stream,
+            response_model=AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse200,
+            error_models={
+                "400": AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse400,
+                "401": AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse401,
+                "403": AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse403,
+                "404": AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse404,
+                "408": AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse408,
+                "409": AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse409,
+                "422": AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse422,
+                "429": AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse429,
+                "500": AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse500,
+                "503": AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse503,
+            },
+        )
+
     def list_repo_automations(
         self,
         owner: str,
@@ -233,6 +1256,8 @@ class AgentAutomationsClient:
         page: Missing[int] = UNSET,
         per_page: Missing[int] = UNSET,
         type: Missing[Literal["personal", "shared"]] = UNSET,
+        tag_id: Missing[str] = UNSET,
+        is_tag_membership_included: Missing[bool] = UNSET,
         headers: Mapping[str, str] | None = None,
         stream: bool = False,
     ) -> Response[
@@ -279,7 +1304,12 @@ class AgentAutomationsClient:
             AgentsReposOwnerRepoAutomationsGetResponse200,
             AgentsReposOwnerRepoAutomationsGetResponse400,
             AgentsReposOwnerRepoAutomationsGetResponse401,
+            AgentsReposOwnerRepoAutomationsGetResponse403,
             AgentsReposOwnerRepoAutomationsGetResponse404,
+            AgentsReposOwnerRepoAutomationsGetResponse408,
+            AgentsReposOwnerRepoAutomationsGetResponse422,
+            AgentsReposOwnerRepoAutomationsGetResponse429,
+            AgentsReposOwnerRepoAutomationsGetResponse503,
         )
 
         url = f"/agents/repos/{owner}/{repo}/automations"
@@ -288,6 +1318,8 @@ class AgentAutomationsClient:
             "page": page,
             "per_page": per_page,
             "type": type,
+            "tag_id": tag_id,
+            "is_tag_membership_included": is_tag_membership_included,
         }
 
         headers = {"X-GitHub-Api-Version": self._REST_API_VERSION, **(headers or {})}
@@ -302,7 +1334,12 @@ class AgentAutomationsClient:
             error_models={
                 "400": AgentsReposOwnerRepoAutomationsGetResponse400,
                 "401": AgentsReposOwnerRepoAutomationsGetResponse401,
+                "403": AgentsReposOwnerRepoAutomationsGetResponse403,
                 "404": AgentsReposOwnerRepoAutomationsGetResponse404,
+                "408": AgentsReposOwnerRepoAutomationsGetResponse408,
+                "422": AgentsReposOwnerRepoAutomationsGetResponse422,
+                "429": AgentsReposOwnerRepoAutomationsGetResponse429,
+                "503": AgentsReposOwnerRepoAutomationsGetResponse503,
             },
         )
 
@@ -314,6 +1351,8 @@ class AgentAutomationsClient:
         page: Missing[int] = UNSET,
         per_page: Missing[int] = UNSET,
         type: Missing[Literal["personal", "shared"]] = UNSET,
+        tag_id: Missing[str] = UNSET,
+        is_tag_membership_included: Missing[bool] = UNSET,
         headers: Mapping[str, str] | None = None,
         stream: bool = False,
     ) -> Response[
@@ -360,7 +1399,12 @@ class AgentAutomationsClient:
             AgentsReposOwnerRepoAutomationsGetResponse200,
             AgentsReposOwnerRepoAutomationsGetResponse400,
             AgentsReposOwnerRepoAutomationsGetResponse401,
+            AgentsReposOwnerRepoAutomationsGetResponse403,
             AgentsReposOwnerRepoAutomationsGetResponse404,
+            AgentsReposOwnerRepoAutomationsGetResponse408,
+            AgentsReposOwnerRepoAutomationsGetResponse422,
+            AgentsReposOwnerRepoAutomationsGetResponse429,
+            AgentsReposOwnerRepoAutomationsGetResponse503,
         )
 
         url = f"/agents/repos/{owner}/{repo}/automations"
@@ -369,6 +1413,8 @@ class AgentAutomationsClient:
             "page": page,
             "per_page": per_page,
             "type": type,
+            "tag_id": tag_id,
+            "is_tag_membership_included": is_tag_membership_included,
         }
 
         headers = {"X-GitHub-Api-Version": self._REST_API_VERSION, **(headers or {})}
@@ -383,7 +1429,12 @@ class AgentAutomationsClient:
             error_models={
                 "400": AgentsReposOwnerRepoAutomationsGetResponse400,
                 "401": AgentsReposOwnerRepoAutomationsGetResponse401,
+                "403": AgentsReposOwnerRepoAutomationsGetResponse403,
                 "404": AgentsReposOwnerRepoAutomationsGetResponse404,
+                "408": AgentsReposOwnerRepoAutomationsGetResponse408,
+                "422": AgentsReposOwnerRepoAutomationsGetResponse422,
+                "429": AgentsReposOwnerRepoAutomationsGetResponse429,
+                "503": AgentsReposOwnerRepoAutomationsGetResponse503,
             },
         )
 
@@ -963,6 +2014,7 @@ class AgentAutomationsClient:
         repo: str,
         automation_id: str,
         *,
+        is_tag_membership_included: Missing[bool] = UNSET,
         headers: Mapping[str, str] | None = None,
         stream: bool = False,
     ) -> Response[
@@ -1010,23 +2062,38 @@ class AgentAutomationsClient:
             AgentsReposOwnerRepoAutomationsAutomationIdGetResponse200,
             AgentsReposOwnerRepoAutomationsAutomationIdGetResponse400,
             AgentsReposOwnerRepoAutomationsAutomationIdGetResponse401,
+            AgentsReposOwnerRepoAutomationsAutomationIdGetResponse403,
             AgentsReposOwnerRepoAutomationsAutomationIdGetResponse404,
+            AgentsReposOwnerRepoAutomationsAutomationIdGetResponse408,
+            AgentsReposOwnerRepoAutomationsAutomationIdGetResponse422,
+            AgentsReposOwnerRepoAutomationsAutomationIdGetResponse429,
+            AgentsReposOwnerRepoAutomationsAutomationIdGetResponse503,
         )
 
         url = f"/agents/repos/{owner}/{repo}/automations/{automation_id}"
+
+        params = {
+            "is_tag_membership_included": is_tag_membership_included,
+        }
 
         headers = {"X-GitHub-Api-Version": self._REST_API_VERSION, **(headers or {})}
 
         return self._github.request(
             "GET",
             url,
+            params=exclude_unset(parse_query_params(params)),
             headers=exclude_unset(headers),
             stream=stream,
             response_model=AgentsReposOwnerRepoAutomationsAutomationIdGetResponse200,
             error_models={
                 "400": AgentsReposOwnerRepoAutomationsAutomationIdGetResponse400,
                 "401": AgentsReposOwnerRepoAutomationsAutomationIdGetResponse401,
+                "403": AgentsReposOwnerRepoAutomationsAutomationIdGetResponse403,
                 "404": AgentsReposOwnerRepoAutomationsAutomationIdGetResponse404,
+                "408": AgentsReposOwnerRepoAutomationsAutomationIdGetResponse408,
+                "422": AgentsReposOwnerRepoAutomationsAutomationIdGetResponse422,
+                "429": AgentsReposOwnerRepoAutomationsAutomationIdGetResponse429,
+                "503": AgentsReposOwnerRepoAutomationsAutomationIdGetResponse503,
             },
         )
 
@@ -1036,6 +2103,7 @@ class AgentAutomationsClient:
         repo: str,
         automation_id: str,
         *,
+        is_tag_membership_included: Missing[bool] = UNSET,
         headers: Mapping[str, str] | None = None,
         stream: bool = False,
     ) -> Response[
@@ -1083,23 +2151,38 @@ class AgentAutomationsClient:
             AgentsReposOwnerRepoAutomationsAutomationIdGetResponse200,
             AgentsReposOwnerRepoAutomationsAutomationIdGetResponse400,
             AgentsReposOwnerRepoAutomationsAutomationIdGetResponse401,
+            AgentsReposOwnerRepoAutomationsAutomationIdGetResponse403,
             AgentsReposOwnerRepoAutomationsAutomationIdGetResponse404,
+            AgentsReposOwnerRepoAutomationsAutomationIdGetResponse408,
+            AgentsReposOwnerRepoAutomationsAutomationIdGetResponse422,
+            AgentsReposOwnerRepoAutomationsAutomationIdGetResponse429,
+            AgentsReposOwnerRepoAutomationsAutomationIdGetResponse503,
         )
 
         url = f"/agents/repos/{owner}/{repo}/automations/{automation_id}"
+
+        params = {
+            "is_tag_membership_included": is_tag_membership_included,
+        }
 
         headers = {"X-GitHub-Api-Version": self._REST_API_VERSION, **(headers or {})}
 
         return await self._github.arequest(
             "GET",
             url,
+            params=exclude_unset(parse_query_params(params)),
             headers=exclude_unset(headers),
             stream=stream,
             response_model=AgentsReposOwnerRepoAutomationsAutomationIdGetResponse200,
             error_models={
                 "400": AgentsReposOwnerRepoAutomationsAutomationIdGetResponse400,
                 "401": AgentsReposOwnerRepoAutomationsAutomationIdGetResponse401,
+                "403": AgentsReposOwnerRepoAutomationsAutomationIdGetResponse403,
                 "404": AgentsReposOwnerRepoAutomationsAutomationIdGetResponse404,
+                "408": AgentsReposOwnerRepoAutomationsAutomationIdGetResponse408,
+                "422": AgentsReposOwnerRepoAutomationsAutomationIdGetResponse422,
+                "429": AgentsReposOwnerRepoAutomationsAutomationIdGetResponse429,
+                "503": AgentsReposOwnerRepoAutomationsAutomationIdGetResponse503,
             },
         )
 
@@ -1800,6 +2883,472 @@ class AgentAutomationsClient:
             error_models={
                 "401": AgentsReposOwnerRepoAutomationsAutomationIdRevisionsRevisionIdGetResponse401,
                 "404": AgentsReposOwnerRepoAutomationsAutomationIdRevisionsRevisionIdGetResponse404,
+            },
+        )
+
+    @overload
+    def attach_automation_tag(
+        self,
+        owner: str,
+        repo: str,
+        automation_id: str,
+        tag_id: str,
+        *,
+        headers: Mapping[str, str] | None = None,
+        stream: bool = False,
+        data: AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdPutBodyType,
+    ) -> Response[
+        AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdPutResponse200,
+        AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdPutResponse200TypeForResponse,
+    ]: ...
+
+    @overload
+    def attach_automation_tag(
+        self,
+        owner: str,
+        repo: str,
+        automation_id: str,
+        tag_id: str,
+        *,
+        data: UnsetType = UNSET,
+        headers: Mapping[str, str] | None = None,
+        stream: bool = False,
+        expected_tag_membership_version: str,
+    ) -> Response[
+        AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdPutResponse200,
+        AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdPutResponse200TypeForResponse,
+    ]: ...
+
+    def attach_automation_tag(
+        self,
+        owner: str,
+        repo: str,
+        automation_id: str,
+        tag_id: str,
+        *,
+        headers: Mapping[str, str] | None = None,
+        stream: bool = False,
+        data: Missing[
+            AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdPutBodyType
+        ] = UNSET,
+        **kwargs,
+    ) -> Response[
+        AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdPutResponse200,
+        AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdPutResponse200TypeForResponse,
+    ]:
+        """agent-automations/attach-automation-tag
+
+        PUT /agents/repos/{owner}/{repo}/automations/{automation_id}/tags/{tag_id}
+
+        > [!NOTE]
+        > This endpoint is in public preview and is subject to change.
+
+        Adds an automation to an automation tag. Supply the automation's membership
+        version as `expected_tag_membership_version` in the JSON body. This is not the
+        tag's catalog version.
+
+        The tag must be active and visible to the authenticated caller in this
+        repository. Repeating the request for a tag the automation already references,
+        with the current version, makes no change. If that tag has been deleted, the
+        request returns `404` and the stored reference remains.
+
+        Attach does not add a tag to an automation that already references a different
+        tag, including a deleted one. That request returns `409` without a write; detach
+        the existing reference first. Attach does not remove existing references.
+
+        The automation must have the same ownership scope as every active automation in
+        the tag. Shared automations may have different creators; Personal automations
+        must belong to the same user. A tag cannot mix Shared and Personal automations.
+        An incompatible request returns `409` with code `automation_tag_scope_mismatch`
+        without revealing the tag's other automations. A new, unbound tag accepts either
+        scope; its first attachment binds the ownership scope. Removing every automation
+        does not reset that binding. A tag that already mixes scopes remains readable
+        and its automations can be detached, but it cannot accept new automations until
+        its members are compatible.
+
+        **Fine-grained access tokens for "Attach an automation tag"**
+
+        This endpoint works with the following fine-grained token types:
+
+        * [GitHub App user access tokens](https://docs.github.com/enterprise-cloud@latest/en/apps/creating-github-apps/authenticating-with-a-github-app/generating-a-user-access-token-for-a-github-app)
+        * [Fine-grained personal access tokens](https://docs.github.com/enterprise-cloud@latest/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens#creating-a-fine-grained-personal-access-token)
+
+        The fine-grained token must have the following permission set:
+
+        * "Agent tasks" repository permissions (write)
+
+        GitHub App installation access tokens are not supported for this endpoint.
+
+
+        See also: https://docs.github.com/enterprise-cloud@latest/rest/agent-automations/agent-automations#attach-an-automation-tag
+        """
+
+        from ..models import (
+            AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdPutBody,
+            AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdPutResponse200,
+            AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdPutResponse400,
+            AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdPutResponse401,
+            AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdPutResponse403,
+            AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdPutResponse404,
+            AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdPutResponse408,
+            AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdPutResponse409,
+            AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdPutResponse422,
+            AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdPutResponse429,
+            AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdPutResponse500,
+        )
+
+        url = f"/agents/repos/{owner}/{repo}/automations/{automation_id}/tags/{tag_id}"
+
+        headers = {
+            "Content-Type": "application/json",
+            "X-GitHub-Api-Version": self._REST_API_VERSION,
+            **(headers or {}),
+        }
+
+        json = kwargs if data is UNSET else data
+        if self._github.config.rest_api_validate_body:
+            json = type_validate_python(
+                AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdPutBody, json
+            )
+        json = model_dump(json) if isinstance(json, BaseModel) else json
+
+        return self._github.request(
+            "PUT",
+            url,
+            json=exclude_unset(json),
+            headers=exclude_unset(headers),
+            stream=stream,
+            response_model=AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdPutResponse200,
+            error_models={
+                "400": AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdPutResponse400,
+                "401": AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdPutResponse401,
+                "403": AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdPutResponse403,
+                "404": AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdPutResponse404,
+                "408": AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdPutResponse408,
+                "409": AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdPutResponse409,
+                "422": AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdPutResponse422,
+                "429": AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdPutResponse429,
+                "500": AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdPutResponse500,
+            },
+        )
+
+    @overload
+    async def async_attach_automation_tag(
+        self,
+        owner: str,
+        repo: str,
+        automation_id: str,
+        tag_id: str,
+        *,
+        headers: Mapping[str, str] | None = None,
+        stream: bool = False,
+        data: AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdPutBodyType,
+    ) -> Response[
+        AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdPutResponse200,
+        AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdPutResponse200TypeForResponse,
+    ]: ...
+
+    @overload
+    async def async_attach_automation_tag(
+        self,
+        owner: str,
+        repo: str,
+        automation_id: str,
+        tag_id: str,
+        *,
+        data: UnsetType = UNSET,
+        headers: Mapping[str, str] | None = None,
+        stream: bool = False,
+        expected_tag_membership_version: str,
+    ) -> Response[
+        AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdPutResponse200,
+        AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdPutResponse200TypeForResponse,
+    ]: ...
+
+    async def async_attach_automation_tag(
+        self,
+        owner: str,
+        repo: str,
+        automation_id: str,
+        tag_id: str,
+        *,
+        headers: Mapping[str, str] | None = None,
+        stream: bool = False,
+        data: Missing[
+            AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdPutBodyType
+        ] = UNSET,
+        **kwargs,
+    ) -> Response[
+        AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdPutResponse200,
+        AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdPutResponse200TypeForResponse,
+    ]:
+        """agent-automations/attach-automation-tag
+
+        PUT /agents/repos/{owner}/{repo}/automations/{automation_id}/tags/{tag_id}
+
+        > [!NOTE]
+        > This endpoint is in public preview and is subject to change.
+
+        Adds an automation to an automation tag. Supply the automation's membership
+        version as `expected_tag_membership_version` in the JSON body. This is not the
+        tag's catalog version.
+
+        The tag must be active and visible to the authenticated caller in this
+        repository. Repeating the request for a tag the automation already references,
+        with the current version, makes no change. If that tag has been deleted, the
+        request returns `404` and the stored reference remains.
+
+        Attach does not add a tag to an automation that already references a different
+        tag, including a deleted one. That request returns `409` without a write; detach
+        the existing reference first. Attach does not remove existing references.
+
+        The automation must have the same ownership scope as every active automation in
+        the tag. Shared automations may have different creators; Personal automations
+        must belong to the same user. A tag cannot mix Shared and Personal automations.
+        An incompatible request returns `409` with code `automation_tag_scope_mismatch`
+        without revealing the tag's other automations. A new, unbound tag accepts either
+        scope; its first attachment binds the ownership scope. Removing every automation
+        does not reset that binding. A tag that already mixes scopes remains readable
+        and its automations can be detached, but it cannot accept new automations until
+        its members are compatible.
+
+        **Fine-grained access tokens for "Attach an automation tag"**
+
+        This endpoint works with the following fine-grained token types:
+
+        * [GitHub App user access tokens](https://docs.github.com/enterprise-cloud@latest/en/apps/creating-github-apps/authenticating-with-a-github-app/generating-a-user-access-token-for-a-github-app)
+        * [Fine-grained personal access tokens](https://docs.github.com/enterprise-cloud@latest/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens#creating-a-fine-grained-personal-access-token)
+
+        The fine-grained token must have the following permission set:
+
+        * "Agent tasks" repository permissions (write)
+
+        GitHub App installation access tokens are not supported for this endpoint.
+
+
+        See also: https://docs.github.com/enterprise-cloud@latest/rest/agent-automations/agent-automations#attach-an-automation-tag
+        """
+
+        from ..models import (
+            AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdPutBody,
+            AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdPutResponse200,
+            AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdPutResponse400,
+            AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdPutResponse401,
+            AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdPutResponse403,
+            AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdPutResponse404,
+            AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdPutResponse408,
+            AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdPutResponse409,
+            AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdPutResponse422,
+            AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdPutResponse429,
+            AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdPutResponse500,
+        )
+
+        url = f"/agents/repos/{owner}/{repo}/automations/{automation_id}/tags/{tag_id}"
+
+        headers = {
+            "Content-Type": "application/json",
+            "X-GitHub-Api-Version": self._REST_API_VERSION,
+            **(headers or {}),
+        }
+
+        json = kwargs if data is UNSET else data
+        if self._github.config.rest_api_validate_body:
+            json = type_validate_python(
+                AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdPutBody, json
+            )
+        json = model_dump(json) if isinstance(json, BaseModel) else json
+
+        return await self._github.arequest(
+            "PUT",
+            url,
+            json=exclude_unset(json),
+            headers=exclude_unset(headers),
+            stream=stream,
+            response_model=AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdPutResponse200,
+            error_models={
+                "400": AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdPutResponse400,
+                "401": AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdPutResponse401,
+                "403": AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdPutResponse403,
+                "404": AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdPutResponse404,
+                "408": AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdPutResponse408,
+                "409": AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdPutResponse409,
+                "422": AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdPutResponse422,
+                "429": AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdPutResponse429,
+                "500": AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdPutResponse500,
+            },
+        )
+
+    def detach_automation_tag(
+        self,
+        owner: str,
+        repo: str,
+        automation_id: str,
+        tag_id: str,
+        *,
+        expected_tag_membership_version: str,
+        headers: Mapping[str, str] | None = None,
+        stream: bool = False,
+    ) -> Response[
+        AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdDeleteResponse200,
+        AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdDeleteResponse200TypeForResponse,
+    ]:
+        """agent-automations/detach-automation-tag
+
+        DELETE /agents/repos/{owner}/{repo}/automations/{automation_id}/tags/{tag_id}
+
+        > [!NOTE]
+        > This endpoint is in public preview and is subject to change.
+
+        Removes an automation from an automation tag. Supply the automation's
+        membership version as the `expected_tag_membership_version` query parameter.
+        This is not the tag's catalog version.
+
+        Detaching a tag the automation does not reference, with the current version,
+        makes no change. A reference to a deleted tag can also be removed. The
+        automation is never deleted, and an automation without a tag remains valid.
+
+        **Fine-grained access tokens for "Detach an automation tag"**
+
+        This endpoint works with the following fine-grained token types:
+
+        * [GitHub App user access tokens](https://docs.github.com/enterprise-cloud@latest/en/apps/creating-github-apps/authenticating-with-a-github-app/generating-a-user-access-token-for-a-github-app)
+        * [Fine-grained personal access tokens](https://docs.github.com/enterprise-cloud@latest/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens#creating-a-fine-grained-personal-access-token)
+
+        The fine-grained token must have the following permission set:
+
+        * "Agent tasks" repository permissions (write)
+
+        GitHub App installation access tokens are not supported for this endpoint.
+
+
+        See also: https://docs.github.com/enterprise-cloud@latest/rest/agent-automations/agent-automations#detach-an-automation-tag
+        """
+
+        from ..models import (
+            AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdDeleteResponse200,
+            AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdDeleteResponse400,
+            AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdDeleteResponse401,
+            AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdDeleteResponse403,
+            AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdDeleteResponse404,
+            AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdDeleteResponse408,
+            AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdDeleteResponse409,
+            AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdDeleteResponse422,
+            AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdDeleteResponse429,
+            AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdDeleteResponse500,
+        )
+
+        url = f"/agents/repos/{owner}/{repo}/automations/{automation_id}/tags/{tag_id}"
+
+        params = {
+            "expected_tag_membership_version": expected_tag_membership_version,
+        }
+
+        headers = {"X-GitHub-Api-Version": self._REST_API_VERSION, **(headers or {})}
+
+        return self._github.request(
+            "DELETE",
+            url,
+            params=exclude_unset(parse_query_params(params)),
+            headers=exclude_unset(headers),
+            stream=stream,
+            response_model=AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdDeleteResponse200,
+            error_models={
+                "400": AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdDeleteResponse400,
+                "401": AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdDeleteResponse401,
+                "403": AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdDeleteResponse403,
+                "404": AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdDeleteResponse404,
+                "408": AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdDeleteResponse408,
+                "409": AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdDeleteResponse409,
+                "422": AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdDeleteResponse422,
+                "429": AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdDeleteResponse429,
+                "500": AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdDeleteResponse500,
+            },
+        )
+
+    async def async_detach_automation_tag(
+        self,
+        owner: str,
+        repo: str,
+        automation_id: str,
+        tag_id: str,
+        *,
+        expected_tag_membership_version: str,
+        headers: Mapping[str, str] | None = None,
+        stream: bool = False,
+    ) -> Response[
+        AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdDeleteResponse200,
+        AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdDeleteResponse200TypeForResponse,
+    ]:
+        """agent-automations/detach-automation-tag
+
+        DELETE /agents/repos/{owner}/{repo}/automations/{automation_id}/tags/{tag_id}
+
+        > [!NOTE]
+        > This endpoint is in public preview and is subject to change.
+
+        Removes an automation from an automation tag. Supply the automation's
+        membership version as the `expected_tag_membership_version` query parameter.
+        This is not the tag's catalog version.
+
+        Detaching a tag the automation does not reference, with the current version,
+        makes no change. A reference to a deleted tag can also be removed. The
+        automation is never deleted, and an automation without a tag remains valid.
+
+        **Fine-grained access tokens for "Detach an automation tag"**
+
+        This endpoint works with the following fine-grained token types:
+
+        * [GitHub App user access tokens](https://docs.github.com/enterprise-cloud@latest/en/apps/creating-github-apps/authenticating-with-a-github-app/generating-a-user-access-token-for-a-github-app)
+        * [Fine-grained personal access tokens](https://docs.github.com/enterprise-cloud@latest/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens#creating-a-fine-grained-personal-access-token)
+
+        The fine-grained token must have the following permission set:
+
+        * "Agent tasks" repository permissions (write)
+
+        GitHub App installation access tokens are not supported for this endpoint.
+
+
+        See also: https://docs.github.com/enterprise-cloud@latest/rest/agent-automations/agent-automations#detach-an-automation-tag
+        """
+
+        from ..models import (
+            AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdDeleteResponse200,
+            AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdDeleteResponse400,
+            AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdDeleteResponse401,
+            AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdDeleteResponse403,
+            AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdDeleteResponse404,
+            AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdDeleteResponse408,
+            AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdDeleteResponse409,
+            AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdDeleteResponse422,
+            AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdDeleteResponse429,
+            AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdDeleteResponse500,
+        )
+
+        url = f"/agents/repos/{owner}/{repo}/automations/{automation_id}/tags/{tag_id}"
+
+        params = {
+            "expected_tag_membership_version": expected_tag_membership_version,
+        }
+
+        headers = {"X-GitHub-Api-Version": self._REST_API_VERSION, **(headers or {})}
+
+        return await self._github.arequest(
+            "DELETE",
+            url,
+            params=exclude_unset(parse_query_params(params)),
+            headers=exclude_unset(headers),
+            stream=stream,
+            response_model=AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdDeleteResponse200,
+            error_models={
+                "400": AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdDeleteResponse400,
+                "401": AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdDeleteResponse401,
+                "403": AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdDeleteResponse403,
+                "404": AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdDeleteResponse404,
+                "408": AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdDeleteResponse408,
+                "409": AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdDeleteResponse409,
+                "422": AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdDeleteResponse422,
+                "429": AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdDeleteResponse429,
+                "500": AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdDeleteResponse500,
             },
         )
 

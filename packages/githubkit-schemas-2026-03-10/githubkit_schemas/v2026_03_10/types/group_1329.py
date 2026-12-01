@@ -9,29 +9,28 @@ See https://github.com/github/rest-api-description for more information.
 
 from __future__ import annotations
 
-from typing import Literal, Union
-from typing_extensions import NotRequired, TypedDict
+from typing_extensions import TypedDict
+
+from .group_0090 import MinimalRepositoryType, MinimalRepositoryTypeForResponse
 
 
-class OrgsOrgCopilotCodeReviewRunnerPutBodyType(TypedDict):
-    """OrgsOrgCopilotCodeReviewRunnerPutBody"""
+class OrgsOrgActionsRunnerGroupsRunnerGroupIdRepositoriesGetResponse200Type(TypedDict):
+    """OrgsOrgActionsRunnerGroupsRunnerGroupIdRepositoriesGetResponse200"""
 
-    runner_type: Literal["standard", "labeled"]
-    runner_labels: NotRequired[Union[list[str], None]]
-    runner_group_name: NotRequired[Union[str, None]]
-    allow_repository_customization: NotRequired[bool]
+    total_count: float
+    repositories: list[MinimalRepositoryType]
 
 
-class OrgsOrgCopilotCodeReviewRunnerPutBodyTypeForResponse(TypedDict):
-    """OrgsOrgCopilotCodeReviewRunnerPutBody"""
+class OrgsOrgActionsRunnerGroupsRunnerGroupIdRepositoriesGetResponse200TypeForResponse(
+    TypedDict
+):
+    """OrgsOrgActionsRunnerGroupsRunnerGroupIdRepositoriesGetResponse200"""
 
-    runner_type: Literal["standard", "labeled"]
-    runner_labels: NotRequired[Union[list[str], None]]
-    runner_group_name: NotRequired[Union[str, None]]
-    allow_repository_customization: NotRequired[bool]
+    total_count: float
+    repositories: list[MinimalRepositoryTypeForResponse]
 
 
 __all__ = (
-    "OrgsOrgCopilotCodeReviewRunnerPutBodyType",
-    "OrgsOrgCopilotCodeReviewRunnerPutBodyTypeForResponse",
+    "OrgsOrgActionsRunnerGroupsRunnerGroupIdRepositoriesGetResponse200Type",
+    "OrgsOrgActionsRunnerGroupsRunnerGroupIdRepositoriesGetResponse200TypeForResponse",
 )

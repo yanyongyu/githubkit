@@ -65,6 +65,10 @@ class EnterpriseTokenInventoryItem(GitHubModel):
     effective_access_state: Literal["effective", "not_effective", "unknown"] = Field()
     state_reason: Missing[Union[str, None]] = Field(default=UNSET)
     created_at: Missing[Union[_dt.datetime, None]] = Field(default=UNSET)
+    first_created_at: Missing[Union[_dt.datetime, None]] = Field(
+        default=UNSET,
+        description="When the SSH key was first observed by GitHub. Unlike `created_at`, this value doesn't change when the same key is removed and added again. Only present when `credential_type` is `ssh_key`; null if the first creation time isn't known.",
+    )
     last_used_at: Missing[Union[_dt.datetime, None]] = Field(default=UNSET)
     expires_at: Missing[Union[_dt.datetime, None]] = Field(default=UNSET)
     next_expires_at: Missing[Union[_dt.datetime, None]] = Field(default=UNSET)

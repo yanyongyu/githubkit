@@ -34,7 +34,7 @@ class SecretScanningDismissalRequestType(TypedDict):
     ]
     resource_identifier: NotRequired[str]
     status: NotRequired[
-        Literal["pending", "denied", "approved", "cancelled", "expired"]
+        Literal["pending", "denied", "approved", "cancelled", "expired", "deleted"]
     ]
     requester_comment: NotRequired[Union[str, None]]
     expires_at: NotRequired[_dt.datetime]
@@ -64,7 +64,7 @@ class SecretScanningDismissalRequestTypeForResponse(TypedDict):
     ]
     resource_identifier: NotRequired[str]
     status: NotRequired[
-        Literal["pending", "denied", "approved", "cancelled", "expired"]
+        Literal["pending", "denied", "approved", "cancelled", "expired", "deleted"]
     ]
     requester_comment: NotRequired[Union[str, None]]
     expires_at: NotRequired[str]
@@ -80,9 +80,9 @@ class SecretScanningDismissalRequestPropRepositoryType(TypedDict):
     The repository the dismissal request is for.
     """
 
-    id: NotRequired[int]
-    name: NotRequired[str]
-    full_name: NotRequired[str]
+    id: NotRequired[Union[int, None]]
+    name: NotRequired[Union[str, None]]
+    full_name: NotRequired[Union[str, None]]
 
 
 class SecretScanningDismissalRequestPropRepositoryTypeForResponse(TypedDict):
@@ -91,9 +91,9 @@ class SecretScanningDismissalRequestPropRepositoryTypeForResponse(TypedDict):
     The repository the dismissal request is for.
     """
 
-    id: NotRequired[int]
-    name: NotRequired[str]
-    full_name: NotRequired[str]
+    id: NotRequired[Union[int, None]]
+    name: NotRequired[Union[str, None]]
+    full_name: NotRequired[Union[str, None]]
 
 
 class SecretScanningDismissalRequestPropOrganizationType(TypedDict):
@@ -102,8 +102,8 @@ class SecretScanningDismissalRequestPropOrganizationType(TypedDict):
     The organization associated with the repository the dismissal request is for.
     """
 
-    id: NotRequired[int]
-    name: NotRequired[str]
+    id: NotRequired[Union[int, None]]
+    name: NotRequired[Union[str, None]]
 
 
 class SecretScanningDismissalRequestPropOrganizationTypeForResponse(TypedDict):
@@ -112,8 +112,8 @@ class SecretScanningDismissalRequestPropOrganizationTypeForResponse(TypedDict):
     The organization associated with the repository the dismissal request is for.
     """
 
-    id: NotRequired[int]
-    name: NotRequired[str]
+    id: NotRequired[Union[int, None]]
+    name: NotRequired[Union[str, None]]
 
 
 class SecretScanningDismissalRequestPropRequesterType(TypedDict):

@@ -13,16 +13,15 @@ from pydantic import Field
 
 from githubkit.compat import GitHubModel, model_rebuild
 
-from .group_0168 import Codespace
+
+class ReposOwnerRepoIssuesIssueNumberRelatesToPostBody(GitHubModel):
+    """ReposOwnerRepoIssuesIssueNumberRelatesToPostBody"""
+
+    issue_id: int = Field(
+        description="The id of the issue to mark as related to the current issue"
+    )
 
 
-class UserCodespacesGetResponse200(GitHubModel):
-    """UserCodespacesGetResponse200"""
+model_rebuild(ReposOwnerRepoIssuesIssueNumberRelatesToPostBody)
 
-    total_count: int = Field()
-    codespaces: list[Codespace] = Field()
-
-
-model_rebuild(UserCodespacesGetResponse200)
-
-__all__ = ("UserCodespacesGetResponse200",)
+__all__ = ("ReposOwnerRepoIssuesIssueNumberRelatesToPostBody",)

@@ -18,8 +18,8 @@ from githubkit.typing import Missing
 from githubkit.utils import UNSET
 
 
-class AgentsReposOwnerRepoAutomationsAutomationIdTasksPostResponse503(GitHubModel):
-    """AgentsReposOwnerRepoAutomationsAutomationIdTasksPostResponse503
+class AgentsReposOwnerRepoAutomationsGetResponse401(GitHubModel):
+    """AgentsReposOwnerRepoAutomationsGetResponse401
 
     Structured error response following GitHub REST API conventions.
     For 422 Unprocessable Entity the errors array contains validation
@@ -31,9 +31,7 @@ class AgentsReposOwnerRepoAutomationsAutomationIdTasksPostResponse503(GitHubMode
         description='Summary message (e.g. "Validation Failed", "Not Found")'
     )
     errors: Missing[
-        list[
-            AgentsReposOwnerRepoAutomationsAutomationIdTasksPostResponse503PropErrorsItems
-        ]
+        list[AgentsReposOwnerRepoAutomationsGetResponse401PropErrorsItems]
     ] = Field(
         default=UNSET,
         description="List of validation errors (present only for 422 responses)",
@@ -49,10 +47,8 @@ class AgentsReposOwnerRepoAutomationsAutomationIdTasksPostResponse503(GitHubMode
     )
 
 
-class AgentsReposOwnerRepoAutomationsAutomationIdTasksPostResponse503PropErrorsItems(
-    GitHubModel
-):
-    """AgentsReposOwnerRepoAutomationsAutomationIdTasksPostResponse503PropErrorsItems
+class AgentsReposOwnerRepoAutomationsGetResponse401PropErrorsItems(GitHubModel):
+    """AgentsReposOwnerRepoAutomationsGetResponse401PropErrorsItems
 
     A single validation error
     """
@@ -71,12 +67,10 @@ class AgentsReposOwnerRepoAutomationsAutomationIdTasksPostResponse503PropErrorsI
     )
 
 
-model_rebuild(AgentsReposOwnerRepoAutomationsAutomationIdTasksPostResponse503)
-model_rebuild(
-    AgentsReposOwnerRepoAutomationsAutomationIdTasksPostResponse503PropErrorsItems
-)
+model_rebuild(AgentsReposOwnerRepoAutomationsGetResponse401)
+model_rebuild(AgentsReposOwnerRepoAutomationsGetResponse401PropErrorsItems)
 
 __all__ = (
-    "AgentsReposOwnerRepoAutomationsAutomationIdTasksPostResponse503",
-    "AgentsReposOwnerRepoAutomationsAutomationIdTasksPostResponse503PropErrorsItems",
+    "AgentsReposOwnerRepoAutomationsGetResponse401",
+    "AgentsReposOwnerRepoAutomationsGetResponse401PropErrorsItems",
 )

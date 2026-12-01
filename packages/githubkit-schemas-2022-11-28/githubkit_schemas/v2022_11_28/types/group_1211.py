@@ -9,22 +9,80 @@ See https://github.com/github/rest-api-description for more information.
 
 from __future__ import annotations
 
+import datetime as _dt
+from typing import Literal
 from typing_extensions import TypedDict
 
-
-class GistsGistIdCommentsCommentIdPatchBodyType(TypedDict):
-    """GistsGistIdCommentsCommentIdPatchBody"""
-
-    body: str
+from githubkit.typing import UniqueList
 
 
-class GistsGistIdCommentsCommentIdPatchBodyTypeForResponse(TypedDict):
-    """GistsGistIdCommentsCommentIdPatchBody"""
+class AgentsReposOwnerRepoPullsPullNumberAgentMergePutResponse201Type(TypedDict):
+    """AgentsReposOwnerRepoPullsPullNumberAgentMergePutResponse201
 
-    body: str
+    The Agent Merge configuration for an enrolled pull request.
+
+    Examples:
+        {'allowed_actions': ['fix_ci', 'resolve_merge_conflicts'], 'created_at':
+    '2026-09-09T12:00:00Z', 'updated_at': '2026-09-09T12:00:00Z', 'user': {'id':
+    9876}}
+    """
+
+    allowed_actions: UniqueList[Literal["fix_ci", "resolve_merge_conflicts"]]
+    created_at: _dt.datetime
+    updated_at: _dt.datetime
+    user: AgentsReposOwnerRepoPullsPullNumberAgentMergePutResponse201PropUserType
+
+
+class AgentsReposOwnerRepoPullsPullNumberAgentMergePutResponse201TypeForResponse(
+    TypedDict
+):
+    """AgentsReposOwnerRepoPullsPullNumberAgentMergePutResponse201
+
+    The Agent Merge configuration for an enrolled pull request.
+
+    Examples:
+        {'allowed_actions': ['fix_ci', 'resolve_merge_conflicts'], 'created_at':
+    '2026-09-09T12:00:00Z', 'updated_at': '2026-09-09T12:00:00Z', 'user': {'id':
+    9876}}
+    """
+
+    allowed_actions: UniqueList[Literal["fix_ci", "resolve_merge_conflicts"]]
+    created_at: str
+    updated_at: str
+    user: AgentsReposOwnerRepoPullsPullNumberAgentMergePutResponse201PropUserTypeForResponse
+
+
+class AgentsReposOwnerRepoPullsPullNumberAgentMergePutResponse201PropUserType(
+    TypedDict
+):
+    """AgentsReposOwnerRepoPullsPullNumberAgentMergePutResponse201PropUser
+
+    The user who most recently enabled Agent Merge for the pull request
+
+    Examples:
+        {'id': 9876}
+    """
+
+    id: int
+
+
+class AgentsReposOwnerRepoPullsPullNumberAgentMergePutResponse201PropUserTypeForResponse(
+    TypedDict
+):
+    """AgentsReposOwnerRepoPullsPullNumberAgentMergePutResponse201PropUser
+
+    The user who most recently enabled Agent Merge for the pull request
+
+    Examples:
+        {'id': 9876}
+    """
+
+    id: int
 
 
 __all__ = (
-    "GistsGistIdCommentsCommentIdPatchBodyType",
-    "GistsGistIdCommentsCommentIdPatchBodyTypeForResponse",
+    "AgentsReposOwnerRepoPullsPullNumberAgentMergePutResponse201PropUserType",
+    "AgentsReposOwnerRepoPullsPullNumberAgentMergePutResponse201PropUserTypeForResponse",
+    "AgentsReposOwnerRepoPullsPullNumberAgentMergePutResponse201Type",
+    "AgentsReposOwnerRepoPullsPullNumberAgentMergePutResponse201TypeForResponse",
 )

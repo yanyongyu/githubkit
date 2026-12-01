@@ -2110,6 +2110,9 @@ class IssuesClient:
 
         Lists artifacts attached to an issue. Results are ordered by artifact number.
 
+        This endpoint can be used without authentication for public repositories.
+        Unauthenticated requests are subject to the standard unauthenticated rate limit.
+
         The `type` parameter filters the response to artifacts of one type.
         Results can be requested by page. The page defaults to `1`; the page size
         defaults to `30` and can be set from `1` to `100`.
@@ -2163,6 +2166,9 @@ class IssuesClient:
         GET /repos/{owner}/{repo}/issues/{issue_number}/artifacts
 
         Lists artifacts attached to an issue. Results are ordered by artifact number.
+
+        This endpoint can be used without authentication for public repositories.
+        Unauthenticated requests are subject to the standard unauthenticated rate limit.
 
         The `type` parameter filters the response to artifacts of one type.
         Results can be requested by page. The page defaults to `1`; the page size
@@ -2426,6 +2432,9 @@ class IssuesClient:
         Returns an artifact attached to an issue by its per-issue artifact number,
         along with its version history ordered from newest to oldest.
 
+        This endpoint can be used without authentication for public repositories.
+        Unauthenticated requests are subject to the standard unauthenticated rate limit.
+
         See also: https://docs.github.com/rest/issues/artifacts#get-an-issue-artifact
         """
 
@@ -2491,6 +2500,9 @@ class IssuesClient:
 
         Returns an artifact attached to an issue by its per-issue artifact number,
         along with its version history ordered from newest to oldest.
+
+        This endpoint can be used without authentication for public repositories.
+        Unauthenticated requests are subject to the standard unauthenticated rate limit.
 
         See also: https://docs.github.com/rest/issues/artifacts#get-an-issue-artifact
         """

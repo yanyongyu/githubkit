@@ -28,6 +28,9 @@ class ReviewCommentType(TypedDict):
     """
 
     is_copilot_code_review: NotRequired[bool]
+    copilot_code_review_severity: NotRequired[
+        Union[Literal["low", "medium", "high"], None]
+    ]
     copilot_code_review_sources: NotRequired[
         list[ReviewCommentPropCopilotCodeReviewSourcesItemsType]
     ]
@@ -78,6 +81,9 @@ class ReviewCommentTypeForResponse(TypedDict):
     """
 
     is_copilot_code_review: NotRequired[bool]
+    copilot_code_review_severity: NotRequired[
+        Union[Literal["low", "medium", "high"], None]
+    ]
     copilot_code_review_sources: NotRequired[
         list[ReviewCommentPropCopilotCodeReviewSourcesItemsTypeForResponse]
     ]

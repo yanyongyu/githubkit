@@ -18,8 +18,8 @@ from githubkit.typing import Missing
 from githubkit.utils import UNSET
 
 
-class AgentsReposOwnerRepoAutomationsAvailableTriggersGetResponse401(GitHubModel):
-    """AgentsReposOwnerRepoAutomationsAvailableTriggersGetResponse401
+class AgentsReposOwnerRepoAutomationTagsPostResponse408(GitHubModel):
+    """AgentsReposOwnerRepoAutomationTagsPostResponse408
 
     Structured error response following GitHub REST API conventions.
     For 422 Unprocessable Entity the errors array contains validation
@@ -31,9 +31,7 @@ class AgentsReposOwnerRepoAutomationsAvailableTriggersGetResponse401(GitHubModel
         description='Summary message (e.g. "Validation Failed", "Not Found")'
     )
     errors: Missing[
-        list[
-            AgentsReposOwnerRepoAutomationsAvailableTriggersGetResponse401PropErrorsItems
-        ]
+        list[AgentsReposOwnerRepoAutomationTagsPostResponse408PropErrorsItems]
     ] = Field(
         default=UNSET,
         description="List of validation errors (present only for 422 responses)",
@@ -49,10 +47,8 @@ class AgentsReposOwnerRepoAutomationsAvailableTriggersGetResponse401(GitHubModel
     )
 
 
-class AgentsReposOwnerRepoAutomationsAvailableTriggersGetResponse401PropErrorsItems(
-    GitHubModel
-):
-    """AgentsReposOwnerRepoAutomationsAvailableTriggersGetResponse401PropErrorsItems
+class AgentsReposOwnerRepoAutomationTagsPostResponse408PropErrorsItems(GitHubModel):
+    """AgentsReposOwnerRepoAutomationTagsPostResponse408PropErrorsItems
 
     A single validation error
     """
@@ -71,12 +67,10 @@ class AgentsReposOwnerRepoAutomationsAvailableTriggersGetResponse401PropErrorsIt
     )
 
 
-model_rebuild(AgentsReposOwnerRepoAutomationsAvailableTriggersGetResponse401)
-model_rebuild(
-    AgentsReposOwnerRepoAutomationsAvailableTriggersGetResponse401PropErrorsItems
-)
+model_rebuild(AgentsReposOwnerRepoAutomationTagsPostResponse408)
+model_rebuild(AgentsReposOwnerRepoAutomationTagsPostResponse408PropErrorsItems)
 
 __all__ = (
-    "AgentsReposOwnerRepoAutomationsAvailableTriggersGetResponse401",
-    "AgentsReposOwnerRepoAutomationsAvailableTriggersGetResponse401PropErrorsItems",
+    "AgentsReposOwnerRepoAutomationTagsPostResponse408",
+    "AgentsReposOwnerRepoAutomationTagsPostResponse408PropErrorsItems",
 )

@@ -9,22 +9,23 @@ See https://github.com/github/rest-api-description for more information.
 
 from __future__ import annotations
 
+from typing import Literal
 from typing_extensions import TypedDict
 
 
-class ReposOwnerRepoActionsRunnersRunnerIdLabelsPostBodyType(TypedDict):
-    """ReposOwnerRepoActionsRunnersRunnerIdLabelsPostBody"""
+class OrgsOrgCopilotPoliciesCodeReviewPutBodyType(TypedDict):
+    """OrgsOrgCopilotPoliciesCodeReviewPutBody"""
 
-    labels: list[str]
+    state: Literal["enabled", "disabled"]
 
 
-class ReposOwnerRepoActionsRunnersRunnerIdLabelsPostBodyTypeForResponse(TypedDict):
-    """ReposOwnerRepoActionsRunnersRunnerIdLabelsPostBody"""
+class OrgsOrgCopilotPoliciesCodeReviewPutBodyTypeForResponse(TypedDict):
+    """OrgsOrgCopilotPoliciesCodeReviewPutBody"""
 
-    labels: list[str]
+    state: Literal["enabled", "disabled"]
 
 
 __all__ = (
-    "ReposOwnerRepoActionsRunnersRunnerIdLabelsPostBodyType",
-    "ReposOwnerRepoActionsRunnersRunnerIdLabelsPostBodyTypeForResponse",
+    "OrgsOrgCopilotPoliciesCodeReviewPutBodyType",
+    "OrgsOrgCopilotPoliciesCodeReviewPutBodyTypeForResponse",
 )

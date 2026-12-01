@@ -13,8 +13,26 @@ from typing import Literal
 from typing_extensions import NotRequired, TypedDict
 
 
-class AgentsReposOwnerRepoAutomationsAutomationIdGetResponse401Type(TypedDict):
-    """AgentsReposOwnerRepoAutomationsAutomationIdGetResponse401
+class AgentsReposOwnerRepoAutomationTagsPostResponse500Type(TypedDict):
+    """AgentsReposOwnerRepoAutomationTagsPostResponse500
+
+    Structured error response following GitHub REST API conventions.
+    For 422 Unprocessable Entity the errors array contains validation
+    details; for other error status codes only message and
+    documentation_url are returned.
+    """
+
+    message: str
+    errors: NotRequired[
+        list[AgentsReposOwnerRepoAutomationTagsPostResponse500PropErrorsItemsType]
+    ]
+    documentation_url: str
+    error_code: NotRequired[str]
+    limited_resource: NotRequired[str]
+
+
+class AgentsReposOwnerRepoAutomationTagsPostResponse500TypeForResponse(TypedDict):
+    """AgentsReposOwnerRepoAutomationTagsPostResponse500
 
     Structured error response following GitHub REST API conventions.
     For 422 Unprocessable Entity the errors array contains validation
@@ -25,7 +43,7 @@ class AgentsReposOwnerRepoAutomationsAutomationIdGetResponse401Type(TypedDict):
     message: str
     errors: NotRequired[
         list[
-            AgentsReposOwnerRepoAutomationsAutomationIdGetResponse401PropErrorsItemsType
+            AgentsReposOwnerRepoAutomationTagsPostResponse500PropErrorsItemsTypeForResponse
         ]
     ]
     documentation_url: str
@@ -33,32 +51,8 @@ class AgentsReposOwnerRepoAutomationsAutomationIdGetResponse401Type(TypedDict):
     limited_resource: NotRequired[str]
 
 
-class AgentsReposOwnerRepoAutomationsAutomationIdGetResponse401TypeForResponse(
-    TypedDict
-):
-    """AgentsReposOwnerRepoAutomationsAutomationIdGetResponse401
-
-    Structured error response following GitHub REST API conventions.
-    For 422 Unprocessable Entity the errors array contains validation
-    details; for other error status codes only message and
-    documentation_url are returned.
-    """
-
-    message: str
-    errors: NotRequired[
-        list[
-            AgentsReposOwnerRepoAutomationsAutomationIdGetResponse401PropErrorsItemsTypeForResponse
-        ]
-    ]
-    documentation_url: str
-    error_code: NotRequired[str]
-    limited_resource: NotRequired[str]
-
-
-class AgentsReposOwnerRepoAutomationsAutomationIdGetResponse401PropErrorsItemsType(
-    TypedDict
-):
-    """AgentsReposOwnerRepoAutomationsAutomationIdGetResponse401PropErrorsItems
+class AgentsReposOwnerRepoAutomationTagsPostResponse500PropErrorsItemsType(TypedDict):
+    """AgentsReposOwnerRepoAutomationTagsPostResponse500PropErrorsItems
 
     A single validation error
     """
@@ -74,10 +68,10 @@ class AgentsReposOwnerRepoAutomationsAutomationIdGetResponse401PropErrorsItemsTy
     message: NotRequired[str]
 
 
-class AgentsReposOwnerRepoAutomationsAutomationIdGetResponse401PropErrorsItemsTypeForResponse(
+class AgentsReposOwnerRepoAutomationTagsPostResponse500PropErrorsItemsTypeForResponse(
     TypedDict
 ):
-    """AgentsReposOwnerRepoAutomationsAutomationIdGetResponse401PropErrorsItems
+    """AgentsReposOwnerRepoAutomationTagsPostResponse500PropErrorsItems
 
     A single validation error
     """
@@ -94,8 +88,8 @@ class AgentsReposOwnerRepoAutomationsAutomationIdGetResponse401PropErrorsItemsTy
 
 
 __all__ = (
-    "AgentsReposOwnerRepoAutomationsAutomationIdGetResponse401PropErrorsItemsType",
-    "AgentsReposOwnerRepoAutomationsAutomationIdGetResponse401PropErrorsItemsTypeForResponse",
-    "AgentsReposOwnerRepoAutomationsAutomationIdGetResponse401Type",
-    "AgentsReposOwnerRepoAutomationsAutomationIdGetResponse401TypeForResponse",
+    "AgentsReposOwnerRepoAutomationTagsPostResponse500PropErrorsItemsType",
+    "AgentsReposOwnerRepoAutomationTagsPostResponse500PropErrorsItemsTypeForResponse",
+    "AgentsReposOwnerRepoAutomationTagsPostResponse500Type",
+    "AgentsReposOwnerRepoAutomationTagsPostResponse500TypeForResponse",
 )

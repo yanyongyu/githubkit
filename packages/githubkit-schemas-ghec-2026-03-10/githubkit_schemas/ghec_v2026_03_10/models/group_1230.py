@@ -18,8 +18,8 @@ from githubkit.typing import Missing
 from githubkit.utils import UNSET
 
 
-class AgentsReposOwnerRepoPullsPullNumberAgentMergeGetResponse429(GitHubModel):
-    """AgentsReposOwnerRepoPullsPullNumberAgentMergeGetResponse429
+class AgentsReposOwnerRepoAutomationsGetResponse503(GitHubModel):
+    """AgentsReposOwnerRepoAutomationsGetResponse503
 
     Structured error response following GitHub REST API conventions.
     For 422 Unprocessable Entity the errors array contains validation
@@ -31,7 +31,7 @@ class AgentsReposOwnerRepoPullsPullNumberAgentMergeGetResponse429(GitHubModel):
         description='Summary message (e.g. "Validation Failed", "Not Found")'
     )
     errors: Missing[
-        list[AgentsReposOwnerRepoPullsPullNumberAgentMergeGetResponse429PropErrorsItems]
+        list[AgentsReposOwnerRepoAutomationsGetResponse503PropErrorsItems]
     ] = Field(
         default=UNSET,
         description="List of validation errors (present only for 422 responses)",
@@ -47,10 +47,8 @@ class AgentsReposOwnerRepoPullsPullNumberAgentMergeGetResponse429(GitHubModel):
     )
 
 
-class AgentsReposOwnerRepoPullsPullNumberAgentMergeGetResponse429PropErrorsItems(
-    GitHubModel
-):
-    """AgentsReposOwnerRepoPullsPullNumberAgentMergeGetResponse429PropErrorsItems
+class AgentsReposOwnerRepoAutomationsGetResponse503PropErrorsItems(GitHubModel):
+    """AgentsReposOwnerRepoAutomationsGetResponse503PropErrorsItems
 
     A single validation error
     """
@@ -69,12 +67,10 @@ class AgentsReposOwnerRepoPullsPullNumberAgentMergeGetResponse429PropErrorsItems
     )
 
 
-model_rebuild(AgentsReposOwnerRepoPullsPullNumberAgentMergeGetResponse429)
-model_rebuild(
-    AgentsReposOwnerRepoPullsPullNumberAgentMergeGetResponse429PropErrorsItems
-)
+model_rebuild(AgentsReposOwnerRepoAutomationsGetResponse503)
+model_rebuild(AgentsReposOwnerRepoAutomationsGetResponse503PropErrorsItems)
 
 __all__ = (
-    "AgentsReposOwnerRepoPullsPullNumberAgentMergeGetResponse429",
-    "AgentsReposOwnerRepoPullsPullNumberAgentMergeGetResponse429PropErrorsItems",
+    "AgentsReposOwnerRepoAutomationsGetResponse503",
+    "AgentsReposOwnerRepoAutomationsGetResponse503PropErrorsItems",
 )

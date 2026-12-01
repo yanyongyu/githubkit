@@ -13,8 +13,26 @@ from typing import Literal
 from typing_extensions import NotRequired, TypedDict
 
 
-class AgentsReposOwnerRepoAutomationsAutomationIdTasksPostResponse400Type(TypedDict):
-    """AgentsReposOwnerRepoAutomationsAutomationIdTasksPostResponse400
+class AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse422Type(TypedDict):
+    """AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse422
+
+    Structured error response following GitHub REST API conventions.
+    For 422 Unprocessable Entity the errors array contains validation
+    details; for other error status codes only message and
+    documentation_url are returned.
+    """
+
+    message: str
+    errors: NotRequired[
+        list[AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse422PropErrorsItemsType]
+    ]
+    documentation_url: str
+    error_code: NotRequired[str]
+    limited_resource: NotRequired[str]
+
+
+class AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse422TypeForResponse(TypedDict):
+    """AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse422
 
     Structured error response following GitHub REST API conventions.
     For 422 Unprocessable Entity the errors array contains validation
@@ -25,7 +43,7 @@ class AgentsReposOwnerRepoAutomationsAutomationIdTasksPostResponse400Type(TypedD
     message: str
     errors: NotRequired[
         list[
-            AgentsReposOwnerRepoAutomationsAutomationIdTasksPostResponse400PropErrorsItemsType
+            AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse422PropErrorsItemsTypeForResponse
         ]
     ]
     documentation_url: str
@@ -33,32 +51,10 @@ class AgentsReposOwnerRepoAutomationsAutomationIdTasksPostResponse400Type(TypedD
     limited_resource: NotRequired[str]
 
 
-class AgentsReposOwnerRepoAutomationsAutomationIdTasksPostResponse400TypeForResponse(
+class AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse422PropErrorsItemsType(
     TypedDict
 ):
-    """AgentsReposOwnerRepoAutomationsAutomationIdTasksPostResponse400
-
-    Structured error response following GitHub REST API conventions.
-    For 422 Unprocessable Entity the errors array contains validation
-    details; for other error status codes only message and
-    documentation_url are returned.
-    """
-
-    message: str
-    errors: NotRequired[
-        list[
-            AgentsReposOwnerRepoAutomationsAutomationIdTasksPostResponse400PropErrorsItemsTypeForResponse
-        ]
-    ]
-    documentation_url: str
-    error_code: NotRequired[str]
-    limited_resource: NotRequired[str]
-
-
-class AgentsReposOwnerRepoAutomationsAutomationIdTasksPostResponse400PropErrorsItemsType(
-    TypedDict
-):
-    """AgentsReposOwnerRepoAutomationsAutomationIdTasksPostResponse400PropErrorsItems
+    """AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse422PropErrorsItems
 
     A single validation error
     """
@@ -74,10 +70,10 @@ class AgentsReposOwnerRepoAutomationsAutomationIdTasksPostResponse400PropErrorsI
     message: NotRequired[str]
 
 
-class AgentsReposOwnerRepoAutomationsAutomationIdTasksPostResponse400PropErrorsItemsTypeForResponse(
+class AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse422PropErrorsItemsTypeForResponse(
     TypedDict
 ):
-    """AgentsReposOwnerRepoAutomationsAutomationIdTasksPostResponse400PropErrorsItems
+    """AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse422PropErrorsItems
 
     A single validation error
     """
@@ -94,8 +90,8 @@ class AgentsReposOwnerRepoAutomationsAutomationIdTasksPostResponse400PropErrorsI
 
 
 __all__ = (
-    "AgentsReposOwnerRepoAutomationsAutomationIdTasksPostResponse400PropErrorsItemsType",
-    "AgentsReposOwnerRepoAutomationsAutomationIdTasksPostResponse400PropErrorsItemsTypeForResponse",
-    "AgentsReposOwnerRepoAutomationsAutomationIdTasksPostResponse400Type",
-    "AgentsReposOwnerRepoAutomationsAutomationIdTasksPostResponse400TypeForResponse",
+    "AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse422PropErrorsItemsType",
+    "AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse422PropErrorsItemsTypeForResponse",
+    "AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse422Type",
+    "AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse422TypeForResponse",
 )

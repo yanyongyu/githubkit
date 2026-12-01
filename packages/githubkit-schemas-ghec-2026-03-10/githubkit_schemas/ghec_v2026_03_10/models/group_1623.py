@@ -9,7 +9,7 @@ See https://github.com/github/rest-api-description for more information.
 
 from __future__ import annotations
 
-from typing import Literal, Union
+from typing import Literal
 
 from pydantic import Field
 
@@ -17,89 +17,78 @@ from githubkit.compat import GitHubModel, model_rebuild
 from githubkit.typing import Missing
 from githubkit.utils import UNSET
 
-from .group_0146 import RepositoryRulesetBypassActor
-from .group_0155 import (
-    RepositoryRuleCreation,
-    RepositoryRuleDeletion,
-    RepositoryRuleNonFastForward,
-    RepositoryRuleRequiredSignatures,
+
+class OrgsOrgCopilotSpacesSpaceNumberPutBody(GitHubModel):
+    """OrgsOrgCopilotSpacesSpaceNumberPutBody"""
+
+    name: Missing[str] = Field(
+        default=UNSET, description="The name of the Copilot Space."
+    )
+    description: Missing[str] = Field(
+        default=UNSET, description="A description of the Copilot Space."
+    )
+    general_instructions: Missing[str] = Field(
+        max_length=4000,
+        default=UNSET,
+        description="General instructions for the Copilot Space.",
+    )
+    base_role: Missing[Literal["reader", "writer", "admin", "no_access"]] = Field(
+        default=UNSET,
+        description="The base role that determines default permissions for organization members. Changing this field requires admin permissions.\n- `no_access`: No default access (default)\n- `reader`: Organization members can read the space\n- `writer`: Organization members can read and edit the space\n- `admin`: Organization members have full admin access to the space",
+    )
+    resources_attributes: Missing[
+        list[OrgsOrgCopilotSpacesSpaceNumberPutBodyPropResourcesAttributesItems]
+    ] = Field(default=UNSET, description="Resources to attach to the space.")
+
+
+class OrgsOrgCopilotSpacesSpaceNumberPutBodyPropResourcesAttributesItems(GitHubModel):
+    """OrgsOrgCopilotSpacesSpaceNumberPutBodyPropResourcesAttributesItems"""
+
+    resource_type: Missing[
+        Literal[
+            "repository",
+            "github_file",
+            "free_text",
+            "github_issue",
+            "github_pull_request",
+            "media_content",
+            "uploaded_text_file",
+        ]
+    ] = Field(default=UNSET, description="The type of resource.")
+    metadata: Missing[
+        OrgsOrgCopilotSpacesSpaceNumberPutBodyPropResourcesAttributesItemsPropMetadata
+    ] = Field(default=UNSET, description="Metadata specific to the resource type.")
+
+
+class OrgsOrgCopilotSpacesSpaceNumberPutBodyPropResourcesAttributesItemsPropMetadata(
+    GitHubModel
+):
+    """OrgsOrgCopilotSpacesSpaceNumberPutBodyPropResourcesAttributesItemsPropMetadata
+
+    Metadata specific to the resource type.
+    """
+
+    repository_id: Missing[int] = Field(
+        default=UNSET, description="Repository ID for repository or file resources."
+    )
+    file_path: Missing[str] = Field(
+        default=UNSET, description="File path for file resources."
+    )
+    text: Missing[str] = Field(
+        default=UNSET, description="Text content for free text resources."
+    )
+    name: Missing[str] = Field(default=UNSET, description="Name for the resource.")
+    number: Missing[int] = Field(default=UNSET, description="Issue or PR number.")
+
+
+model_rebuild(OrgsOrgCopilotSpacesSpaceNumberPutBody)
+model_rebuild(OrgsOrgCopilotSpacesSpaceNumberPutBodyPropResourcesAttributesItems)
+model_rebuild(
+    OrgsOrgCopilotSpacesSpaceNumberPutBodyPropResourcesAttributesItemsPropMetadata
 )
-from .group_0156 import RepositoryRuleUpdate
-from .group_0158 import RepositoryRuleRequiredLinearHistory
-from .group_0159 import RepositoryRuleRequiredDeployments
-from .group_0162 import RepositoryRulePullRequest
-from .group_0164 import RepositoryRuleRequiredStatusChecks
-from .group_0166 import RepositoryRuleCommitMessagePattern
-from .group_0168 import RepositoryRuleCommitAuthorEmailPattern
-from .group_0170 import RepositoryRuleCommitterEmailPattern
-from .group_0172 import RepositoryRuleBranchNamePattern
-from .group_0174 import RepositoryRuleTagNamePattern
-from .group_0176 import RepositoryRuleFilePathRestriction
-from .group_0178 import RepositoryRuleMaxFilePathLength
-from .group_0180 import RepositoryRuleFileExtensionRestriction
-from .group_0182 import RepositoryRuleMaxFileSize
-from .group_0185 import RepositoryRuleWorkflows
-from .group_0187 import RepositoryRuleCodeScanning
-from .group_0189 import RepositoryRuleCopilotCodeReview
-from .group_0191 import OrgRulesetConditionsOneof0
-from .group_0192 import OrgRulesetConditionsOneof1
-from .group_0193 import OrgRulesetConditionsOneof2
 
-
-class OrgsOrgRulesetsPostBody(GitHubModel):
-    """OrgsOrgRulesetsPostBody"""
-
-    name: str = Field(description="The name of the ruleset.")
-    target: Missing[Literal["branch", "tag", "push", "repository"]] = Field(
-        default=UNSET, description="The target of the ruleset"
-    )
-    enforcement: Literal["disabled", "active", "evaluate"] = Field(
-        description="The enforcement level of the ruleset. `evaluate` allows admins to test rules before enforcing them. Admins can view insights on the Rule Insights page. `evaluate` is not available for the `repository` target."
-    )
-    bypass_actors: Missing[list[RepositoryRulesetBypassActor]] = Field(
-        default=UNSET,
-        description="The actors that can bypass the rules in this ruleset",
-    )
-    conditions: Missing[
-        Union[
-            OrgRulesetConditionsOneof0,
-            OrgRulesetConditionsOneof1,
-            OrgRulesetConditionsOneof2,
-        ]
-    ] = Field(
-        default=UNSET,
-        title="Organization ruleset conditions",
-        description="Conditions for an organization ruleset.\nThe branch and tag rulesets conditions object should contain both `repository_name` and `ref_name` properties, or both `repository_id` and `ref_name` properties, or both `repository_property` and `ref_name` properties.\nThe push rulesets conditions object does not require the `ref_name` property.\nFor repository policy rulesets, the conditions object should only contain the `repository_name`, the `repository_id`, or the `repository_property`.",
-    )
-    rules: Missing[
-        list[
-            Union[
-                RepositoryRuleCreation,
-                RepositoryRuleUpdate,
-                RepositoryRuleDeletion,
-                RepositoryRuleRequiredLinearHistory,
-                RepositoryRuleRequiredDeployments,
-                RepositoryRuleRequiredSignatures,
-                RepositoryRulePullRequest,
-                RepositoryRuleRequiredStatusChecks,
-                RepositoryRuleNonFastForward,
-                RepositoryRuleCommitMessagePattern,
-                RepositoryRuleCommitAuthorEmailPattern,
-                RepositoryRuleCommitterEmailPattern,
-                RepositoryRuleBranchNamePattern,
-                RepositoryRuleTagNamePattern,
-                RepositoryRuleFilePathRestriction,
-                RepositoryRuleMaxFilePathLength,
-                RepositoryRuleFileExtensionRestriction,
-                RepositoryRuleMaxFileSize,
-                RepositoryRuleWorkflows,
-                RepositoryRuleCodeScanning,
-                RepositoryRuleCopilotCodeReview,
-            ]
-        ]
-    ] = Field(default=UNSET, description="An array of rules within the ruleset.")
-
-
-model_rebuild(OrgsOrgRulesetsPostBody)
-
-__all__ = ("OrgsOrgRulesetsPostBody",)
+__all__ = (
+    "OrgsOrgCopilotSpacesSpaceNumberPutBody",
+    "OrgsOrgCopilotSpacesSpaceNumberPutBodyPropResourcesAttributesItems",
+    "OrgsOrgCopilotSpacesSpaceNumberPutBodyPropResourcesAttributesItemsPropMetadata",
+)

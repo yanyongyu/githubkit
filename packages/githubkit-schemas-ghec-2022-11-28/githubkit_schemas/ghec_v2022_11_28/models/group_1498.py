@@ -9,19 +9,37 @@ See https://github.com/github/rest-api-description for more information.
 
 from __future__ import annotations
 
+from typing import Literal, Union
+
 from pydantic import Field
 
 from githubkit.compat import GitHubModel, model_rebuild
+from githubkit.typing import Missing
+from githubkit.utils import UNSET
 
 
-class OrgsOrgAgentsSecretsSecretNameRepositoriesPutBody(GitHubModel):
-    """OrgsOrgAgentsSecretsSecretNameRepositoriesPutBody"""
+class EnterprisesEnterpriseSecretScanningPublicMonitoringAlertsAlertNumberPatchBody(
+    GitHubModel
+):
+    """EnterprisesEnterpriseSecretScanningPublicMonitoringAlertsAlertNumberPatchBody"""
 
-    selected_repository_ids: list[int] = Field(
-        description="An array of repository ids that can access the organization secret. You can only provide a list of repository ids when the `visibility` is set to `selected`. You can add and remove individual repositories using the [Add selected repository to an organization secret](https://docs.github.com/enterprise-cloud@latest/rest/agents/secrets#add-selected-repository-to-an-organization-secret) and [Remove selected repository from an organization secret](https://docs.github.com/enterprise-cloud@latest/rest/agents/secrets#remove-selected-repository-from-an-organization-secret) endpoints."
+    state: Literal["open", "resolved"] = Field(
+        description="Sets the state of the secret scanning alert. You must provide `resolution` when you set the state to `resolved`."
+    )
+    resolution: Missing[Union[Literal["dismissed", "fixed"], None]] = Field(
+        default=UNSET,
+        description="**Required when the `state` is `resolved`.** The reason for resolving the alert.",
+    )
+    resolution_comment: Missing[Union[str, None]] = Field(
+        default=UNSET,
+        description="An optional comment when closing or reopening an alert. Cannot be updated or deleted.",
     )
 
 
-model_rebuild(OrgsOrgAgentsSecretsSecretNameRepositoriesPutBody)
+model_rebuild(
+    EnterprisesEnterpriseSecretScanningPublicMonitoringAlertsAlertNumberPatchBody
+)
 
-__all__ = ("OrgsOrgAgentsSecretsSecretNameRepositoriesPutBody",)
+__all__ = (
+    "EnterprisesEnterpriseSecretScanningPublicMonitoringAlertsAlertNumberPatchBody",
+)

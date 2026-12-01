@@ -9,26 +9,80 @@ See https://github.com/github/rest-api-description for more information.
 
 from __future__ import annotations
 
+import datetime as _dt
+from typing import Literal
 from typing_extensions import TypedDict
 
-
-class EnterprisesEnterpriseActionsHostedRunnersPlatformsGetResponse200Type(TypedDict):
-    """EnterprisesEnterpriseActionsHostedRunnersPlatformsGetResponse200"""
-
-    total_count: int
-    platforms: list[str]
+from githubkit.typing import UniqueList
 
 
-class EnterprisesEnterpriseActionsHostedRunnersPlatformsGetResponse200TypeForResponse(
+class AgentsReposOwnerRepoPullsPullNumberAgentMergeGetResponse200Type(TypedDict):
+    """AgentsReposOwnerRepoPullsPullNumberAgentMergeGetResponse200
+
+    The Agent Merge configuration for an enrolled pull request.
+
+    Examples:
+        {'allowed_actions': ['fix_ci', 'resolve_merge_conflicts'], 'created_at':
+    '2026-09-09T12:00:00Z', 'updated_at': '2026-09-09T12:00:00Z', 'user': {'id':
+    9876}}
+    """
+
+    allowed_actions: UniqueList[Literal["fix_ci", "resolve_merge_conflicts"]]
+    created_at: _dt.datetime
+    updated_at: _dt.datetime
+    user: AgentsReposOwnerRepoPullsPullNumberAgentMergeGetResponse200PropUserType
+
+
+class AgentsReposOwnerRepoPullsPullNumberAgentMergeGetResponse200TypeForResponse(
     TypedDict
 ):
-    """EnterprisesEnterpriseActionsHostedRunnersPlatformsGetResponse200"""
+    """AgentsReposOwnerRepoPullsPullNumberAgentMergeGetResponse200
 
-    total_count: int
-    platforms: list[str]
+    The Agent Merge configuration for an enrolled pull request.
+
+    Examples:
+        {'allowed_actions': ['fix_ci', 'resolve_merge_conflicts'], 'created_at':
+    '2026-09-09T12:00:00Z', 'updated_at': '2026-09-09T12:00:00Z', 'user': {'id':
+    9876}}
+    """
+
+    allowed_actions: UniqueList[Literal["fix_ci", "resolve_merge_conflicts"]]
+    created_at: str
+    updated_at: str
+    user: AgentsReposOwnerRepoPullsPullNumberAgentMergeGetResponse200PropUserTypeForResponse
+
+
+class AgentsReposOwnerRepoPullsPullNumberAgentMergeGetResponse200PropUserType(
+    TypedDict
+):
+    """AgentsReposOwnerRepoPullsPullNumberAgentMergeGetResponse200PropUser
+
+    The user who most recently enabled Agent Merge for the pull request
+
+    Examples:
+        {'id': 9876}
+    """
+
+    id: int
+
+
+class AgentsReposOwnerRepoPullsPullNumberAgentMergeGetResponse200PropUserTypeForResponse(
+    TypedDict
+):
+    """AgentsReposOwnerRepoPullsPullNumberAgentMergeGetResponse200PropUser
+
+    The user who most recently enabled Agent Merge for the pull request
+
+    Examples:
+        {'id': 9876}
+    """
+
+    id: int
 
 
 __all__ = (
-    "EnterprisesEnterpriseActionsHostedRunnersPlatformsGetResponse200Type",
-    "EnterprisesEnterpriseActionsHostedRunnersPlatformsGetResponse200TypeForResponse",
+    "AgentsReposOwnerRepoPullsPullNumberAgentMergeGetResponse200PropUserType",
+    "AgentsReposOwnerRepoPullsPullNumberAgentMergeGetResponse200PropUserTypeForResponse",
+    "AgentsReposOwnerRepoPullsPullNumberAgentMergeGetResponse200Type",
+    "AgentsReposOwnerRepoPullsPullNumberAgentMergeGetResponse200TypeForResponse",
 )

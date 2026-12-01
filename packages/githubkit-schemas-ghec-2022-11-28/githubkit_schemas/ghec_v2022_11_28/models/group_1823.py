@@ -9,7 +9,7 @@ See https://github.com/github/rest-api-description for more information.
 
 from __future__ import annotations
 
-import datetime as _dt
+from typing import Literal
 
 from pydantic import Field
 
@@ -18,15 +18,30 @@ from githubkit.typing import Missing
 from githubkit.utils import UNSET
 
 
-class ReposOwnerRepoNotificationsPutBody(GitHubModel):
-    """ReposOwnerRepoNotificationsPutBody"""
+class ReposOwnerRepoCopilotCodeReviewSettingsPatchBody(GitHubModel):
+    """ReposOwnerRepoCopilotCodeReviewSettingsPatchBody"""
 
-    last_read_at: Missing[_dt.datetime] = Field(
+    review_effort: Missing[str] = Field(
         default=UNSET,
-        description="Describes the last point that notifications were checked. Anything updated since this time will not be marked as read. If you omit this parameter, all notifications are marked as read. This is a timestamp in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format: `YYYY-MM-DDTHH:MM:SSZ`. Default: The current timestamp.",
+        description="The review effort for the repository. Use `inherit` to clear the repository's value. Only efforts listed in the settings' `available_review_efforts` are accepted, and a rejected effort's error message lists them. For more information, see [Review effort level](https://docs.github.com/enterprise-cloud@latest/copilot/concepts/agent-capabilities/agent-powered-workflows-and-operations/code-review#review-effort-level).",
+    )
+    severity_filter: Missing[Literal["no_filter", "low", "low_and_medium"]] = Field(
+        default=UNSET,
+        description="Which review comment severities Copilot code review leaves out. Can only be set when the severity filter is available for the repository.",
+    )
+    custom_instructions_enabled: Missing[bool] = Field(
+        default=UNSET,
+        description="Whether reviews use the repository's custom instructions.",
+    )
+    mcp_enabled: Missing[bool] = Field(
+        default=UNSET, description="Whether reviews can use MCP servers."
+    )
+    cross_repo_context_enabled: Missing[bool] = Field(
+        default=UNSET,
+        description="Whether reviews can use public repository search. Can only be set when the public repository search setting is available for the repository.",
     )
 
 
-model_rebuild(ReposOwnerRepoNotificationsPutBody)
+model_rebuild(ReposOwnerRepoCopilotCodeReviewSettingsPatchBody)
 
-__all__ = ("ReposOwnerRepoNotificationsPutBody",)
+__all__ = ("ReposOwnerRepoCopilotCodeReviewSettingsPatchBody",)

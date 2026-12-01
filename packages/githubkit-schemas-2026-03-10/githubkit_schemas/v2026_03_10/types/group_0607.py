@@ -588,8 +588,8 @@ class WebhooksIssue2PropReactionsTypeForResponse(TypedDict):
 class WebhooksIssue2PropStatusType(TypedDict):
     """Planning status
 
-    The status of the issue, or `null` if it has none. Issue statuses are in preview
-    and only available to accounts enrolled in the preview.
+    The status of the issue, or `null` if it has none. Issue statuses are in public
+    preview and subject to change.
     """
 
     id: int
@@ -600,8 +600,8 @@ class WebhooksIssue2PropStatusType(TypedDict):
 class WebhooksIssue2PropStatusTypeForResponse(TypedDict):
     """Planning status
 
-    The status of the issue, or `null` if it has none. Issue statuses are in preview
-    and only available to accounts enrolled in the preview.
+    The status of the issue, or `null` if it has none. Issue statuses are in public
+    preview and subject to change.
     """
 
     id: int

@@ -18,40 +18,28 @@ from githubkit.typing import Missing
 from githubkit.utils import UNSET
 
 
-class ReposOwnerRepoReleasesPostBody(GitHubModel):
-    """ReposOwnerRepoReleasesPostBody"""
+class ReposOwnerRepoImportPutBody(GitHubModel):
+    """ReposOwnerRepoImportPutBody"""
 
-    tag_name: str = Field(description="The name of the tag.")
-    target_commitish: Missing[str] = Field(
+    vcs_url: str = Field(description="The URL of the originating repository.")
+    vcs: Missing[Literal["subversion", "git", "mercurial", "tfvc"]] = Field(
         default=UNSET,
-        description="Specifies the commitish value that determines where the Git tag is created from. Can be any branch or commit SHA. Unused if the Git tag already exists. Default: the repository's default branch.",
+        description="The originating VCS type. Without this parameter, the import job will take additional time to detect the VCS type before beginning the import. This detection step will be reflected in the response.",
     )
-    name: Missing[str] = Field(default=UNSET, description="The name of the release.")
-    body: Missing[str] = Field(
-        default=UNSET, description="Text describing the contents of the tag."
-    )
-    draft: Missing[bool] = Field(
+    vcs_username: Missing[str] = Field(
         default=UNSET,
-        description="`true` to create a draft (unpublished) release, `false` to create a published one.",
+        description="If authentication is required, the username to provide to `vcs_url`.",
     )
-    prerelease: Missing[bool] = Field(
+    vcs_password: Missing[str] = Field(
         default=UNSET,
-        description="`true` to identify the release as a prerelease. `false` to identify the release as a full release.",
+        description="If authentication is required, the password to provide to `vcs_url`.",
     )
-    discussion_category_name: Missing[str] = Field(
+    tfvc_project: Missing[str] = Field(
         default=UNSET,
-        description='If specified, a discussion of the specified category is created and linked to the release. The value must be a category that already exists in the repository. For more information, see "[Managing categories for discussions in your repository](https://docs.github.com/enterprise-cloud@latest/discussions/managing-discussions-for-your-community/managing-categories-for-discussions-in-your-repository)."',
-    )
-    generate_release_notes: Missing[bool] = Field(
-        default=UNSET,
-        description="Whether to automatically generate the name and body for this release. If `name` is specified, the specified name will be used; otherwise, a name will be automatically generated. If `body` is specified, the body will be pre-pended to the automatically generated notes.",
-    )
-    make_latest: Missing[Literal["true", "false", "legacy"]] = Field(
-        default=UNSET,
-        description="Specifies whether this release should be set as the latest release for the repository. Drafts and prereleases cannot be set as latest. Defaults to `true` for newly published releases. `legacy` specifies that the latest release should be determined based on the release creation date and higher semantic version.",
+        description="For a tfvc import, the name of the project that is being imported.",
     )
 
 
-model_rebuild(ReposOwnerRepoReleasesPostBody)
+model_rebuild(ReposOwnerRepoImportPutBody)
 
-__all__ = ("ReposOwnerRepoReleasesPostBody",)
+__all__ = ("ReposOwnerRepoImportPutBody",)

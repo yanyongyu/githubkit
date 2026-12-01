@@ -9,20 +9,29 @@ See https://github.com/github/rest-api-description for more information.
 
 from __future__ import annotations
 
+from typing import Literal
+
 from pydantic import Field
 
-from githubkit.compat import GitHubModel, model_rebuild
-
-from .group_0075 import ActionsPolicy
-
-
-class EnterprisesEnterpriseActionsPoliciesGetResponse200(GitHubModel):
-    """EnterprisesEnterpriseActionsPoliciesGetResponse200"""
-
-    total_count: int = Field(description="The total number of Actions policies.")
-    policies: list[ActionsPolicy] = Field(description="An array of Actions policies.")
+from githubkit.compat import PYDANTIC_V2, GitHubModel, model_rebuild
+from githubkit.typing import UniqueList
 
 
-model_rebuild(EnterprisesEnterpriseActionsPoliciesGetResponse200)
+class AgentsReposOwnerRepoPullsPullNumberAgentMergePutBody(GitHubModel):
+    """AgentsReposOwnerRepoPullsPullNumberAgentMergePutBody
 
-__all__ = ("EnterprisesEnterpriseActionsPoliciesGetResponse200",)
+    The Agent Merge enrollment configuration
+
+    Examples:
+        {'allowed_actions': ['fix_ci']}
+    """
+
+    allowed_actions: UniqueList[Literal["fix_ci", "resolve_merge_conflicts"]] = Field(
+        min_length=1 if PYDANTIC_V2 else None,
+        description="The set of actions that Copilot may perform on the pull request.",
+    )
+
+
+model_rebuild(AgentsReposOwnerRepoPullsPullNumberAgentMergePutBody)
+
+__all__ = ("AgentsReposOwnerRepoPullsPullNumberAgentMergePutBody",)

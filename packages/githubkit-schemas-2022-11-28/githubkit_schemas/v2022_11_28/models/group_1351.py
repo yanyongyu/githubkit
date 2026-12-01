@@ -9,13 +9,20 @@ See https://github.com/github/rest-api-description for more information.
 
 from __future__ import annotations
 
+from pydantic import Field
+
 from githubkit.compat import GitHubModel, model_rebuild
 
-
-class OrgsOrgInteractionLimitsGetResponse200Anyof1(GitHubModel):
-    """OrgsOrgInteractionLimitsGetResponse200Anyof1"""
+from .group_0153 import OrganizationActionsSecret
 
 
-model_rebuild(OrgsOrgInteractionLimitsGetResponse200Anyof1)
+class OrgsOrgAgentsSecretsGetResponse200(GitHubModel):
+    """OrgsOrgAgentsSecretsGetResponse200"""
 
-__all__ = ("OrgsOrgInteractionLimitsGetResponse200Anyof1",)
+    total_count: int = Field()
+    secrets: list[OrganizationActionsSecret] = Field()
+
+
+model_rebuild(OrgsOrgAgentsSecretsGetResponse200)
+
+__all__ = ("OrgsOrgAgentsSecretsGetResponse200",)

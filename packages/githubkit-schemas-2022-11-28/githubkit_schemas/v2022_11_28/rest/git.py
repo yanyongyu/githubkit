@@ -869,7 +869,7 @@ class GitClient:
 
         POST /repos/{owner}/{repo}/git/refs
 
-        Creates a reference for your repository. You are unable to create new references for empty repositories, even if the commit SHA-1 hash used exists. Empty repositories are repositories without branches.
+        Creates a reference for your repository. You are unable to create new references for empty repositories, even if the commit object ID used exists. Empty repositories are repositories without branches.
 
         See also: https://docs.github.com/rest/git/refs#create-a-reference
         """
@@ -945,7 +945,7 @@ class GitClient:
 
         POST /repos/{owner}/{repo}/git/refs
 
-        Creates a reference for your repository. You are unable to create new references for empty repositories, even if the commit SHA-1 hash used exists. Empty repositories are repositories without branches.
+        Creates a reference for your repository. You are unable to create new references for empty repositories, even if the commit object ID used exists. Empty repositories are repositories without branches.
 
         See also: https://docs.github.com/rest/git/refs#create-a-reference
         """

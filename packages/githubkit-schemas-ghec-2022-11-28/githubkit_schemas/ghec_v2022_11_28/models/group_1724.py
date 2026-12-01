@@ -9,7 +9,7 @@ See https://github.com/github/rest-api-description for more information.
 
 from __future__ import annotations
 
-import datetime as _dt
+from typing import Literal, Union
 
 from pydantic import Field
 
@@ -18,41 +18,36 @@ from githubkit.typing import Missing
 from githubkit.utils import UNSET
 
 
-class ReposOwnerRepoCodeScanningSarifsPostBody(GitHubModel):
-    """ReposOwnerRepoCodeScanningSarifsPostBody"""
+class OrgsOrgTeamsTeamSlugPatchBody(GitHubModel):
+    """OrgsOrgTeamsTeamSlugPatchBody"""
 
-    commit_sha: str = Field(
-        min_length=40,
-        max_length=64,
-        pattern="^([0-9a-fA-F]{40}(?:[0-9a-fA-F]{24})?)$",
-        description="The SHA of the commit to which the analysis you are uploading relates.",
+    name: Missing[str] = Field(default=UNSET, description="The name of the team.")
+    description: Missing[str] = Field(
+        default=UNSET, description="The description of the team."
     )
-    ref: str = Field(
-        pattern="^refs/(heads|tags|pull)/.*$",
-        description="The full Git reference, formatted as `refs/heads/<branch name>`,\n`refs/tags/<tag>`, `refs/pull/<number>/merge`, or `refs/pull/<number>/head`.",
-    )
-    sarif: str = Field(
-        description='A Base64 string representing the SARIF file to upload. You must first compress your SARIF file using [`gzip`](http://www.gnu.org/software/gzip/manual/gzip.html) and then translate the contents of the file into a Base64 encoding string. For more information, see "[SARIF support for code scanning](https://docs.github.com/enterprise-cloud@latest/code-security/secure-coding/sarif-support-for-code-scanning)."'
-    )
-    checkout_uri: Missing[str] = Field(
+    privacy: Missing[Literal["secret", "closed"]] = Field(
         default=UNSET,
-        description="The base directory used in the analysis, as it appears in the SARIF file.\nThis property is used to convert file paths from absolute to relative, so that alerts can be mapped to their correct location in the repository.",
+        description="The level of privacy this team should have. Editing teams without specifying this parameter leaves `privacy` intact. When a team is nested, the `privacy` for parent teams cannot be `secret`. The options are:  \n**For a non-nested team:**  \n * `secret` - only visible to organization owners and members of this team.  \n * `closed` - visible to all members of this organization.  \n**For a parent or child team:**  \n * `closed` - visible to all members of this organization.",
     )
-    started_at: Missing[_dt.datetime] = Field(
+    notification_setting: Missing[
+        Literal["notifications_enabled", "notifications_disabled"]
+    ] = Field(
         default=UNSET,
-        description="The time that the analysis run began. This is a timestamp in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format: `YYYY-MM-DDTHH:MM:SSZ`.",
+        description="The notification setting the team has chosen. Editing teams without specifying this parameter leaves `notification_setting` intact. The options are: \n * `notifications_enabled` - team members receive notifications when the team is @mentioned.  \n * `notifications_disabled` - no one receives notifications.",
     )
-    tool_name: Missing[str] = Field(
+    permission: Missing[Literal["pull", "push", "admin"]] = Field(
         default=UNSET,
-        description='The name of the tool used to generate the code scanning analysis. If this parameter is not used, the tool name defaults to "API". If the uploaded SARIF contains a tool GUID, this will be available for filtering using the `tool_guid` parameter of operations such as `GET /repos/{owner}/{repo}/code-scanning/alerts`.',
+        description="**Closing down notice**. The permission that new repositories will be added to the team with when none is specified.",
     )
-    validate_: Missing[bool] = Field(
+    parent_team_id: Missing[Union[int, None]] = Field(
+        default=UNSET, description="The ID of a team to set as the parent team."
+    )
+    parent_team_slug: Missing[Union[str, None]] = Field(
         default=UNSET,
-        alias="validate",
-        description="Whether the SARIF file will be validated according to the code scanning specifications.\nThis parameter is intended to help integrators ensure that the uploaded SARIF files are correctly rendered by code scanning.",
+        description="The slug of a team to set as the parent team. Ignored when `parent_team_id` is also provided.",
     )
 
 
-model_rebuild(ReposOwnerRepoCodeScanningSarifsPostBody)
+model_rebuild(OrgsOrgTeamsTeamSlugPatchBody)
 
-__all__ = ("ReposOwnerRepoCodeScanningSarifsPostBody",)
+__all__ = ("OrgsOrgTeamsTeamSlugPatchBody",)

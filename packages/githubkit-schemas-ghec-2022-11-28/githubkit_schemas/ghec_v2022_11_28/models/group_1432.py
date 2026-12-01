@@ -16,31 +16,29 @@ from pydantic import Field
 from githubkit.compat import PYDANTIC_V2, GitHubModel, model_rebuild
 
 
-class EnterprisesEnterpriseTeamsTeamIdCopilotModelPoliciesPatchBody(GitHubModel):
-    """EnterprisesEnterpriseTeamsTeamIdCopilotModelPoliciesPatchBody"""
+class EnterprisesEnterpriseCopilotAppsModelPoliciesPatchBody(GitHubModel):
+    """EnterprisesEnterpriseCopilotAppsModelPoliciesPatchBody"""
 
     models: list[
-        EnterprisesEnterpriseTeamsTeamIdCopilotModelPoliciesPatchBodyPropModelsItems
+        EnterprisesEnterpriseCopilotAppsModelPoliciesPatchBodyPropModelsItems
     ] = Field(min_length=1 if PYDANTIC_V2 else None)
 
 
-class EnterprisesEnterpriseTeamsTeamIdCopilotModelPoliciesPatchBodyPropModelsItems(
+class EnterprisesEnterpriseCopilotAppsModelPoliciesPatchBodyPropModelsItems(
     GitHubModel
 ):
-    """EnterprisesEnterpriseTeamsTeamIdCopilotModelPoliciesPatchBodyPropModelsItems"""
+    """EnterprisesEnterpriseCopilotAppsModelPoliciesPatchBodyPropModelsItems"""
 
     model_name: str = Field(min_length=1)
     policy_state: Literal["enabled", "disabled", "optional"] = Field(
-        description="Use `optional` to remove the team's policy."
+        description="Use `optional` to remove the apps policy."
     )
 
 
-model_rebuild(EnterprisesEnterpriseTeamsTeamIdCopilotModelPoliciesPatchBody)
-model_rebuild(
-    EnterprisesEnterpriseTeamsTeamIdCopilotModelPoliciesPatchBodyPropModelsItems
-)
+model_rebuild(EnterprisesEnterpriseCopilotAppsModelPoliciesPatchBody)
+model_rebuild(EnterprisesEnterpriseCopilotAppsModelPoliciesPatchBodyPropModelsItems)
 
 __all__ = (
-    "EnterprisesEnterpriseTeamsTeamIdCopilotModelPoliciesPatchBody",
-    "EnterprisesEnterpriseTeamsTeamIdCopilotModelPoliciesPatchBodyPropModelsItems",
+    "EnterprisesEnterpriseCopilotAppsModelPoliciesPatchBody",
+    "EnterprisesEnterpriseCopilotAppsModelPoliciesPatchBodyPropModelsItems",
 )

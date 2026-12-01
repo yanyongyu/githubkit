@@ -9,28 +9,29 @@ See https://github.com/github/rest-api-description for more information.
 
 from __future__ import annotations
 
-from typing_extensions import TypedDict
-
-from .group_0310 import ActionsVariableType, ActionsVariableTypeForResponse
-
-
-class ReposOwnerRepoActionsOrganizationVariablesGetResponse200Type(TypedDict):
-    """ReposOwnerRepoActionsOrganizationVariablesGetResponse200"""
-
-    total_count: int
-    variables: list[ActionsVariableType]
+from typing import Literal, Union
+from typing_extensions import NotRequired, TypedDict
 
 
-class ReposOwnerRepoActionsOrganizationVariablesGetResponse200TypeForResponse(
-    TypedDict
-):
-    """ReposOwnerRepoActionsOrganizationVariablesGetResponse200"""
+class OrgsOrgCopilotCodeReviewRunnerPutBodyType(TypedDict):
+    """OrgsOrgCopilotCodeReviewRunnerPutBody"""
 
-    total_count: int
-    variables: list[ActionsVariableTypeForResponse]
+    runner_type: Literal["standard", "labeled"]
+    runner_labels: NotRequired[Union[list[str], None]]
+    runner_group_name: NotRequired[Union[str, None]]
+    allow_repository_customization: NotRequired[bool]
+
+
+class OrgsOrgCopilotCodeReviewRunnerPutBodyTypeForResponse(TypedDict):
+    """OrgsOrgCopilotCodeReviewRunnerPutBody"""
+
+    runner_type: Literal["standard", "labeled"]
+    runner_labels: NotRequired[Union[list[str], None]]
+    runner_group_name: NotRequired[Union[str, None]]
+    allow_repository_customization: NotRequired[bool]
 
 
 __all__ = (
-    "ReposOwnerRepoActionsOrganizationVariablesGetResponse200Type",
-    "ReposOwnerRepoActionsOrganizationVariablesGetResponse200TypeForResponse",
+    "OrgsOrgCopilotCodeReviewRunnerPutBodyType",
+    "OrgsOrgCopilotCodeReviewRunnerPutBodyTypeForResponse",
 )

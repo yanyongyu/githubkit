@@ -9,20 +9,31 @@ See https://github.com/github/rest-api-description for more information.
 
 from __future__ import annotations
 
+from typing import Literal
+
 from pydantic import Field
 
 from githubkit.compat import GitHubModel, model_rebuild
 
-from .group_0381 import Artifact
+
+class OrgsOrgCopilotFeaturePoliciesPatchBody(GitHubModel):
+    """OrgsOrgCopilotFeaturePoliciesPatchBody"""
+
+    default_availability: OrgsOrgCopilotFeaturePoliciesPatchBodyPropDefaultAvailability = Field()
 
 
-class ReposOwnerRepoActionsArtifactsGetResponse200(GitHubModel):
-    """ReposOwnerRepoActionsArtifactsGetResponse200"""
+class OrgsOrgCopilotFeaturePoliciesPatchBodyPropDefaultAvailability(GitHubModel):
+    """OrgsOrgCopilotFeaturePoliciesPatchBodyPropDefaultAvailability"""
 
-    total_count: int = Field()
-    artifacts: list[Artifact] = Field()
+    policy_state: Literal["enabled", "disabled"] = Field(
+        description="The organization default policy applied to newly released Copilot features and clients."
+    )
 
 
-model_rebuild(ReposOwnerRepoActionsArtifactsGetResponse200)
+model_rebuild(OrgsOrgCopilotFeaturePoliciesPatchBody)
+model_rebuild(OrgsOrgCopilotFeaturePoliciesPatchBodyPropDefaultAvailability)
 
-__all__ = ("ReposOwnerRepoActionsArtifactsGetResponse200",)
+__all__ = (
+    "OrgsOrgCopilotFeaturePoliciesPatchBody",
+    "OrgsOrgCopilotFeaturePoliciesPatchBodyPropDefaultAvailability",
+)

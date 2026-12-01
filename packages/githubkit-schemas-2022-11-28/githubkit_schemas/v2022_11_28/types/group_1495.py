@@ -9,31 +9,26 @@ See https://github.com/github/rest-api-description for more information.
 
 from __future__ import annotations
 
-from typing import Literal
-from typing_extensions import NotRequired, TypedDict
+from typing_extensions import TypedDict
+
+from .group_0311 import ActionsSecretType, ActionsSecretTypeForResponse
 
 
-class ReposOwnerRepoCopilotCodeReviewSettingsPatchBodyType(TypedDict):
-    """ReposOwnerRepoCopilotCodeReviewSettingsPatchBody"""
+class ReposOwnerRepoActionsOrganizationSecretsGetResponse200Type(TypedDict):
+    """ReposOwnerRepoActionsOrganizationSecretsGetResponse200"""
 
-    review_effort: NotRequired[str]
-    severity_filter: NotRequired[Literal["no_filter", "low", "low_and_medium"]]
-    custom_instructions_enabled: NotRequired[bool]
-    mcp_enabled: NotRequired[bool]
-    cross_repo_context_enabled: NotRequired[bool]
+    total_count: int
+    secrets: list[ActionsSecretType]
 
 
-class ReposOwnerRepoCopilotCodeReviewSettingsPatchBodyTypeForResponse(TypedDict):
-    """ReposOwnerRepoCopilotCodeReviewSettingsPatchBody"""
+class ReposOwnerRepoActionsOrganizationSecretsGetResponse200TypeForResponse(TypedDict):
+    """ReposOwnerRepoActionsOrganizationSecretsGetResponse200"""
 
-    review_effort: NotRequired[str]
-    severity_filter: NotRequired[Literal["no_filter", "low", "low_and_medium"]]
-    custom_instructions_enabled: NotRequired[bool]
-    mcp_enabled: NotRequired[bool]
-    cross_repo_context_enabled: NotRequired[bool]
+    total_count: int
+    secrets: list[ActionsSecretTypeForResponse]
 
 
 __all__ = (
-    "ReposOwnerRepoCopilotCodeReviewSettingsPatchBodyType",
-    "ReposOwnerRepoCopilotCodeReviewSettingsPatchBodyTypeForResponse",
+    "ReposOwnerRepoActionsOrganizationSecretsGetResponse200Type",
+    "ReposOwnerRepoActionsOrganizationSecretsGetResponse200TypeForResponse",
 )

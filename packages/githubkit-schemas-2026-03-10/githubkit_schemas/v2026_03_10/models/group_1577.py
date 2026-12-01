@@ -18,21 +18,30 @@ from githubkit.typing import Missing
 from githubkit.utils import UNSET
 
 
-class ReposOwnerRepoPagesPostBodyPropSource(GitHubModel):
-    """ReposOwnerRepoPagesPostBodyPropSource
+class ReposOwnerRepoCopilotCodeReviewSettingsPatchBody(GitHubModel):
+    """ReposOwnerRepoCopilotCodeReviewSettingsPatchBody"""
 
-    The source branch and directory used to publish your Pages site.
-    """
-
-    branch: str = Field(
-        description="The repository branch used to publish your site's source files."
-    )
-    path: Missing[Literal["/", "/docs"]] = Field(
+    review_effort: Missing[str] = Field(
         default=UNSET,
-        description="The repository directory that includes the source files for the Pages site. Allowed paths are `/` or `/docs`. Default: `/`",
+        description="The review effort for the repository. Use `inherit` to clear the repository's value. Only efforts listed in the settings' `available_review_efforts` are accepted, and a rejected effort's error message lists them. For more information, see [Review effort level](https://docs.github.com/copilot/concepts/agent-capabilities/agent-powered-workflows-and-operations/code-review#review-effort-level).",
+    )
+    severity_filter: Missing[Literal["no_filter", "low", "low_and_medium"]] = Field(
+        default=UNSET,
+        description="Which review comment severities Copilot code review leaves out. Can only be set when the severity filter is available for the repository.",
+    )
+    custom_instructions_enabled: Missing[bool] = Field(
+        default=UNSET,
+        description="Whether reviews use the repository's custom instructions.",
+    )
+    mcp_enabled: Missing[bool] = Field(
+        default=UNSET, description="Whether reviews can use MCP servers."
+    )
+    cross_repo_context_enabled: Missing[bool] = Field(
+        default=UNSET,
+        description="Whether reviews can use public repository search. Can only be set when the public repository search setting is available for the repository.",
     )
 
 
-model_rebuild(ReposOwnerRepoPagesPostBodyPropSource)
+model_rebuild(ReposOwnerRepoCopilotCodeReviewSettingsPatchBody)
 
-__all__ = ("ReposOwnerRepoPagesPostBodyPropSource",)
+__all__ = ("ReposOwnerRepoCopilotCodeReviewSettingsPatchBody",)

@@ -9,39 +9,20 @@ See https://github.com/github/rest-api-description for more information.
 
 from __future__ import annotations
 
-from typing import Literal
-
 from pydantic import Field
 
 from githubkit.compat import GitHubModel, model_rebuild
 
-
-class OrgsOrgCopilotFeaturePoliciesPatchResponse200(GitHubModel):
-    """OrgsOrgCopilotFeaturePoliciesPatchResponse200"""
-
-    default_availability: OrgsOrgCopilotFeaturePoliciesPatchResponse200PropDefaultAvailability = Field(
-        description="The default policy applied to newly released Copilot features and clients."
-    )
+from .group_0296 import OrganizationActionsSecret
 
 
-class OrgsOrgCopilotFeaturePoliciesPatchResponse200PropDefaultAvailability(GitHubModel):
-    """OrgsOrgCopilotFeaturePoliciesPatchResponse200PropDefaultAvailability
+class OrgsOrgActionsSecretsGetResponse200(GitHubModel):
+    """OrgsOrgActionsSecretsGetResponse200"""
 
-    The default policy applied to newly released Copilot features and clients.
-    """
-
-    policy_state: Literal["enabled", "disabled"] = Field(
-        description="The effective default availability. The enterprise default is used when the\nenterprise has set one. Otherwise, the organization's own default is used."
-    )
-    editable: bool = Field(
-        description="Whether the organization can update its default availability."
-    )
+    total_count: int = Field()
+    secrets: list[OrganizationActionsSecret] = Field()
 
 
-model_rebuild(OrgsOrgCopilotFeaturePoliciesPatchResponse200)
-model_rebuild(OrgsOrgCopilotFeaturePoliciesPatchResponse200PropDefaultAvailability)
+model_rebuild(OrgsOrgActionsSecretsGetResponse200)
 
-__all__ = (
-    "OrgsOrgCopilotFeaturePoliciesPatchResponse200",
-    "OrgsOrgCopilotFeaturePoliciesPatchResponse200PropDefaultAvailability",
-)
+__all__ = ("OrgsOrgActionsSecretsGetResponse200",)

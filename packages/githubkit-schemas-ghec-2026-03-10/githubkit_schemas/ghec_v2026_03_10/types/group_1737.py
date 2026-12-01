@@ -13,27 +13,23 @@ from typing import Literal
 from typing_extensions import NotRequired, TypedDict
 
 
-class ReposOwnerRepoCopilotCodeReviewSettingsPatchBodyType(TypedDict):
-    """ReposOwnerRepoCopilotCodeReviewSettingsPatchBody"""
+class ReposOwnerRepoActionsPermissionsPutBodyType(TypedDict):
+    """ReposOwnerRepoActionsPermissionsPutBody"""
 
-    review_effort: NotRequired[str]
-    severity_filter: NotRequired[Literal["no_filter", "low", "low_and_medium"]]
-    custom_instructions_enabled: NotRequired[bool]
-    mcp_enabled: NotRequired[bool]
-    cross_repo_context_enabled: NotRequired[bool]
+    enabled: bool
+    allowed_actions: NotRequired[Literal["all", "local_only", "selected"]]
+    sha_pinning_required: NotRequired[bool]
 
 
-class ReposOwnerRepoCopilotCodeReviewSettingsPatchBodyTypeForResponse(TypedDict):
-    """ReposOwnerRepoCopilotCodeReviewSettingsPatchBody"""
+class ReposOwnerRepoActionsPermissionsPutBodyTypeForResponse(TypedDict):
+    """ReposOwnerRepoActionsPermissionsPutBody"""
 
-    review_effort: NotRequired[str]
-    severity_filter: NotRequired[Literal["no_filter", "low", "low_and_medium"]]
-    custom_instructions_enabled: NotRequired[bool]
-    mcp_enabled: NotRequired[bool]
-    cross_repo_context_enabled: NotRequired[bool]
+    enabled: bool
+    allowed_actions: NotRequired[Literal["all", "local_only", "selected"]]
+    sha_pinning_required: NotRequired[bool]
 
 
 __all__ = (
-    "ReposOwnerRepoCopilotCodeReviewSettingsPatchBodyType",
-    "ReposOwnerRepoCopilotCodeReviewSettingsPatchBodyTypeForResponse",
+    "ReposOwnerRepoActionsPermissionsPutBodyType",
+    "ReposOwnerRepoActionsPermissionsPutBodyTypeForResponse",
 )

@@ -9,21 +9,20 @@ See https://github.com/github/rest-api-description for more information.
 
 from __future__ import annotations
 
-from typing import Literal
-
 from pydantic import Field
 
 from githubkit.compat import GitHubModel, model_rebuild
 
-
-class OrgsOrgCopilotPoliciesCodeReviewPutBody(GitHubModel):
-    """OrgsOrgCopilotPoliciesCodeReviewPutBody"""
-
-    state: Literal["enabled", "disabled"] = Field(
-        description="The organization's Copilot code review policy."
-    )
+from .group_0298 import OrganizationActionsVariable
 
 
-model_rebuild(OrgsOrgCopilotPoliciesCodeReviewPutBody)
+class OrgsOrgActionsVariablesGetResponse200(GitHubModel):
+    """OrgsOrgActionsVariablesGetResponse200"""
 
-__all__ = ("OrgsOrgCopilotPoliciesCodeReviewPutBody",)
+    total_count: int = Field()
+    variables: list[OrganizationActionsVariable] = Field()
+
+
+model_rebuild(OrgsOrgActionsVariablesGetResponse200)
+
+__all__ = ("OrgsOrgActionsVariablesGetResponse200",)

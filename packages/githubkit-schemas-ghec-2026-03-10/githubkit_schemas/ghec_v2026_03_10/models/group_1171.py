@@ -18,8 +18,8 @@ from githubkit.typing import Missing
 from githubkit.utils import UNSET
 
 
-class AgentsReposOwnerRepoAutomationsGetResponse400(GitHubModel):
-    """AgentsReposOwnerRepoAutomationsGetResponse400
+class AgentsReposOwnerRepoAutomationTagsGetResponse400(GitHubModel):
+    """AgentsReposOwnerRepoAutomationTagsGetResponse400
 
     Structured error response following GitHub REST API conventions.
     For 422 Unprocessable Entity the errors array contains validation
@@ -31,7 +31,7 @@ class AgentsReposOwnerRepoAutomationsGetResponse400(GitHubModel):
         description='Summary message (e.g. "Validation Failed", "Not Found")'
     )
     errors: Missing[
-        list[AgentsReposOwnerRepoAutomationsGetResponse400PropErrorsItems]
+        list[AgentsReposOwnerRepoAutomationTagsGetResponse400PropErrorsItems]
     ] = Field(
         default=UNSET,
         description="List of validation errors (present only for 422 responses)",
@@ -47,8 +47,8 @@ class AgentsReposOwnerRepoAutomationsGetResponse400(GitHubModel):
     )
 
 
-class AgentsReposOwnerRepoAutomationsGetResponse400PropErrorsItems(GitHubModel):
-    """AgentsReposOwnerRepoAutomationsGetResponse400PropErrorsItems
+class AgentsReposOwnerRepoAutomationTagsGetResponse400PropErrorsItems(GitHubModel):
+    """AgentsReposOwnerRepoAutomationTagsGetResponse400PropErrorsItems
 
     A single validation error
     """
@@ -67,10 +67,10 @@ class AgentsReposOwnerRepoAutomationsGetResponse400PropErrorsItems(GitHubModel):
     )
 
 
-model_rebuild(AgentsReposOwnerRepoAutomationsGetResponse400)
-model_rebuild(AgentsReposOwnerRepoAutomationsGetResponse400PropErrorsItems)
+model_rebuild(AgentsReposOwnerRepoAutomationTagsGetResponse400)
+model_rebuild(AgentsReposOwnerRepoAutomationTagsGetResponse400PropErrorsItems)
 
 __all__ = (
-    "AgentsReposOwnerRepoAutomationsGetResponse400",
-    "AgentsReposOwnerRepoAutomationsGetResponse400PropErrorsItems",
+    "AgentsReposOwnerRepoAutomationTagsGetResponse400",
+    "AgentsReposOwnerRepoAutomationTagsGetResponse400PropErrorsItems",
 )

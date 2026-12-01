@@ -9,23 +9,19 @@ See https://github.com/github/rest-api-description for more information.
 
 from __future__ import annotations
 
-from typing import Literal
-
 from pydantic import Field
 
 from githubkit.compat import GitHubModel, model_rebuild
 
 
-class EnterprisesEnterpriseCopilotPoliciesCodeReviewPutBody(GitHubModel):
-    """EnterprisesEnterpriseCopilotPoliciesCodeReviewPutBody"""
+class ApplicationsClientIdGrantDeleteBody(GitHubModel):
+    """ApplicationsClientIdGrantDeleteBody"""
 
-    policy_state: Literal[
-        "enabled_for_all_organizations",
-        "disabled_for_all_organizations",
-        "configured_by_organization_admins",
-    ] = Field(description="The enterprise's Copilot code review policy.")
+    access_token: str = Field(
+        description="The OAuth access token used to authenticate to the GitHub API."
+    )
 
 
-model_rebuild(EnterprisesEnterpriseCopilotPoliciesCodeReviewPutBody)
+model_rebuild(ApplicationsClientIdGrantDeleteBody)
 
-__all__ = ("EnterprisesEnterpriseCopilotPoliciesCodeReviewPutBody",)
+__all__ = ("ApplicationsClientIdGrantDeleteBody",)

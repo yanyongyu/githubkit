@@ -14,30 +14,53 @@ from typing import Literal
 from pydantic import Field
 
 from githubkit.compat import GitHubModel, model_rebuild
+from githubkit.typing import Missing
+from githubkit.utils import UNSET
 
 
-class EnterprisesEnterpriseCopilotFeaturePoliciesGetResponse200(GitHubModel):
-    """EnterprisesEnterpriseCopilotFeaturePoliciesGetResponse200"""
+class AgentsTasksTaskIdGetResponse401(GitHubModel):
+    """AgentsTasksTaskIdGetResponse401
 
-    default_availability: EnterprisesEnterpriseCopilotFeaturePoliciesGetResponse200PropDefaultAvailability = Field()
+    Structured error response following GitHub REST API conventions.
+    For 422 Unprocessable Entity the errors array contains validation
+    details; for other error status codes only message and
+    documentation_url are returned.
+    """
+
+    message: str = Field(
+        description='Summary message (e.g. "Validation Failed", "Not Found")'
+    )
+    errors: Missing[list[AgentsTasksTaskIdGetResponse401PropErrorsItems]] = Field(
+        default=UNSET,
+        description="List of validation errors (present only for 422 responses)",
+    )
+    documentation_url: str = Field(description="URL to relevant API documentation")
 
 
-class EnterprisesEnterpriseCopilotFeaturePoliciesGetResponse200PropDefaultAvailability(
-    GitHubModel
-):
-    """EnterprisesEnterpriseCopilotFeaturePoliciesGetResponse200PropDefaultAvailability"""
+class AgentsTasksTaskIdGetResponse401PropErrorsItems(GitHubModel):
+    """AgentsTasksTaskIdGetResponse401PropErrorsItems
 
-    policy_state: Literal["enabled", "disabled", "delegate_to_organizations"] = Field(
-        description="The enterprise default policy applied to newly released Copilot features and clients. `delegate_to_organizations` means each organization sets its own default."
+    A single validation error
+    """
+
+    code: Literal[
+        "missing",
+        "missing_field",
+        "invalid",
+        "already_exists",
+        "unprocessable",
+        "custom",
+    ] = Field(description="Machine-readable error code")
+    message: Missing[str] = Field(
+        default=UNSET,
+        description='Human-readable message (populated when code is "custom")',
     )
 
 
-model_rebuild(EnterprisesEnterpriseCopilotFeaturePoliciesGetResponse200)
-model_rebuild(
-    EnterprisesEnterpriseCopilotFeaturePoliciesGetResponse200PropDefaultAvailability
-)
+model_rebuild(AgentsTasksTaskIdGetResponse401)
+model_rebuild(AgentsTasksTaskIdGetResponse401PropErrorsItems)
 
 __all__ = (
-    "EnterprisesEnterpriseCopilotFeaturePoliciesGetResponse200",
-    "EnterprisesEnterpriseCopilotFeaturePoliciesGetResponse200PropDefaultAvailability",
+    "AgentsTasksTaskIdGetResponse401",
+    "AgentsTasksTaskIdGetResponse401PropErrorsItems",
 )

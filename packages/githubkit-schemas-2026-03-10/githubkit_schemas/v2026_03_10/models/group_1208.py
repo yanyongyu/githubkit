@@ -9,46 +9,29 @@ See https://github.com/github/rest-api-description for more information.
 
 from __future__ import annotations
 
+from typing import Literal
+
 from pydantic import Field
 
-from githubkit.compat import ExtraGitHubModel, GitHubModel, model_rebuild
-from githubkit.typing import Missing
-from githubkit.utils import UNSET
+from githubkit.compat import PYDANTIC_V2, GitHubModel, model_rebuild
+from githubkit.typing import UniqueList
 
 
-class GistsGistIdPatchBody(GitHubModel):
-    """GistsGistIdPatchBody"""
+class AgentsReposOwnerRepoPullsPullNumberAgentMergePutBody(GitHubModel):
+    """AgentsReposOwnerRepoPullsPullNumberAgentMergePutBody
 
-    description: Missing[str] = Field(
-        default=UNSET, description="The description of the gist."
-    )
-    files: Missing[GistsGistIdPatchBodyPropFiles] = Field(
-        default=UNSET,
-        description="The gist files to be updated, renamed, or deleted. Each `key` must match the current filename\n(including extension) of the targeted gist file. For example: `hello.py`.\n\nTo delete a file, set the whole file to null. For example: `hello.py : null`. The file will also be\ndeleted if the specified object does not contain at least one of `content` or `filename`.",
-    )
-
-
-class GistsGistIdPatchBodyPropFiles(ExtraGitHubModel):
-    """GistsGistIdPatchBodyPropFiles
-
-    The gist files to be updated, renamed, or deleted. Each `key` must match the
-    current filename
-    (including extension) of the targeted gist file. For example: `hello.py`.
-
-    To delete a file, set the whole file to null. For example: `hello.py : null`.
-    The file will also be
-    deleted if the specified object does not contain at least one of `content` or
-    `filename`.
+    The Agent Merge enrollment configuration
 
     Examples:
-        {'hello.rb': {'content': 'blah', 'filename': 'goodbye.rb'}}
+        {'allowed_actions': ['fix_ci']}
     """
 
+    allowed_actions: UniqueList[Literal["fix_ci", "resolve_merge_conflicts"]] = Field(
+        min_length=1 if PYDANTIC_V2 else None,
+        description="The set of actions that Copilot may perform on the pull request.",
+    )
 
-model_rebuild(GistsGistIdPatchBody)
-model_rebuild(GistsGistIdPatchBodyPropFiles)
 
-__all__ = (
-    "GistsGistIdPatchBody",
-    "GistsGistIdPatchBodyPropFiles",
-)
+model_rebuild(AgentsReposOwnerRepoPullsPullNumberAgentMergePutBody)
+
+__all__ = ("AgentsReposOwnerRepoPullsPullNumberAgentMergePutBody",)

@@ -9,26 +9,24 @@ See https://github.com/github/rest-api-description for more information.
 
 from __future__ import annotations
 
-from typing_extensions import TypedDict
-
-from .group_0075 import ActionsPolicyType, ActionsPolicyTypeForResponse
+from typing_extensions import NotRequired, TypedDict
 
 
-class OrgsOrgActionsPoliciesGetResponse200Type(TypedDict):
-    """OrgsOrgActionsPoliciesGetResponse200"""
+class EnterprisesEnterpriseCredentialAuthorizationsRevokeAllPostBodyType(TypedDict):
+    """EnterprisesEnterpriseCredentialAuthorizationsRevokeAllPostBody"""
 
-    total_count: int
-    policies: list[ActionsPolicyType]
+    revoke_credentials: NotRequired[bool]
 
 
-class OrgsOrgActionsPoliciesGetResponse200TypeForResponse(TypedDict):
-    """OrgsOrgActionsPoliciesGetResponse200"""
+class EnterprisesEnterpriseCredentialAuthorizationsRevokeAllPostBodyTypeForResponse(
+    TypedDict
+):
+    """EnterprisesEnterpriseCredentialAuthorizationsRevokeAllPostBody"""
 
-    total_count: int
-    policies: list[ActionsPolicyTypeForResponse]
+    revoke_credentials: NotRequired[bool]
 
 
 __all__ = (
-    "OrgsOrgActionsPoliciesGetResponse200Type",
-    "OrgsOrgActionsPoliciesGetResponse200TypeForResponse",
+    "EnterprisesEnterpriseCredentialAuthorizationsRevokeAllPostBodyType",
+    "EnterprisesEnterpriseCredentialAuthorizationsRevokeAllPostBodyTypeForResponse",
 )

@@ -9,8 +9,6 @@ See https://github.com/github/rest-api-description for more information.
 
 from __future__ import annotations
 
-from typing import Literal
-
 from pydantic import Field
 
 from githubkit.compat import GitHubModel, model_rebuild
@@ -18,59 +16,23 @@ from githubkit.typing import Missing
 from githubkit.utils import UNSET
 
 
-class AgentsReposOwnerRepoAutomationsPostResponse404(GitHubModel):
-    """AgentsReposOwnerRepoAutomationsPostResponse404
+class AgentsReposOwnerRepoAutomationTagsPostBody(GitHubModel):
+    """AgentsReposOwnerRepoAutomationTagsPostBody
 
-    Structured error response following GitHub REST API conventions.
-    For 422 Unprocessable Entity the errors array contains validation
-    details; for other error status codes only message and
-    documentation_url are returned.
+    Display fields and an idempotency key for creating an automation tag.
     """
 
-    message: str = Field(
-        description='Summary message (e.g. "Validation Failed", "Not Found")'
-    )
-    errors: Missing[
-        list[AgentsReposOwnerRepoAutomationsPostResponse404PropErrorsItems]
-    ] = Field(
+    name: str = Field(description="Display name for the new tag.")
+    description: Missing[str] = Field(
         default=UNSET,
-        description="List of validation errors (present only for 422 responses)",
+        description="Description of the new tag. Omit for an empty description.",
     )
-    documentation_url: str = Field(description="URL to relevant API documentation")
-    error_code: Missing[str] = Field(
-        default=UNSET,
-        description="Stable machine-readable code identifying the specific known failure. Omitted for failures without a classified cause.",
-    )
-    limited_resource: Missing[str] = Field(
-        default=UNSET,
-        description="Which resource was rate limited, present when `error_code` is `rate_limit_exceeded` and the resource is known. One of `api`, `sandbox`, or `token_mint`. Clients should tolerate new values.",
+    idempotency_key: str = Field(
+        min_length=1,
+        description="Caller-generated key, 1-256 bytes of UTF-8, that names one logical create, such as a random UUID. When a create's outcome is unknown, retry with the same key: the retry returns the stored tag with its current display fields, even if the retry supplies a different name or description. It does not update the tag. Keys are scoped to the caller and repository. A new key creates a new tag, even when the name matches an existing one. Reusing a key after its tag was deleted returns 409.",
     )
 
 
-class AgentsReposOwnerRepoAutomationsPostResponse404PropErrorsItems(GitHubModel):
-    """AgentsReposOwnerRepoAutomationsPostResponse404PropErrorsItems
+model_rebuild(AgentsReposOwnerRepoAutomationTagsPostBody)
 
-    A single validation error
-    """
-
-    code: Literal[
-        "missing",
-        "missing_field",
-        "invalid",
-        "already_exists",
-        "unprocessable",
-        "custom",
-    ] = Field(description="Machine-readable error code")
-    message: Missing[str] = Field(
-        default=UNSET,
-        description='Human-readable message (populated when code is "custom")',
-    )
-
-
-model_rebuild(AgentsReposOwnerRepoAutomationsPostResponse404)
-model_rebuild(AgentsReposOwnerRepoAutomationsPostResponse404PropErrorsItems)
-
-__all__ = (
-    "AgentsReposOwnerRepoAutomationsPostResponse404",
-    "AgentsReposOwnerRepoAutomationsPostResponse404PropErrorsItems",
-)
+__all__ = ("AgentsReposOwnerRepoAutomationTagsPostBody",)

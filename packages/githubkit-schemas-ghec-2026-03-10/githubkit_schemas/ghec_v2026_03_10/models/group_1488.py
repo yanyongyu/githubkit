@@ -11,18 +11,21 @@ from __future__ import annotations
 
 from pydantic import Field
 
-from githubkit.compat import GitHubModel, model_rebuild
+from githubkit.compat import PYDANTIC_V2, GitHubModel, model_rebuild
 
-from .group_0298 import OrganizationActionsVariable
-
-
-class OrgsOrgActionsVariablesGetResponse200(GitHubModel):
-    """OrgsOrgActionsVariablesGetResponse200"""
-
-    total_count: int = Field()
-    variables: list[OrganizationActionsVariable] = Field()
+from .group_0144 import CustomPropertyBatchItemPayload
 
 
-model_rebuild(OrgsOrgActionsVariablesGetResponse200)
+class EnterprisesEnterprisePropertiesSchemaPatchBody(GitHubModel):
+    """EnterprisesEnterprisePropertiesSchemaPatchBody"""
 
-__all__ = ("OrgsOrgActionsVariablesGetResponse200",)
+    properties: list[CustomPropertyBatchItemPayload] = Field(
+        max_length=100 if PYDANTIC_V2 else None,
+        min_length=1 if PYDANTIC_V2 else None,
+        description="The array of custom properties to create or update.",
+    )
+
+
+model_rebuild(EnterprisesEnterprisePropertiesSchemaPatchBody)
+
+__all__ = ("EnterprisesEnterprisePropertiesSchemaPatchBody",)

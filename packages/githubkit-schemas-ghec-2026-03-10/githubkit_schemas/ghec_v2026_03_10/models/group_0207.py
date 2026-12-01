@@ -36,9 +36,9 @@ class SecretScanningLocationCommit(GitHubModel):
     end_column: float = Field(
         description="The column at which the secret ends within the end line when the file is interpreted as 8BIT ASCII"
     )
-    blob_sha: str = Field(description="SHA-1 hash ID of the associated blob")
+    blob_sha: str = Field(description="Object ID of the associated blob")
     blob_url: str = Field(description="The API URL to get the associated blob resource")
-    commit_sha: str = Field(description="SHA-1 hash ID of the associated commit")
+    commit_sha: str = Field(description="Object ID of the associated commit")
     commit_url: str = Field(
         description="The API URL to get the associated commit resource"
     )
@@ -68,9 +68,9 @@ class SecretScanningLocationWikiCommit(GitHubModel):
     end_column: float = Field(
         description="The column at which the secret ends within the end line when the file is interpreted as 8-bit ASCII."
     )
-    blob_sha: str = Field(description="SHA-1 hash ID of the associated blob")
+    blob_sha: str = Field(description="Object ID of the associated blob")
     page_url: str = Field(description="The GitHub URL to get the associated wiki page")
-    commit_sha: str = Field(description="SHA-1 hash ID of the associated commit")
+    commit_sha: str = Field(description="Object ID of the associated commit")
     commit_url: str = Field(
         description="The GitHub URL to get the associated wiki commit"
     )

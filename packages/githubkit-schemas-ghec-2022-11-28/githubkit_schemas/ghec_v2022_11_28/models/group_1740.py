@@ -18,30 +18,22 @@ from githubkit.typing import Missing
 from githubkit.utils import UNSET
 
 
-class ReposOwnerRepoCopilotCodeReviewSettingsPatchBody(GitHubModel):
-    """ReposOwnerRepoCopilotCodeReviewSettingsPatchBody"""
+class ReposOwnerRepoActionsPermissionsPutBody(GitHubModel):
+    """ReposOwnerRepoActionsPermissionsPutBody"""
 
-    review_effort: Missing[str] = Field(
-        default=UNSET,
-        description="The review effort for the repository. Use `inherit` to clear the repository's value. Only efforts listed in the settings' `available_review_efforts` are accepted, and a rejected effort's error message lists them. For more information, see [Review effort level](https://docs.github.com/enterprise-cloud@latest/copilot/concepts/agent-capabilities/agent-powered-workflows-and-operations/code-review#review-effort-level).",
+    enabled: bool = Field(
+        description="Whether GitHub Actions is enabled on the repository."
     )
-    severity_filter: Missing[Literal["no_filter", "low", "low_and_medium"]] = Field(
+    allowed_actions: Missing[Literal["all", "local_only", "selected"]] = Field(
         default=UNSET,
-        description="Which review comment severities Copilot code review leaves out. Can only be set when the severity filter is available for the repository.",
+        description="The permissions policy that controls the actions and reusable workflows that are allowed to run.",
     )
-    custom_instructions_enabled: Missing[bool] = Field(
+    sha_pinning_required: Missing[bool] = Field(
         default=UNSET,
-        description="Whether reviews use the repository's custom instructions.",
-    )
-    mcp_enabled: Missing[bool] = Field(
-        default=UNSET, description="Whether reviews can use MCP servers."
-    )
-    cross_repo_context_enabled: Missing[bool] = Field(
-        default=UNSET,
-        description="Whether reviews can use public repository search. Can only be set when the public repository search setting is available for the repository.",
+        description="Whether actions must be pinned to a full-length commit SHA.",
     )
 
 
-model_rebuild(ReposOwnerRepoCopilotCodeReviewSettingsPatchBody)
+model_rebuild(ReposOwnerRepoActionsPermissionsPutBody)
 
-__all__ = ("ReposOwnerRepoCopilotCodeReviewSettingsPatchBody",)
+__all__ = ("ReposOwnerRepoActionsPermissionsPutBody",)

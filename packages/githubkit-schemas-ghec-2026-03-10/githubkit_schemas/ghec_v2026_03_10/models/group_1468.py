@@ -13,16 +13,13 @@ from pydantic import Field
 
 from githubkit.compat import GitHubModel, model_rebuild
 
-from .group_0075 import ActionsPolicy
+
+class EnterprisesEnterpriseCredentialAuthorizationsDeleteResponse202(GitHubModel):
+    """EnterprisesEnterpriseCredentialAuthorizationsDeleteResponse202"""
+
+    message: str = Field()
 
 
-class OrgsOrgActionsPoliciesGetResponse200(GitHubModel):
-    """OrgsOrgActionsPoliciesGetResponse200"""
+model_rebuild(EnterprisesEnterpriseCredentialAuthorizationsDeleteResponse202)
 
-    total_count: int = Field(description="The total number of Actions policies.")
-    policies: list[ActionsPolicy] = Field(description="An array of Actions policies.")
-
-
-model_rebuild(OrgsOrgActionsPoliciesGetResponse200)
-
-__all__ = ("OrgsOrgActionsPoliciesGetResponse200",)
+__all__ = ("EnterprisesEnterpriseCredentialAuthorizationsDeleteResponse202",)

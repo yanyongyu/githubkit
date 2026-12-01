@@ -18,8 +18,8 @@ from githubkit.typing import Missing
 from githubkit.utils import UNSET
 
 
-class AgentsReposOwnerRepoPullsPullNumberAgentMergePutResponse403(GitHubModel):
-    """AgentsReposOwnerRepoPullsPullNumberAgentMergePutResponse403
+class AgentsReposOwnerRepoAutomationsPostResponse422(GitHubModel):
+    """AgentsReposOwnerRepoAutomationsPostResponse422
 
     Structured error response following GitHub REST API conventions.
     For 422 Unprocessable Entity the errors array contains validation
@@ -31,7 +31,7 @@ class AgentsReposOwnerRepoPullsPullNumberAgentMergePutResponse403(GitHubModel):
         description='Summary message (e.g. "Validation Failed", "Not Found")'
     )
     errors: Missing[
-        list[AgentsReposOwnerRepoPullsPullNumberAgentMergePutResponse403PropErrorsItems]
+        list[AgentsReposOwnerRepoAutomationsPostResponse422PropErrorsItems]
     ] = Field(
         default=UNSET,
         description="List of validation errors (present only for 422 responses)",
@@ -47,10 +47,8 @@ class AgentsReposOwnerRepoPullsPullNumberAgentMergePutResponse403(GitHubModel):
     )
 
 
-class AgentsReposOwnerRepoPullsPullNumberAgentMergePutResponse403PropErrorsItems(
-    GitHubModel
-):
-    """AgentsReposOwnerRepoPullsPullNumberAgentMergePutResponse403PropErrorsItems
+class AgentsReposOwnerRepoAutomationsPostResponse422PropErrorsItems(GitHubModel):
+    """AgentsReposOwnerRepoAutomationsPostResponse422PropErrorsItems
 
     A single validation error
     """
@@ -69,12 +67,10 @@ class AgentsReposOwnerRepoPullsPullNumberAgentMergePutResponse403PropErrorsItems
     )
 
 
-model_rebuild(AgentsReposOwnerRepoPullsPullNumberAgentMergePutResponse403)
-model_rebuild(
-    AgentsReposOwnerRepoPullsPullNumberAgentMergePutResponse403PropErrorsItems
-)
+model_rebuild(AgentsReposOwnerRepoAutomationsPostResponse422)
+model_rebuild(AgentsReposOwnerRepoAutomationsPostResponse422PropErrorsItems)
 
 __all__ = (
-    "AgentsReposOwnerRepoPullsPullNumberAgentMergePutResponse403",
-    "AgentsReposOwnerRepoPullsPullNumberAgentMergePutResponse403PropErrorsItems",
+    "AgentsReposOwnerRepoAutomationsPostResponse422",
+    "AgentsReposOwnerRepoAutomationsPostResponse422PropErrorsItems",
 )

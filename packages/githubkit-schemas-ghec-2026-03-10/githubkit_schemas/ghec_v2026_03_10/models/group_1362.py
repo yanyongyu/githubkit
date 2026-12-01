@@ -9,7 +9,8 @@ See https://github.com/github/rest-api-description for more information.
 
 from __future__ import annotations
 
-from typing import Union
+import datetime as _dt
+from typing import Literal, Union
 
 from pydantic import Field
 
@@ -17,46 +18,76 @@ from githubkit.compat import GitHubModel, model_rebuild
 from githubkit.typing import Missing
 from githubkit.utils import UNSET
 
+from .group_1363 import (
+    AgentsTasksTaskIdGetResponse200Allof0PropCreatorOneof0,
+    AgentsTasksTaskIdGetResponse200Allof0PropCustomAgent,
+    AgentsTasksTaskIdGetResponse200Allof0PropRepository,
+    AgentsTasksTaskIdGetResponse200Allof0PropUserCollaboratorsItems,
+)
+from .group_1364 import (
+    AgentsTasksTaskIdGetResponse200Allof0PropArtifactsItems,
+    AgentsTasksTaskIdGetResponse200Allof0PropOwner,
+)
 
-class EnterprisesEnterpriseCopilotCustomAgentsGetResponse200(GitHubModel):
-    """EnterprisesEnterpriseCopilotCustomAgentsGetResponse200"""
 
-    custom_agents: Missing[
-        Union[
-            list[
-                EnterprisesEnterpriseCopilotCustomAgentsGetResponse200PropCustomAgentsItems
-            ],
-            None,
-        ]
+class AgentsTasksTaskIdGetResponse200Allof0(GitHubModel):
+    """AgentsTasksTaskIdGetResponse200Allof0"""
+
+    id: str = Field(description="Unique task identifier")
+    url: Missing[str] = Field(default=UNSET, description="API URL for this task")
+    html_url: Missing[str] = Field(default=UNSET, description="Web URL for this task")
+    name: Missing[str] = Field(
+        default=UNSET, description="Human-readable name derived from the task prompt"
+    )
+    creator: Missing[AgentsTasksTaskIdGetResponse200Allof0PropCreatorOneof0] = Field(
+        default=UNSET, description="The entity who created this task"
+    )
+    creator_type: Missing[Literal["user", "organization"]] = Field(
+        default=UNSET, description="Type of the task creator"
+    )
+    user_collaborators: Missing[
+        list[AgentsTasksTaskIdGetResponse200Allof0PropUserCollaboratorsItems]
+    ] = Field(default=UNSET, description="User objects of collaborators on this task")
+    owner: Missing[AgentsTasksTaskIdGetResponse200Allof0PropOwner] = Field(
+        default=UNSET, description="The owner of the repository"
+    )
+    repository: Missing[AgentsTasksTaskIdGetResponse200Allof0PropRepository] = Field(
+        default=UNSET, description="The repository this task belongs to"
+    )
+    state: Literal[
+        "queued",
+        "in_progress",
+        "completed",
+        "failed",
+        "idle",
+        "waiting_for_user",
+        "timed_out",
+        "cancelled",
+    ] = Field(
+        description="Current state of the task, derived from its most recent session"
+    )
+    session_count: Missing[int] = Field(
+        default=UNSET, description="Number of sessions in this task"
+    )
+    artifacts: Missing[
+        list[AgentsTasksTaskIdGetResponse200Allof0PropArtifactsItems]
     ] = Field(
         default=UNSET,
-        description="List of custom agents defined in the repository. Returns `null` if no source repository is configured.",
+        description="Resources created by this task (PRs, branches, etc.)",
     )
-
-
-class EnterprisesEnterpriseCopilotCustomAgentsGetResponse200PropCustomAgentsItems(
-    GitHubModel
-):
-    """EnterprisesEnterpriseCopilotCustomAgentsGetResponse200PropCustomAgentsItems"""
-
-    name: Missing[str] = Field(
+    archived_at: Missing[Union[_dt.datetime, None]] = Field(
         default=UNSET,
-        description="The display name of the custom agent (derived from filename).",
+        description="Timestamp when the task was archived, null if not archived",
     )
-    file_path: Missing[str] = Field(
-        default=UNSET, description="The path to the agent definition file."
+    updated_at: Missing[_dt.datetime] = Field(
+        default=UNSET, description="Timestamp of the most recent update"
     )
-    url: Missing[str] = Field(
-        default=UNSET, description="The URL to view the agent definition file."
+    created_at: _dt.datetime = Field(description="Timestamp when the task was created")
+    custom_agent: Missing[AgentsTasksTaskIdGetResponse200Allof0PropCustomAgent] = Field(
+        default=UNSET, description="Custom agent metadata associated with this task"
     )
 
 
-model_rebuild(EnterprisesEnterpriseCopilotCustomAgentsGetResponse200)
-model_rebuild(
-    EnterprisesEnterpriseCopilotCustomAgentsGetResponse200PropCustomAgentsItems
-)
+model_rebuild(AgentsTasksTaskIdGetResponse200Allof0)
 
-__all__ = (
-    "EnterprisesEnterpriseCopilotCustomAgentsGetResponse200",
-    "EnterprisesEnterpriseCopilotCustomAgentsGetResponse200PropCustomAgentsItems",
-)
+__all__ = ("AgentsTasksTaskIdGetResponse200Allof0",)

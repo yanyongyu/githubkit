@@ -9,18 +9,57 @@ See https://github.com/github/rest-api-description for more information.
 
 from __future__ import annotations
 
+import datetime as _dt
+from typing import Literal
+
 from pydantic import Field
 
-from githubkit.compat import GitHubModel, model_rebuild
+from githubkit.compat import PYDANTIC_V2, GitHubModel, model_rebuild
+from githubkit.typing import UniqueList
 
 
-class EnterprisesEnterpriseActionsHostedRunnersPlatformsGetResponse200(GitHubModel):
-    """EnterprisesEnterpriseActionsHostedRunnersPlatformsGetResponse200"""
+class AgentsReposOwnerRepoPullsPullNumberAgentMergeGetResponse200(GitHubModel):
+    """AgentsReposOwnerRepoPullsPullNumberAgentMergeGetResponse200
 
-    total_count: int = Field()
-    platforms: list[str] = Field()
+    The Agent Merge configuration for an enrolled pull request.
+
+    Examples:
+        {'allowed_actions': ['fix_ci', 'resolve_merge_conflicts'], 'created_at':
+    '2026-09-09T12:00:00Z', 'updated_at': '2026-09-09T12:00:00Z', 'user': {'id':
+    9876}}
+    """
+
+    allowed_actions: UniqueList[Literal["fix_ci", "resolve_merge_conflicts"]] = Field(
+        min_length=1 if PYDANTIC_V2 else None,
+        description="The set of actions which Copilot may perform on the pull request.",
+    )
+    created_at: _dt.datetime = Field(
+        description="Timestamp when the pull request was enrolled for Agent Merge."
+    )
+    updated_at: _dt.datetime = Field(
+        description="Timestamp when the Agent Merge enrollment was last updated."
+    )
+    user: AgentsReposOwnerRepoPullsPullNumberAgentMergeGetResponse200PropUser = Field(
+        description="The user who most recently enabled Agent Merge for the pull request"
+    )
 
 
-model_rebuild(EnterprisesEnterpriseActionsHostedRunnersPlatformsGetResponse200)
+class AgentsReposOwnerRepoPullsPullNumberAgentMergeGetResponse200PropUser(GitHubModel):
+    """AgentsReposOwnerRepoPullsPullNumberAgentMergeGetResponse200PropUser
 
-__all__ = ("EnterprisesEnterpriseActionsHostedRunnersPlatformsGetResponse200",)
+    The user who most recently enabled Agent Merge for the pull request
+
+    Examples:
+        {'id': 9876}
+    """
+
+    id: int = Field(ge=1.0, description="The unique identifier of the user")
+
+
+model_rebuild(AgentsReposOwnerRepoPullsPullNumberAgentMergeGetResponse200)
+model_rebuild(AgentsReposOwnerRepoPullsPullNumberAgentMergeGetResponse200PropUser)
+
+__all__ = (
+    "AgentsReposOwnerRepoPullsPullNumberAgentMergeGetResponse200",
+    "AgentsReposOwnerRepoPullsPullNumberAgentMergeGetResponse200PropUser",
+)

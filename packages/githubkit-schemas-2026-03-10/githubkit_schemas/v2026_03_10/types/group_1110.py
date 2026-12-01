@@ -9,35 +9,32 @@ See https://github.com/github/rest-api-description for more information.
 
 from __future__ import annotations
 
-from typing import Literal
 from typing_extensions import TypedDict
 
 
-class AgentsReposOwnerRepoAutomationsAutomationIdTasksPostResponse202Type(TypedDict):
-    """AgentsReposOwnerRepoAutomationsAutomationIdTasksPostResponse202
+class AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse409Type(TypedDict):
+    """AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse409
 
-    Response from accepting an automation run request.
+    Structured error response with a stable machine-readable code.
     """
 
-    task_id: str
-    automation_id: str
-    event: Literal["manual"]
+    message: str
+    code: str
+    documentation_url: str
 
 
-class AgentsReposOwnerRepoAutomationsAutomationIdTasksPostResponse202TypeForResponse(
-    TypedDict
-):
-    """AgentsReposOwnerRepoAutomationsAutomationIdTasksPostResponse202
+class AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse409TypeForResponse(TypedDict):
+    """AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse409
 
-    Response from accepting an automation run request.
+    Structured error response with a stable machine-readable code.
     """
 
-    task_id: str
-    automation_id: str
-    event: Literal["manual"]
+    message: str
+    code: str
+    documentation_url: str
 
 
 __all__ = (
-    "AgentsReposOwnerRepoAutomationsAutomationIdTasksPostResponse202Type",
-    "AgentsReposOwnerRepoAutomationsAutomationIdTasksPostResponse202TypeForResponse",
+    "AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse409Type",
+    "AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse409TypeForResponse",
 )

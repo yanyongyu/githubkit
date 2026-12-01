@@ -9,57 +9,47 @@ See https://github.com/github/rest-api-description for more information.
 
 from __future__ import annotations
 
-from typing import Literal
-from typing_extensions import NotRequired, TypedDict
+from typing import Any, TypeAlias
+from typing_extensions import TypedDict
 
 
-class UserCodespacesPostBodyOneof1Type(TypedDict):
-    """UserCodespacesPostBodyOneof1"""
+class ReposOwnerRepoLicenseCompliancePackageChecksPostResponse200Type(TypedDict):
+    """Package license compliance results
 
-    pull_request: UserCodespacesPostBodyOneof1PropPullRequestType
-    location: NotRequired[str]
-    geo: NotRequired[Literal["EuropeWest", "SoutheastAsia", "UsEast", "UsWest"]]
-    machine: NotRequired[str]
-    devcontainer_path: NotRequired[str]
-    working_directory: NotRequired[str]
-    idle_timeout_minutes: NotRequired[int]
-
-
-class UserCodespacesPostBodyOneof1TypeForResponse(TypedDict):
-    """UserCodespacesPostBodyOneof1"""
-
-    pull_request: UserCodespacesPostBodyOneof1PropPullRequestTypeForResponse
-    location: NotRequired[str]
-    geo: NotRequired[Literal["EuropeWest", "SoutheastAsia", "UsEast", "UsWest"]]
-    machine: NotRequired[str]
-    devcontainer_path: NotRequired[str]
-    working_directory: NotRequired[str]
-    idle_timeout_minutes: NotRequired[int]
-
-
-class UserCodespacesPostBodyOneof1PropPullRequestType(TypedDict):
-    """UserCodespacesPostBodyOneof1PropPullRequest
-
-    Pull request number for this codespace
+    License compliance results keyed by the original submitted package URLs.
     """
 
-    pull_request_number: int
-    repository_id: int
+    purls: ReposOwnerRepoLicenseCompliancePackageChecksPostResponse200PropPurlsType
 
 
-class UserCodespacesPostBodyOneof1PropPullRequestTypeForResponse(TypedDict):
-    """UserCodespacesPostBodyOneof1PropPullRequest
+class ReposOwnerRepoLicenseCompliancePackageChecksPostResponse200TypeForResponse(
+    TypedDict
+):
+    """Package license compliance results
 
-    Pull request number for this codespace
+    License compliance results keyed by the original submitted package URLs.
     """
 
-    pull_request_number: int
-    repository_id: int
+    purls: ReposOwnerRepoLicenseCompliancePackageChecksPostResponse200PropPurlsTypeForResponse
+
+
+ReposOwnerRepoLicenseCompliancePackageChecksPostResponse200PropPurlsType: TypeAlias = (
+    dict[str, Any]
+)
+"""ReposOwnerRepoLicenseCompliancePackageChecksPostResponse200PropPurls
+"""
+
+
+ReposOwnerRepoLicenseCompliancePackageChecksPostResponse200PropPurlsTypeForResponse: TypeAlias = dict[
+    str, Any
+]
+"""ReposOwnerRepoLicenseCompliancePackageChecksPostResponse200PropPurls
+"""
 
 
 __all__ = (
-    "UserCodespacesPostBodyOneof1PropPullRequestType",
-    "UserCodespacesPostBodyOneof1PropPullRequestTypeForResponse",
-    "UserCodespacesPostBodyOneof1Type",
-    "UserCodespacesPostBodyOneof1TypeForResponse",
+    "ReposOwnerRepoLicenseCompliancePackageChecksPostResponse200PropPurlsType",
+    "ReposOwnerRepoLicenseCompliancePackageChecksPostResponse200PropPurlsTypeForResponse",
+    "ReposOwnerRepoLicenseCompliancePackageChecksPostResponse200Type",
+    "ReposOwnerRepoLicenseCompliancePackageChecksPostResponse200TypeForResponse",
 )

@@ -9,7 +9,7 @@ See https://github.com/github/rest-api-description for more information.
 
 from __future__ import annotations
 
-from typing import Literal
+from typing import Literal, Union
 
 from pydantic import Field
 
@@ -18,22 +18,43 @@ from githubkit.typing import Missing
 from githubkit.utils import UNSET
 
 
-class ReposOwnerRepoActionsPermissionsPutBody(GitHubModel):
-    """ReposOwnerRepoActionsPermissionsPutBody"""
+class OrgsOrgCopilotPoliciesCodeReviewPutResponse409(GitHubModel):
+    """OrgsOrgCopilotPoliciesCodeReviewPutResponse409"""
 
-    enabled: bool = Field(
-        description="Whether GitHub Actions is enabled on the repository."
-    )
-    allowed_actions: Missing[Literal["all", "local_only", "selected"]] = Field(
-        default=UNSET,
-        description="The permissions policy that controls the actions and reusable workflows that are allowed to run.",
-    )
-    sha_pinning_required: Missing[bool] = Field(
-        default=UNSET,
-        description="Whether actions must be pinned to a full-length commit SHA.",
+    message: str = Field()
+    documentation_url: Missing[str] = Field(default=UNSET)
+    status: Missing[str] = Field(default=UNSET)
+    code: Literal["POLICY_MANAGED_BY_ENTERPRISE"] = Field()
+    policy: OrganizationCopilotCodeReviewPolicy = Field(
+        title="Organization Copilot Code Review Policy",
+        description="The organization's configured and effective Copilot code review policy.",
     )
 
 
-model_rebuild(ReposOwnerRepoActionsPermissionsPutBody)
+class OrganizationCopilotCodeReviewPolicy(GitHubModel):
+    """Organization Copilot Code Review Policy
 
-__all__ = ("ReposOwnerRepoActionsPermissionsPutBody",)
+    The organization's configured and effective Copilot code review policy.
+    """
+
+    configured_state: Union[Literal["enabled", "disabled"], None] = Field(
+        description="The policy stored for the organization. Null means the organization has not configured a policy."
+    )
+    effective_state: Literal["enabled", "disabled"] = Field(
+        description="The policy that applies to the organization after enterprise policy is considered."
+    )
+    editable: bool = Field(
+        description="Whether organization administrators can update the policy."
+    )
+    managed_by: Literal["enterprise", "organization"] = Field(
+        description="Whether the enterprise or the organization controls the policy."
+    )
+
+
+model_rebuild(OrgsOrgCopilotPoliciesCodeReviewPutResponse409)
+model_rebuild(OrganizationCopilotCodeReviewPolicy)
+
+__all__ = (
+    "OrganizationCopilotCodeReviewPolicy",
+    "OrgsOrgCopilotPoliciesCodeReviewPutResponse409",
+)

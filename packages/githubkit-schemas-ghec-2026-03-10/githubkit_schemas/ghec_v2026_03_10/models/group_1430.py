@@ -16,25 +16,23 @@ from pydantic import Field
 from githubkit.compat import GitHubModel, model_rebuild
 
 
-class EnterprisesEnterpriseTeamsTeamIdCopilotModelPoliciesGetResponse200(GitHubModel):
-    """EnterprisesEnterpriseTeamsTeamIdCopilotModelPoliciesGetResponse200"""
+class EnterprisesEnterpriseCopilotAppsModelPoliciesGetResponse200(GitHubModel):
+    """EnterprisesEnterpriseCopilotAppsModelPoliciesGetResponse200"""
 
     models: list[
-        EnterprisesEnterpriseTeamsTeamIdCopilotModelPoliciesGetResponse200PropModelsItems
+        EnterprisesEnterpriseCopilotAppsModelPoliciesGetResponse200PropModelsItems
     ] = Field()
 
 
-class EnterprisesEnterpriseTeamsTeamIdCopilotModelPoliciesGetResponse200PropModelsItems(
+class EnterprisesEnterpriseCopilotAppsModelPoliciesGetResponse200PropModelsItems(
     GitHubModel
 ):
-    """EnterprisesEnterpriseTeamsTeamIdCopilotModelPoliciesGetResponse200PropModelsItem
-    s
-    """
+    """EnterprisesEnterpriseCopilotAppsModelPoliciesGetResponse200PropModelsItems"""
 
     model_name: str = Field()
     display_name: str = Field()
     policy_state: Literal["enabled", "disabled", "optional"] = Field(
-        description="When editable, the team's configured value, or `optional` if the team has not configured this model.\nWhen locked, the enterprise's explicit value or its applied default availability for an eligible model.\nReturns `disabled` when locked without an explicit enterprise value and the model is excluded from default availability."
+        description="When editable, the agent apps policy's configured value, or `optional` if no agent apps policy has been configured for this model.\nWhen locked, the enterprise's explicit value or its applied default availability for an eligible model.\nReturns `disabled` when locked without an explicit enterprise value and the model is excluded from default availability."
     )
     enterprise_policy_state: Literal[
         "enabled",
@@ -43,19 +41,19 @@ class EnterprisesEnterpriseTeamsTeamIdCopilotModelPoliciesGetResponse200PropMode
         "delegate_to_default",
         "unconfigured",
     ] = Field(
-        description="The separately read enterprise-layer policy for this model, used to determine whether the team can edit its policy."
+        description="The separately read enterprise-layer policy for this model, used to determine whether the agent apps policy can be edited."
     )
     editable: bool = Field(
-        description="Whether the enterprise policy and available team policy controls allow the team's policy to be updated."
+        description="Whether the enterprise policy and available apps policy controls allow the agent apps policy to be updated."
     )
 
 
-model_rebuild(EnterprisesEnterpriseTeamsTeamIdCopilotModelPoliciesGetResponse200)
+model_rebuild(EnterprisesEnterpriseCopilotAppsModelPoliciesGetResponse200)
 model_rebuild(
-    EnterprisesEnterpriseTeamsTeamIdCopilotModelPoliciesGetResponse200PropModelsItems
+    EnterprisesEnterpriseCopilotAppsModelPoliciesGetResponse200PropModelsItems
 )
 
 __all__ = (
-    "EnterprisesEnterpriseTeamsTeamIdCopilotModelPoliciesGetResponse200",
-    "EnterprisesEnterpriseTeamsTeamIdCopilotModelPoliciesGetResponse200PropModelsItems",
+    "EnterprisesEnterpriseCopilotAppsModelPoliciesGetResponse200",
+    "EnterprisesEnterpriseCopilotAppsModelPoliciesGetResponse200PropModelsItems",
 )

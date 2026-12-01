@@ -9,20 +9,53 @@ See https://github.com/github/rest-api-description for more information.
 
 from __future__ import annotations
 
+from typing import Literal
+
 from pydantic import Field
 
 from githubkit.compat import GitHubModel, model_rebuild
-
-from .group_0030 import ActionsHostedRunnerMachineSpec
-
-
-class OrgsOrgActionsHostedRunnersMachineSizesGetResponse200(GitHubModel):
-    """OrgsOrgActionsHostedRunnersMachineSizesGetResponse200"""
-
-    total_count: int = Field()
-    machine_specs: list[ActionsHostedRunnerMachineSpec] = Field()
+from githubkit.typing import Missing
+from githubkit.utils import UNSET
 
 
-model_rebuild(OrgsOrgActionsHostedRunnersMachineSizesGetResponse200)
+class EnterprisesEnterpriseCopilotModelPoliciesPatchBody(GitHubModel):
+    """EnterprisesEnterpriseCopilotModelPoliciesPatchBody"""
 
-__all__ = ("OrgsOrgActionsHostedRunnersMachineSizesGetResponse200",)
+    default_availability: Missing[
+        EnterprisesEnterpriseCopilotModelPoliciesPatchBodyPropDefaultAvailability
+    ] = Field(default=UNSET)
+    models: Missing[
+        list[EnterprisesEnterpriseCopilotModelPoliciesPatchBodyPropModelsItems]
+    ] = Field(default=UNSET)
+
+
+class EnterprisesEnterpriseCopilotModelPoliciesPatchBodyPropDefaultAvailability(
+    GitHubModel
+):
+    """EnterprisesEnterpriseCopilotModelPoliciesPatchBodyPropDefaultAvailability"""
+
+    policy_state: Literal["enabled", "disabled", "delegate_to_organizations"] = Field(
+        description="`delegate_to_organizations` is only accepted for enterprises that manage Copilot through organizations."
+    )
+
+
+class EnterprisesEnterpriseCopilotModelPoliciesPatchBodyPropModelsItems(GitHubModel):
+    """EnterprisesEnterpriseCopilotModelPoliciesPatchBodyPropModelsItems"""
+
+    model_name: str = Field(min_length=1)
+    policy_state: Literal[
+        "enabled", "disabled", "delegate_to_teams_and_apps", "delegate_to_organizations"
+    ] = Field(
+        description="`delegate_to_organizations` is only accepted for enterprises that manage Copilot through organizations."
+    )
+
+
+model_rebuild(EnterprisesEnterpriseCopilotModelPoliciesPatchBody)
+model_rebuild(EnterprisesEnterpriseCopilotModelPoliciesPatchBodyPropDefaultAvailability)
+model_rebuild(EnterprisesEnterpriseCopilotModelPoliciesPatchBodyPropModelsItems)
+
+__all__ = (
+    "EnterprisesEnterpriseCopilotModelPoliciesPatchBody",
+    "EnterprisesEnterpriseCopilotModelPoliciesPatchBodyPropDefaultAvailability",
+    "EnterprisesEnterpriseCopilotModelPoliciesPatchBodyPropModelsItems",
+)

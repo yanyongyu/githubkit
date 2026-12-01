@@ -56,6 +56,7 @@ class IssueSearchResultItemType(TypedDict):
     user: Union[SimpleUserType, None]
     labels: list[IssueSearchResultItemPropLabelsItemsType]
     sub_issues_summary: NotRequired[SubIssuesSummaryType]
+    parent_issue_url: NotRequired[Union[str, None]]
     issue_dependencies_summary: NotRequired[IssueDependenciesSummaryType]
     issue_field_values: NotRequired[list[IssueFieldValueType]]
     state: str
@@ -114,6 +115,7 @@ class IssueSearchResultItemTypeForResponse(TypedDict):
     user: Union[SimpleUserTypeForResponse, None]
     labels: list[IssueSearchResultItemPropLabelsItemsTypeForResponse]
     sub_issues_summary: NotRequired[SubIssuesSummaryTypeForResponse]
+    parent_issue_url: NotRequired[Union[str, None]]
     issue_dependencies_summary: NotRequired[IssueDependenciesSummaryTypeForResponse]
     issue_field_values: NotRequired[list[IssueFieldValueTypeForResponse]]
     state: str
@@ -152,8 +154,8 @@ class IssueSearchResultItemTypeForResponse(TypedDict):
 class IssueSearchResultItemPropStatusType(TypedDict):
     """IssueSearchResultItemPropStatus
 
-    The status of the issue, or `null` if it has none. Issue statuses are in preview
-    and only available to accounts enrolled in the preview.
+    The status of the issue, or `null` if it has none. Issue statuses are in public
+    preview and subject to change.
     """
 
     id: int
@@ -164,8 +166,8 @@ class IssueSearchResultItemPropStatusType(TypedDict):
 class IssueSearchResultItemPropStatusTypeForResponse(TypedDict):
     """IssueSearchResultItemPropStatus
 
-    The status of the issue, or `null` if it has none. Issue statuses are in preview
-    and only available to accounts enrolled in the preview.
+    The status of the issue, or `null` if it has none. Issue statuses are in public
+    preview and subject to change.
     """
 
     id: int

@@ -2522,6 +2522,7 @@ class DependabotClient:
         from ..models import (
             BasicError,
             DependabotAlert,
+            EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
             ReposOwnerRepoDependabotAlertsAlertNumberPatchBodyAnyof0,
             ReposOwnerRepoDependabotAlertsAlertNumberPatchBodyAnyof1,
             ValidationErrorSimple,
@@ -2560,6 +2561,7 @@ class DependabotClient:
                 "409": BasicError,
                 "410": BasicError,
                 "422": ValidationErrorSimple,
+                "503": EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
             },
         )
 
@@ -2664,6 +2666,7 @@ class DependabotClient:
         from ..models import (
             BasicError,
             DependabotAlert,
+            EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
             ReposOwnerRepoDependabotAlertsAlertNumberPatchBodyAnyof0,
             ReposOwnerRepoDependabotAlertsAlertNumberPatchBodyAnyof1,
             ValidationErrorSimple,
@@ -2702,6 +2705,7 @@ class DependabotClient:
                 "409": BasicError,
                 "410": BasicError,
                 "422": ValidationErrorSimple,
+                "503": EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
             },
         )
 

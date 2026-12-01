@@ -11,42 +11,29 @@ from __future__ import annotations
 
 from pydantic import Field
 
-from githubkit.compat import ExtraGitHubModel, GitHubModel, model_rebuild
+from githubkit.compat import PYDANTIC_V2, GitHubModel, model_rebuild
 from githubkit.typing import Missing
 from githubkit.utils import UNSET
 
 
-class EnterprisesEnterpriseSecretScanningCustomPatternsPostResponse422(GitHubModel):
-    """EnterprisesEnterpriseSecretScanningCustomPatternsPostResponse422"""
+class EnterprisesEnterpriseActionsRunnersGenerateJitconfigPostBody(GitHubModel):
+    """EnterprisesEnterpriseActionsRunnersGenerateJitconfigPostBody"""
 
-    message: Missing[str] = Field(
-        default=UNSET, description="A summary message describing the error."
+    name: str = Field(description="The name of the new runner.")
+    runner_group_id: int = Field(
+        description="The ID of the runner group to register the runner to."
     )
-    validation_errors: Missing[
-        EnterprisesEnterpriseSecretScanningCustomPatternsPostResponse422PropValidationErrors
-    ] = Field(
+    labels: list[str] = Field(
+        max_length=100 if PYDANTIC_V2 else None,
+        min_length=1 if PYDANTIC_V2 else None,
+        description="The names of the custom labels to add to the runner. **Minimum items**: 1. **Maximum items**: 100.",
+    )
+    work_folder: Missing[str] = Field(
         default=UNSET,
-        description="A map of validation errors keyed by the zero-based index of the pattern that failed.",
+        description="The working directory to be used for job execution, relative to the runner install directory.",
     )
 
 
-class EnterprisesEnterpriseSecretScanningCustomPatternsPostResponse422PropValidationErrors(
-    ExtraGitHubModel
-):
-    """EnterprisesEnterpriseSecretScanningCustomPatternsPostResponse422PropValidationEr
-    rors
+model_rebuild(EnterprisesEnterpriseActionsRunnersGenerateJitconfigPostBody)
 
-    A map of validation errors keyed by the zero-based index of the pattern that
-    failed.
-    """
-
-
-model_rebuild(EnterprisesEnterpriseSecretScanningCustomPatternsPostResponse422)
-model_rebuild(
-    EnterprisesEnterpriseSecretScanningCustomPatternsPostResponse422PropValidationErrors
-)
-
-__all__ = (
-    "EnterprisesEnterpriseSecretScanningCustomPatternsPostResponse422",
-    "EnterprisesEnterpriseSecretScanningCustomPatternsPostResponse422PropValidationErrors",
-)
+__all__ = ("EnterprisesEnterpriseActionsRunnersGenerateJitconfigPostBody",)

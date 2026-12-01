@@ -9,52 +9,57 @@ See https://github.com/github/rest-api-description for more information.
 
 from __future__ import annotations
 
-from typing import Literal, Union
+import datetime as _dt
+from typing import Literal
 
 from pydantic import Field
 
-from githubkit.compat import GitHubModel, model_rebuild
-from githubkit.typing import Missing
-from githubkit.utils import UNSET
+from githubkit.compat import PYDANTIC_V2, GitHubModel, model_rebuild
+from githubkit.typing import UniqueList
 
-from .group_0068 import ActionsPolicyEnterpriseConditionsOneof0
-from .group_0069 import ActionsPolicyEnterpriseConditionsOneof1
-from .group_0070 import ActionsPolicyEnterpriseConditionsOneof2
-from .group_0071 import ActionsPolicyEnterpriseConditionsOneof3
-from .group_0072 import ActionsPolicyEnterpriseConditionsOneof4
-from .group_0073 import ActionsPolicyEnterpriseConditionsOneof5
-from .group_0074 import (
-    ActionsRuleRestrictActionEvents,
-    ActionsRuleRestrictActionsActors,
+
+class AgentsReposOwnerRepoPullsPullNumberAgentMergePutResponse200(GitHubModel):
+    """AgentsReposOwnerRepoPullsPullNumberAgentMergePutResponse200
+
+    The Agent Merge configuration for an enrolled pull request.
+
+    Examples:
+        {'allowed_actions': ['fix_ci', 'resolve_merge_conflicts'], 'created_at':
+    '2026-09-09T12:00:00Z', 'updated_at': '2026-09-09T12:00:00Z', 'user': {'id':
+    9876}}
+    """
+
+    allowed_actions: UniqueList[Literal["fix_ci", "resolve_merge_conflicts"]] = Field(
+        min_length=1 if PYDANTIC_V2 else None,
+        description="The set of actions which Copilot may perform on the pull request.",
+    )
+    created_at: _dt.datetime = Field(
+        description="Timestamp when the pull request was enrolled for Agent Merge."
+    )
+    updated_at: _dt.datetime = Field(
+        description="Timestamp when the Agent Merge enrollment was last updated."
+    )
+    user: AgentsReposOwnerRepoPullsPullNumberAgentMergePutResponse200PropUser = Field(
+        description="The user who most recently enabled Agent Merge for the pull request"
+    )
+
+
+class AgentsReposOwnerRepoPullsPullNumberAgentMergePutResponse200PropUser(GitHubModel):
+    """AgentsReposOwnerRepoPullsPullNumberAgentMergePutResponse200PropUser
+
+    The user who most recently enabled Agent Merge for the pull request
+
+    Examples:
+        {'id': 9876}
+    """
+
+    id: int = Field(ge=1.0, description="The unique identifier of the user")
+
+
+model_rebuild(AgentsReposOwnerRepoPullsPullNumberAgentMergePutResponse200)
+model_rebuild(AgentsReposOwnerRepoPullsPullNumberAgentMergePutResponse200PropUser)
+
+__all__ = (
+    "AgentsReposOwnerRepoPullsPullNumberAgentMergePutResponse200",
+    "AgentsReposOwnerRepoPullsPullNumberAgentMergePutResponse200PropUser",
 )
-
-
-class EnterprisesEnterpriseActionsPoliciesPostBody(GitHubModel):
-    """EnterprisesEnterpriseActionsPoliciesPostBody"""
-
-    name: str = Field(description="The name of the policy.")
-    enforcement: Literal["disabled", "active", "evaluate"] = Field(
-        description="The enforcement level of the ruleset. `evaluate` allows admins to test rules before enforcing them. Admins can view insights on the Rule Insights page. `evaluate` is not available for the `repository` target."
-    )
-    conditions: Missing[
-        Union[
-            ActionsPolicyEnterpriseConditionsOneof0,
-            ActionsPolicyEnterpriseConditionsOneof1,
-            ActionsPolicyEnterpriseConditionsOneof2,
-            ActionsPolicyEnterpriseConditionsOneof3,
-            ActionsPolicyEnterpriseConditionsOneof4,
-            ActionsPolicyEnterpriseConditionsOneof5,
-        ]
-    ] = Field(
-        default=UNSET,
-        title="Enterprise Actions policy conditions",
-        description="Conditions for an enterprise Actions policy. The conditions object supports one organization\ntarget (`organization_name`, `organization_id`, or `organization_property`) combined with one\nrepository target (`repository_name` or `repository_property`), and may also contain `workflow_path`.",
-    )
-    rules: Missing[
-        list[Union[ActionsRuleRestrictActionsActors, ActionsRuleRestrictActionEvents]]
-    ] = Field(default=UNSET, description="An array of rules within the policy.")
-
-
-model_rebuild(EnterprisesEnterpriseActionsPoliciesPostBody)
-
-__all__ = ("EnterprisesEnterpriseActionsPoliciesPostBody",)

@@ -9,58 +9,37 @@ See https://github.com/github/rest-api-description for more information.
 
 from __future__ import annotations
 
-from typing import Literal
-
 from pydantic import Field
 
 from githubkit.compat import GitHubModel, model_rebuild
-from githubkit.typing import Missing
-from githubkit.utils import UNSET
+from githubkit.typing import UniqueList
 
 
-class AgentsTasksTaskIdGetResponse401(GitHubModel):
-    """AgentsTasksTaskIdGetResponse401
+class AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdDeleteResponse200(
+    GitHubModel
+):
+    """AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdDeleteResponse200
 
-    Structured error response following GitHub REST API conventions.
-    For 422 Unprocessable Entity the errors array contains validation
-    details; for other error status codes only message and
-    documentation_url are returned.
+    Stored membership for an accessible automation, split into active and
+    unavailable IDs. Missing stored membership makes both arrays empty. The version
+    covers membership writes only: catalog changes can move IDs between the arrays
+    without changing this version. Reads are not cross-record snapshots. Unavailable
+    IDs disclose only references already stored on this accessible automation, not
+    names or catalog existence.
     """
 
-    message: str = Field(
-        description='Summary message (e.g. "Validation Failed", "Not Found")'
+    automation_id: str = Field(description="Stable automation ID.")
+    tag_ids: UniqueList[str] = Field(
+        description="Active stable tag IDs. An empty array does not exclude unavailable stored references."
     )
-    errors: Missing[list[AgentsTasksTaskIdGetResponse401PropErrorsItems]] = Field(
-        default=UNSET,
-        description="List of validation errors (present only for 422 responses)",
+    unavailable_tag_ids: UniqueList[str] = Field(
+        description="Stored IDs with no active same-scope catalog entry. These references still count toward the one-group limit and can be explicitly detached. No names or other catalog metadata are returned."
     )
-    documentation_url: str = Field(description="URL to relevant API documentation")
-
-
-class AgentsTasksTaskIdGetResponse401PropErrorsItems(GitHubModel):
-    """AgentsTasksTaskIdGetResponse401PropErrorsItems
-
-    A single validation error
-    """
-
-    code: Literal[
-        "missing",
-        "missing_field",
-        "invalid",
-        "already_exists",
-        "unprocessable",
-        "custom",
-    ] = Field(description="Machine-readable error code")
-    message: Missing[str] = Field(
-        default=UNSET,
-        description='Human-readable message (populated when code is "custom")',
+    version: str = Field(
+        description="Opaque membership version for the next attach or detach."
     )
 
 
-model_rebuild(AgentsTasksTaskIdGetResponse401)
-model_rebuild(AgentsTasksTaskIdGetResponse401PropErrorsItems)
+model_rebuild(AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdDeleteResponse200)
 
-__all__ = (
-    "AgentsTasksTaskIdGetResponse401",
-    "AgentsTasksTaskIdGetResponse401PropErrorsItems",
-)
+__all__ = ("AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdDeleteResponse200",)

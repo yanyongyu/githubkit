@@ -64,6 +64,12 @@ class BillingAiCreditUsageReportOrgPropUsageItemsItemsType(TypedDict):
     discount_amount: float
     net_quantity: float
     net_amount: float
+    token_input: NotRequired[int]
+    token_output: NotRequired[int]
+    token_image_input: NotRequired[int]
+    token_image_output: NotRequired[int]
+    token_cache_read: NotRequired[int]
+    token_cache_write: NotRequired[int]
 
 
 class BillingAiCreditUsageReportOrgPropUsageItemsItemsTypeForResponse(TypedDict):
@@ -80,6 +86,12 @@ class BillingAiCreditUsageReportOrgPropUsageItemsItemsTypeForResponse(TypedDict)
     discount_amount: float
     net_quantity: float
     net_amount: float
+    token_input: NotRequired[int]
+    token_output: NotRequired[int]
+    token_image_input: NotRequired[int]
+    token_image_output: NotRequired[int]
+    token_cache_read: NotRequired[int]
+    token_cache_write: NotRequired[int]
 
 
 __all__ = (

@@ -18,8 +18,8 @@ from githubkit.typing import Missing
 from githubkit.utils import UNSET
 
 
-class AgentsReposOwnerRepoAutomationsAutomationIdTasksPostResponse400(GitHubModel):
-    """AgentsReposOwnerRepoAutomationsAutomationIdTasksPostResponse400
+class AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse422(GitHubModel):
+    """AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse422
 
     Structured error response following GitHub REST API conventions.
     For 422 Unprocessable Entity the errors array contains validation
@@ -31,9 +31,7 @@ class AgentsReposOwnerRepoAutomationsAutomationIdTasksPostResponse400(GitHubMode
         description='Summary message (e.g. "Validation Failed", "Not Found")'
     )
     errors: Missing[
-        list[
-            AgentsReposOwnerRepoAutomationsAutomationIdTasksPostResponse400PropErrorsItems
-        ]
+        list[AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse422PropErrorsItems]
     ] = Field(
         default=UNSET,
         description="List of validation errors (present only for 422 responses)",
@@ -49,10 +47,10 @@ class AgentsReposOwnerRepoAutomationsAutomationIdTasksPostResponse400(GitHubMode
     )
 
 
-class AgentsReposOwnerRepoAutomationsAutomationIdTasksPostResponse400PropErrorsItems(
+class AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse422PropErrorsItems(
     GitHubModel
 ):
-    """AgentsReposOwnerRepoAutomationsAutomationIdTasksPostResponse400PropErrorsItems
+    """AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse422PropErrorsItems
 
     A single validation error
     """
@@ -71,12 +69,10 @@ class AgentsReposOwnerRepoAutomationsAutomationIdTasksPostResponse400PropErrorsI
     )
 
 
-model_rebuild(AgentsReposOwnerRepoAutomationsAutomationIdTasksPostResponse400)
-model_rebuild(
-    AgentsReposOwnerRepoAutomationsAutomationIdTasksPostResponse400PropErrorsItems
-)
+model_rebuild(AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse422)
+model_rebuild(AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse422PropErrorsItems)
 
 __all__ = (
-    "AgentsReposOwnerRepoAutomationsAutomationIdTasksPostResponse400",
-    "AgentsReposOwnerRepoAutomationsAutomationIdTasksPostResponse400PropErrorsItems",
+    "AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse422",
+    "AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse422PropErrorsItems",
 )

@@ -9,75 +9,48 @@ See https://github.com/github/rest-api-description for more information.
 
 from __future__ import annotations
 
-from typing import Literal
-from typing_extensions import NotRequired, TypedDict
+from typing_extensions import TypedDict
+
+from githubkit.typing import UniqueList
 
 
-class AgentsTasksGetResponse401Type(TypedDict):
-    """AgentsTasksGetResponse401
+class AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdPutResponse200Type(TypedDict):
+    """AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdPutResponse200
 
-    Structured error response following GitHub REST API conventions.
-    For 422 Unprocessable Entity the errors array contains validation
-    details; for other error status codes only message and
-    documentation_url are returned.
+    Stored membership for an accessible automation, split into active and
+    unavailable IDs. Missing stored membership makes both arrays empty. The version
+    covers membership writes only: catalog changes can move IDs between the arrays
+    without changing this version. Reads are not cross-record snapshots. Unavailable
+    IDs disclose only references already stored on this accessible automation, not
+    names or catalog existence.
     """
 
-    message: str
-    errors: NotRequired[list[AgentsTasksGetResponse401PropErrorsItemsType]]
-    documentation_url: str
+    automation_id: str
+    tag_ids: UniqueList[str]
+    unavailable_tag_ids: UniqueList[str]
+    version: str
 
 
-class AgentsTasksGetResponse401TypeForResponse(TypedDict):
-    """AgentsTasksGetResponse401
+class AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdPutResponse200TypeForResponse(
+    TypedDict
+):
+    """AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdPutResponse200
 
-    Structured error response following GitHub REST API conventions.
-    For 422 Unprocessable Entity the errors array contains validation
-    details; for other error status codes only message and
-    documentation_url are returned.
+    Stored membership for an accessible automation, split into active and
+    unavailable IDs. Missing stored membership makes both arrays empty. The version
+    covers membership writes only: catalog changes can move IDs between the arrays
+    without changing this version. Reads are not cross-record snapshots. Unavailable
+    IDs disclose only references already stored on this accessible automation, not
+    names or catalog existence.
     """
 
-    message: str
-    errors: NotRequired[list[AgentsTasksGetResponse401PropErrorsItemsTypeForResponse]]
-    documentation_url: str
-
-
-class AgentsTasksGetResponse401PropErrorsItemsType(TypedDict):
-    """AgentsTasksGetResponse401PropErrorsItems
-
-    A single validation error
-    """
-
-    code: Literal[
-        "missing",
-        "missing_field",
-        "invalid",
-        "already_exists",
-        "unprocessable",
-        "custom",
-    ]
-    message: NotRequired[str]
-
-
-class AgentsTasksGetResponse401PropErrorsItemsTypeForResponse(TypedDict):
-    """AgentsTasksGetResponse401PropErrorsItems
-
-    A single validation error
-    """
-
-    code: Literal[
-        "missing",
-        "missing_field",
-        "invalid",
-        "already_exists",
-        "unprocessable",
-        "custom",
-    ]
-    message: NotRequired[str]
+    automation_id: str
+    tag_ids: UniqueList[str]
+    unavailable_tag_ids: UniqueList[str]
+    version: str
 
 
 __all__ = (
-    "AgentsTasksGetResponse401PropErrorsItemsType",
-    "AgentsTasksGetResponse401PropErrorsItemsTypeForResponse",
-    "AgentsTasksGetResponse401Type",
-    "AgentsTasksGetResponse401TypeForResponse",
+    "AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdPutResponse200Type",
+    "AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdPutResponse200TypeForResponse",
 )

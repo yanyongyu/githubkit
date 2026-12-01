@@ -638,8 +638,8 @@ class WebhookIssuesOpenedPropIssuePropReactionsTypeForResponse(TypedDict):
 class WebhookIssuesOpenedPropIssuePropStatusType(TypedDict):
     """Planning status
 
-    The status of the issue, or `null` if it has none. Issue statuses are in preview
-    and only available to accounts enrolled in the preview.
+    The status of the issue, or `null` if it has none. Issue statuses are in public
+    preview and subject to change.
     """
 
     id: int
@@ -650,8 +650,8 @@ class WebhookIssuesOpenedPropIssuePropStatusType(TypedDict):
 class WebhookIssuesOpenedPropIssuePropStatusTypeForResponse(TypedDict):
     """Planning status
 
-    The status of the issue, or `null` if it has none. Issue statuses are in preview
-    and only available to accounts enrolled in the preview.
+    The status of the issue, or `null` if it has none. Issue statuses are in public
+    preview and subject to change.
     """
 
     id: int

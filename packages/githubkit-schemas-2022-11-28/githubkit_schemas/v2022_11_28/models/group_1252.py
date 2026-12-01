@@ -9,8 +9,7 @@ See https://github.com/github/rest-api-description for more information.
 
 from __future__ import annotations
 
-import datetime as _dt
-from typing import Union
+from typing import Literal
 
 from pydantic import Field
 
@@ -19,20 +18,49 @@ from githubkit.typing import Missing
 from githubkit.utils import UNSET
 
 
-class OrgsOrgActionsRunnersDeprecationsVersionGetResponse200(GitHubModel):
-    """OrgsOrgActionsRunnersDeprecationsVersionGetResponse200"""
+class AgentsTasksGetResponse401(GitHubModel):
+    """AgentsTasksGetResponse401
 
-    runner_version: str = Field(description="The runner version string.")
-    registration_deprecates_at: Missing[Union[_dt.datetime, None]] = Field(
-        default=UNSET,
-        description="The date after which this runner version can no longer register. Only set for runner versions below the minimum version required to register (currently 2.329.0); `null` for versions with no registration end date.",
+    Structured error response following GitHub REST API conventions.
+    For 422 Unprocessable Entity the errors array contains validation
+    details; for other error status codes only message and
+    documentation_url are returned.
+    """
+
+    message: str = Field(
+        description='Summary message (e.g. "Validation Failed", "Not Found")'
     )
-    runtime_deprecates_at: Missing[Union[_dt.datetime, None]] = Field(
+    errors: Missing[list[AgentsTasksGetResponse401PropErrorsItems]] = Field(
         default=UNSET,
-        description="The date after which jobs will no longer be dispatched to runners on this version. `null` when no newer runner release exists yet.",
+        description="List of validation errors (present only for 422 responses)",
+    )
+    documentation_url: str = Field(description="URL to relevant API documentation")
+
+
+class AgentsTasksGetResponse401PropErrorsItems(GitHubModel):
+    """AgentsTasksGetResponse401PropErrorsItems
+
+    A single validation error
+    """
+
+    code: Literal[
+        "missing",
+        "missing_field",
+        "invalid",
+        "already_exists",
+        "unprocessable",
+        "custom",
+    ] = Field(description="Machine-readable error code")
+    message: Missing[str] = Field(
+        default=UNSET,
+        description='Human-readable message (populated when code is "custom")',
     )
 
 
-model_rebuild(OrgsOrgActionsRunnersDeprecationsVersionGetResponse200)
+model_rebuild(AgentsTasksGetResponse401)
+model_rebuild(AgentsTasksGetResponse401PropErrorsItems)
 
-__all__ = ("OrgsOrgActionsRunnersDeprecationsVersionGetResponse200",)
+__all__ = (
+    "AgentsTasksGetResponse401",
+    "AgentsTasksGetResponse401PropErrorsItems",
+)

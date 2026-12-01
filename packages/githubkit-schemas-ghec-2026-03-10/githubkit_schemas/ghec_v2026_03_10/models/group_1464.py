@@ -11,17 +11,40 @@ from __future__ import annotations
 
 from pydantic import Field
 
-from githubkit.compat import GitHubModel, model_rebuild
+from githubkit.compat import ExtraGitHubModel, model_rebuild
+from githubkit.typing import Missing
+from githubkit.utils import UNSET
 
 
-class OrgsOrgActionsPermissionsRepositoriesPutBody(GitHubModel):
-    """OrgsOrgActionsPermissionsRepositoriesPutBody"""
+class EnterprisesEnterpriseCopilotUsageRecordsGetResponse200Items(ExtraGitHubModel):
+    """EnterprisesEnterpriseCopilotUsageRecordsGetResponse200Items"""
 
-    selected_repository_ids: list[int] = Field(
-        description="List of repository IDs to enable for GitHub Actions."
+    type: Missing[str] = Field(
+        default=UNSET, description="The record type (request or response)."
+    )
+    user_id: Missing[int] = Field(
+        default=UNSET, description="The ID of the user who made the request."
+    )
+    enterprise_id: Missing[int] = Field(
+        default=UNSET, description="The ID of the enterprise."
+    )
+    github_request_id: Missing[str] = Field(
+        default=UNSET, description="The GitHub request ID."
+    )
+    endpoint: Missing[str] = Field(
+        default=UNSET, description="The API endpoint called."
+    )
+    body: Missing[str] = Field(
+        default=UNSET, description="The request or response body."
+    )
+    timestamp: Missing[int] = Field(
+        default=UNSET, alias="@timestamp", description="Milliseconds since Unix epoch."
+    )
+    event_id: Missing[str] = Field(
+        default=UNSET, description="The source-assigned event ID."
     )
 
 
-model_rebuild(OrgsOrgActionsPermissionsRepositoriesPutBody)
+model_rebuild(EnterprisesEnterpriseCopilotUsageRecordsGetResponse200Items)
 
-__all__ = ("OrgsOrgActionsPermissionsRepositoriesPutBody",)
+__all__ = ("EnterprisesEnterpriseCopilotUsageRecordsGetResponse200Items",)

@@ -13,35 +13,25 @@ from typing import Literal, Union
 from typing_extensions import NotRequired, TypedDict
 
 
-class OrgsOrgTeamsTeamSlugPatchBodyType(TypedDict):
-    """OrgsOrgTeamsTeamSlugPatchBody"""
+class OrgsOrgCopilotCodeReviewRunnerPutBodyType(TypedDict):
+    """OrgsOrgCopilotCodeReviewRunnerPutBody"""
 
-    name: NotRequired[str]
-    description: NotRequired[str]
-    privacy: NotRequired[Literal["secret", "closed"]]
-    notification_setting: NotRequired[
-        Literal["notifications_enabled", "notifications_disabled"]
-    ]
-    permission: NotRequired[Literal["pull", "push", "admin"]]
-    parent_team_id: NotRequired[Union[int, None]]
-    parent_team_slug: NotRequired[Union[str, None]]
+    runner_type: Literal["standard", "labeled"]
+    runner_labels: NotRequired[Union[list[str], None]]
+    runner_group_name: NotRequired[Union[str, None]]
+    allow_repository_customization: NotRequired[bool]
 
 
-class OrgsOrgTeamsTeamSlugPatchBodyTypeForResponse(TypedDict):
-    """OrgsOrgTeamsTeamSlugPatchBody"""
+class OrgsOrgCopilotCodeReviewRunnerPutBodyTypeForResponse(TypedDict):
+    """OrgsOrgCopilotCodeReviewRunnerPutBody"""
 
-    name: NotRequired[str]
-    description: NotRequired[str]
-    privacy: NotRequired[Literal["secret", "closed"]]
-    notification_setting: NotRequired[
-        Literal["notifications_enabled", "notifications_disabled"]
-    ]
-    permission: NotRequired[Literal["pull", "push", "admin"]]
-    parent_team_id: NotRequired[Union[int, None]]
-    parent_team_slug: NotRequired[Union[str, None]]
+    runner_type: Literal["standard", "labeled"]
+    runner_labels: NotRequired[Union[list[str], None]]
+    runner_group_name: NotRequired[Union[str, None]]
+    allow_repository_customization: NotRequired[bool]
 
 
 __all__ = (
-    "OrgsOrgTeamsTeamSlugPatchBodyType",
-    "OrgsOrgTeamsTeamSlugPatchBodyTypeForResponse",
+    "OrgsOrgCopilotCodeReviewRunnerPutBodyType",
+    "OrgsOrgCopilotCodeReviewRunnerPutBodyTypeForResponse",
 )

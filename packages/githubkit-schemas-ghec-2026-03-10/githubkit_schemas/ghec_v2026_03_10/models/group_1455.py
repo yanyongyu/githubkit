@@ -9,26 +9,34 @@ See https://github.com/github/rest-api-description for more information.
 
 from __future__ import annotations
 
+from typing import Literal
+
 from pydantic import Field
 
-from githubkit.compat import GitHubModel, model_rebuild
-
-from .group_0033 import ActionsHostedRunnerCustomImageVersion
+from githubkit.compat import PYDANTIC_V2, GitHubModel, model_rebuild
 
 
-class OrgsOrgActionsHostedRunnersImagesCustomImageDefinitionIdVersionsGetResponse200(
+class EnterprisesEnterpriseCopilotFusionModelPoliciesPatchBody(GitHubModel):
+    """EnterprisesEnterpriseCopilotFusionModelPoliciesPatchBody"""
+
+    models: list[
+        EnterprisesEnterpriseCopilotFusionModelPoliciesPatchBodyPropModelsItems
+    ] = Field(min_length=1 if PYDANTIC_V2 else None)
+
+
+class EnterprisesEnterpriseCopilotFusionModelPoliciesPatchBodyPropModelsItems(
     GitHubModel
 ):
-    """OrgsOrgActionsHostedRunnersImagesCustomImageDefinitionIdVersionsGetResponse200"""
+    """EnterprisesEnterpriseCopilotFusionModelPoliciesPatchBodyPropModelsItems"""
 
-    total_count: int = Field()
-    image_versions: list[ActionsHostedRunnerCustomImageVersion] = Field()
+    model_name: str = Field(min_length=1)
+    policy_state: Literal["enabled", "disabled"] = Field()
 
 
-model_rebuild(
-    OrgsOrgActionsHostedRunnersImagesCustomImageDefinitionIdVersionsGetResponse200
-)
+model_rebuild(EnterprisesEnterpriseCopilotFusionModelPoliciesPatchBody)
+model_rebuild(EnterprisesEnterpriseCopilotFusionModelPoliciesPatchBodyPropModelsItems)
 
 __all__ = (
-    "OrgsOrgActionsHostedRunnersImagesCustomImageDefinitionIdVersionsGetResponse200",
+    "EnterprisesEnterpriseCopilotFusionModelPoliciesPatchBody",
+    "EnterprisesEnterpriseCopilotFusionModelPoliciesPatchBodyPropModelsItems",
 )

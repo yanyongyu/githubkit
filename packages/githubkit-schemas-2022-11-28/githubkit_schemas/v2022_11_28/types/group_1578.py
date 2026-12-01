@@ -13,27 +13,27 @@ from typing import Literal
 from typing_extensions import NotRequired, TypedDict
 
 
-class ReposOwnerRepoPagesPostBodyPropSourceType(TypedDict):
-    """ReposOwnerRepoPagesPostBodyPropSource
+class ReposOwnerRepoCopilotCodeReviewSettingsPatchBodyType(TypedDict):
+    """ReposOwnerRepoCopilotCodeReviewSettingsPatchBody"""
 
-    The source branch and directory used to publish your Pages site.
-    """
+    review_effort: NotRequired[str]
+    severity_filter: NotRequired[Literal["no_filter", "low", "low_and_medium"]]
+    custom_instructions_enabled: NotRequired[bool]
+    mcp_enabled: NotRequired[bool]
+    cross_repo_context_enabled: NotRequired[bool]
 
-    branch: str
-    path: NotRequired[Literal["/", "/docs"]]
 
+class ReposOwnerRepoCopilotCodeReviewSettingsPatchBodyTypeForResponse(TypedDict):
+    """ReposOwnerRepoCopilotCodeReviewSettingsPatchBody"""
 
-class ReposOwnerRepoPagesPostBodyPropSourceTypeForResponse(TypedDict):
-    """ReposOwnerRepoPagesPostBodyPropSource
-
-    The source branch and directory used to publish your Pages site.
-    """
-
-    branch: str
-    path: NotRequired[Literal["/", "/docs"]]
+    review_effort: NotRequired[str]
+    severity_filter: NotRequired[Literal["no_filter", "low", "low_and_medium"]]
+    custom_instructions_enabled: NotRequired[bool]
+    mcp_enabled: NotRequired[bool]
+    cross_repo_context_enabled: NotRequired[bool]
 
 
 __all__ = (
-    "ReposOwnerRepoPagesPostBodyPropSourceType",
-    "ReposOwnerRepoPagesPostBodyPropSourceTypeForResponse",
+    "ReposOwnerRepoCopilotCodeReviewSettingsPatchBodyType",
+    "ReposOwnerRepoCopilotCodeReviewSettingsPatchBodyTypeForResponse",
 )

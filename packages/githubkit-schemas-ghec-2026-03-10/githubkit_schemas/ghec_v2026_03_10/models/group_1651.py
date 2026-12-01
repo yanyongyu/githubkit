@@ -9,32 +9,56 @@ See https://github.com/github/rest-api-description for more information.
 
 from __future__ import annotations
 
+from typing import Literal
+
 from pydantic import Field
 
 from githubkit.compat import GitHubModel, model_rebuild
-from githubkit.typing import Missing
-from githubkit.utils import UNSET
 
 
-class ReposOwnerRepoActionsOidcCustomizationSubPutBody(GitHubModel):
-    """Actions OIDC subject customization for a repository
+class OrgsOrgCopilotModelPoliciesGetResponse200(GitHubModel):
+    """OrgsOrgCopilotModelPoliciesGetResponse200"""
 
-    Actions OIDC subject customization for a repository
+    default_availability: OrgsOrgCopilotModelPoliciesGetResponse200PropDefaultAvailability = Field(
+        description="The effective default availability for models reported as `delegate_to_default`."
+    )
+    models: list[OrgsOrgCopilotModelPoliciesGetResponse200PropModelsItems] = Field(
+        description="The effective policies for all models available to the organization."
+    )
+
+
+class OrgsOrgCopilotModelPoliciesGetResponse200PropDefaultAvailability(GitHubModel):
+    """OrgsOrgCopilotModelPoliciesGetResponse200PropDefaultAvailability
+
+    The effective default availability for models reported as `delegate_to_default`.
     """
 
-    use_default: bool = Field(
-        description="Whether to use the default template or not. If `true`, the `include_claim_keys` field is ignored."
+    policy_state: Literal["enabled", "disabled"] = Field(
+        description="The effective default availability. The enterprise default is used when it\nis configured. Otherwise, the organization's default is used."
     )
-    include_claim_keys: Missing[list[str]] = Field(
-        default=UNSET,
-        description="Array of unique strings. Each claim key can only contain alphanumeric characters and underscores.",
-    )
-    use_immutable_subject: Missing[bool] = Field(
-        default=UNSET,
-        description="Whether to opt in to the immutable OIDC subject claim format for this repository. When `true`, OIDC tokens will use a stable, repository-ID-based `sub` claim.",
+    editable: bool = Field(
+        description="Whether the organization can update its default availability."
     )
 
 
-model_rebuild(ReposOwnerRepoActionsOidcCustomizationSubPutBody)
+class OrgsOrgCopilotModelPoliciesGetResponse200PropModelsItems(GitHubModel):
+    """OrgsOrgCopilotModelPoliciesGetResponse200PropModelsItems"""
 
-__all__ = ("ReposOwnerRepoActionsOidcCustomizationSubPutBody",)
+    model_name: str = Field(description="The public identifier of the model.")
+    display_name: str = Field(description="The human-readable name of the model.")
+    policy_state: Literal[
+        "enabled", "disabled", "delegate_to_default", "unconfigured"
+    ] = Field(
+        description="The policy state after applying inheritance. `enabled` and `disabled` are\nexplicit policies configured for the organization or inherited from its\nenterprise. `delegate_to_default` means the model has no explicit policy and\nfollows `default_availability`. `unconfigured` means the model has no explicit\npolicy and is not eligible for default availability, so it is disabled."
+    )
+
+
+model_rebuild(OrgsOrgCopilotModelPoliciesGetResponse200)
+model_rebuild(OrgsOrgCopilotModelPoliciesGetResponse200PropDefaultAvailability)
+model_rebuild(OrgsOrgCopilotModelPoliciesGetResponse200PropModelsItems)
+
+__all__ = (
+    "OrgsOrgCopilotModelPoliciesGetResponse200",
+    "OrgsOrgCopilotModelPoliciesGetResponse200PropDefaultAvailability",
+    "OrgsOrgCopilotModelPoliciesGetResponse200PropModelsItems",
+)

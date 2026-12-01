@@ -9,21 +9,31 @@ See https://github.com/github/rest-api-description for more information.
 
 from __future__ import annotations
 
+from typing import Literal
+
 from pydantic import Field
 
-from githubkit.compat import PYDANTIC_V2, GitHubModel, model_rebuild
+from githubkit.compat import GitHubModel, model_rebuild
+from githubkit.typing import Missing
+from githubkit.utils import UNSET
 
 
-class CredentialsRevokePostBody(GitHubModel):
-    """CredentialsRevokePostBody"""
+class AgentsReposOwnerRepoAutomationsAutomationIdTasksPostBody(GitHubModel):
+    """AgentsReposOwnerRepoAutomationsAutomationIdTasksPostBody
 
-    credentials: list[str] = Field(
-        max_length=1000 if PYDANTIC_V2 else None,
-        min_length=1 if PYDANTIC_V2 else None,
-        description="A list of credentials to be revoked, up to 1000 per request.",
+    Request body for requesting an automation run.
+    """
+
+    event: Literal["manual"] = Field(
+        description="The event to trigger. Only `manual` is supported."
+    )
+    context: Missing[str] = Field(
+        max_length=10000,
+        default=UNSET,
+        description="Additional context for this automation run, up to 10,000 characters. Supported only when `event` is `manual`. The context supplements the automation's configured instructions.",
     )
 
 
-model_rebuild(CredentialsRevokePostBody)
+model_rebuild(AgentsReposOwnerRepoAutomationsAutomationIdTasksPostBody)
 
-__all__ = ("CredentialsRevokePostBody",)
+__all__ = ("AgentsReposOwnerRepoAutomationsAutomationIdTasksPostBody",)

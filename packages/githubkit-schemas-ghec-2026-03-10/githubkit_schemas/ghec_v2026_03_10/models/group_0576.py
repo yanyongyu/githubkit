@@ -33,6 +33,12 @@ class ReviewComment(GitHubModel):
         default=UNSET,
         description="Whether this comment was produced by Copilot code review.",
     )
+    copilot_code_review_severity: Missing[
+        Union[Literal["low", "medium", "high"], None]
+    ] = Field(
+        default=UNSET,
+        description="The Copilot code review severity of this comment, or null if unavailable.",
+    )
     copilot_code_review_sources: Missing[
         list[ReviewCommentPropCopilotCodeReviewSourcesItems]
     ] = Field(

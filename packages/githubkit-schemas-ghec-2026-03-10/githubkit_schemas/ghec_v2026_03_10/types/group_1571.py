@@ -9,23 +9,29 @@ See https://github.com/github/rest-api-description for more information.
 
 from __future__ import annotations
 
-from typing import Literal
 from typing_extensions import TypedDict
 
+from .group_0298 import (
+    OrganizationActionsVariableType,
+    OrganizationActionsVariableTypeForResponse,
+)
 
-class OrgsOrgCopilotPoliciesCodeReviewPutBodyType(TypedDict):
-    """OrgsOrgCopilotPoliciesCodeReviewPutBody"""
 
-    state: Literal["enabled", "disabled"]
+class OrgsOrgActionsVariablesGetResponse200Type(TypedDict):
+    """OrgsOrgActionsVariablesGetResponse200"""
+
+    total_count: int
+    variables: list[OrganizationActionsVariableType]
 
 
-class OrgsOrgCopilotPoliciesCodeReviewPutBodyTypeForResponse(TypedDict):
-    """OrgsOrgCopilotPoliciesCodeReviewPutBody"""
+class OrgsOrgActionsVariablesGetResponse200TypeForResponse(TypedDict):
+    """OrgsOrgActionsVariablesGetResponse200"""
 
-    state: Literal["enabled", "disabled"]
+    total_count: int
+    variables: list[OrganizationActionsVariableTypeForResponse]
 
 
 __all__ = (
-    "OrgsOrgCopilotPoliciesCodeReviewPutBodyType",
-    "OrgsOrgCopilotPoliciesCodeReviewPutBodyTypeForResponse",
+    "OrgsOrgActionsVariablesGetResponse200Type",
+    "OrgsOrgActionsVariablesGetResponse200TypeForResponse",
 )

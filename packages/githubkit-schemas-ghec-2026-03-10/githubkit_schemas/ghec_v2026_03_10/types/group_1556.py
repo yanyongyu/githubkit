@@ -13,25 +13,29 @@ from typing import Literal, Union
 from typing_extensions import NotRequired, TypedDict
 
 
-class OrgsOrgCopilotCodeReviewRunnerPutBodyType(TypedDict):
-    """OrgsOrgCopilotCodeReviewRunnerPutBody"""
+class OrgsOrgActionsRunnerGroupsRunnerGroupIdPatchBodyType(TypedDict):
+    """OrgsOrgActionsRunnerGroupsRunnerGroupIdPatchBody"""
 
-    runner_type: Literal["standard", "labeled"]
-    runner_labels: NotRequired[Union[list[str], None]]
-    runner_group_name: NotRequired[Union[str, None]]
-    allow_repository_customization: NotRequired[bool]
+    name: str
+    visibility: NotRequired[Literal["selected", "all", "private"]]
+    allows_public_repositories: NotRequired[bool]
+    restricted_to_workflows: NotRequired[bool]
+    selected_workflows: NotRequired[list[str]]
+    network_configuration_id: NotRequired[Union[str, None]]
 
 
-class OrgsOrgCopilotCodeReviewRunnerPutBodyTypeForResponse(TypedDict):
-    """OrgsOrgCopilotCodeReviewRunnerPutBody"""
+class OrgsOrgActionsRunnerGroupsRunnerGroupIdPatchBodyTypeForResponse(TypedDict):
+    """OrgsOrgActionsRunnerGroupsRunnerGroupIdPatchBody"""
 
-    runner_type: Literal["standard", "labeled"]
-    runner_labels: NotRequired[Union[list[str], None]]
-    runner_group_name: NotRequired[Union[str, None]]
-    allow_repository_customization: NotRequired[bool]
+    name: str
+    visibility: NotRequired[Literal["selected", "all", "private"]]
+    allows_public_repositories: NotRequired[bool]
+    restricted_to_workflows: NotRequired[bool]
+    selected_workflows: NotRequired[list[str]]
+    network_configuration_id: NotRequired[Union[str, None]]
 
 
 __all__ = (
-    "OrgsOrgCopilotCodeReviewRunnerPutBodyType",
-    "OrgsOrgCopilotCodeReviewRunnerPutBodyTypeForResponse",
+    "OrgsOrgActionsRunnerGroupsRunnerGroupIdPatchBodyType",
+    "OrgsOrgActionsRunnerGroupsRunnerGroupIdPatchBodyTypeForResponse",
 )

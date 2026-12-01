@@ -18,20 +18,49 @@ from githubkit.typing import Missing
 from githubkit.utils import UNSET
 
 
-class OrgsOrgActionsVariablesPostBody(GitHubModel):
-    """OrgsOrgActionsVariablesPostBody"""
+class AgentsTasksTaskIdGetResponse404(GitHubModel):
+    """AgentsTasksTaskIdGetResponse404
 
-    name: str = Field(description="The name of the variable.")
-    value: str = Field(description="The value of the variable.")
-    visibility: Literal["all", "private", "selected"] = Field(
-        description="The type of repositories in the organization that can access the variable. `selected` means only the repositories specified by `selected_repository_ids` can access the variable."
+    Structured error response following GitHub REST API conventions.
+    For 422 Unprocessable Entity the errors array contains validation
+    details; for other error status codes only message and
+    documentation_url are returned.
+    """
+
+    message: str = Field(
+        description='Summary message (e.g. "Validation Failed", "Not Found")'
     )
-    selected_repository_ids: Missing[list[int]] = Field(
+    errors: Missing[list[AgentsTasksTaskIdGetResponse404PropErrorsItems]] = Field(
         default=UNSET,
-        description="An array of repository ids that can access the organization variable. You can only provide a list of repository ids when the `visibility` is set to `selected`.",
+        description="List of validation errors (present only for 422 responses)",
+    )
+    documentation_url: str = Field(description="URL to relevant API documentation")
+
+
+class AgentsTasksTaskIdGetResponse404PropErrorsItems(GitHubModel):
+    """AgentsTasksTaskIdGetResponse404PropErrorsItems
+
+    A single validation error
+    """
+
+    code: Literal[
+        "missing",
+        "missing_field",
+        "invalid",
+        "already_exists",
+        "unprocessable",
+        "custom",
+    ] = Field(description="Machine-readable error code")
+    message: Missing[str] = Field(
+        default=UNSET,
+        description='Human-readable message (populated when code is "custom")',
     )
 
 
-model_rebuild(OrgsOrgActionsVariablesPostBody)
+model_rebuild(AgentsTasksTaskIdGetResponse404)
+model_rebuild(AgentsTasksTaskIdGetResponse404PropErrorsItems)
 
-__all__ = ("OrgsOrgActionsVariablesPostBody",)
+__all__ = (
+    "AgentsTasksTaskIdGetResponse404",
+    "AgentsTasksTaskIdGetResponse404PropErrorsItems",
+)

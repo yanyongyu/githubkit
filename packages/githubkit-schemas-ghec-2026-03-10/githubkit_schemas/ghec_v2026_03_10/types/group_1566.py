@@ -9,43 +9,22 @@ See https://github.com/github/rest-api-description for more information.
 
 from __future__ import annotations
 
-from typing import Literal
 from typing_extensions import TypedDict
 
 
-class OrgsOrgCopilotFeaturePoliciesPatchBodyType(TypedDict):
-    """OrgsOrgCopilotFeaturePoliciesPatchBody"""
+class OrgsOrgActionsRunnersRunnerIdLabelsPostBodyType(TypedDict):
+    """OrgsOrgActionsRunnersRunnerIdLabelsPostBody"""
 
-    default_availability: (
-        OrgsOrgCopilotFeaturePoliciesPatchBodyPropDefaultAvailabilityType
-    )
+    labels: list[str]
 
 
-class OrgsOrgCopilotFeaturePoliciesPatchBodyTypeForResponse(TypedDict):
-    """OrgsOrgCopilotFeaturePoliciesPatchBody"""
+class OrgsOrgActionsRunnersRunnerIdLabelsPostBodyTypeForResponse(TypedDict):
+    """OrgsOrgActionsRunnersRunnerIdLabelsPostBody"""
 
-    default_availability: (
-        OrgsOrgCopilotFeaturePoliciesPatchBodyPropDefaultAvailabilityTypeForResponse
-    )
-
-
-class OrgsOrgCopilotFeaturePoliciesPatchBodyPropDefaultAvailabilityType(TypedDict):
-    """OrgsOrgCopilotFeaturePoliciesPatchBodyPropDefaultAvailability"""
-
-    policy_state: Literal["enabled", "disabled"]
-
-
-class OrgsOrgCopilotFeaturePoliciesPatchBodyPropDefaultAvailabilityTypeForResponse(
-    TypedDict
-):
-    """OrgsOrgCopilotFeaturePoliciesPatchBodyPropDefaultAvailability"""
-
-    policy_state: Literal["enabled", "disabled"]
+    labels: list[str]
 
 
 __all__ = (
-    "OrgsOrgCopilotFeaturePoliciesPatchBodyPropDefaultAvailabilityType",
-    "OrgsOrgCopilotFeaturePoliciesPatchBodyPropDefaultAvailabilityTypeForResponse",
-    "OrgsOrgCopilotFeaturePoliciesPatchBodyType",
-    "OrgsOrgCopilotFeaturePoliciesPatchBodyTypeForResponse",
+    "OrgsOrgActionsRunnersRunnerIdLabelsPostBodyType",
+    "OrgsOrgActionsRunnersRunnerIdLabelsPostBodyTypeForResponse",
 )

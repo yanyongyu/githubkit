@@ -12,17 +12,20 @@ from __future__ import annotations
 from pydantic import Field
 
 from githubkit.compat import GitHubModel, model_rebuild
+from githubkit.typing import Missing
+from githubkit.utils import UNSET
 
-from .group_0287 import MinimalRepository
-
-
-class OrgsOrgActionsVariablesNameRepositoriesGetResponse200(GitHubModel):
-    """OrgsOrgActionsVariablesNameRepositoriesGetResponse200"""
-
-    total_count: int = Field()
-    repositories: list[MinimalRepository] = Field()
+from .group_0214 import SecretScanningCustomPattern
 
 
-model_rebuild(OrgsOrgActionsVariablesNameRepositoriesGetResponse200)
+class EnterprisesEnterpriseSecretScanningCustomPatternsPostResponse201(GitHubModel):
+    """EnterprisesEnterpriseSecretScanningCustomPatternsPostResponse201"""
 
-__all__ = ("OrgsOrgActionsVariablesNameRepositoriesGetResponse200",)
+    created_patterns: Missing[list[SecretScanningCustomPattern]] = Field(
+        default=UNSET, description="The list of successfully created custom patterns."
+    )
+
+
+model_rebuild(EnterprisesEnterpriseSecretScanningCustomPatternsPostResponse201)
+
+__all__ = ("EnterprisesEnterpriseSecretScanningCustomPatternsPostResponse201",)

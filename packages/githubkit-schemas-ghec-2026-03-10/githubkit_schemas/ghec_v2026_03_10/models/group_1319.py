@@ -18,39 +18,63 @@ from githubkit.typing import Missing
 from githubkit.utils import UNSET
 
 
-class EnterprisesEnterpriseActionsRunnerGroupsPostBody(GitHubModel):
-    """EnterprisesEnterpriseActionsRunnerGroupsPostBody"""
+class AgentsReposOwnerRepoPullsPullNumberAgentMergePutResponse401(GitHubModel):
+    """AgentsReposOwnerRepoPullsPullNumberAgentMergePutResponse401
 
-    name: str = Field(description="Name of the runner group.")
-    visibility: Missing[Literal["selected", "all"]] = Field(
-        default=UNSET,
-        description="Visibility of a runner group. You can select all organizations or select individual organizations.",
+    Structured error response following GitHub REST API conventions.
+    For 422 Unprocessable Entity the errors array contains validation
+    details; for other error status codes only message and
+    documentation_url are returned.
+    """
+
+    message: str = Field(
+        description='Summary message (e.g. "Validation Failed", "Not Found")'
     )
-    selected_organization_ids: Missing[list[int]] = Field(
+    errors: Missing[
+        list[AgentsReposOwnerRepoPullsPullNumberAgentMergePutResponse401PropErrorsItems]
+    ] = Field(
         default=UNSET,
-        description="List of organization IDs that can access the runner group.",
+        description="List of validation errors (present only for 422 responses)",
     )
-    runners: Missing[list[int]] = Field(
-        default=UNSET, description="List of runner IDs to add to the runner group."
-    )
-    allows_public_repositories: Missing[bool] = Field(
+    documentation_url: str = Field(description="URL to relevant API documentation")
+    error_code: Missing[str] = Field(
         default=UNSET,
-        description="Whether the runner group can be used by `public` repositories.",
+        description="Stable machine-readable code identifying the specific known failure. Omitted for failures without a classified cause.",
     )
-    restricted_to_workflows: Missing[bool] = Field(
+    limited_resource: Missing[str] = Field(
         default=UNSET,
-        description="If `true`, the runner group will be restricted to running only the workflows specified in the `selected_workflows` array.",
-    )
-    selected_workflows: Missing[list[str]] = Field(
-        default=UNSET,
-        description="List of workflows the runner group should be allowed to run. This setting will be ignored unless `restricted_to_workflows` is set to `true`.",
-    )
-    network_configuration_id: Missing[str] = Field(
-        default=UNSET,
-        description="The identifier of a hosted compute network configuration.",
+        description="Which resource was rate limited, present when `error_code` is `rate_limit_exceeded` and the resource is known. One of `api`, `sandbox`, or `token_mint`. Clients should tolerate new values.",
     )
 
 
-model_rebuild(EnterprisesEnterpriseActionsRunnerGroupsPostBody)
+class AgentsReposOwnerRepoPullsPullNumberAgentMergePutResponse401PropErrorsItems(
+    GitHubModel
+):
+    """AgentsReposOwnerRepoPullsPullNumberAgentMergePutResponse401PropErrorsItems
 
-__all__ = ("EnterprisesEnterpriseActionsRunnerGroupsPostBody",)
+    A single validation error
+    """
+
+    code: Literal[
+        "missing",
+        "missing_field",
+        "invalid",
+        "already_exists",
+        "unprocessable",
+        "custom",
+    ] = Field(description="Machine-readable error code")
+    message: Missing[str] = Field(
+        default=UNSET,
+        description='Human-readable message (populated when code is "custom")',
+    )
+
+
+model_rebuild(AgentsReposOwnerRepoPullsPullNumberAgentMergePutResponse401)
+model_rebuild(
+    AgentsReposOwnerRepoPullsPullNumberAgentMergePutResponse401PropErrorsItems
+)
+
+__all__ = (
+    "AgentsReposOwnerRepoPullsPullNumberAgentMergePutResponse401",
+    "AgentsReposOwnerRepoPullsPullNumberAgentMergePutResponse401PropErrorsItems",
+)

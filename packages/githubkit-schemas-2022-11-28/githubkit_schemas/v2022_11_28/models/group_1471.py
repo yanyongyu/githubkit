@@ -12,14 +12,20 @@ from __future__ import annotations
 from pydantic import Field
 
 from githubkit.compat import GitHubModel, model_rebuild
+from githubkit.typing import Missing
+from githubkit.utils import UNSET
+
+from .group_0288 import SecretScanningCustomPattern
 
 
-class ReposOwnerRepoCheckSuitesPostBody(GitHubModel):
-    """ReposOwnerRepoCheckSuitesPostBody"""
+class OrgsOrgSecretScanningCustomPatternsPostResponse201(GitHubModel):
+    """OrgsOrgSecretScanningCustomPatternsPostResponse201"""
 
-    head_sha: str = Field(description="The sha of the head commit.")
+    created_patterns: Missing[list[SecretScanningCustomPattern]] = Field(
+        default=UNSET, description="The list of successfully created custom patterns."
+    )
 
 
-model_rebuild(ReposOwnerRepoCheckSuitesPostBody)
+model_rebuild(OrgsOrgSecretScanningCustomPatternsPostResponse201)
 
-__all__ = ("ReposOwnerRepoCheckSuitesPostBody",)
+__all__ = ("OrgsOrgSecretScanningCustomPatternsPostResponse201",)

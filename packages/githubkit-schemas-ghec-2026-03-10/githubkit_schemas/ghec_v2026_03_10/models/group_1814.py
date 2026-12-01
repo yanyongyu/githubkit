@@ -9,20 +9,23 @@ See https://github.com/github/rest-api-description for more information.
 
 from __future__ import annotations
 
+from typing import Literal
+
 from pydantic import Field
 
-from githubkit.compat import PYDANTIC_V2, GitHubModel, model_rebuild
+from githubkit.compat import GitHubModel, model_rebuild
 
 
-class ReposOwnerRepoLicenseCompliancePackageChecksPostBody(GitHubModel):
-    """ReposOwnerRepoLicenseCompliancePackageChecksPostBody"""
+class ReposOwnerRepoCommentsCommentIdReactionsPostBody(GitHubModel):
+    """ReposOwnerRepoCommentsCommentIdReactionsPostBody"""
 
-    purls: list[str] = Field(
-        max_length=40 if PYDANTIC_V2 else None,
-        description="Up to 40 package URLs to check against the license compliance policy. Duplicate package URLs count toward the limit but are checked once.",
+    content: Literal[
+        "+1", "-1", "laugh", "confused", "heart", "hooray", "rocket", "eyes"
+    ] = Field(
+        description="The [reaction type](https://docs.github.com/enterprise-cloud@latest/rest/reactions/reactions#about-reactions) to add to the commit comment."
     )
 
 
-model_rebuild(ReposOwnerRepoLicenseCompliancePackageChecksPostBody)
+model_rebuild(ReposOwnerRepoCommentsCommentIdReactionsPostBody)
 
-__all__ = ("ReposOwnerRepoLicenseCompliancePackageChecksPostBody",)
+__all__ = ("ReposOwnerRepoCommentsCommentIdReactionsPostBody",)

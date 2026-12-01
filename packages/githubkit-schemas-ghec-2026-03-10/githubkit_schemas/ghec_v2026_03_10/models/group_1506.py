@@ -9,108 +9,38 @@ See https://github.com/github/rest-api-description for more information.
 
 from __future__ import annotations
 
-from typing import Literal, Union
-
 from pydantic import Field
 
-from githubkit.compat import ExtraGitHubModel, GitHubModel, model_rebuild
+from githubkit.compat import GitHubModel, model_rebuild
 from githubkit.typing import Missing
 from githubkit.utils import UNSET
 
-from .group_0299 import ArtifactDeploymentRecord
 
-
-class OrgsOrgArtifactsMetadataDeploymentRecordClusterClusterPostResponse207(
+class EnterprisesEnterpriseSettingsBillingCostCentersCostCenterIdResourceDeleteBody(
     GitHubModel
 ):
-    """OrgsOrgArtifactsMetadataDeploymentRecordClusterClusterPostResponse207"""
+    """EnterprisesEnterpriseSettingsBillingCostCentersCostCenterIdResourceDeleteBody"""
 
-    total_count: int = Field(
-        description="The number of deployment records created or updated."
-    )
-    deployment_records: Missing[list[ArtifactDeploymentRecord]] = Field(default=UNSET)
-    errors: Missing[
-        list[
-            OrgsOrgArtifactsMetadataDeploymentRecordClusterClusterPostResponse207PropErrorsItems
-        ]
-    ] = Field(
+    users: Missing[list[str]] = Field(
         default=UNSET,
-        description="A list of errors for deployments that could not be processed.",
+        description="The usernames of the users to remove from the cost center.",
+    )
+    organizations: Missing[list[str]] = Field(
+        default=UNSET, description="The organizations to remove from the cost center."
+    )
+    repositories: Missing[list[str]] = Field(
+        default=UNSET, description="The repositories to remove from the cost center."
+    )
+    enterprise_teams: Missing[list[str]] = Field(
+        default=UNSET,
+        description="The enterprise teams to remove from the cost center.",
     )
 
 
-class OrgsOrgArtifactsMetadataDeploymentRecordClusterClusterPostResponse207PropErrorsItems(
-    GitHubModel
-):
-    """OrgsOrgArtifactsMetadataDeploymentRecordClusterClusterPostResponse207PropErrorsI
-    tems
-    """
-
-    cause: Missing[Literal["unauthorized", "not_found"]] = Field(
-        default=UNSET, description="The reason the deployment failed processing."
-    )
-    deployment: Missing[
-        OrgsOrgArtifactsMetadataDeploymentRecordClusterClusterPostResponse207PropErrorsItemsPropDeployment
-    ] = Field(
-        default=UNSET, description="The deployment payload that could not be processed."
-    )
-
-
-class OrgsOrgArtifactsMetadataDeploymentRecordClusterClusterPostResponse207PropErrorsItemsPropDeployment(
-    GitHubModel
-):
-    """OrgsOrgArtifactsMetadataDeploymentRecordClusterClusterPostResponse207PropErrorsI
-    temsPropDeployment
-
-    The deployment payload that could not be processed.
-    """
-
-    name: Missing[str] = Field(default=UNSET, description="The name of the artifact.")
-    digest: Missing[str] = Field(
-        default=UNSET, description="The digest of the artifact."
-    )
-    deployment_name: Missing[str] = Field(
-        default=UNSET, description="The name of the deployment that failed processing."
-    )
-    version: Missing[Union[str, None]] = Field(
-        default=UNSET, description="The version of the deployment."
-    )
-    status: Missing[str] = Field(default=UNSET, description="The deployment status.")
-    github_repository: Missing[Union[str, None]] = Field(
-        default=UNSET, description="The repository associated with the deployment."
-    )
-    tags: Missing[
-        OrgsOrgArtifactsMetadataDeploymentRecordClusterClusterPostResponse207PropErrorsItemsPropDeploymentPropTags
-    ] = Field(default=UNSET, description="Custom metadata tags for the deployment.")
-    runtime_risks: Missing[list[str]] = Field(
-        default=UNSET, description="Runtime risk classifications for the deployment."
-    )
-
-
-class OrgsOrgArtifactsMetadataDeploymentRecordClusterClusterPostResponse207PropErrorsItemsPropDeploymentPropTags(
-    ExtraGitHubModel
-):
-    """OrgsOrgArtifactsMetadataDeploymentRecordClusterClusterPostResponse207PropErrorsI
-    temsPropDeploymentPropTags
-
-    Custom metadata tags for the deployment.
-    """
-
-
-model_rebuild(OrgsOrgArtifactsMetadataDeploymentRecordClusterClusterPostResponse207)
 model_rebuild(
-    OrgsOrgArtifactsMetadataDeploymentRecordClusterClusterPostResponse207PropErrorsItems
-)
-model_rebuild(
-    OrgsOrgArtifactsMetadataDeploymentRecordClusterClusterPostResponse207PropErrorsItemsPropDeployment
-)
-model_rebuild(
-    OrgsOrgArtifactsMetadataDeploymentRecordClusterClusterPostResponse207PropErrorsItemsPropDeploymentPropTags
+    EnterprisesEnterpriseSettingsBillingCostCentersCostCenterIdResourceDeleteBody
 )
 
 __all__ = (
-    "OrgsOrgArtifactsMetadataDeploymentRecordClusterClusterPostResponse207",
-    "OrgsOrgArtifactsMetadataDeploymentRecordClusterClusterPostResponse207PropErrorsItems",
-    "OrgsOrgArtifactsMetadataDeploymentRecordClusterClusterPostResponse207PropErrorsItemsPropDeployment",
-    "OrgsOrgArtifactsMetadataDeploymentRecordClusterClusterPostResponse207PropErrorsItemsPropDeploymentPropTags",
+    "EnterprisesEnterpriseSettingsBillingCostCentersCostCenterIdResourceDeleteBody",
 )

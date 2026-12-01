@@ -9,81 +9,95 @@ See https://github.com/github/rest-api-description for more information.
 
 from __future__ import annotations
 
-from typing import Any, TypeAlias
+from typing import Literal, Union
 from typing_extensions import NotRequired, TypedDict
 
 
-class OrgsOrgTeamsTeamSlugCopilotCustomizationsPutBodyType(TypedDict):
-    """OrgsOrgTeamsTeamSlugCopilotCustomizationsPutBody
+class OrgsOrgCopilotCodeReviewSettingsPatchResponse409Type(TypedDict):
+    """OrgsOrgCopilotCodeReviewSettingsPatchResponse409"""
 
-    The team's customization document. Only the keys `pluginAssignments` and
-    `extraKnownMarketplaces` are supported.
+    message: str
+    documentation_url: NotRequired[str]
+    status: NotRequired[str]
+    code: Literal["SETTING_NOT_EDITABLE"]
+    settings: OrganizationCopilotCodeReviewSettingsType
+
+
+class OrgsOrgCopilotCodeReviewSettingsPatchResponse409TypeForResponse(TypedDict):
+    """OrgsOrgCopilotCodeReviewSettingsPatchResponse409"""
+
+    message: str
+    documentation_url: NotRequired[str]
+    status: NotRequired[str]
+    code: Literal["SETTING_NOT_EDITABLE"]
+    settings: OrganizationCopilotCodeReviewSettingsTypeForResponse
+
+
+class OrganizationCopilotCodeReviewSettingsType(TypedDict):
+    """Organization Copilot Code Review Settings
+
+    The organization's Copilot code review settings.
     """
 
-    plugin_assignments: NotRequired[
-        OrgsOrgTeamsTeamSlugCopilotCustomizationsPutBodyPropPluginAssignmentsType
-    ]
-    extra_known_marketplaces: NotRequired[
-        OrgsOrgTeamsTeamSlugCopilotCustomizationsPutBodyPropExtraKnownMarketplacesType
-    ]
+    default_review_effort: (
+        OrganizationCopilotCodeReviewSettingsPropDefaultReviewEffortType
+    )
+    available_review_efforts: list[str]
 
 
-class OrgsOrgTeamsTeamSlugCopilotCustomizationsPutBodyTypeForResponse(TypedDict):
-    """OrgsOrgTeamsTeamSlugCopilotCustomizationsPutBody
+class OrganizationCopilotCodeReviewSettingsTypeForResponse(TypedDict):
+    """Organization Copilot Code Review Settings
 
-    The team's customization document. Only the keys `pluginAssignments` and
-    `extraKnownMarketplaces` are supported.
+    The organization's Copilot code review settings.
     """
 
-    plugin_assignments: NotRequired[
-        OrgsOrgTeamsTeamSlugCopilotCustomizationsPutBodyPropPluginAssignmentsTypeForResponse
-    ]
-    extra_known_marketplaces: NotRequired[
-        OrgsOrgTeamsTeamSlugCopilotCustomizationsPutBodyPropExtraKnownMarketplacesTypeForResponse
-    ]
+    default_review_effort: (
+        OrganizationCopilotCodeReviewSettingsPropDefaultReviewEffortTypeForResponse
+    )
+    available_review_efforts: list[str]
 
 
-OrgsOrgTeamsTeamSlugCopilotCustomizationsPutBodyPropPluginAssignmentsType: TypeAlias = (
-    dict[str, Any]
-)
-"""OrgsOrgTeamsTeamSlugCopilotCustomizationsPutBodyPropPluginAssignments
+class OrganizationCopilotCodeReviewSettingsPropDefaultReviewEffortType(TypedDict):
+    """OrganizationCopilotCodeReviewSettingsPropDefaultReviewEffort
 
-Plugins assigned to the team, keyed by `PLUGIN@MARKETPLACE`.
-"""
+    The default review effort for repositories in the organization that do not
+    choose their own. For more information, see [Review effort
+    level](https://docs.github.com/enterprise-cloud@latest/copilot/concepts/agent-
+    capabilities/agent-powered-workflows-and-operations/code-review#review-effort-
+    level).
+    """
 
-
-OrgsOrgTeamsTeamSlugCopilotCustomizationsPutBodyPropPluginAssignmentsTypeForResponse: TypeAlias = dict[
-    str, Any
-]
-"""OrgsOrgTeamsTeamSlugCopilotCustomizationsPutBodyPropPluginAssignments
-
-Plugins assigned to the team, keyed by `PLUGIN@MARKETPLACE`.
-"""
-
-
-OrgsOrgTeamsTeamSlugCopilotCustomizationsPutBodyPropExtraKnownMarketplacesType: TypeAlias = dict[
-    str, Any
-]
-"""OrgsOrgTeamsTeamSlugCopilotCustomizationsPutBodyPropExtraKnownMarketplaces
-
-Additional plugin marketplaces available to the team, keyed by marketplace name.
-"""
+    configured: Union[str, None]
+    effective: str
+    github_default: str
+    editable: bool
+    managed_by: Literal["enterprise", "organization"]
 
 
-OrgsOrgTeamsTeamSlugCopilotCustomizationsPutBodyPropExtraKnownMarketplacesTypeForResponse: TypeAlias = dict[
-    str, Any
-]
-"""OrgsOrgTeamsTeamSlugCopilotCustomizationsPutBodyPropExtraKnownMarketplaces
+class OrganizationCopilotCodeReviewSettingsPropDefaultReviewEffortTypeForResponse(
+    TypedDict
+):
+    """OrganizationCopilotCodeReviewSettingsPropDefaultReviewEffort
 
-Additional plugin marketplaces available to the team, keyed by marketplace name.
-"""
+    The default review effort for repositories in the organization that do not
+    choose their own. For more information, see [Review effort
+    level](https://docs.github.com/enterprise-cloud@latest/copilot/concepts/agent-
+    capabilities/agent-powered-workflows-and-operations/code-review#review-effort-
+    level).
+    """
+
+    configured: Union[str, None]
+    effective: str
+    github_default: str
+    editable: bool
+    managed_by: Literal["enterprise", "organization"]
 
 
 __all__ = (
-    "OrgsOrgTeamsTeamSlugCopilotCustomizationsPutBodyPropExtraKnownMarketplacesType",
-    "OrgsOrgTeamsTeamSlugCopilotCustomizationsPutBodyPropExtraKnownMarketplacesTypeForResponse",
-    "OrgsOrgTeamsTeamSlugCopilotCustomizationsPutBodyPropPluginAssignmentsType",
-    "OrgsOrgTeamsTeamSlugCopilotCustomizationsPutBodyPropPluginAssignmentsTypeForResponse",
-    "OrgsOrgTeamsTeamSlugCopilotCustomizationsPutBodyType",
-    "OrgsOrgTeamsTeamSlugCopilotCustomizationsPutBodyTypeForResponse",
+    "OrganizationCopilotCodeReviewSettingsPropDefaultReviewEffortType",
+    "OrganizationCopilotCodeReviewSettingsPropDefaultReviewEffortTypeForResponse",
+    "OrganizationCopilotCodeReviewSettingsType",
+    "OrganizationCopilotCodeReviewSettingsTypeForResponse",
+    "OrgsOrgCopilotCodeReviewSettingsPatchResponse409Type",
+    "OrgsOrgCopilotCodeReviewSettingsPatchResponse409TypeForResponse",
 )

@@ -9,24 +9,20 @@ See https://github.com/github/rest-api-description for more information.
 
 from __future__ import annotations
 
-from typing import Literal
-
 from pydantic import Field
 
 from githubkit.compat import GitHubModel, model_rebuild
 
-
-class EnterprisesEnterpriseCredentialAuthorizationsPostResponse201Oneof1(GitHubModel):
-    """EnterprisesEnterpriseCredentialAuthorizationsPostResponse201Oneof1"""
-
-    credential_id: int = Field()
-    credential_type: Literal["ssh_key"] = Field()
-    fingerprint: str = Field(
-        description="The SHA-256 fingerprint of the authorized SSH key."
-    )
-    organizations: list[str] = Field()
+from .group_0031 import ActionsHostedRunner
 
 
-model_rebuild(EnterprisesEnterpriseCredentialAuthorizationsPostResponse201Oneof1)
+class EnterprisesEnterpriseActionsHostedRunnersGetResponse200(GitHubModel):
+    """EnterprisesEnterpriseActionsHostedRunnersGetResponse200"""
 
-__all__ = ("EnterprisesEnterpriseCredentialAuthorizationsPostResponse201Oneof1",)
+    total_count: int = Field()
+    runners: list[ActionsHostedRunner] = Field()
+
+
+model_rebuild(EnterprisesEnterpriseActionsHostedRunnersGetResponse200)
+
+__all__ = ("EnterprisesEnterpriseActionsHostedRunnersGetResponse200",)

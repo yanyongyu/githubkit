@@ -11,18 +11,21 @@ from __future__ import annotations
 
 from pydantic import Field
 
-from githubkit.compat import GitHubModel, model_rebuild
+from githubkit.compat import PYDANTIC_V2, GitHubModel, model_rebuild
 
-from .group_0287 import MinimalRepository
-
-
-class OrgsOrgActionsSecretsSecretNameRepositoriesGetResponse200(GitHubModel):
-    """OrgsOrgActionsSecretsSecretNameRepositoriesGetResponse200"""
-
-    total_count: int = Field()
-    repositories: list[MinimalRepository] = Field()
+from .group_0138 import OrganizationCustomProperty
 
 
-model_rebuild(OrgsOrgActionsSecretsSecretNameRepositoriesGetResponse200)
+class EnterprisesEnterpriseOrgPropertiesSchemaPatchBody(GitHubModel):
+    """EnterprisesEnterpriseOrgPropertiesSchemaPatchBody"""
 
-__all__ = ("OrgsOrgActionsSecretsSecretNameRepositoriesGetResponse200",)
+    properties: list[OrganizationCustomProperty] = Field(
+        max_length=100 if PYDANTIC_V2 else None,
+        min_length=1 if PYDANTIC_V2 else None,
+        description="The array of organization custom properties to create or update.",
+    )
+
+
+model_rebuild(EnterprisesEnterpriseOrgPropertiesSchemaPatchBody)
+
+__all__ = ("EnterprisesEnterpriseOrgPropertiesSchemaPatchBody",)

@@ -11,19 +11,26 @@ from __future__ import annotations
 
 from pydantic import Field
 
-from githubkit.compat import PYDANTIC_V2, GitHubModel, model_rebuild
+from githubkit.compat import GitHubModel, model_rebuild
+from githubkit.typing import Missing
+from githubkit.utils import UNSET
+
+from .group_1528 import (
+    InstallationRepositoriesGetResponse200PropRepositoriesItemsAllof1PropCustomProperties,
+)
 
 
-class OrgsOrgCodeSecurityConfigurationsDetachDeleteBody(GitHubModel):
-    """OrgsOrgCodeSecurityConfigurationsDetachDeleteBody"""
+class InstallationRepositoriesGetResponse200PropRepositoriesItemsAllof1(GitHubModel):
+    """InstallationRepositoriesGetResponse200PropRepositoriesItemsAllof1"""
 
-    selected_repository_ids: list[int] = Field(
-        max_length=250 if PYDANTIC_V2 else None,
-        min_length=1 if PYDANTIC_V2 else None,
-        description="An array of repository IDs to detach from configurations. Up to 250 IDs can be provided.",
+    custom_properties: Missing[
+        InstallationRepositoriesGetResponse200PropRepositoriesItemsAllof1PropCustomProperties
+    ] = Field(
+        default=UNSET,
+        description="The custom properties that were defined for the repository. The keys are the custom property names, and the values are the corresponding custom property values. Present for org repos only.",
     )
 
 
-model_rebuild(OrgsOrgCodeSecurityConfigurationsDetachDeleteBody)
+model_rebuild(InstallationRepositoriesGetResponse200PropRepositoriesItemsAllof1)
 
-__all__ = ("OrgsOrgCodeSecurityConfigurationsDetachDeleteBody",)
+__all__ = ("InstallationRepositoriesGetResponse200PropRepositoriesItemsAllof1",)

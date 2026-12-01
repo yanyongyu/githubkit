@@ -11,19 +11,24 @@ from __future__ import annotations
 
 from pydantic import Field
 
-from githubkit.compat import GitHubModel, model_rebuild
+from githubkit.compat import PYDANTIC_V2, GitHubModel, model_rebuild
+
+from .group_0219 import CustomPropertyValue
 
 
-class ReposOwnerRepoBranchesBranchProtectionRestrictionsUsersDeleteBody(GitHubModel):
-    """ReposOwnerRepoBranchesBranchProtectionRestrictionsUsersDeleteBody
+class OrgsOrgPropertiesInstallationsValuesPatchBody(GitHubModel):
+    """OrgsOrgPropertiesInstallationsValuesPatchBody"""
 
-    Examples:
-        {'users': ['mona']}
-    """
+    repository_names: list[str] = Field(
+        max_length=30 if PYDANTIC_V2 else None,
+        min_length=1 if PYDANTIC_V2 else None,
+        description="The names of repositories that the external custom property values will be applied to.",
+    )
+    properties: list[CustomPropertyValue] = Field(
+        description="List of external custom property names and associated values to apply to the repositories."
+    )
 
-    users: list[str] = Field(description="The username for users")
 
+model_rebuild(OrgsOrgPropertiesInstallationsValuesPatchBody)
 
-model_rebuild(ReposOwnerRepoBranchesBranchProtectionRestrictionsUsersDeleteBody)
-
-__all__ = ("ReposOwnerRepoBranchesBranchProtectionRestrictionsUsersDeleteBody",)
+__all__ = ("OrgsOrgPropertiesInstallationsValuesPatchBody",)

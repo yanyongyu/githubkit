@@ -9,87 +9,32 @@ See https://github.com/github/rest-api-description for more information.
 
 from __future__ import annotations
 
-from typing import Literal
 from typing_extensions import NotRequired, TypedDict
 
 
-class AgentsReposOwnerRepoAutomationsPostResponse404Type(TypedDict):
-    """AgentsReposOwnerRepoAutomationsPostResponse404
+class AgentsReposOwnerRepoAutomationTagsPostBodyType(TypedDict):
+    """AgentsReposOwnerRepoAutomationTagsPostBody
 
-    Structured error response following GitHub REST API conventions.
-    For 422 Unprocessable Entity the errors array contains validation
-    details; for other error status codes only message and
-    documentation_url are returned.
+    Display fields and an idempotency key for creating an automation tag.
     """
 
-    message: str
-    errors: NotRequired[
-        list[AgentsReposOwnerRepoAutomationsPostResponse404PropErrorsItemsType]
-    ]
-    documentation_url: str
-    error_code: NotRequired[str]
-    limited_resource: NotRequired[str]
+    name: str
+    description: NotRequired[str]
+    idempotency_key: str
 
 
-class AgentsReposOwnerRepoAutomationsPostResponse404TypeForResponse(TypedDict):
-    """AgentsReposOwnerRepoAutomationsPostResponse404
+class AgentsReposOwnerRepoAutomationTagsPostBodyTypeForResponse(TypedDict):
+    """AgentsReposOwnerRepoAutomationTagsPostBody
 
-    Structured error response following GitHub REST API conventions.
-    For 422 Unprocessable Entity the errors array contains validation
-    details; for other error status codes only message and
-    documentation_url are returned.
+    Display fields and an idempotency key for creating an automation tag.
     """
 
-    message: str
-    errors: NotRequired[
-        list[
-            AgentsReposOwnerRepoAutomationsPostResponse404PropErrorsItemsTypeForResponse
-        ]
-    ]
-    documentation_url: str
-    error_code: NotRequired[str]
-    limited_resource: NotRequired[str]
-
-
-class AgentsReposOwnerRepoAutomationsPostResponse404PropErrorsItemsType(TypedDict):
-    """AgentsReposOwnerRepoAutomationsPostResponse404PropErrorsItems
-
-    A single validation error
-    """
-
-    code: Literal[
-        "missing",
-        "missing_field",
-        "invalid",
-        "already_exists",
-        "unprocessable",
-        "custom",
-    ]
-    message: NotRequired[str]
-
-
-class AgentsReposOwnerRepoAutomationsPostResponse404PropErrorsItemsTypeForResponse(
-    TypedDict
-):
-    """AgentsReposOwnerRepoAutomationsPostResponse404PropErrorsItems
-
-    A single validation error
-    """
-
-    code: Literal[
-        "missing",
-        "missing_field",
-        "invalid",
-        "already_exists",
-        "unprocessable",
-        "custom",
-    ]
-    message: NotRequired[str]
+    name: str
+    description: NotRequired[str]
+    idempotency_key: str
 
 
 __all__ = (
-    "AgentsReposOwnerRepoAutomationsPostResponse404PropErrorsItemsType",
-    "AgentsReposOwnerRepoAutomationsPostResponse404PropErrorsItemsTypeForResponse",
-    "AgentsReposOwnerRepoAutomationsPostResponse404Type",
-    "AgentsReposOwnerRepoAutomationsPostResponse404TypeForResponse",
+    "AgentsReposOwnerRepoAutomationTagsPostBodyType",
+    "AgentsReposOwnerRepoAutomationTagsPostBodyTypeForResponse",
 )

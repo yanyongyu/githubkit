@@ -9,19 +9,35 @@ See https://github.com/github/rest-api-description for more information.
 
 from __future__ import annotations
 
-from typing import Any, TypeAlias
-
-EmojisGetResponse200Type: TypeAlias = dict[str, Any]
-"""EmojisGetResponse200
-"""
+from typing import Literal
+from typing_extensions import TypedDict
 
 
-EmojisGetResponse200TypeForResponse: TypeAlias = dict[str, Any]
-"""EmojisGetResponse200
-"""
+class AgentsReposOwnerRepoAutomationsAutomationIdTasksPostResponse202Type(TypedDict):
+    """AgentsReposOwnerRepoAutomationsAutomationIdTasksPostResponse202
+
+    Response from accepting an automation run request.
+    """
+
+    task_id: str
+    automation_id: str
+    event: Literal["manual"]
+
+
+class AgentsReposOwnerRepoAutomationsAutomationIdTasksPostResponse202TypeForResponse(
+    TypedDict
+):
+    """AgentsReposOwnerRepoAutomationsAutomationIdTasksPostResponse202
+
+    Response from accepting an automation run request.
+    """
+
+    task_id: str
+    automation_id: str
+    event: Literal["manual"]
 
 
 __all__ = (
-    "EmojisGetResponse200Type",
-    "EmojisGetResponse200TypeForResponse",
+    "AgentsReposOwnerRepoAutomationsAutomationIdTasksPostResponse202Type",
+    "AgentsReposOwnerRepoAutomationsAutomationIdTasksPostResponse202TypeForResponse",
 )

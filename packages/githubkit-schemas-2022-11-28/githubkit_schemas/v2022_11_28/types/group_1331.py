@@ -9,22 +9,24 @@ See https://github.com/github/rest-api-description for more information.
 
 from __future__ import annotations
 
-from typing_extensions import NotRequired, TypedDict
+from typing_extensions import TypedDict
 
 
-class OrgsOrgCopilotCodeReviewSettingsPatchBodyType(TypedDict):
-    """OrgsOrgCopilotCodeReviewSettingsPatchBody"""
+class OrgsOrgActionsRunnerGroupsRunnerGroupIdRepositoriesPutBodyType(TypedDict):
+    """OrgsOrgActionsRunnerGroupsRunnerGroupIdRepositoriesPutBody"""
 
-    default_review_effort: NotRequired[str]
+    selected_repository_ids: list[int]
 
 
-class OrgsOrgCopilotCodeReviewSettingsPatchBodyTypeForResponse(TypedDict):
-    """OrgsOrgCopilotCodeReviewSettingsPatchBody"""
+class OrgsOrgActionsRunnerGroupsRunnerGroupIdRepositoriesPutBodyTypeForResponse(
+    TypedDict
+):
+    """OrgsOrgActionsRunnerGroupsRunnerGroupIdRepositoriesPutBody"""
 
-    default_review_effort: NotRequired[str]
+    selected_repository_ids: list[int]
 
 
 __all__ = (
-    "OrgsOrgCopilotCodeReviewSettingsPatchBodyType",
-    "OrgsOrgCopilotCodeReviewSettingsPatchBodyTypeForResponse",
+    "OrgsOrgActionsRunnerGroupsRunnerGroupIdRepositoriesPutBodyType",
+    "OrgsOrgActionsRunnerGroupsRunnerGroupIdRepositoriesPutBodyTypeForResponse",
 )

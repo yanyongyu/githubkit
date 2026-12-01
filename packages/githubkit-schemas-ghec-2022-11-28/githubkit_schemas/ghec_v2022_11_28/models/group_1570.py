@@ -14,51 +14,27 @@ from typing import Literal
 from pydantic import Field
 
 from githubkit.compat import GitHubModel, model_rebuild
+from githubkit.typing import Missing
+from githubkit.utils import UNSET
 
 
-class OrgsOrgCopilotModelPoliciesGetResponse200(GitHubModel):
-    """OrgsOrgCopilotModelPoliciesGetResponse200"""
+class OrgsOrgActionsSecretsSecretNamePutBody(GitHubModel):
+    """OrgsOrgActionsSecretsSecretNamePutBody"""
 
-    default_availability: OrgsOrgCopilotModelPoliciesGetResponse200PropDefaultAvailability = Field(
-        description="The effective default availability for models reported as `delegate_to_default`."
+    encrypted_value: str = Field(
+        pattern="^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=|[A-Za-z0-9+/]{4})$",
+        description="Value for your secret, encrypted with [LibSodium](https://libsodium.gitbook.io/doc/bindings_for_other_languages) using the public key retrieved from the [Get an organization public key](https://docs.github.com/enterprise-cloud@latest/rest/actions/secrets#get-an-organization-public-key) endpoint.",
     )
-    models: list[OrgsOrgCopilotModelPoliciesGetResponse200PropModelsItems] = Field(
-        description="The effective policies for all models available to the organization."
+    key_id: str = Field(description="ID of the key you used to encrypt the secret.")
+    visibility: Literal["all", "private", "selected"] = Field(
+        description="Which type of organization repositories have access to the organization secret. `selected` means only the repositories specified by `selected_repository_ids` can access the secret."
     )
-
-
-class OrgsOrgCopilotModelPoliciesGetResponse200PropDefaultAvailability(GitHubModel):
-    """OrgsOrgCopilotModelPoliciesGetResponse200PropDefaultAvailability
-
-    The effective default availability for models reported as `delegate_to_default`.
-    """
-
-    policy_state: Literal["enabled", "disabled"] = Field(
-        description="The effective default availability. The enterprise default is used when it\nis configured. Otherwise, the organization's default is used."
-    )
-    editable: bool = Field(
-        description="Whether the organization can update its default availability."
+    selected_repository_ids: Missing[list[int]] = Field(
+        default=UNSET,
+        description="An array of repository ids that can access the organization secret. You can only provide a list of repository ids when the `visibility` is set to `selected`. You can manage the list of selected repositories using the [List selected repositories for an organization secret](https://docs.github.com/enterprise-cloud@latest/rest/actions/secrets#list-selected-repositories-for-an-organization-secret), [Set selected repositories for an organization secret](https://docs.github.com/enterprise-cloud@latest/rest/actions/secrets#set-selected-repositories-for-an-organization-secret), and [Remove selected repository from an organization secret](https://docs.github.com/enterprise-cloud@latest/rest/actions/secrets#remove-selected-repository-from-an-organization-secret) endpoints.",
     )
 
 
-class OrgsOrgCopilotModelPoliciesGetResponse200PropModelsItems(GitHubModel):
-    """OrgsOrgCopilotModelPoliciesGetResponse200PropModelsItems"""
+model_rebuild(OrgsOrgActionsSecretsSecretNamePutBody)
 
-    model_name: str = Field(description="The public identifier of the model.")
-    display_name: str = Field(description="The human-readable name of the model.")
-    policy_state: Literal[
-        "enabled", "disabled", "delegate_to_default", "unconfigured"
-    ] = Field(
-        description="The policy state after applying inheritance. `enabled` and `disabled` are\nexplicit policies configured for the organization or inherited from its\nenterprise. `delegate_to_default` means the model has no explicit policy and\nfollows `default_availability`. `unconfigured` means the model has no explicit\npolicy and is not eligible for default availability, so it is disabled."
-    )
-
-
-model_rebuild(OrgsOrgCopilotModelPoliciesGetResponse200)
-model_rebuild(OrgsOrgCopilotModelPoliciesGetResponse200PropDefaultAvailability)
-model_rebuild(OrgsOrgCopilotModelPoliciesGetResponse200PropModelsItems)
-
-__all__ = (
-    "OrgsOrgCopilotModelPoliciesGetResponse200",
-    "OrgsOrgCopilotModelPoliciesGetResponse200PropDefaultAvailability",
-    "OrgsOrgCopilotModelPoliciesGetResponse200PropModelsItems",
-)
+__all__ = ("OrgsOrgActionsSecretsSecretNamePutBody",)

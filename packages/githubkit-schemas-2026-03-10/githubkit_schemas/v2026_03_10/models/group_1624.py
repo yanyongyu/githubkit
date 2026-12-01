@@ -9,41 +9,30 @@ See https://github.com/github/rest-api-description for more information.
 
 from __future__ import annotations
 
-import datetime as _dt
+from typing import Literal
 
 from pydantic import Field
 
 from githubkit.compat import GitHubModel, model_rebuild
+from githubkit.typing import Missing
+from githubkit.utils import UNSET
 
-from .group_0538 import PullRequestStackPullRequest
 
+class ReposOwnerRepoIssuesIssueNumberArtifactsPostBody(GitHubModel):
+    """ReposOwnerRepoIssuesIssueNumberArtifactsPostBody"""
 
-class ReposOwnerRepoStacksPostResponse201(GitHubModel):
-    """ReposOwnerRepoStacksPostResponse201"""
-
-    id: int = Field()
-    number: int = Field()
-    node_id: str = Field()
-    url: str = Field()
-    base: ReposOwnerRepoStacksPostResponse201PropBase = Field()
-    open_: bool = Field(
-        alias="open",
-        description="Whether the stack has any open pull request. False when all pull requests are merged or closed.",
+    type: Missing[Literal["generic", "link", "plan", "embedded_html"]] = Field(
+        default=UNSET, description="The artifact type."
     )
-    created_at: _dt.datetime = Field()
-    pull_requests: list[PullRequestStackPullRequest] = Field()
+    name: str = Field(
+        min_length=1, description="The human-readable name of the artifact."
+    )
+    body: str = Field(
+        min_length=1,
+        description="The artifact content. For `embedded_html` artifacts, provide the HTML source.",
+    )
 
 
-class ReposOwnerRepoStacksPostResponse201PropBase(GitHubModel):
-    """ReposOwnerRepoStacksPostResponse201PropBase"""
+model_rebuild(ReposOwnerRepoIssuesIssueNumberArtifactsPostBody)
 
-    ref: str = Field()
-
-
-model_rebuild(ReposOwnerRepoStacksPostResponse201)
-model_rebuild(ReposOwnerRepoStacksPostResponse201PropBase)
-
-__all__ = (
-    "ReposOwnerRepoStacksPostResponse201",
-    "ReposOwnerRepoStacksPostResponse201PropBase",
-)
+__all__ = ("ReposOwnerRepoIssuesIssueNumberArtifactsPostBody",)

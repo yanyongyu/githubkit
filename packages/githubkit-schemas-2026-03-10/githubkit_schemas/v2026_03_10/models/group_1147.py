@@ -18,8 +18,8 @@ from githubkit.typing import Missing
 from githubkit.utils import UNSET
 
 
-class AgentsReposOwnerRepoTasksGetResponse404(GitHubModel):
-    """AgentsReposOwnerRepoTasksGetResponse404
+class AgentsReposOwnerRepoAutomationsAutomationIdDeleteResponse401(GitHubModel):
+    """AgentsReposOwnerRepoAutomationsAutomationIdDeleteResponse401
 
     Structured error response following GitHub REST API conventions.
     For 422 Unprocessable Entity the errors array contains validation
@@ -30,17 +30,29 @@ class AgentsReposOwnerRepoTasksGetResponse404(GitHubModel):
     message: str = Field(
         description='Summary message (e.g. "Validation Failed", "Not Found")'
     )
-    errors: Missing[list[AgentsReposOwnerRepoTasksGetResponse404PropErrorsItems]] = (
-        Field(
-            default=UNSET,
-            description="List of validation errors (present only for 422 responses)",
-        )
+    errors: Missing[
+        list[
+            AgentsReposOwnerRepoAutomationsAutomationIdDeleteResponse401PropErrorsItems
+        ]
+    ] = Field(
+        default=UNSET,
+        description="List of validation errors (present only for 422 responses)",
     )
     documentation_url: str = Field(description="URL to relevant API documentation")
+    error_code: Missing[str] = Field(
+        default=UNSET,
+        description="Stable machine-readable code identifying the specific known failure. Omitted for failures without a classified cause.",
+    )
+    limited_resource: Missing[str] = Field(
+        default=UNSET,
+        description="Which resource was rate limited, present when `error_code` is `rate_limit_exceeded` and the resource is known. One of `api`, `sandbox`, or `token_mint`. Clients should tolerate new values.",
+    )
 
 
-class AgentsReposOwnerRepoTasksGetResponse404PropErrorsItems(GitHubModel):
-    """AgentsReposOwnerRepoTasksGetResponse404PropErrorsItems
+class AgentsReposOwnerRepoAutomationsAutomationIdDeleteResponse401PropErrorsItems(
+    GitHubModel
+):
+    """AgentsReposOwnerRepoAutomationsAutomationIdDeleteResponse401PropErrorsItems
 
     A single validation error
     """
@@ -59,10 +71,12 @@ class AgentsReposOwnerRepoTasksGetResponse404PropErrorsItems(GitHubModel):
     )
 
 
-model_rebuild(AgentsReposOwnerRepoTasksGetResponse404)
-model_rebuild(AgentsReposOwnerRepoTasksGetResponse404PropErrorsItems)
+model_rebuild(AgentsReposOwnerRepoAutomationsAutomationIdDeleteResponse401)
+model_rebuild(
+    AgentsReposOwnerRepoAutomationsAutomationIdDeleteResponse401PropErrorsItems
+)
 
 __all__ = (
-    "AgentsReposOwnerRepoTasksGetResponse404",
-    "AgentsReposOwnerRepoTasksGetResponse404PropErrorsItems",
+    "AgentsReposOwnerRepoAutomationsAutomationIdDeleteResponse401",
+    "AgentsReposOwnerRepoAutomationsAutomationIdDeleteResponse401PropErrorsItems",
 )

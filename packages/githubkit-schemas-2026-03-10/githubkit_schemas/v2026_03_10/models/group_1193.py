@@ -9,13 +9,30 @@ See https://github.com/github/rest-api-description for more information.
 
 from __future__ import annotations
 
-from githubkit.compat import ExtraGitHubModel, model_rebuild
+from typing import Literal
+
+from pydantic import Field
+
+from githubkit.compat import GitHubModel, model_rebuild
 
 
-class EmojisGetResponse200(ExtraGitHubModel):
-    """EmojisGetResponse200"""
+class AgentsReposOwnerRepoAutomationsAutomationIdTasksPostResponse202(GitHubModel):
+    """AgentsReposOwnerRepoAutomationsAutomationIdTasksPostResponse202
+
+    Response from accepting an automation run request.
+    """
+
+    task_id: str = Field(
+        description="The preallocated ID of the accepted run. The task may not yet be readable, and downstream skips or failures can prevent its creation."
+    )
+    automation_id: str = Field(
+        description="The ID of the automation that was triggered."
+    )
+    event: Literal["manual"] = Field(
+        description='The trigger event name, always "manual" for public API runs.'
+    )
 
 
-model_rebuild(EmojisGetResponse200)
+model_rebuild(AgentsReposOwnerRepoAutomationsAutomationIdTasksPostResponse202)
 
-__all__ = ("EmojisGetResponse200",)
+__all__ = ("AgentsReposOwnerRepoAutomationsAutomationIdTasksPostResponse202",)

@@ -9,80 +9,87 @@ See https://github.com/github/rest-api-description for more information.
 
 from __future__ import annotations
 
-import datetime as _dt
 from typing import Literal
-from typing_extensions import TypedDict
-
-from githubkit.typing import UniqueList
+from typing_extensions import NotRequired, TypedDict
 
 
-class AgentsReposOwnerRepoPullsPullNumberAgentMergeGetResponse200Type(TypedDict):
-    """AgentsReposOwnerRepoPullsPullNumberAgentMergeGetResponse200
+class AgentsReposOwnerRepoAutomationsGetResponse403Type(TypedDict):
+    """AgentsReposOwnerRepoAutomationsGetResponse403
 
-    The Agent Merge configuration for an enrolled pull request.
-
-    Examples:
-        {'allowed_actions': ['fix_ci', 'resolve_merge_conflicts'], 'created_at':
-    '2026-09-09T12:00:00Z', 'updated_at': '2026-09-09T12:00:00Z', 'user': {'id':
-    9876}}
+    Structured error response following GitHub REST API conventions.
+    For 422 Unprocessable Entity the errors array contains validation
+    details; for other error status codes only message and
+    documentation_url are returned.
     """
 
-    allowed_actions: UniqueList[Literal["fix_ci", "resolve_merge_conflicts"]]
-    created_at: _dt.datetime
-    updated_at: _dt.datetime
-    user: AgentsReposOwnerRepoPullsPullNumberAgentMergeGetResponse200PropUserType
+    message: str
+    errors: NotRequired[
+        list[AgentsReposOwnerRepoAutomationsGetResponse403PropErrorsItemsType]
+    ]
+    documentation_url: str
+    error_code: NotRequired[str]
+    limited_resource: NotRequired[str]
 
 
-class AgentsReposOwnerRepoPullsPullNumberAgentMergeGetResponse200TypeForResponse(
+class AgentsReposOwnerRepoAutomationsGetResponse403TypeForResponse(TypedDict):
+    """AgentsReposOwnerRepoAutomationsGetResponse403
+
+    Structured error response following GitHub REST API conventions.
+    For 422 Unprocessable Entity the errors array contains validation
+    details; for other error status codes only message and
+    documentation_url are returned.
+    """
+
+    message: str
+    errors: NotRequired[
+        list[
+            AgentsReposOwnerRepoAutomationsGetResponse403PropErrorsItemsTypeForResponse
+        ]
+    ]
+    documentation_url: str
+    error_code: NotRequired[str]
+    limited_resource: NotRequired[str]
+
+
+class AgentsReposOwnerRepoAutomationsGetResponse403PropErrorsItemsType(TypedDict):
+    """AgentsReposOwnerRepoAutomationsGetResponse403PropErrorsItems
+
+    A single validation error
+    """
+
+    code: Literal[
+        "missing",
+        "missing_field",
+        "invalid",
+        "already_exists",
+        "unprocessable",
+        "custom",
+    ]
+    message: NotRequired[str]
+
+
+class AgentsReposOwnerRepoAutomationsGetResponse403PropErrorsItemsTypeForResponse(
     TypedDict
 ):
-    """AgentsReposOwnerRepoPullsPullNumberAgentMergeGetResponse200
+    """AgentsReposOwnerRepoAutomationsGetResponse403PropErrorsItems
 
-    The Agent Merge configuration for an enrolled pull request.
-
-    Examples:
-        {'allowed_actions': ['fix_ci', 'resolve_merge_conflicts'], 'created_at':
-    '2026-09-09T12:00:00Z', 'updated_at': '2026-09-09T12:00:00Z', 'user': {'id':
-    9876}}
+    A single validation error
     """
 
-    allowed_actions: UniqueList[Literal["fix_ci", "resolve_merge_conflicts"]]
-    created_at: str
-    updated_at: str
-    user: AgentsReposOwnerRepoPullsPullNumberAgentMergeGetResponse200PropUserTypeForResponse
-
-
-class AgentsReposOwnerRepoPullsPullNumberAgentMergeGetResponse200PropUserType(
-    TypedDict
-):
-    """AgentsReposOwnerRepoPullsPullNumberAgentMergeGetResponse200PropUser
-
-    The user who most recently enabled Agent Merge for the pull request
-
-    Examples:
-        {'id': 9876}
-    """
-
-    id: int
-
-
-class AgentsReposOwnerRepoPullsPullNumberAgentMergeGetResponse200PropUserTypeForResponse(
-    TypedDict
-):
-    """AgentsReposOwnerRepoPullsPullNumberAgentMergeGetResponse200PropUser
-
-    The user who most recently enabled Agent Merge for the pull request
-
-    Examples:
-        {'id': 9876}
-    """
-
-    id: int
+    code: Literal[
+        "missing",
+        "missing_field",
+        "invalid",
+        "already_exists",
+        "unprocessable",
+        "custom",
+    ]
+    message: NotRequired[str]
 
 
 __all__ = (
-    "AgentsReposOwnerRepoPullsPullNumberAgentMergeGetResponse200PropUserType",
-    "AgentsReposOwnerRepoPullsPullNumberAgentMergeGetResponse200PropUserTypeForResponse",
-    "AgentsReposOwnerRepoPullsPullNumberAgentMergeGetResponse200Type",
-    "AgentsReposOwnerRepoPullsPullNumberAgentMergeGetResponse200TypeForResponse",
+    "AgentsReposOwnerRepoAutomationsGetResponse403PropErrorsItemsType",
+    "AgentsReposOwnerRepoAutomationsGetResponse403PropErrorsItemsTypeForResponse",
+    "AgentsReposOwnerRepoAutomationsGetResponse403Type",
+    "AgentsReposOwnerRepoAutomationsGetResponse403TypeForResponse",
 )

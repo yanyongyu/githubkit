@@ -10,148 +10,66 @@ See https://github.com/github/rest-api-description for more information.
 from __future__ import annotations
 
 import datetime as _dt
-from typing import Union
+from typing import Literal
 
 from pydantic import Field
 
-from githubkit.compat import GitHubModel, model_rebuild
+from githubkit.compat import PYDANTIC_V2, ExtraGitHubModel, model_rebuild
 from githubkit.typing import Missing
 from githubkit.utils import UNSET
 
+from .group_1793 import (
+    ReposOwnerRepoCheckRunsPostBodyPropActionsItems,
+    ReposOwnerRepoCheckRunsPostBodyPropOutput,
+)
 
-class ReposOwnerRepoIssuesIssueNumberArtifactsArtifactNumberGetResponse200Oneof1(
-    GitHubModel
-):
-    """ReposOwnerRepoIssuesIssueNumberArtifactsArtifactNumberGetResponse200Oneof1"""
 
-    artifact: IssueArtifact = Field(
-        title="Issue artifact",
-        description="Issue artifacts are named, typed pieces of content attached to an issue.\nThey give people and agents a durable place to preserve context and\nsupporting material alongside the work. Each artifact has a number unique\nwithin the issue.",
+class ReposOwnerRepoCheckRunsPostBodyOneof0(ExtraGitHubModel):
+    """ReposOwnerRepoCheckRunsPostBodyOneof0"""
+
+    name: str = Field(
+        description='The name of the check. For example, "code-coverage".'
     )
-    has_next_page: bool = Field(
-        description="Whether another page of retained versions is available."
-    )
-    total_count: int = Field(description="The number of retained artifact versions.")
-    versions: list[
-        ReposOwnerRepoIssuesIssueNumberArtifactsArtifactNumberGetResponse200Oneof1PropVersionsItems
-    ] = Field(
-        description="The artifact version history, ordered from newest to oldest."
-    )
-
-
-class IssueArtifact(GitHubModel):
-    """Issue artifact
-
-    Issue artifacts are named, typed pieces of content attached to an issue.
-    They give people and agents a durable place to preserve context and
-    supporting material alongside the work. Each artifact has a number unique
-    within the issue.
-    """
-
-    id: int = Field(description="The globally unique identifier of the artifact.")
-    html_url: Missing[str] = Field(
+    head_sha: str = Field(description="The SHA of the commit.")
+    details_url: Missing[str] = Field(
         default=UNSET,
-        description="The canonical browser URL for the artifact in its issue context.",
+        description="The URL of the integrator's site that has the full details of the check. If the integrator does not provide this, then the homepage of the GitHub app is used.",
     )
-    number: int = Field(description="The artifact number within the issue.")
-    type: str = Field(
-        description="The artifact type. The types supported for external creation and filtering are:\n\n- `generic` is a general-purpose Markdown document.\n- `link` represents a named link.\n- `plan` is a Markdown plan.\n- `embedded_html` is a self-contained HTML document. Its `body` contains the HTML source."
+    external_id: Missing[str] = Field(
+        default=UNSET, description="A reference for the run on the integrator's system."
     )
-    name: str = Field(description="The human-readable name of the artifact.")
-    body: str = Field(
-        description="The artifact content. For `embedded_html` artifacts, this is the HTML source."
+    status: Literal["completed"] = Field()
+    started_at: Missing[_dt.datetime] = Field(
+        default=UNSET,
+        description="The time that the check run began. This is a timestamp in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format: `YYYY-MM-DDTHH:MM:SSZ`.",
     )
-    body_html: Union[str, None] = Field(
-        description="The artifact content rendered as HTML, or `null` if rendering times out or is skipped\nto protect the response's time budget. The raw content remains available in `body`."
+    conclusion: Literal[
+        "action_required",
+        "cancelled",
+        "failure",
+        "neutral",
+        "success",
+        "skipped",
+        "stale",
+        "timed_out",
+    ] = Field(
+        description="**Required if you provide `completed_at` or a `status` of `completed`**. The final conclusion of the check. \n**Note:** Providing `conclusion` will automatically set the `status` parameter to `completed`. You cannot change a check run conclusion to `stale`, only GitHub can set this."
     )
-    description: str = Field(description="A short, generated summary of the artifact.")
-    creator: Union[IssueArtifactPropCreator, None] = Field(
-        description="The user or integration that created the artifact."
+    completed_at: Missing[_dt.datetime] = Field(
+        default=UNSET,
+        description="The time the check completed. This is a timestamp in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format: `YYYY-MM-DDTHH:MM:SSZ`.",
     )
-    updated_by_actor: Union[IssueArtifactPropUpdatedByActor, None] = Field(
-        description="The user or integration that most recently updated the artifact."
+    output: Missing[ReposOwnerRepoCheckRunsPostBodyPropOutput] = Field(
+        default=UNSET,
+        description="Check runs can accept a variety of data in the `output` object, including a `title` and `summary` and can optionally provide descriptive details about the run.",
     )
-    created_at: Union[_dt.datetime, None] = Field(
-        description="The time the artifact was created."
+    actions: Missing[list[ReposOwnerRepoCheckRunsPostBodyPropActionsItems]] = Field(
+        max_length=3 if PYDANTIC_V2 else None,
+        default=UNSET,
+        description='Displays a button on GitHub that can be clicked to alert your app to do additional tasks. For example, a code linting app can display a button that automatically fixes detected errors. The button created in this object is displayed after the check run completes. When a user clicks the button, GitHub sends the [`check_run.requested_action` webhook](https://docs.github.com/enterprise-cloud@latest/webhooks/event-payloads/#check_run) to your app. Each action includes a `label`, `identifier` and `description`. A maximum of three actions are accepted. To learn more about check runs and requested actions, see "[Check runs and requested actions](https://docs.github.com/enterprise-cloud@latest/rest/guides/using-the-rest-api-to-interact-with-checks#check-runs-and-requested-actions)."',
     )
-    updated_at: Union[_dt.datetime, None] = Field(
-        description="The time the artifact was last updated."
-    )
 
 
-class IssueArtifactPropCreator(GitHubModel):
-    """IssueArtifactPropCreator
+model_rebuild(ReposOwnerRepoCheckRunsPostBodyOneof0)
 
-    The user or integration that created the artifact.
-    """
-
-    login: str = Field()
-    id: int = Field()
-
-
-class IssueArtifactPropUpdatedByActor(GitHubModel):
-    """IssueArtifactPropUpdatedByActor
-
-    The user or integration that most recently updated the artifact.
-    """
-
-    login: str = Field()
-    id: int = Field()
-
-
-class ReposOwnerRepoIssuesIssueNumberArtifactsArtifactNumberGetResponse200Oneof1PropVersionsItems(
-    GitHubModel
-):
-    """ReposOwnerRepoIssuesIssueNumberArtifactsArtifactNumberGetResponse200Oneof1PropVe
-    rsionsItems
-    """
-
-    version: int = Field(description="The sequential version number.")
-    name: str = Field(description="The artifact name at this version.")
-    body: str = Field(description="The artifact content at this version.")
-    body_html: Union[str, None] = Field(
-        description="The artifact content at this version rendered as HTML, or `null` if rendering times out\nor is skipped to protect the response's time budget. The raw content remains available in `body`."
-    )
-    created_at: Union[_dt.datetime, None] = Field(
-        description="The time this version was created."
-    )
-    actor: Union[
-        ReposOwnerRepoIssuesIssueNumberArtifactsArtifactNumberGetResponse200Oneof1PropVersionsItemsPropActor,
-        None,
-    ] = Field(description="The user or integration that created this version.")
-
-
-class ReposOwnerRepoIssuesIssueNumberArtifactsArtifactNumberGetResponse200Oneof1PropVersionsItemsPropActor(
-    GitHubModel
-):
-    """ReposOwnerRepoIssuesIssueNumberArtifactsArtifactNumberGetResponse200Oneof1PropVe
-    rsionsItemsPropActor
-
-    The user or integration that created this version.
-    """
-
-    login: str = Field()
-    id: int = Field()
-
-
-model_rebuild(
-    ReposOwnerRepoIssuesIssueNumberArtifactsArtifactNumberGetResponse200Oneof1
-)
-model_rebuild(IssueArtifact)
-model_rebuild(IssueArtifactPropCreator)
-model_rebuild(IssueArtifactPropUpdatedByActor)
-model_rebuild(
-    ReposOwnerRepoIssuesIssueNumberArtifactsArtifactNumberGetResponse200Oneof1PropVersionsItems
-)
-model_rebuild(
-    ReposOwnerRepoIssuesIssueNumberArtifactsArtifactNumberGetResponse200Oneof1PropVersionsItemsPropActor
-)
-
-__all__ = (
-    "IssueArtifact",
-    "IssueArtifactPropCreator",
-    "IssueArtifactPropUpdatedByActor",
-    "ReposOwnerRepoIssuesIssueNumberArtifactsArtifactNumberGetResponse200Oneof1",
-    "ReposOwnerRepoIssuesIssueNumberArtifactsArtifactNumberGetResponse200Oneof1PropVersionsItems",
-    "ReposOwnerRepoIssuesIssueNumberArtifactsArtifactNumberGetResponse200Oneof1PropVersionsItemsPropActor",
-)
+__all__ = ("ReposOwnerRepoCheckRunsPostBodyOneof0",)

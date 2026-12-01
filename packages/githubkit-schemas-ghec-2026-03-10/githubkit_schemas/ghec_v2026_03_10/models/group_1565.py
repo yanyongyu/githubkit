@@ -9,39 +9,20 @@ See https://github.com/github/rest-api-description for more information.
 
 from __future__ import annotations
 
-from typing import Literal
-
 from pydantic import Field
 
-from githubkit.compat import GitHubModel, model_rebuild
+from githubkit.compat import PYDANTIC_V2, GitHubModel, model_rebuild
 
 
-class OrgsOrgCopilotFeaturePoliciesGetResponse200(GitHubModel):
-    """OrgsOrgCopilotFeaturePoliciesGetResponse200"""
+class OrgsOrgActionsRunnersRunnerIdLabelsPutBody(GitHubModel):
+    """OrgsOrgActionsRunnersRunnerIdLabelsPutBody"""
 
-    default_availability: OrgsOrgCopilotFeaturePoliciesGetResponse200PropDefaultAvailability = Field(
-        description="The default policy applied to newly released Copilot features and clients."
+    labels: list[str] = Field(
+        max_length=100 if PYDANTIC_V2 else None,
+        description="The names of the custom labels to set for the runner. You can pass an empty array to remove all custom labels.",
     )
 
 
-class OrgsOrgCopilotFeaturePoliciesGetResponse200PropDefaultAvailability(GitHubModel):
-    """OrgsOrgCopilotFeaturePoliciesGetResponse200PropDefaultAvailability
+model_rebuild(OrgsOrgActionsRunnersRunnerIdLabelsPutBody)
 
-    The default policy applied to newly released Copilot features and clients.
-    """
-
-    policy_state: Literal["enabled", "disabled"] = Field(
-        description="The effective default availability. The enterprise default is used when the\nenterprise has set one. Otherwise, the organization's own default is used."
-    )
-    editable: bool = Field(
-        description="Whether the organization can update its default availability."
-    )
-
-
-model_rebuild(OrgsOrgCopilotFeaturePoliciesGetResponse200)
-model_rebuild(OrgsOrgCopilotFeaturePoliciesGetResponse200PropDefaultAvailability)
-
-__all__ = (
-    "OrgsOrgCopilotFeaturePoliciesGetResponse200",
-    "OrgsOrgCopilotFeaturePoliciesGetResponse200PropDefaultAvailability",
-)
+__all__ = ("OrgsOrgActionsRunnersRunnerIdLabelsPutBody",)

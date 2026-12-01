@@ -9,26 +9,37 @@ See https://github.com/github/rest-api-description for more information.
 
 from __future__ import annotations
 
+from typing import Literal
 from typing_extensions import TypedDict
 
-from .group_0075 import ActionsPolicyType, ActionsPolicyTypeForResponse
+from githubkit.typing import UniqueList
 
 
-class EnterprisesEnterpriseActionsPoliciesGetResponse200Type(TypedDict):
-    """EnterprisesEnterpriseActionsPoliciesGetResponse200"""
+class AgentsReposOwnerRepoPullsPullNumberAgentMergePutBodyType(TypedDict):
+    """AgentsReposOwnerRepoPullsPullNumberAgentMergePutBody
 
-    total_count: int
-    policies: list[ActionsPolicyType]
+    The Agent Merge enrollment configuration
+
+    Examples:
+        {'allowed_actions': ['fix_ci']}
+    """
+
+    allowed_actions: UniqueList[Literal["fix_ci", "resolve_merge_conflicts"]]
 
 
-class EnterprisesEnterpriseActionsPoliciesGetResponse200TypeForResponse(TypedDict):
-    """EnterprisesEnterpriseActionsPoliciesGetResponse200"""
+class AgentsReposOwnerRepoPullsPullNumberAgentMergePutBodyTypeForResponse(TypedDict):
+    """AgentsReposOwnerRepoPullsPullNumberAgentMergePutBody
 
-    total_count: int
-    policies: list[ActionsPolicyTypeForResponse]
+    The Agent Merge enrollment configuration
+
+    Examples:
+        {'allowed_actions': ['fix_ci']}
+    """
+
+    allowed_actions: UniqueList[Literal["fix_ci", "resolve_merge_conflicts"]]
 
 
 __all__ = (
-    "EnterprisesEnterpriseActionsPoliciesGetResponse200Type",
-    "EnterprisesEnterpriseActionsPoliciesGetResponse200TypeForResponse",
+    "AgentsReposOwnerRepoPullsPullNumberAgentMergePutBodyType",
+    "AgentsReposOwnerRepoPullsPullNumberAgentMergePutBodyTypeForResponse",
 )

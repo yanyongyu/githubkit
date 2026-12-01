@@ -9,92 +9,80 @@ See https://github.com/github/rest-api-description for more information.
 
 from __future__ import annotations
 
-from typing import Literal, Union
-from typing_extensions import NotRequired, TypedDict
+import datetime as _dt
+from typing import Literal
+from typing_extensions import TypedDict
 
-from .group_0068 import (
-    ActionsPolicyEnterpriseConditionsOneof0Type,
-    ActionsPolicyEnterpriseConditionsOneof0TypeForResponse,
-)
-from .group_0069 import (
-    ActionsPolicyEnterpriseConditionsOneof1Type,
-    ActionsPolicyEnterpriseConditionsOneof1TypeForResponse,
-)
-from .group_0070 import (
-    ActionsPolicyEnterpriseConditionsOneof2Type,
-    ActionsPolicyEnterpriseConditionsOneof2TypeForResponse,
-)
-from .group_0071 import (
-    ActionsPolicyEnterpriseConditionsOneof3Type,
-    ActionsPolicyEnterpriseConditionsOneof3TypeForResponse,
-)
-from .group_0072 import (
-    ActionsPolicyEnterpriseConditionsOneof4Type,
-    ActionsPolicyEnterpriseConditionsOneof4TypeForResponse,
-)
-from .group_0073 import (
-    ActionsPolicyEnterpriseConditionsOneof5Type,
-    ActionsPolicyEnterpriseConditionsOneof5TypeForResponse,
-)
-from .group_0074 import (
-    ActionsRuleRestrictActionEventsType,
-    ActionsRuleRestrictActionEventsTypeForResponse,
-    ActionsRuleRestrictActionsActorsType,
-    ActionsRuleRestrictActionsActorsTypeForResponse,
-)
+from githubkit.typing import UniqueList
 
 
-class EnterprisesEnterpriseActionsPoliciesPolicyIdPutBodyType(TypedDict):
-    """EnterprisesEnterpriseActionsPoliciesPolicyIdPutBody"""
+class AgentsReposOwnerRepoPullsPullNumberAgentMergePutResponse201Type(TypedDict):
+    """AgentsReposOwnerRepoPullsPullNumberAgentMergePutResponse201
 
-    name: NotRequired[str]
-    enforcement: NotRequired[Literal["disabled", "active", "evaluate"]]
-    conditions: NotRequired[
-        Union[
-            ActionsPolicyEnterpriseConditionsOneof0Type,
-            ActionsPolicyEnterpriseConditionsOneof1Type,
-            ActionsPolicyEnterpriseConditionsOneof2Type,
-            ActionsPolicyEnterpriseConditionsOneof3Type,
-            ActionsPolicyEnterpriseConditionsOneof4Type,
-            ActionsPolicyEnterpriseConditionsOneof5Type,
-        ]
-    ]
-    rules: NotRequired[
-        list[
-            Union[
-                ActionsRuleRestrictActionsActorsType,
-                ActionsRuleRestrictActionEventsType,
-            ]
-        ]
-    ]
+    The Agent Merge configuration for an enrolled pull request.
+
+    Examples:
+        {'allowed_actions': ['fix_ci', 'resolve_merge_conflicts'], 'created_at':
+    '2026-09-09T12:00:00Z', 'updated_at': '2026-09-09T12:00:00Z', 'user': {'id':
+    9876}}
+    """
+
+    allowed_actions: UniqueList[Literal["fix_ci", "resolve_merge_conflicts"]]
+    created_at: _dt.datetime
+    updated_at: _dt.datetime
+    user: AgentsReposOwnerRepoPullsPullNumberAgentMergePutResponse201PropUserType
 
 
-class EnterprisesEnterpriseActionsPoliciesPolicyIdPutBodyTypeForResponse(TypedDict):
-    """EnterprisesEnterpriseActionsPoliciesPolicyIdPutBody"""
+class AgentsReposOwnerRepoPullsPullNumberAgentMergePutResponse201TypeForResponse(
+    TypedDict
+):
+    """AgentsReposOwnerRepoPullsPullNumberAgentMergePutResponse201
 
-    name: NotRequired[str]
-    enforcement: NotRequired[Literal["disabled", "active", "evaluate"]]
-    conditions: NotRequired[
-        Union[
-            ActionsPolicyEnterpriseConditionsOneof0TypeForResponse,
-            ActionsPolicyEnterpriseConditionsOneof1TypeForResponse,
-            ActionsPolicyEnterpriseConditionsOneof2TypeForResponse,
-            ActionsPolicyEnterpriseConditionsOneof3TypeForResponse,
-            ActionsPolicyEnterpriseConditionsOneof4TypeForResponse,
-            ActionsPolicyEnterpriseConditionsOneof5TypeForResponse,
-        ]
-    ]
-    rules: NotRequired[
-        list[
-            Union[
-                ActionsRuleRestrictActionsActorsTypeForResponse,
-                ActionsRuleRestrictActionEventsTypeForResponse,
-            ]
-        ]
-    ]
+    The Agent Merge configuration for an enrolled pull request.
+
+    Examples:
+        {'allowed_actions': ['fix_ci', 'resolve_merge_conflicts'], 'created_at':
+    '2026-09-09T12:00:00Z', 'updated_at': '2026-09-09T12:00:00Z', 'user': {'id':
+    9876}}
+    """
+
+    allowed_actions: UniqueList[Literal["fix_ci", "resolve_merge_conflicts"]]
+    created_at: str
+    updated_at: str
+    user: AgentsReposOwnerRepoPullsPullNumberAgentMergePutResponse201PropUserTypeForResponse
+
+
+class AgentsReposOwnerRepoPullsPullNumberAgentMergePutResponse201PropUserType(
+    TypedDict
+):
+    """AgentsReposOwnerRepoPullsPullNumberAgentMergePutResponse201PropUser
+
+    The user who most recently enabled Agent Merge for the pull request
+
+    Examples:
+        {'id': 9876}
+    """
+
+    id: int
+
+
+class AgentsReposOwnerRepoPullsPullNumberAgentMergePutResponse201PropUserTypeForResponse(
+    TypedDict
+):
+    """AgentsReposOwnerRepoPullsPullNumberAgentMergePutResponse201PropUser
+
+    The user who most recently enabled Agent Merge for the pull request
+
+    Examples:
+        {'id': 9876}
+    """
+
+    id: int
 
 
 __all__ = (
-    "EnterprisesEnterpriseActionsPoliciesPolicyIdPutBodyType",
-    "EnterprisesEnterpriseActionsPoliciesPolicyIdPutBodyTypeForResponse",
+    "AgentsReposOwnerRepoPullsPullNumberAgentMergePutResponse201PropUserType",
+    "AgentsReposOwnerRepoPullsPullNumberAgentMergePutResponse201PropUserTypeForResponse",
+    "AgentsReposOwnerRepoPullsPullNumberAgentMergePutResponse201Type",
+    "AgentsReposOwnerRepoPullsPullNumberAgentMergePutResponse201TypeForResponse",
 )

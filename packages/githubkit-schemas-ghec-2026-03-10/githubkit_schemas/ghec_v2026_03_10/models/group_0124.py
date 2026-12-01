@@ -59,7 +59,7 @@ class SecretScanningDismissalRequest(GitHubModel):
         description="The number of the secret scanning alert that was detected.",
     )
     status: Missing[
-        Literal["pending", "denied", "approved", "cancelled", "expired"]
+        Literal["pending", "denied", "approved", "cancelled", "expired", "deleted"]
     ] = Field(default=UNSET, description="The status of the dismissal request.")
     requester_comment: Missing[Union[str, None]] = Field(
         default=UNSET,
@@ -88,15 +88,15 @@ class SecretScanningDismissalRequestPropRepository(GitHubModel):
     The repository the dismissal request is for.
     """
 
-    id: Missing[int] = Field(
+    id: Missing[Union[int, None]] = Field(
         default=UNSET,
         description="The ID of the repository the dismissal request is for.",
     )
-    name: Missing[str] = Field(
+    name: Missing[Union[str, None]] = Field(
         default=UNSET,
         description="The name of the repository the dismissal request is for.",
     )
-    full_name: Missing[str] = Field(
+    full_name: Missing[Union[str, None]] = Field(
         default=UNSET,
         description="The full name of the repository the dismissal request is for.",
     )
@@ -108,8 +108,10 @@ class SecretScanningDismissalRequestPropOrganization(GitHubModel):
     The organization associated with the repository the dismissal request is for.
     """
 
-    id: Missing[int] = Field(default=UNSET, description="The ID of the organization.")
-    name: Missing[str] = Field(
+    id: Missing[Union[int, None]] = Field(
+        default=UNSET, description="The ID of the organization."
+    )
+    name: Missing[Union[str, None]] = Field(
         default=UNSET, description="The name of the organization."
     )
 

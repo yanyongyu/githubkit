@@ -13,16 +13,16 @@ from pydantic import Field
 
 from githubkit.compat import GitHubModel, model_rebuild
 
-
-class OrgsOrgCopilotBillingSelectedTeamsPostResponse201(GitHubModel):
-    """OrgsOrgCopilotBillingSelectedTeamsPostResponse201
-
-    The total number of seats created for members of the specified team(s).
-    """
-
-    seats_created: int = Field()
+from .group_0148 import ActionsPolicy
 
 
-model_rebuild(OrgsOrgCopilotBillingSelectedTeamsPostResponse201)
+class OrgsOrgActionsPoliciesGetResponse200(GitHubModel):
+    """OrgsOrgActionsPoliciesGetResponse200"""
 
-__all__ = ("OrgsOrgCopilotBillingSelectedTeamsPostResponse201",)
+    total_count: int = Field(description="The total number of Actions policies.")
+    policies: list[ActionsPolicy] = Field(description="An array of Actions policies.")
+
+
+model_rebuild(OrgsOrgActionsPoliciesGetResponse200)
+
+__all__ = ("OrgsOrgActionsPoliciesGetResponse200",)

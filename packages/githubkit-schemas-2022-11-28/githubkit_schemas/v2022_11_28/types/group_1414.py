@@ -9,27 +9,22 @@ See https://github.com/github/rest-api-description for more information.
 
 from __future__ import annotations
 
-from typing import Literal
 from typing_extensions import NotRequired, TypedDict
 
 
-class ReposOwnerRepoActionsPermissionsPutBodyType(TypedDict):
-    """ReposOwnerRepoActionsPermissionsPutBody"""
+class OrgsOrgCopilotCodeReviewSettingsPatchBodyType(TypedDict):
+    """OrgsOrgCopilotCodeReviewSettingsPatchBody"""
 
-    enabled: bool
-    allowed_actions: NotRequired[Literal["all", "local_only", "selected"]]
-    sha_pinning_required: NotRequired[bool]
+    default_review_effort: NotRequired[str]
 
 
-class ReposOwnerRepoActionsPermissionsPutBodyTypeForResponse(TypedDict):
-    """ReposOwnerRepoActionsPermissionsPutBody"""
+class OrgsOrgCopilotCodeReviewSettingsPatchBodyTypeForResponse(TypedDict):
+    """OrgsOrgCopilotCodeReviewSettingsPatchBody"""
 
-    enabled: bool
-    allowed_actions: NotRequired[Literal["all", "local_only", "selected"]]
-    sha_pinning_required: NotRequired[bool]
+    default_review_effort: NotRequired[str]
 
 
 __all__ = (
-    "ReposOwnerRepoActionsPermissionsPutBodyType",
-    "ReposOwnerRepoActionsPermissionsPutBodyTypeForResponse",
+    "OrgsOrgCopilotCodeReviewSettingsPatchBodyType",
+    "OrgsOrgCopilotCodeReviewSettingsPatchBodyTypeForResponse",
 )

@@ -11,27 +11,25 @@ from __future__ import annotations
 
 from typing_extensions import TypedDict
 
-from .group_0298 import (
-    OrganizationActionsVariableType,
-    OrganizationActionsVariableTypeForResponse,
+from .group_0144 import (
+    CustomPropertyBatchItemPayloadType,
+    CustomPropertyBatchItemPayloadTypeForResponse,
 )
 
 
-class OrgsOrgActionsVariablesGetResponse200Type(TypedDict):
-    """OrgsOrgActionsVariablesGetResponse200"""
+class EnterprisesEnterprisePropertiesSchemaPatchBodyType(TypedDict):
+    """EnterprisesEnterprisePropertiesSchemaPatchBody"""
 
-    total_count: int
-    variables: list[OrganizationActionsVariableType]
+    properties: list[CustomPropertyBatchItemPayloadType]
 
 
-class OrgsOrgActionsVariablesGetResponse200TypeForResponse(TypedDict):
-    """OrgsOrgActionsVariablesGetResponse200"""
+class EnterprisesEnterprisePropertiesSchemaPatchBodyTypeForResponse(TypedDict):
+    """EnterprisesEnterprisePropertiesSchemaPatchBody"""
 
-    total_count: int
-    variables: list[OrganizationActionsVariableTypeForResponse]
+    properties: list[CustomPropertyBatchItemPayloadTypeForResponse]
 
 
 __all__ = (
-    "OrgsOrgActionsVariablesGetResponse200Type",
-    "OrgsOrgActionsVariablesGetResponse200TypeForResponse",
+    "EnterprisesEnterprisePropertiesSchemaPatchBodyType",
+    "EnterprisesEnterprisePropertiesSchemaPatchBodyTypeForResponse",
 )

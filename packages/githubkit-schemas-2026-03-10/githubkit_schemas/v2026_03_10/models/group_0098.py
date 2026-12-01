@@ -46,6 +46,14 @@ class CreateBudgetPropBudget(GitHubModel):
     budget_entity_name: Missing[str] = Field(
         default=UNSET, description="The name of the entity to apply the budget to"
     )
+    user: Missing[str] = Field(
+        default=UNSET,
+        description="The user login when the budget is scoped to a single user (`user` scope).",
+    )
+    consumed_amount: Missing[float] = Field(
+        default=UNSET,
+        description="The consumed amount for the specified user within the budget. Only included for `user`-scoped budgets.",
+    )
     budget_amount: Missing[int] = Field(
         default=UNSET,
         description="The budget amount in whole dollars. For license-based products, this represents the number of licenses.",

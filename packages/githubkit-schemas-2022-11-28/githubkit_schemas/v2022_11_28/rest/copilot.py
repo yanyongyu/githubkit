@@ -5040,15 +5040,18 @@ class CopilotClient:
 
         GET /orgs/{org}/teams/{team_slug}/copilot/customizations
 
-        > [!NOTE]
-        > This endpoint is in public preview and is subject to change.
+        Gets the GitHub-managed Copilot customization document for an organization team.
+        Returns `404` if the team has no customization document. Enterprise teams are not supported.
 
-        Gets the GitHub-managed Copilot customizations of a team.
-
-        The authenticated user must be an organization owner or a team maintainer. Teams that keep their
-        customizations in a repository return `409`.
+        The authenticated user must be an organization owner or a team maintainer.
+        For an organization team managed by an enterprise team or SCIM-backed identity provider group, the authenticated user must be an organization owner.
+        Token permissions do not grant access to teams the authenticated user cannot administer.
 
         OAuth app tokens and personal access tokens (classic) need the `admin:org` or `read:org` scope to use this endpoint.
+        Fine-grained personal access tokens and GitHub App user access tokens need the organization's
+        "Copilot agent settings" permission with read access. GitHub App installation access tokens are not supported.
+
+        Returns `422` if the stored customization document cannot be read.
 
         See also: https://docs.github.com/rest/copilot/copilot-team-customizations#get-copilot-customizations-for-a-team
         """
@@ -5096,15 +5099,18 @@ class CopilotClient:
 
         GET /orgs/{org}/teams/{team_slug}/copilot/customizations
 
-        > [!NOTE]
-        > This endpoint is in public preview and is subject to change.
+        Gets the GitHub-managed Copilot customization document for an organization team.
+        Returns `404` if the team has no customization document. Enterprise teams are not supported.
 
-        Gets the GitHub-managed Copilot customizations of a team.
-
-        The authenticated user must be an organization owner or a team maintainer. Teams that keep their
-        customizations in a repository return `409`.
+        The authenticated user must be an organization owner or a team maintainer.
+        For an organization team managed by an enterprise team or SCIM-backed identity provider group, the authenticated user must be an organization owner.
+        Token permissions do not grant access to teams the authenticated user cannot administer.
 
         OAuth app tokens and personal access tokens (classic) need the `admin:org` or `read:org` scope to use this endpoint.
+        Fine-grained personal access tokens and GitHub App user access tokens need the organization's
+        "Copilot agent settings" permission with read access. GitHub App installation access tokens are not supported.
+
+        Returns `422` if the stored customization document cannot be read.
 
         See also: https://docs.github.com/rest/copilot/copilot-team-customizations#get-copilot-customizations-for-a-team
         """
@@ -5188,15 +5194,24 @@ class CopilotClient:
 
         PUT /orgs/{org}/teams/{team_slug}/copilot/customizations
 
-        > [!NOTE]
-        > This endpoint is in public preview and is subject to change.
+        Replaces the entire GitHub-managed Copilot customization document for an organization team,
+        creating it on the first write. The request body is the customization document itself.
+        Include every plugin assignment and marketplace you want to keep. Entries omitted from the request
+        are removed from the stored document; this endpoint does not merge changes with existing customizations.
+        Reading a document before replacing it does not prevent another edit between requests.
 
-        Replaces the GitHub-managed Copilot customizations of a team, creating them on the first write.
-
-        The authenticated user must be an organization owner or a team maintainer. Teams that keep their
-        customizations in a repository return `409`. Documents that fail validation return `422` with the reason.
+        The authenticated user must be an organization owner or a team maintainer.
+        For an organization team managed by an enterprise team or SCIM-backed identity provider group, the authenticated user must be an organization owner.
+        Token permissions do not grant access to teams the authenticated user cannot administer.
 
         OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
+        Fine-grained personal access tokens and GitHub App user access tokens need the organization's
+        "Copilot agent settings" permission with write access. GitHub App installation access tokens are not supported.
+
+        Enterprise teams are not supported.
+
+        Returns `200` with the submitted document after a successful write, including the first write.
+        Documents that fail validation return `422` with the reason. A concurrent edit can return `409`.
 
         See also: https://docs.github.com/rest/copilot/copilot-team-customizations#set-copilot-customizations-for-a-team
         """
@@ -5293,15 +5308,24 @@ class CopilotClient:
 
         PUT /orgs/{org}/teams/{team_slug}/copilot/customizations
 
-        > [!NOTE]
-        > This endpoint is in public preview and is subject to change.
+        Replaces the entire GitHub-managed Copilot customization document for an organization team,
+        creating it on the first write. The request body is the customization document itself.
+        Include every plugin assignment and marketplace you want to keep. Entries omitted from the request
+        are removed from the stored document; this endpoint does not merge changes with existing customizations.
+        Reading a document before replacing it does not prevent another edit between requests.
 
-        Replaces the GitHub-managed Copilot customizations of a team, creating them on the first write.
-
-        The authenticated user must be an organization owner or a team maintainer. Teams that keep their
-        customizations in a repository return `409`. Documents that fail validation return `422` with the reason.
+        The authenticated user must be an organization owner or a team maintainer.
+        For an organization team managed by an enterprise team or SCIM-backed identity provider group, the authenticated user must be an organization owner.
+        Token permissions do not grant access to teams the authenticated user cannot administer.
 
         OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
+        Fine-grained personal access tokens and GitHub App user access tokens need the organization's
+        "Copilot agent settings" permission with write access. GitHub App installation access tokens are not supported.
+
+        Enterprise teams are not supported.
+
+        Returns `200` with the submitted document after a successful write, including the first write.
+        Documents that fail validation return `422` with the reason. A concurrent edit can return `409`.
 
         See also: https://docs.github.com/rest/copilot/copilot-team-customizations#set-copilot-customizations-for-a-team
         """
@@ -5359,15 +5383,18 @@ class CopilotClient:
 
         DELETE /orgs/{org}/teams/{team_slug}/copilot/customizations
 
-        > [!NOTE]
-        > This endpoint is in public preview and is subject to change.
+        Deletes the GitHub-managed Copilot customization document for an organization team. Enterprise teams are not supported.
+        Returns `204` with no response body, including when the team has no customization document.
 
-        Deletes the GitHub-managed Copilot customizations of a team. Deleting customizations that don't exist succeeds.
-
-        The authenticated user must be an organization owner or a team maintainer. Teams that keep their
-        customizations in a repository return `409`.
+        The authenticated user must be an organization owner or a team maintainer.
+        For an organization team managed by an enterprise team or SCIM-backed identity provider group, the authenticated user must be an organization owner.
+        Token permissions do not grant access to teams the authenticated user cannot administer.
 
         OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
+        Fine-grained personal access tokens and GitHub App user access tokens need the organization's
+        "Copilot agent settings" permission with write access. GitHub App installation access tokens are not supported.
+
+        A concurrent edit can return `409`.
 
         See also: https://docs.github.com/rest/copilot/copilot-team-customizations#delete-copilot-customizations-for-a-team
         """
@@ -5406,15 +5433,18 @@ class CopilotClient:
 
         DELETE /orgs/{org}/teams/{team_slug}/copilot/customizations
 
-        > [!NOTE]
-        > This endpoint is in public preview and is subject to change.
+        Deletes the GitHub-managed Copilot customization document for an organization team. Enterprise teams are not supported.
+        Returns `204` with no response body, including when the team has no customization document.
 
-        Deletes the GitHub-managed Copilot customizations of a team. Deleting customizations that don't exist succeeds.
-
-        The authenticated user must be an organization owner or a team maintainer. Teams that keep their
-        customizations in a repository return `409`.
+        The authenticated user must be an organization owner or a team maintainer.
+        For an organization team managed by an enterprise team or SCIM-backed identity provider group, the authenticated user must be an organization owner.
+        Token permissions do not grant access to teams the authenticated user cannot administer.
 
         OAuth app tokens and personal access tokens (classic) need the `admin:org` scope to use this endpoint.
+        Fine-grained personal access tokens and GitHub App user access tokens need the organization's
+        "Copilot agent settings" permission with write access. GitHub App installation access tokens are not supported.
+
+        A concurrent edit can return `409`.
 
         See also: https://docs.github.com/rest/copilot/copilot-team-customizations#delete-copilot-customizations-for-a-team
         """

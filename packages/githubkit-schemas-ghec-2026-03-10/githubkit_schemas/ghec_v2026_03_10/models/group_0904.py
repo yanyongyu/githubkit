@@ -98,7 +98,7 @@ class WebhookIssuesDemilestonedPropIssue(GitHubModel):
     status: Missing[Union[WebhookIssuesDemilestonedPropIssuePropStatus, None]] = Field(
         default=UNSET,
         title="Planning status",
-        description="The status of the issue, or `null` if it has none. Issue statuses are in preview and only available to accounts enrolled in the preview.",
+        description="The status of the issue, or `null` if it has none. Issue statuses are in public preview and subject to change.",
     )
     state: Missing[Literal["open", "closed"]] = Field(
         default=UNSET, description="State of the issue; either 'open' or 'closed'"
@@ -377,8 +377,8 @@ class WebhookIssuesDemilestonedPropIssuePropReactions(GitHubModel):
 class WebhookIssuesDemilestonedPropIssuePropStatus(GitHubModel):
     """Planning status
 
-    The status of the issue, or `null` if it has none. Issue statuses are in preview
-    and only available to accounts enrolled in the preview.
+    The status of the issue, or `null` if it has none. Issue statuses are in public
+    preview and subject to change.
     """
 
     id: int = Field(description="The stable identifier of the planning status.")

@@ -52,7 +52,7 @@ class Issue(GitHubModel):
     state: str = Field(description="State of the issue; either 'open' or 'closed'")
     status: Missing[Union[IssuePropStatus, None]] = Field(
         default=UNSET,
-        description="The status of the issue, or `null` if it has none. Issue statuses are in preview and only available to accounts enrolled in the preview.",
+        description="The status of the issue, or `null` if it has none. Issue statuses are in public preview and subject to change.",
     )
     state_reason: Missing[
         Union[Literal["completed", "reopened", "not_planned", "duplicate"], None]

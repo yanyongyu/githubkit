@@ -37,8 +37,8 @@ class WebhookIssuesClosedPropIssueAllof0PropPullRequestTypeForResponse(TypedDict
 class WebhookIssuesClosedPropIssueAllof0PropStatusType(TypedDict):
     """Planning status
 
-    The status of the issue, or `null` if it has none. Issue statuses are in preview
-    and only available to accounts enrolled in the preview.
+    The status of the issue, or `null` if it has none. Issue statuses are in public
+    preview and subject to change.
     """
 
     id: int
@@ -49,8 +49,8 @@ class WebhookIssuesClosedPropIssueAllof0PropStatusType(TypedDict):
 class WebhookIssuesClosedPropIssueAllof0PropStatusTypeForResponse(TypedDict):
     """Planning status
 
-    The status of the issue, or `null` if it has none. Issue statuses are in preview
-    and only available to accounts enrolled in the preview.
+    The status of the issue, or `null` if it has none. Issue statuses are in public
+    preview and subject to change.
     """
 
     id: int

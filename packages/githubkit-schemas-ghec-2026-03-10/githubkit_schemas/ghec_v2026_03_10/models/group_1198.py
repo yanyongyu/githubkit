@@ -18,8 +18,8 @@ from githubkit.typing import Missing
 from githubkit.utils import UNSET
 
 
-class AgentsReposOwnerRepoAutomationsAutomationIdPatchResponse401(GitHubModel):
-    """AgentsReposOwnerRepoAutomationsAutomationIdPatchResponse401
+class AgentsReposOwnerRepoAutomationTagsTagIdGetResponse429(GitHubModel):
+    """AgentsReposOwnerRepoAutomationTagsTagIdGetResponse429
 
     Structured error response following GitHub REST API conventions.
     For 422 Unprocessable Entity the errors array contains validation
@@ -31,7 +31,7 @@ class AgentsReposOwnerRepoAutomationsAutomationIdPatchResponse401(GitHubModel):
         description='Summary message (e.g. "Validation Failed", "Not Found")'
     )
     errors: Missing[
-        list[AgentsReposOwnerRepoAutomationsAutomationIdPatchResponse401PropErrorsItems]
+        list[AgentsReposOwnerRepoAutomationTagsTagIdGetResponse429PropErrorsItems]
     ] = Field(
         default=UNSET,
         description="List of validation errors (present only for 422 responses)",
@@ -47,10 +47,8 @@ class AgentsReposOwnerRepoAutomationsAutomationIdPatchResponse401(GitHubModel):
     )
 
 
-class AgentsReposOwnerRepoAutomationsAutomationIdPatchResponse401PropErrorsItems(
-    GitHubModel
-):
-    """AgentsReposOwnerRepoAutomationsAutomationIdPatchResponse401PropErrorsItems
+class AgentsReposOwnerRepoAutomationTagsTagIdGetResponse429PropErrorsItems(GitHubModel):
+    """AgentsReposOwnerRepoAutomationTagsTagIdGetResponse429PropErrorsItems
 
     A single validation error
     """
@@ -69,12 +67,10 @@ class AgentsReposOwnerRepoAutomationsAutomationIdPatchResponse401PropErrorsItems
     )
 
 
-model_rebuild(AgentsReposOwnerRepoAutomationsAutomationIdPatchResponse401)
-model_rebuild(
-    AgentsReposOwnerRepoAutomationsAutomationIdPatchResponse401PropErrorsItems
-)
+model_rebuild(AgentsReposOwnerRepoAutomationTagsTagIdGetResponse429)
+model_rebuild(AgentsReposOwnerRepoAutomationTagsTagIdGetResponse429PropErrorsItems)
 
 __all__ = (
-    "AgentsReposOwnerRepoAutomationsAutomationIdPatchResponse401",
-    "AgentsReposOwnerRepoAutomationsAutomationIdPatchResponse401PropErrorsItems",
+    "AgentsReposOwnerRepoAutomationTagsTagIdGetResponse429",
+    "AgentsReposOwnerRepoAutomationTagsTagIdGetResponse429PropErrorsItems",
 )

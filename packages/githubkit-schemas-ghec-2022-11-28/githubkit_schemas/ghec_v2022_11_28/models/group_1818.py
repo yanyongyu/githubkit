@@ -11,30 +11,27 @@ from __future__ import annotations
 
 from pydantic import Field
 
-from githubkit.compat import ExtraGitHubModel, GitHubModel, model_rebuild
+from githubkit.compat import GitHubModel, model_rebuild
+from githubkit.typing import Missing
+from githubkit.utils import UNSET
 
 
-class ReposOwnerRepoLicenseCompliancePackageChecksPostResponse200(GitHubModel):
-    """Package license compliance results
+class ReposOwnerRepoCommitsCommitShaCommentsPostBody(GitHubModel):
+    """ReposOwnerRepoCommitsCommitShaCommentsPostBody"""
 
-    License compliance results keyed by the original submitted package URLs.
-    """
-
-    purls: ReposOwnerRepoLicenseCompliancePackageChecksPostResponse200PropPurls = (
-        Field()
+    body: str = Field(description="The contents of the comment.")
+    path: Missing[str] = Field(
+        default=UNSET, description="Relative path of the file to comment on."
+    )
+    position: Missing[int] = Field(
+        default=UNSET, description="Line index in the diff to comment on."
+    )
+    line: Missing[int] = Field(
+        default=UNSET,
+        description="**Closing down notice**. Use **position** parameter instead. Line number in the file to comment on.",
     )
 
 
-class ReposOwnerRepoLicenseCompliancePackageChecksPostResponse200PropPurls(
-    ExtraGitHubModel
-):
-    """ReposOwnerRepoLicenseCompliancePackageChecksPostResponse200PropPurls"""
+model_rebuild(ReposOwnerRepoCommitsCommitShaCommentsPostBody)
 
-
-model_rebuild(ReposOwnerRepoLicenseCompliancePackageChecksPostResponse200)
-model_rebuild(ReposOwnerRepoLicenseCompliancePackageChecksPostResponse200PropPurls)
-
-__all__ = (
-    "ReposOwnerRepoLicenseCompliancePackageChecksPostResponse200",
-    "ReposOwnerRepoLicenseCompliancePackageChecksPostResponse200PropPurls",
-)
+__all__ = ("ReposOwnerRepoCommitsCommitShaCommentsPostBody",)

@@ -9,72 +9,132 @@ See https://github.com/github/rest-api-description for more information.
 
 from __future__ import annotations
 
-import datetime as _dt
 from typing import Literal
 
 from pydantic import Field
 
-from githubkit.compat import PYDANTIC_V2, ExtraGitHubModel, model_rebuild
+from githubkit.compat import ExtraGitHubModel, GitHubModel, model_rebuild
 from githubkit.typing import Missing
 from githubkit.utils import UNSET
 
-from .group_1465 import (
-    ReposOwnerRepoCheckRunsPostBodyPropActionsItems,
-    ReposOwnerRepoCheckRunsPostBodyPropOutput,
-)
 
+class OrgsOrgReposPostBody(GitHubModel):
+    """OrgsOrgReposPostBody"""
 
-class ReposOwnerRepoCheckRunsPostBodyOneof1(ExtraGitHubModel):
-    """ReposOwnerRepoCheckRunsPostBodyOneof1"""
-
-    name: str = Field(
-        description='The name of the check. For example, "code-coverage".'
+    name: str = Field(description="The name of the repository.")
+    description: Missing[str] = Field(
+        default=UNSET, description="A short description of the repository."
     )
-    head_sha: str = Field(description="The SHA of the commit.")
-    details_url: Missing[str] = Field(
+    homepage: Missing[str] = Field(
+        default=UNSET, description="A URL with more information about the repository."
+    )
+    private: Missing[bool] = Field(
+        default=UNSET, description="Whether the repository is private."
+    )
+    visibility: Missing[Literal["public", "private"]] = Field(
+        default=UNSET, description="The visibility of the repository."
+    )
+    has_issues: Missing[bool] = Field(
         default=UNSET,
-        description="The URL of the integrator's site that has the full details of the check. If the integrator does not provide this, then the homepage of the GitHub app is used.",
+        description="Either `true` to enable issues for this repository or `false` to disable them.",
     )
-    external_id: Missing[str] = Field(
-        default=UNSET, description="A reference for the run on the integrator's system."
-    )
-    status: Missing[
-        Literal["queued", "in_progress", "waiting", "requested", "pending"]
-    ] = Field(default=UNSET)
-    started_at: Missing[_dt.datetime] = Field(
+    has_projects: Missing[bool] = Field(
         default=UNSET,
-        description="The time that the check run began. This is a timestamp in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format: `YYYY-MM-DDTHH:MM:SSZ`.",
+        description="Either `true` to enable projects for this repository or `false` to disable them. **Note:** If you're creating a repository in an organization that has disabled repository projects, the default is `false`, and if you pass `true`, the API returns an error.",
     )
-    conclusion: Missing[
-        Literal[
-            "action_required",
-            "cancelled",
-            "failure",
-            "neutral",
-            "success",
-            "skipped",
-            "stale",
-            "timed_out",
-        ]
+    has_wiki: Missing[bool] = Field(
+        default=UNSET,
+        description="Either `true` to enable the wiki for this repository or `false` to disable it.",
+    )
+    has_downloads: Missing[bool] = Field(
+        default=UNSET, description="Whether downloads are enabled."
+    )
+    is_template: Missing[bool] = Field(
+        default=UNSET,
+        description="Either `true` to make this repo available as a template repository or `false` to prevent it.",
+    )
+    team_id: Missing[int] = Field(
+        default=UNSET,
+        description="The id of the team that will be granted access to this repository. This is only valid when creating a repository in an organization.",
+    )
+    auto_init: Missing[bool] = Field(
+        default=UNSET,
+        description="Pass `true` to create an initial commit with empty README.",
+    )
+    gitignore_template: Missing[str] = Field(
+        default=UNSET,
+        description='Desired language or platform [.gitignore template](https://github.com/github/gitignore) to apply. Use the name of the template without the extension. For example, "Haskell".',
+    )
+    license_template: Missing[str] = Field(
+        default=UNSET,
+        description='Choose an [open source license template](https://choosealicense.com/) that best suits your needs, and then use the [license keyword](https://docs.github.com/articles/licensing-a-repository/#searching-github-by-license-type) as the `license_template` string. For example, "mit" or "mpl-2.0".',
+    )
+    allow_squash_merge: Missing[bool] = Field(
+        default=UNSET,
+        description="Either `true` to allow squash-merging pull requests, or `false` to prevent squash-merging.",
+    )
+    allow_merge_commit: Missing[bool] = Field(
+        default=UNSET,
+        description="Either `true` to allow merging pull requests with a merge commit, or `false` to prevent merging pull requests with merge commits.",
+    )
+    allow_rebase_merge: Missing[bool] = Field(
+        default=UNSET,
+        description="Either `true` to allow rebase-merging pull requests, or `false` to prevent rebase-merging.",
+    )
+    allow_auto_merge: Missing[bool] = Field(
+        default=UNSET,
+        description="Either `true` to allow auto-merge on pull requests, or `false` to disallow auto-merge.",
+    )
+    delete_branch_on_merge: Missing[bool] = Field(
+        default=UNSET,
+        description="Either `true` to allow automatically deleting head branches when pull requests are merged, or `false` to prevent automatic deletion. **The authenticated user must be an organization owner to set this property to `true`.**",
+    )
+    use_squash_pr_title_as_default: Missing[bool] = Field(
+        default=UNSET,
+        description="Either `true` to allow squash-merge commits to use pull request title, or `false` to use commit message. **This property is closing down. Please use `squash_merge_commit_title` instead.**",
+    )
+    squash_merge_commit_title: Missing[Literal["PR_TITLE", "COMMIT_OR_PR_TITLE"]] = (
+        Field(
+            default=UNSET,
+            description="Required when using `squash_merge_commit_message`.\n\nThe default value for a squash merge commit title:\n\n- `PR_TITLE` - default to the pull request's title.\n- `COMMIT_OR_PR_TITLE` - default to the commit's title (if only one commit) or the pull request's title (when more than one commit).",
+        )
+    )
+    squash_merge_commit_message: Missing[
+        Literal["PR_BODY", "COMMIT_MESSAGES", "BLANK"]
     ] = Field(
         default=UNSET,
-        description="**Required if you provide `completed_at` or a `status` of `completed`**. The final conclusion of the check. \n**Note:** Providing `conclusion` will automatically set the `status` parameter to `completed`. You cannot change a check run conclusion to `stale`, only GitHub can set this.",
+        description="The default value for a squash merge commit message:\n\n- `PR_BODY` - default to the pull request's body.\n- `COMMIT_MESSAGES` - default to the branch's commit messages.\n- `BLANK` - default to a blank commit message.",
     )
-    completed_at: Missing[_dt.datetime] = Field(
+    merge_commit_title: Missing[Literal["PR_TITLE", "MERGE_MESSAGE"]] = Field(
         default=UNSET,
-        description="The time the check completed. This is a timestamp in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format: `YYYY-MM-DDTHH:MM:SSZ`.",
+        description="Required when using `merge_commit_message`.\n\nThe default value for a merge commit title.\n\n- `PR_TITLE` - default to the pull request's title.\n- `MERGE_MESSAGE` - default to the classic title for a merge message (e.g., Merge pull request #123 from branch-name).",
     )
-    output: Missing[ReposOwnerRepoCheckRunsPostBodyPropOutput] = Field(
+    merge_commit_message: Missing[Literal["PR_BODY", "PR_TITLE", "BLANK"]] = Field(
         default=UNSET,
-        description="Check runs can accept a variety of data in the `output` object, including a `title` and `summary` and can optionally provide descriptive details about the run.",
+        description="The default value for a merge commit message.\n\n- `PR_TITLE` - default to the pull request's title.\n- `PR_BODY` - default to the pull request's body.\n- `BLANK` - default to a blank commit message.",
     )
-    actions: Missing[list[ReposOwnerRepoCheckRunsPostBodyPropActionsItems]] = Field(
-        max_length=3 if PYDANTIC_V2 else None,
+    hash_algorithm: Missing[Literal["sha1", "sha256"]] = Field(
         default=UNSET,
-        description='Displays a button on GitHub that can be clicked to alert your app to do additional tasks. For example, a code linting app can display a button that automatically fixes detected errors. The button created in this object is displayed after the check run completes. When a user clicks the button, GitHub sends the [`check_run.requested_action` webhook](https://docs.github.com/webhooks/event-payloads/#check_run) to your app. Each action includes a `label`, `identifier` and `description`. A maximum of three actions are accepted. To learn more about check runs and requested actions, see "[Check runs and requested actions](https://docs.github.com/rest/guides/using-the-rest-api-to-interact-with-checks#check-runs-and-requested-actions)."',
+        description="The hash algorithm to be used for this repository.  This value cannot be changed after repository creation.\n\n- `sha1` - Use the SHA-1 hash algorithm.\n- `sha256` - Use the SHA-256 hash algorithm, which requires Git 2.30 or newer.\n\n> [!NOTE]\n> Repositories with the SHA-256 hash algorithm are in preview and subject to change.",
+    )
+    custom_properties: Missing[OrgsOrgReposPostBodyPropCustomProperties] = Field(
+        default=UNSET,
+        description="The custom properties for the new repository. The keys are the custom property names, and the values are the corresponding custom property values.",
     )
 
 
-model_rebuild(ReposOwnerRepoCheckRunsPostBodyOneof1)
+class OrgsOrgReposPostBodyPropCustomProperties(ExtraGitHubModel):
+    """OrgsOrgReposPostBodyPropCustomProperties
 
-__all__ = ("ReposOwnerRepoCheckRunsPostBodyOneof1",)
+    The custom properties for the new repository. The keys are the custom property
+    names, and the values are the corresponding custom property values.
+    """
+
+
+model_rebuild(OrgsOrgReposPostBody)
+model_rebuild(OrgsOrgReposPostBodyPropCustomProperties)
+
+__all__ = (
+    "OrgsOrgReposPostBody",
+    "OrgsOrgReposPostBodyPropCustomProperties",
+)

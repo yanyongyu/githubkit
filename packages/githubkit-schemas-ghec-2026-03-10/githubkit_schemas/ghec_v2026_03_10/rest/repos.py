@@ -355,6 +355,7 @@ if TYPE_CHECKING:
         ReposOwnerRepoStatusesShaPostBodyType,
         ReposOwnerRepoTopicsPutBodyType,
         ReposOwnerRepoTransferPostBodyType,
+        ReposTemplateOwnerTemplateRepoGeneratePostBodyPropCustomPropertiesType,
         ReposTemplateOwnerTemplateRepoGeneratePostBodyType,
         RulesetVersionTypeForResponse,
         RulesetVersionWithStateTypeForResponse,
@@ -1131,6 +1132,7 @@ class ReposClient:
         ] = UNSET,
         merge_commit_title: Missing[Literal["PR_TITLE", "MERGE_MESSAGE"]] = UNSET,
         merge_commit_message: Missing[Literal["PR_BODY", "PR_TITLE", "BLANK"]] = UNSET,
+        hash_algorithm: Missing[Literal["sha1", "sha256"]] = UNSET,
         custom_properties: Missing[
             OrgsOrgReposPostBodyPropCustomPropertiesType
         ] = UNSET,
@@ -1236,6 +1238,7 @@ class ReposClient:
         ] = UNSET,
         merge_commit_title: Missing[Literal["PR_TITLE", "MERGE_MESSAGE"]] = UNSET,
         merge_commit_message: Missing[Literal["PR_BODY", "PR_TITLE", "BLANK"]] = UNSET,
+        hash_algorithm: Missing[Literal["sha1", "sha256"]] = UNSET,
         custom_properties: Missing[
             OrgsOrgReposPostBodyPropCustomPropertiesType
         ] = UNSET,
@@ -9877,7 +9880,7 @@ class ReposClient:
 
         - **`application/vnd.github.diff`**: Returns the diff of the commit. Larger diffs may time out and return a 5xx status code.
         - **`application/vnd.github.patch`**: Returns the patch of the commit. Diffs with binary data will have no `patch` property. Larger diffs may time out and return a 5xx status code.
-        - **`application/vnd.github.sha`**: Returns the commit's SHA-1 hash. You can use this endpoint to check if a remote reference's SHA-1 hash is the same as your local reference's SHA-1 hash by providing the local SHA-1 reference as the ETag.
+        - **`application/vnd.github.sha`**: Returns the commit's object ID. You can use this endpoint to check if a remote reference's object ID is the same as your local reference's object ID by providing the local object ID as the ETag.
 
         **Signature verification object**
 
@@ -9969,7 +9972,7 @@ class ReposClient:
 
         - **`application/vnd.github.diff`**: Returns the diff of the commit. Larger diffs may time out and return a 5xx status code.
         - **`application/vnd.github.patch`**: Returns the patch of the commit. Diffs with binary data will have no `patch` property. Larger diffs may time out and return a 5xx status code.
-        - **`application/vnd.github.sha`**: Returns the commit's SHA-1 hash. You can use this endpoint to check if a remote reference's SHA-1 hash is the same as your local reference's SHA-1 hash by providing the local SHA-1 reference as the ETag.
+        - **`application/vnd.github.sha`**: Returns the commit's object ID. You can use this endpoint to check if a remote reference's object ID is the same as your local reference's object ID by providing the local object ID as the ETag.
 
         **Signature verification object**
 
@@ -17986,7 +17989,7 @@ class ReposClient:
         Returns `404 Not Found` when issue statuses aren't available in the repository.
 
         > [!NOTE]
-        > Issue statuses are in preview and subject to change. They're only available to accounts enrolled in the preview.
+        > Issue statuses are in public preview and subject to change.
 
         You need read access to the repository's issues to use this endpoint.
 
@@ -18034,7 +18037,7 @@ class ReposClient:
         Returns `404 Not Found` when issue statuses aren't available in the repository.
 
         > [!NOTE]
-        > Issue statuses are in preview and subject to change. They're only available to accounts enrolled in the preview.
+        > Issue statuses are in public preview and subject to change.
 
         You need read access to the repository's issues to use this endpoint.
 
@@ -23108,6 +23111,9 @@ class ReposClient:
         description: Missing[str] = UNSET,
         include_all_branches: Missing[bool] = UNSET,
         private: Missing[bool] = UNSET,
+        custom_properties: Missing[
+            ReposTemplateOwnerTemplateRepoGeneratePostBodyPropCustomPropertiesType
+        ] = UNSET,
     ) -> Response[FullRepository, FullRepositoryTypeForResponse]: ...
 
     def create_using_template(
@@ -23185,6 +23191,9 @@ class ReposClient:
         description: Missing[str] = UNSET,
         include_all_branches: Missing[bool] = UNSET,
         private: Missing[bool] = UNSET,
+        custom_properties: Missing[
+            ReposTemplateOwnerTemplateRepoGeneratePostBodyPropCustomPropertiesType
+        ] = UNSET,
     ) -> Response[FullRepository, FullRepositoryTypeForResponse]: ...
 
     async def async_create_using_template(
@@ -23480,6 +23489,7 @@ class ReposClient:
         merge_commit_message: Missing[Literal["PR_BODY", "PR_TITLE", "BLANK"]] = UNSET,
         has_downloads: Missing[bool] = UNSET,
         is_template: Missing[bool] = UNSET,
+        hash_algorithm: Missing[Literal["sha1", "sha256"]] = UNSET,
     ) -> Response[FullRepository, FullRepositoryTypeForResponse]: ...
 
     def create_for_authenticated_user(
@@ -23581,6 +23591,7 @@ class ReposClient:
         merge_commit_message: Missing[Literal["PR_BODY", "PR_TITLE", "BLANK"]] = UNSET,
         has_downloads: Missing[bool] = UNSET,
         is_template: Missing[bool] = UNSET,
+        hash_algorithm: Missing[Literal["sha1", "sha256"]] = UNSET,
     ) -> Response[FullRepository, FullRepositoryTypeForResponse]: ...
 
     async def async_create_for_authenticated_user(

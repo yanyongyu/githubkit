@@ -9,20 +9,37 @@ See https://github.com/github/rest-api-description for more information.
 
 from __future__ import annotations
 
+from typing import Literal
+
 from pydantic import Field
 
 from githubkit.compat import GitHubModel, model_rebuild
 
-from .group_0031 import ActionsHostedRunner
+
+class EnterprisesEnterpriseCopilotFeaturePoliciesPatchResponse200(GitHubModel):
+    """EnterprisesEnterpriseCopilotFeaturePoliciesPatchResponse200"""
+
+    default_availability: EnterprisesEnterpriseCopilotFeaturePoliciesPatchResponse200PropDefaultAvailability = Field()
 
 
-class OrgsOrgActionsHostedRunnersGetResponse200(GitHubModel):
-    """OrgsOrgActionsHostedRunnersGetResponse200"""
+class EnterprisesEnterpriseCopilotFeaturePoliciesPatchResponse200PropDefaultAvailability(
+    GitHubModel
+):
+    """EnterprisesEnterpriseCopilotFeaturePoliciesPatchResponse200PropDefaultAvailabili
+    ty
+    """
 
-    total_count: int = Field()
-    runners: list[ActionsHostedRunner] = Field()
+    policy_state: Literal["enabled", "disabled", "delegate_to_organizations"] = Field(
+        description="The enterprise default policy applied to newly released Copilot features and clients. `delegate_to_organizations` means each organization sets its own default."
+    )
 
 
-model_rebuild(OrgsOrgActionsHostedRunnersGetResponse200)
+model_rebuild(EnterprisesEnterpriseCopilotFeaturePoliciesPatchResponse200)
+model_rebuild(
+    EnterprisesEnterpriseCopilotFeaturePoliciesPatchResponse200PropDefaultAvailability
+)
 
-__all__ = ("OrgsOrgActionsHostedRunnersGetResponse200",)
+__all__ = (
+    "EnterprisesEnterpriseCopilotFeaturePoliciesPatchResponse200",
+    "EnterprisesEnterpriseCopilotFeaturePoliciesPatchResponse200PropDefaultAvailability",
+)

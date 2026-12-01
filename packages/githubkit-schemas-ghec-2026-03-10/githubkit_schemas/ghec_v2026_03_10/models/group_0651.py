@@ -38,7 +38,7 @@ class IssueSearchResultItem(GitHubModel):
 
     status: Missing[Union[IssueSearchResultItemPropStatus, None]] = Field(
         default=UNSET,
-        description="The status of the issue, or `null` if it has none. Issue statuses are in preview and only available to accounts enrolled in the preview.",
+        description="The status of the issue, or `null` if it has none. Issue statuses are in public preview and subject to change.",
     )
     url: str = Field()
     repository_url: str = Field()
@@ -57,6 +57,10 @@ class IssueSearchResultItem(GitHubModel):
     labels: list[IssueSearchResultItemPropLabelsItems] = Field()
     sub_issues_summary: Missing[SubIssuesSummary] = Field(
         default=UNSET, title="Sub-issues Summary"
+    )
+    parent_issue_url: Missing[Union[str, None]] = Field(
+        default=UNSET,
+        description="URL to get the parent issue of this issue, if it is a sub-issue",
     )
     issue_dependencies_summary: Missing[IssueDependenciesSummary] = Field(
         default=UNSET, title="Issue Dependencies Summary"
@@ -108,8 +112,8 @@ class IssueSearchResultItem(GitHubModel):
 class IssueSearchResultItemPropStatus(GitHubModel):
     """IssueSearchResultItemPropStatus
 
-    The status of the issue, or `null` if it has none. Issue statuses are in preview
-    and only available to accounts enrolled in the preview.
+    The status of the issue, or `null` if it has none. Issue statuses are in public
+    preview and subject to change.
     """
 
     id: int = Field(description="The stable identifier of the planning status.")

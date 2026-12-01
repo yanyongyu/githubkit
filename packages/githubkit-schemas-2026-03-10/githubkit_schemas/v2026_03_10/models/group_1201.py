@@ -9,49 +9,57 @@ See https://github.com/github/rest-api-description for more information.
 
 from __future__ import annotations
 
+import datetime as _dt
+from typing import Literal
+
 from pydantic import Field
 
-from githubkit.compat import GitHubModel, model_rebuild
-from githubkit.typing import Missing
-from githubkit.utils import UNSET
+from githubkit.compat import PYDANTIC_V2, GitHubModel, model_rebuild
+from githubkit.typing import UniqueList
 
 
-class EnterprisesEnterpriseCopilotPoliciesCodingAgentOrganizationsPostBody(GitHubModel):
-    """EnterprisesEnterpriseCopilotPoliciesCodingAgentOrganizationsPostBody"""
+class AgentsReposOwnerRepoPullsPullNumberAgentMergeGetResponse200(GitHubModel):
+    """AgentsReposOwnerRepoPullsPullNumberAgentMergeGetResponse200
 
-    organizations: Missing[list[str]] = Field(
-        default=UNSET,
-        description="List of organization logins within the enterprise to enable Copilot cloud agent for.",
-    )
-    custom_properties: Missing[
-        list[
-            EnterprisesEnterpriseCopilotPoliciesCodingAgentOrganizationsPostBodyPropCustomPropertiesItems
-        ]
-    ] = Field(
-        default=UNSET,
-        description="List of custom property filters to match organizations. Organizations matching any of the specified property name/value pairs will be included. This is a one-time operation, setting the property on an organization in the future will not automatically update its coding agent policy.",
-    )
+    The Agent Merge configuration for an enrolled pull request.
 
-
-class EnterprisesEnterpriseCopilotPoliciesCodingAgentOrganizationsPostBodyPropCustomPropertiesItems(
-    GitHubModel
-):
-    """EnterprisesEnterpriseCopilotPoliciesCodingAgentOrganizationsPostBodyPropCustomPr
-    opertiesItems
+    Examples:
+        {'allowed_actions': ['fix_ci', 'resolve_merge_conflicts'], 'created_at':
+    '2026-09-09T12:00:00Z', 'updated_at': '2026-09-09T12:00:00Z', 'user': {'id':
+    9876}}
     """
 
-    property_name: str = Field(
-        description="The name of the custom property to filter by."
+    allowed_actions: UniqueList[Literal["fix_ci", "resolve_merge_conflicts"]] = Field(
+        min_length=1 if PYDANTIC_V2 else None,
+        description="The set of actions which Copilot may perform on the pull request.",
     )
-    values: list[str] = Field(description="The values of the custom property to match.")
+    created_at: _dt.datetime = Field(
+        description="Timestamp when the pull request was enrolled for Agent Merge."
+    )
+    updated_at: _dt.datetime = Field(
+        description="Timestamp when the Agent Merge enrollment was last updated."
+    )
+    user: AgentsReposOwnerRepoPullsPullNumberAgentMergeGetResponse200PropUser = Field(
+        description="The user who most recently enabled Agent Merge for the pull request"
+    )
 
 
-model_rebuild(EnterprisesEnterpriseCopilotPoliciesCodingAgentOrganizationsPostBody)
-model_rebuild(
-    EnterprisesEnterpriseCopilotPoliciesCodingAgentOrganizationsPostBodyPropCustomPropertiesItems
-)
+class AgentsReposOwnerRepoPullsPullNumberAgentMergeGetResponse200PropUser(GitHubModel):
+    """AgentsReposOwnerRepoPullsPullNumberAgentMergeGetResponse200PropUser
+
+    The user who most recently enabled Agent Merge for the pull request
+
+    Examples:
+        {'id': 9876}
+    """
+
+    id: int = Field(ge=1.0, description="The unique identifier of the user")
+
+
+model_rebuild(AgentsReposOwnerRepoPullsPullNumberAgentMergeGetResponse200)
+model_rebuild(AgentsReposOwnerRepoPullsPullNumberAgentMergeGetResponse200PropUser)
 
 __all__ = (
-    "EnterprisesEnterpriseCopilotPoliciesCodingAgentOrganizationsPostBody",
-    "EnterprisesEnterpriseCopilotPoliciesCodingAgentOrganizationsPostBodyPropCustomPropertiesItems",
+    "AgentsReposOwnerRepoPullsPullNumberAgentMergeGetResponse200",
+    "AgentsReposOwnerRepoPullsPullNumberAgentMergeGetResponse200PropUser",
 )

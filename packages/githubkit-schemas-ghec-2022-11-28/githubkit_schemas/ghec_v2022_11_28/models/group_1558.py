@@ -18,24 +18,32 @@ from githubkit.typing import Missing
 from githubkit.utils import UNSET
 
 
-class OrgsOrgCopilotCodeReviewRunnerPutBody(GitHubModel):
-    """OrgsOrgCopilotCodeReviewRunnerPutBody"""
+class OrgsOrgActionsRunnerGroupsRunnerGroupIdPatchBody(GitHubModel):
+    """OrgsOrgActionsRunnerGroupsRunnerGroupIdPatchBody"""
 
-    runner_type: Literal["standard", "labeled"] = Field(
-        description="The type of runner. `standard` uses GitHub-hosted runners. `labeled` uses runners that match the labels or runner group."
-    )
-    runner_labels: Missing[Union[list[str], None]] = Field(
-        default=UNSET, description="The runner labels for a labeled runner."
-    )
-    runner_group_name: Missing[Union[str, None]] = Field(
-        default=UNSET, description="The runner group for a labeled runner."
-    )
-    allow_repository_customization: Missing[bool] = Field(
+    name: str = Field(description="Name of the runner group.")
+    visibility: Missing[Literal["selected", "all", "private"]] = Field(
         default=UNSET,
-        description="Whether repositories can use their own runner configuration.",
+        description="Visibility of a runner group. You can select all repositories, select individual repositories, or all private repositories.",
+    )
+    allows_public_repositories: Missing[bool] = Field(
+        default=UNSET,
+        description="Whether the runner group can be used by `public` repositories.",
+    )
+    restricted_to_workflows: Missing[bool] = Field(
+        default=UNSET,
+        description="If `true`, the runner group will be restricted to running only the workflows specified in the `selected_workflows` array.",
+    )
+    selected_workflows: Missing[list[str]] = Field(
+        default=UNSET,
+        description="List of workflows the runner group should be allowed to run. This setting will be ignored unless `restricted_to_workflows` is set to `true`.",
+    )
+    network_configuration_id: Missing[Union[str, None]] = Field(
+        default=UNSET,
+        description="The identifier of a hosted compute network configuration.",
     )
 
 
-model_rebuild(OrgsOrgCopilotCodeReviewRunnerPutBody)
+model_rebuild(OrgsOrgActionsRunnerGroupsRunnerGroupIdPatchBody)
 
-__all__ = ("OrgsOrgCopilotCodeReviewRunnerPutBody",)
+__all__ = ("OrgsOrgActionsRunnerGroupsRunnerGroupIdPatchBody",)

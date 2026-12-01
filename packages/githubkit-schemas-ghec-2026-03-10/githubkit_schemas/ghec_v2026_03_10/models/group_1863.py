@@ -9,98 +9,31 @@ See https://github.com/github/rest-api-description for more information.
 
 from __future__ import annotations
 
-from typing import Literal, Union
-
 from pydantic import Field
 
 from githubkit.compat import GitHubModel, model_rebuild
 from githubkit.typing import Missing
 from githubkit.utils import UNSET
 
-from .group_0146 import RepositoryRulesetBypassActor
-from .group_0147 import RepositoryRulesetConditions
-from .group_0155 import (
-    RepositoryRuleCreation,
-    RepositoryRuleDeletion,
-    RepositoryRuleNonFastForward,
-    RepositoryRuleRequiredSignatures,
-)
-from .group_0156 import RepositoryRuleUpdate
-from .group_0158 import RepositoryRuleRequiredLinearHistory
-from .group_0159 import RepositoryRuleRequiredDeployments
-from .group_0162 import RepositoryRulePullRequest
-from .group_0164 import RepositoryRuleRequiredStatusChecks
-from .group_0166 import RepositoryRuleCommitMessagePattern
-from .group_0168 import RepositoryRuleCommitAuthorEmailPattern
-from .group_0170 import RepositoryRuleCommitterEmailPattern
-from .group_0172 import RepositoryRuleBranchNamePattern
-from .group_0174 import RepositoryRuleTagNamePattern
-from .group_0176 import RepositoryRuleFilePathRestriction
-from .group_0178 import RepositoryRuleMaxFilePathLength
-from .group_0180 import RepositoryRuleFileExtensionRestriction
-from .group_0182 import RepositoryRuleMaxFileSize
-from .group_0185 import RepositoryRuleWorkflows
-from .group_0187 import RepositoryRuleCodeScanning
-from .group_0189 import RepositoryRuleCopilotCodeReview
-from .group_0194 import RepositoryRuleMergeQueue
-from .group_0196 import RepositoryRuleCodeQuality
-from .group_0198 import RepositoryRuleCodeCoverage
-from .group_0200 import RepositoryRuleLicenseComplianceScanning
 
+class ReposOwnerRepoInteractionLimitsPullsCreationCapPatchBody(GitHubModel):
+    """ReposOwnerRepoInteractionLimitsPullsCreationCapPatchBody"""
 
-class ReposOwnerRepoRulesetsRulesetIdPutBody(GitHubModel):
-    """ReposOwnerRepoRulesetsRulesetIdPutBody"""
-
-    name: Missing[str] = Field(default=UNSET, description="The name of the ruleset.")
-    target: Missing[Literal["branch", "tag", "push"]] = Field(
-        default=UNSET, description="The target of the ruleset"
+    enabled: bool = Field(
+        description="Whether the pull request creation cap is enabled"
     )
-    enforcement: Missing[Literal["disabled", "active", "evaluate"]] = Field(
+    max_open_pull_requests: Missing[int] = Field(
+        le=1000.0,
+        ge=1.0,
         default=UNSET,
-        description="The enforcement level of the ruleset. `evaluate` allows admins to test rules before enforcing them. Admins can view insights on the Rule Insights page. `evaluate` is not available for the `repository` target.",
+        description="The maximum number of open pull requests a user can have at one time",
     )
-    bypass_actors: Missing[list[RepositoryRulesetBypassActor]] = Field(
+    include_drafts: Missing[bool] = Field(
         default=UNSET,
-        description="The actors that can bypass the rules in this ruleset",
+        description="Whether draft pull requests count toward the pull request creation cap",
     )
-    conditions: Missing[RepositoryRulesetConditions] = Field(
-        default=UNSET,
-        title="Repository ruleset conditions for ref names",
-        description="Parameters for a repository ruleset ref name condition",
-    )
-    rules: Missing[
-        list[
-            Union[
-                RepositoryRuleCreation,
-                RepositoryRuleUpdate,
-                RepositoryRuleDeletion,
-                RepositoryRuleRequiredLinearHistory,
-                RepositoryRuleMergeQueue,
-                RepositoryRuleRequiredDeployments,
-                RepositoryRuleRequiredSignatures,
-                RepositoryRulePullRequest,
-                RepositoryRuleRequiredStatusChecks,
-                RepositoryRuleNonFastForward,
-                RepositoryRuleCommitMessagePattern,
-                RepositoryRuleCommitAuthorEmailPattern,
-                RepositoryRuleCommitterEmailPattern,
-                RepositoryRuleBranchNamePattern,
-                RepositoryRuleTagNamePattern,
-                RepositoryRuleWorkflows,
-                RepositoryRuleCodeScanning,
-                RepositoryRuleCodeQuality,
-                RepositoryRuleCodeCoverage,
-                RepositoryRuleCopilotCodeReview,
-                RepositoryRuleLicenseComplianceScanning,
-                RepositoryRuleFilePathRestriction,
-                RepositoryRuleMaxFilePathLength,
-                RepositoryRuleFileExtensionRestriction,
-                RepositoryRuleMaxFileSize,
-            ]
-        ]
-    ] = Field(default=UNSET, description="An array of rules within the ruleset.")
 
 
-model_rebuild(ReposOwnerRepoRulesetsRulesetIdPutBody)
+model_rebuild(ReposOwnerRepoInteractionLimitsPullsCreationCapPatchBody)
 
-__all__ = ("ReposOwnerRepoRulesetsRulesetIdPutBody",)
+__all__ = ("ReposOwnerRepoInteractionLimitsPullsCreationCapPatchBody",)

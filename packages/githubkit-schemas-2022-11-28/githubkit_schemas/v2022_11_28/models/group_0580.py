@@ -77,6 +77,36 @@ class BillingAiCreditUsageReportUserPropUsageItemsItems(GitHubModel):
     net_amount: float = Field(
         alias="netAmount", description="Net amount of the usage line item."
     )
+    token_input: Missing[int] = Field(
+        default=UNSET,
+        alias="tokenInput",
+        description="Raw input tokens, without pricing or discount adjustments.",
+    )
+    token_output: Missing[int] = Field(
+        default=UNSET,
+        alias="tokenOutput",
+        description="Raw output tokens, without pricing or discount adjustments.",
+    )
+    token_image_input: Missing[int] = Field(
+        default=UNSET,
+        alias="tokenImageInput",
+        description="Raw image input tokens, without pricing or discount adjustments.",
+    )
+    token_image_output: Missing[int] = Field(
+        default=UNSET,
+        alias="tokenImageOutput",
+        description="Raw image output tokens, without pricing or discount adjustments.",
+    )
+    token_cache_read: Missing[int] = Field(
+        default=UNSET,
+        alias="tokenCacheRead",
+        description="Raw cache read tokens, without pricing or discount adjustments.",
+    )
+    token_cache_write: Missing[int] = Field(
+        default=UNSET,
+        alias="tokenCacheWrite",
+        description="Raw cache creation tokens, excluding extended cache creation.",
+    )
 
 
 model_rebuild(BillingAiCreditUsageReportUser)

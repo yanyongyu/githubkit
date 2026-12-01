@@ -12,17 +12,22 @@ from __future__ import annotations
 from pydantic import Field
 
 from githubkit.compat import GitHubModel, model_rebuild
-
-from .group_0077 import Runner
-
-
-class ReposOwnerRepoActionsRunnersGetResponse200(GitHubModel):
-    """ReposOwnerRepoActionsRunnersGetResponse200"""
-
-    total_count: int = Field()
-    runners: list[Runner] = Field()
+from githubkit.typing import Missing
+from githubkit.utils import UNSET
 
 
-model_rebuild(ReposOwnerRepoActionsRunnersGetResponse200)
+class OrgsOrgCredentialAuthorizationsRevokeCredentialTypePostResponse202(GitHubModel):
+    """OrgsOrgCredentialAuthorizationsRevokeCredentialTypePostResponse202"""
 
-__all__ = ("ReposOwnerRepoActionsRunnersGetResponse200",)
+    message: Missing[str] = Field(
+        default=UNSET, description="A message indicating the revocation has been queued"
+    )
+    warning: Missing[str] = Field(
+        default=UNSET,
+        description="A warning message if the token used for this request may be revoked",
+    )
+
+
+model_rebuild(OrgsOrgCredentialAuthorizationsRevokeCredentialTypePostResponse202)
+
+__all__ = ("OrgsOrgCredentialAuthorizationsRevokeCredentialTypePostResponse202",)

@@ -12,18 +12,17 @@ from __future__ import annotations
 from pydantic import Field
 
 from githubkit.compat import GitHubModel, model_rebuild
-from githubkit.typing import Missing
-from githubkit.utils import UNSET
+
+from .group_0150 import Runner
 
 
-class ReposOwnerRepoDependencyGraphSbomGenerateReportGetResponse201(GitHubModel):
-    """ReposOwnerRepoDependencyGraphSbomGenerateReportGetResponse201"""
+class ReposOwnerRepoActionsRunnersGetResponse200(GitHubModel):
+    """ReposOwnerRepoActionsRunnersGetResponse200"""
 
-    sbom_url: Missing[str] = Field(
-        default=UNSET, description="URL to poll for the SBOM export result."
-    )
+    total_count: int = Field()
+    runners: list[Runner] = Field()
 
 
-model_rebuild(ReposOwnerRepoDependencyGraphSbomGenerateReportGetResponse201)
+model_rebuild(ReposOwnerRepoActionsRunnersGetResponse200)
 
-__all__ = ("ReposOwnerRepoDependencyGraphSbomGenerateReportGetResponse201",)
+__all__ = ("ReposOwnerRepoActionsRunnersGetResponse200",)

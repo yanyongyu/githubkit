@@ -16,8 +16,8 @@ from typing_extensions import NotRequired, TypedDict
 class IssuePropStatusType(TypedDict):
     """IssuePropStatus
 
-    The status of the issue, or `null` if it has none. Issue statuses are in preview
-    and only available to accounts enrolled in the preview.
+    The status of the issue, or `null` if it has none. Issue statuses are in public
+    preview and subject to change.
     """
 
     id: int
@@ -28,8 +28,8 @@ class IssuePropStatusType(TypedDict):
 class IssuePropStatusTypeForResponse(TypedDict):
     """IssuePropStatus
 
-    The status of the issue, or `null` if it has none. Issue statuses are in preview
-    and only available to accounts enrolled in the preview.
+    The status of the issue, or `null` if it has none. Issue statuses are in public
+    preview and subject to change.
     """
 
     id: int

@@ -13,29 +13,85 @@ from typing import Literal
 from typing_extensions import NotRequired, TypedDict
 
 
-class AgentsReposOwnerRepoAutomationsAutomationIdTasksPostBodyType(TypedDict):
-    """AgentsReposOwnerRepoAutomationsAutomationIdTasksPostBody
+class AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse408Type(TypedDict):
+    """AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse408
 
-    Request body for requesting an automation run.
+    Structured error response following GitHub REST API conventions.
+    For 422 Unprocessable Entity the errors array contains validation
+    details; for other error status codes only message and
+    documentation_url are returned.
     """
 
-    event: Literal["manual"]
-    context: NotRequired[str]
+    message: str
+    errors: NotRequired[
+        list[AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse408PropErrorsItemsType]
+    ]
+    documentation_url: str
+    error_code: NotRequired[str]
+    limited_resource: NotRequired[str]
 
 
-class AgentsReposOwnerRepoAutomationsAutomationIdTasksPostBodyTypeForResponse(
+class AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse408TypeForResponse(TypedDict):
+    """AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse408
+
+    Structured error response following GitHub REST API conventions.
+    For 422 Unprocessable Entity the errors array contains validation
+    details; for other error status codes only message and
+    documentation_url are returned.
+    """
+
+    message: str
+    errors: NotRequired[
+        list[
+            AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse408PropErrorsItemsTypeForResponse
+        ]
+    ]
+    documentation_url: str
+    error_code: NotRequired[str]
+    limited_resource: NotRequired[str]
+
+
+class AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse408PropErrorsItemsType(
     TypedDict
 ):
-    """AgentsReposOwnerRepoAutomationsAutomationIdTasksPostBody
+    """AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse408PropErrorsItems
 
-    Request body for requesting an automation run.
+    A single validation error
     """
 
-    event: Literal["manual"]
-    context: NotRequired[str]
+    code: Literal[
+        "missing",
+        "missing_field",
+        "invalid",
+        "already_exists",
+        "unprocessable",
+        "custom",
+    ]
+    message: NotRequired[str]
+
+
+class AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse408PropErrorsItemsTypeForResponse(
+    TypedDict
+):
+    """AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse408PropErrorsItems
+
+    A single validation error
+    """
+
+    code: Literal[
+        "missing",
+        "missing_field",
+        "invalid",
+        "already_exists",
+        "unprocessable",
+        "custom",
+    ]
+    message: NotRequired[str]
 
 
 __all__ = (
-    "AgentsReposOwnerRepoAutomationsAutomationIdTasksPostBodyType",
-    "AgentsReposOwnerRepoAutomationsAutomationIdTasksPostBodyTypeForResponse",
+    "AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse408PropErrorsItemsType",
+    "AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse408PropErrorsItemsTypeForResponse",
+    "AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse408Type",
+    "AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse408TypeForResponse",
 )

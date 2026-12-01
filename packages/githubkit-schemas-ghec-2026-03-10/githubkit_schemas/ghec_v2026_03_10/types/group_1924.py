@@ -12,21 +12,19 @@ from __future__ import annotations
 from typing_extensions import NotRequired, TypedDict
 
 
-class UsersUsernameAttestationsBulkListPostBodyType(TypedDict):
-    """UsersUsernameAttestationsBulkListPostBody"""
+class ReposOwnerRepoPullsPullNumberCopilotCodeReviewPostBodyType(TypedDict):
+    """ReposOwnerRepoPullsPullNumberCopilotCodeReviewPostBody"""
 
-    subject_digests: list[str]
-    predicate_type: NotRequired[str]
+    review_effort: NotRequired[str]
 
 
-class UsersUsernameAttestationsBulkListPostBodyTypeForResponse(TypedDict):
-    """UsersUsernameAttestationsBulkListPostBody"""
+class ReposOwnerRepoPullsPullNumberCopilotCodeReviewPostBodyTypeForResponse(TypedDict):
+    """ReposOwnerRepoPullsPullNumberCopilotCodeReviewPostBody"""
 
-    subject_digests: list[str]
-    predicate_type: NotRequired[str]
+    review_effort: NotRequired[str]
 
 
 __all__ = (
-    "UsersUsernameAttestationsBulkListPostBodyType",
-    "UsersUsernameAttestationsBulkListPostBodyTypeForResponse",
+    "ReposOwnerRepoPullsPullNumberCopilotCodeReviewPostBodyType",
+    "ReposOwnerRepoPullsPullNumberCopilotCodeReviewPostBodyTypeForResponse",
 )

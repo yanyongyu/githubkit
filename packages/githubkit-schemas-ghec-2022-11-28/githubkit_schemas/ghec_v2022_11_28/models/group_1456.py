@@ -9,20 +9,34 @@ See https://github.com/github/rest-api-description for more information.
 
 from __future__ import annotations
 
+from typing import Literal
+
 from pydantic import Field
 
-from githubkit.compat import GitHubModel, model_rebuild
-
-from .group_0032 import ActionsHostedRunnerCustomImage
+from githubkit.compat import PYDANTIC_V2, GitHubModel, model_rebuild
 
 
-class OrgsOrgActionsHostedRunnersImagesCustomGetResponse200(GitHubModel):
-    """OrgsOrgActionsHostedRunnersImagesCustomGetResponse200"""
+class EnterprisesEnterpriseCopilotFusionModelPoliciesPatchBody(GitHubModel):
+    """EnterprisesEnterpriseCopilotFusionModelPoliciesPatchBody"""
 
-    total_count: int = Field()
-    images: list[ActionsHostedRunnerCustomImage] = Field()
+    models: list[
+        EnterprisesEnterpriseCopilotFusionModelPoliciesPatchBodyPropModelsItems
+    ] = Field(min_length=1 if PYDANTIC_V2 else None)
 
 
-model_rebuild(OrgsOrgActionsHostedRunnersImagesCustomGetResponse200)
+class EnterprisesEnterpriseCopilotFusionModelPoliciesPatchBodyPropModelsItems(
+    GitHubModel
+):
+    """EnterprisesEnterpriseCopilotFusionModelPoliciesPatchBodyPropModelsItems"""
 
-__all__ = ("OrgsOrgActionsHostedRunnersImagesCustomGetResponse200",)
+    model_name: str = Field(min_length=1)
+    policy_state: Literal["enabled", "disabled"] = Field()
+
+
+model_rebuild(EnterprisesEnterpriseCopilotFusionModelPoliciesPatchBody)
+model_rebuild(EnterprisesEnterpriseCopilotFusionModelPoliciesPatchBodyPropModelsItems)
+
+__all__ = (
+    "EnterprisesEnterpriseCopilotFusionModelPoliciesPatchBody",
+    "EnterprisesEnterpriseCopilotFusionModelPoliciesPatchBodyPropModelsItems",
+)

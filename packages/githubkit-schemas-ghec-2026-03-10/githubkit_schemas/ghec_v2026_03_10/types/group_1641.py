@@ -9,83 +9,95 @@ See https://github.com/github/rest-api-description for more information.
 
 from __future__ import annotations
 
-from typing import Any, TypeAlias
+from typing import Literal, Union
 from typing_extensions import NotRequired, TypedDict
 
 
-class OrgsOrgTeamsTeamSlugCopilotCustomizationsPutResponse200Type(TypedDict):
-    """OrgsOrgTeamsTeamSlugCopilotCustomizationsPutResponse200
+class OrgsOrgCopilotCodeReviewSettingsPatchResponse409Type(TypedDict):
+    """OrgsOrgCopilotCodeReviewSettingsPatchResponse409"""
 
-    The team's customization document. Only the keys `pluginAssignments` and
-    `extraKnownMarketplaces` are supported.
+    message: str
+    documentation_url: NotRequired[str]
+    status: NotRequired[str]
+    code: Literal["SETTING_NOT_EDITABLE"]
+    settings: OrganizationCopilotCodeReviewSettingsType
+
+
+class OrgsOrgCopilotCodeReviewSettingsPatchResponse409TypeForResponse(TypedDict):
+    """OrgsOrgCopilotCodeReviewSettingsPatchResponse409"""
+
+    message: str
+    documentation_url: NotRequired[str]
+    status: NotRequired[str]
+    code: Literal["SETTING_NOT_EDITABLE"]
+    settings: OrganizationCopilotCodeReviewSettingsTypeForResponse
+
+
+class OrganizationCopilotCodeReviewSettingsType(TypedDict):
+    """Organization Copilot Code Review Settings
+
+    The organization's Copilot code review settings.
     """
 
-    plugin_assignments: NotRequired[
-        OrgsOrgTeamsTeamSlugCopilotCustomizationsPutResponse200PropPluginAssignmentsType
-    ]
-    extra_known_marketplaces: NotRequired[
-        OrgsOrgTeamsTeamSlugCopilotCustomizationsPutResponse200PropExtraKnownMarketplacesType
-    ]
+    default_review_effort: (
+        OrganizationCopilotCodeReviewSettingsPropDefaultReviewEffortType
+    )
+    available_review_efforts: list[str]
 
 
-class OrgsOrgTeamsTeamSlugCopilotCustomizationsPutResponse200TypeForResponse(TypedDict):
-    """OrgsOrgTeamsTeamSlugCopilotCustomizationsPutResponse200
+class OrganizationCopilotCodeReviewSettingsTypeForResponse(TypedDict):
+    """Organization Copilot Code Review Settings
 
-    The team's customization document. Only the keys `pluginAssignments` and
-    `extraKnownMarketplaces` are supported.
+    The organization's Copilot code review settings.
     """
 
-    plugin_assignments: NotRequired[
-        OrgsOrgTeamsTeamSlugCopilotCustomizationsPutResponse200PropPluginAssignmentsTypeForResponse
-    ]
-    extra_known_marketplaces: NotRequired[
-        OrgsOrgTeamsTeamSlugCopilotCustomizationsPutResponse200PropExtraKnownMarketplacesTypeForResponse
-    ]
+    default_review_effort: (
+        OrganizationCopilotCodeReviewSettingsPropDefaultReviewEffortTypeForResponse
+    )
+    available_review_efforts: list[str]
 
 
-OrgsOrgTeamsTeamSlugCopilotCustomizationsPutResponse200PropPluginAssignmentsType: TypeAlias = dict[
-    str, Any
-]
-"""OrgsOrgTeamsTeamSlugCopilotCustomizationsPutResponse200PropPluginAssignments
+class OrganizationCopilotCodeReviewSettingsPropDefaultReviewEffortType(TypedDict):
+    """OrganizationCopilotCodeReviewSettingsPropDefaultReviewEffort
 
-Plugins assigned to the team, keyed by `PLUGIN@MARKETPLACE`.
-"""
+    The default review effort for repositories in the organization that do not
+    choose their own. For more information, see [Review effort
+    level](https://docs.github.com/enterprise-cloud@latest/copilot/concepts/agent-
+    capabilities/agent-powered-workflows-and-operations/code-review#review-effort-
+    level).
+    """
 
-
-OrgsOrgTeamsTeamSlugCopilotCustomizationsPutResponse200PropPluginAssignmentsTypeForResponse: TypeAlias = dict[
-    str, Any
-]
-"""OrgsOrgTeamsTeamSlugCopilotCustomizationsPutResponse200PropPluginAssignments
-
-Plugins assigned to the team, keyed by `PLUGIN@MARKETPLACE`.
-"""
-
-
-OrgsOrgTeamsTeamSlugCopilotCustomizationsPutResponse200PropExtraKnownMarketplacesType: TypeAlias = dict[
-    str, Any
-]
-"""OrgsOrgTeamsTeamSlugCopilotCustomizationsPutResponse200PropExtraKnownMarketplace
-s
-
-Additional plugin marketplaces available to the team, keyed by marketplace name.
-"""
+    configured: Union[str, None]
+    effective: str
+    github_default: str
+    editable: bool
+    managed_by: Literal["enterprise", "organization"]
 
 
-OrgsOrgTeamsTeamSlugCopilotCustomizationsPutResponse200PropExtraKnownMarketplacesTypeForResponse: TypeAlias = dict[
-    str, Any
-]
-"""OrgsOrgTeamsTeamSlugCopilotCustomizationsPutResponse200PropExtraKnownMarketplace
-s
+class OrganizationCopilotCodeReviewSettingsPropDefaultReviewEffortTypeForResponse(
+    TypedDict
+):
+    """OrganizationCopilotCodeReviewSettingsPropDefaultReviewEffort
 
-Additional plugin marketplaces available to the team, keyed by marketplace name.
-"""
+    The default review effort for repositories in the organization that do not
+    choose their own. For more information, see [Review effort
+    level](https://docs.github.com/enterprise-cloud@latest/copilot/concepts/agent-
+    capabilities/agent-powered-workflows-and-operations/code-review#review-effort-
+    level).
+    """
+
+    configured: Union[str, None]
+    effective: str
+    github_default: str
+    editable: bool
+    managed_by: Literal["enterprise", "organization"]
 
 
 __all__ = (
-    "OrgsOrgTeamsTeamSlugCopilotCustomizationsPutResponse200PropExtraKnownMarketplacesType",
-    "OrgsOrgTeamsTeamSlugCopilotCustomizationsPutResponse200PropExtraKnownMarketplacesTypeForResponse",
-    "OrgsOrgTeamsTeamSlugCopilotCustomizationsPutResponse200PropPluginAssignmentsType",
-    "OrgsOrgTeamsTeamSlugCopilotCustomizationsPutResponse200PropPluginAssignmentsTypeForResponse",
-    "OrgsOrgTeamsTeamSlugCopilotCustomizationsPutResponse200Type",
-    "OrgsOrgTeamsTeamSlugCopilotCustomizationsPutResponse200TypeForResponse",
+    "OrganizationCopilotCodeReviewSettingsPropDefaultReviewEffortType",
+    "OrganizationCopilotCodeReviewSettingsPropDefaultReviewEffortTypeForResponse",
+    "OrganizationCopilotCodeReviewSettingsType",
+    "OrganizationCopilotCodeReviewSettingsTypeForResponse",
+    "OrgsOrgCopilotCodeReviewSettingsPatchResponse409Type",
+    "OrgsOrgCopilotCodeReviewSettingsPatchResponse409TypeForResponse",
 )

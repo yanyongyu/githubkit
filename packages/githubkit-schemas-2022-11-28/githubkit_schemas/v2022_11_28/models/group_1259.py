@@ -12,17 +12,20 @@ from __future__ import annotations
 from pydantic import Field
 
 from githubkit.compat import GitHubModel, model_rebuild
+from githubkit.typing import Missing
+from githubkit.utils import UNSET
 
-from .group_0153 import OrganizationActionsSecret
-
-
-class OrgsOrgActionsSecretsGetResponse200(GitHubModel):
-    """OrgsOrgActionsSecretsGetResponse200"""
-
-    total_count: int = Field()
-    secrets: list[OrganizationActionsSecret] = Field()
+from .group_1260 import AgentsTasksTaskIdGetResponse200Allof1PropSessionsItems
 
 
-model_rebuild(OrgsOrgActionsSecretsGetResponse200)
+class AgentsTasksTaskIdGetResponse200Allof1(GitHubModel):
+    """AgentsTasksTaskIdGetResponse200Allof1"""
 
-__all__ = ("OrgsOrgActionsSecretsGetResponse200",)
+    sessions: Missing[list[AgentsTasksTaskIdGetResponse200Allof1PropSessionsItems]] = (
+        Field(default=UNSET, description="Sessions associated with this task")
+    )
+
+
+model_rebuild(AgentsTasksTaskIdGetResponse200Allof1)
+
+__all__ = ("AgentsTasksTaskIdGetResponse200Allof1",)
