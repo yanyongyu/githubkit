@@ -9,49 +9,24 @@ See https://github.com/github/rest-api-description for more information.
 
 from __future__ import annotations
 
-from typing import Literal
-from typing_extensions import TypedDict
+from typing_extensions import NotRequired, TypedDict
 
 
-class EnterprisesEnterpriseCopilotFusionModelPoliciesPatchBodyType(TypedDict):
-    """EnterprisesEnterpriseCopilotFusionModelPoliciesPatchBody"""
+class EnterprisesEnterpriseCopilotCustomAgentsSourcePutBodyType(TypedDict):
+    """EnterprisesEnterpriseCopilotCustomAgentsSourcePutBody"""
 
-    models: list[
-        EnterprisesEnterpriseCopilotFusionModelPoliciesPatchBodyPropModelsItemsType
-    ]
-
-
-class EnterprisesEnterpriseCopilotFusionModelPoliciesPatchBodyTypeForResponse(
-    TypedDict
-):
-    """EnterprisesEnterpriseCopilotFusionModelPoliciesPatchBody"""
-
-    models: list[
-        EnterprisesEnterpriseCopilotFusionModelPoliciesPatchBodyPropModelsItemsTypeForResponse
-    ]
+    organization_id: int
+    create_ruleset: NotRequired[bool]
 
 
-class EnterprisesEnterpriseCopilotFusionModelPoliciesPatchBodyPropModelsItemsType(
-    TypedDict
-):
-    """EnterprisesEnterpriseCopilotFusionModelPoliciesPatchBodyPropModelsItems"""
+class EnterprisesEnterpriseCopilotCustomAgentsSourcePutBodyTypeForResponse(TypedDict):
+    """EnterprisesEnterpriseCopilotCustomAgentsSourcePutBody"""
 
-    model_name: str
-    policy_state: Literal["enabled", "disabled"]
-
-
-class EnterprisesEnterpriseCopilotFusionModelPoliciesPatchBodyPropModelsItemsTypeForResponse(
-    TypedDict
-):
-    """EnterprisesEnterpriseCopilotFusionModelPoliciesPatchBodyPropModelsItems"""
-
-    model_name: str
-    policy_state: Literal["enabled", "disabled"]
+    organization_id: int
+    create_ruleset: NotRequired[bool]
 
 
 __all__ = (
-    "EnterprisesEnterpriseCopilotFusionModelPoliciesPatchBodyPropModelsItemsType",
-    "EnterprisesEnterpriseCopilotFusionModelPoliciesPatchBodyPropModelsItemsTypeForResponse",
-    "EnterprisesEnterpriseCopilotFusionModelPoliciesPatchBodyType",
-    "EnterprisesEnterpriseCopilotFusionModelPoliciesPatchBodyTypeForResponse",
+    "EnterprisesEnterpriseCopilotCustomAgentsSourcePutBodyType",
+    "EnterprisesEnterpriseCopilotCustomAgentsSourcePutBodyTypeForResponse",
 )

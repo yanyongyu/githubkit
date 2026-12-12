@@ -9,28 +9,51 @@ See https://github.com/github/rest-api-description for more information.
 
 from __future__ import annotations
 
-from typing_extensions import NotRequired, TypedDict
+from typing import Literal
+from typing_extensions import TypedDict
 
 
-class OrgsOrgCredentialAuthorizationsUsernameRevokeCredentialTypePostResponse202Type(
+class OrgsOrgCopilotFeaturePoliciesPatchResponse200Type(TypedDict):
+    """OrgsOrgCopilotFeaturePoliciesPatchResponse200"""
+
+    default_availability: (
+        OrgsOrgCopilotFeaturePoliciesPatchResponse200PropDefaultAvailabilityType
+    )
+
+
+class OrgsOrgCopilotFeaturePoliciesPatchResponse200TypeForResponse(TypedDict):
+    """OrgsOrgCopilotFeaturePoliciesPatchResponse200"""
+
+    default_availability: OrgsOrgCopilotFeaturePoliciesPatchResponse200PropDefaultAvailabilityTypeForResponse
+
+
+class OrgsOrgCopilotFeaturePoliciesPatchResponse200PropDefaultAvailabilityType(
     TypedDict
 ):
-    """OrgsOrgCredentialAuthorizationsUsernameRevokeCredentialTypePostResponse202"""
+    """OrgsOrgCopilotFeaturePoliciesPatchResponse200PropDefaultAvailability
 
-    message: NotRequired[str]
-    warning: NotRequired[str]
+    The default policy applied to newly released Copilot features and clients.
+    """
+
+    policy_state: Literal["enabled", "disabled"]
+    editable: bool
 
 
-class OrgsOrgCredentialAuthorizationsUsernameRevokeCredentialTypePostResponse202TypeForResponse(
+class OrgsOrgCopilotFeaturePoliciesPatchResponse200PropDefaultAvailabilityTypeForResponse(
     TypedDict
 ):
-    """OrgsOrgCredentialAuthorizationsUsernameRevokeCredentialTypePostResponse202"""
+    """OrgsOrgCopilotFeaturePoliciesPatchResponse200PropDefaultAvailability
 
-    message: NotRequired[str]
-    warning: NotRequired[str]
+    The default policy applied to newly released Copilot features and clients.
+    """
+
+    policy_state: Literal["enabled", "disabled"]
+    editable: bool
 
 
 __all__ = (
-    "OrgsOrgCredentialAuthorizationsUsernameRevokeCredentialTypePostResponse202Type",
-    "OrgsOrgCredentialAuthorizationsUsernameRevokeCredentialTypePostResponse202TypeForResponse",
+    "OrgsOrgCopilotFeaturePoliciesPatchResponse200PropDefaultAvailabilityType",
+    "OrgsOrgCopilotFeaturePoliciesPatchResponse200PropDefaultAvailabilityTypeForResponse",
+    "OrgsOrgCopilotFeaturePoliciesPatchResponse200Type",
+    "OrgsOrgCopilotFeaturePoliciesPatchResponse200TypeForResponse",
 )

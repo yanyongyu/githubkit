@@ -9,8 +9,6 @@ See https://github.com/github/rest-api-description for more information.
 
 from __future__ import annotations
 
-from typing import Union
-
 from pydantic import Field
 
 from githubkit.compat import GitHubModel, model_rebuild
@@ -18,41 +16,31 @@ from githubkit.typing import Missing
 from githubkit.utils import UNSET
 
 
-class EnterprisesEnterpriseVisualStudioSubscriptionsGetResponse200(GitHubModel):
-    """EnterprisesEnterpriseVisualStudioSubscriptionsGetResponse200"""
+class EnterprisesEnterpriseSettingsBillingCostCentersCostCenterIdResourceDeleteBody(
+    GitHubModel
+):
+    """EnterprisesEnterpriseSettingsBillingCostCentersCostCenterIdResourceDeleteBody"""
 
-    total_count: int = Field()
-    visual_studio_subscriptions: list[VisualStudioSubscriptionAssignment] = Field()
-
-
-class VisualStudioSubscriptionAssignment(GitHubModel):
-    """Visual Studio Subscription Assignment
-
-    Visual Studio Subscription Assignment
-    """
-
-    visual_studio_subscription_email: Missing[str] = Field(
+    users: Missing[list[str]] = Field(
         default=UNSET,
-        description="The email associated with the Visual Studio subscription assignment in the visual studio portal.",
+        description="The usernames of the users to remove from the cost center.",
     )
-    subscription_id: Missing[str] = Field(
-        default=UNSET,
-        description="The ID of the Visual Studio Subscription. This is a GUID that comes from the Visual Studio management portal.",
+    organizations: Missing[list[str]] = Field(
+        default=UNSET, description="The organizations to remove from the cost center."
     )
-    username: Missing[Union[str, None]] = Field(
-        default=UNSET,
-        description="The GitHub username of the user associated with the Visual Studio subscription assignment.",
+    repositories: Missing[list[str]] = Field(
+        default=UNSET, description="The repositories to remove from the cost center."
     )
-    manual_match: Missing[bool] = Field(
+    enterprise_teams: Missing[list[str]] = Field(
         default=UNSET,
-        description="Indicates if the Visual Studio subscription assignment was manually matched to a user.",
+        description="The enterprise teams to remove from the cost center.",
     )
 
 
-model_rebuild(EnterprisesEnterpriseVisualStudioSubscriptionsGetResponse200)
-model_rebuild(VisualStudioSubscriptionAssignment)
+model_rebuild(
+    EnterprisesEnterpriseSettingsBillingCostCentersCostCenterIdResourceDeleteBody
+)
 
 __all__ = (
-    "EnterprisesEnterpriseVisualStudioSubscriptionsGetResponse200",
-    "VisualStudioSubscriptionAssignment",
+    "EnterprisesEnterpriseSettingsBillingCostCentersCostCenterIdResourceDeleteBody",
 )

@@ -14,16 +14,24 @@ from typing import Literal
 from pydantic import Field
 
 from githubkit.compat import GitHubModel, model_rebuild
+from githubkit.typing import Missing
+from githubkit.utils import UNSET
+
+from .group_0198 import RepositoryRuleCodeQualityPropParameters
 
 
-class RepositoryRuleCodeQualityPropParameters(GitHubModel):
-    """RepositoryRuleCodeQualityPropParameters"""
+class RepositoryRuleCodeQuality(GitHubModel):
+    """code_quality
 
-    severity: Literal["errors", "warnings", "notes", "all"] = Field(
-        description="The lowest severity level at which code quality reviews need to be resolved before commits can be merged."
-    )
+    Choose which severity levels of code quality results should block pull request
+    merges. When configured, a code quality analysis must be done on the pull
+    request before the changes can be merged.
+    """
+
+    type: Literal["code_quality"] = Field()
+    parameters: Missing[RepositoryRuleCodeQualityPropParameters] = Field(default=UNSET)
 
 
-model_rebuild(RepositoryRuleCodeQualityPropParameters)
+model_rebuild(RepositoryRuleCodeQuality)
 
-__all__ = ("RepositoryRuleCodeQualityPropParameters",)
+__all__ = ("RepositoryRuleCodeQuality",)

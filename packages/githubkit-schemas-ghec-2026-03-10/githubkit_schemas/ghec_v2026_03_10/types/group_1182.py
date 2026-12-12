@@ -9,87 +9,32 @@ See https://github.com/github/rest-api-description for more information.
 
 from __future__ import annotations
 
-from typing import Literal
 from typing_extensions import NotRequired, TypedDict
 
 
-class AgentsReposOwnerRepoAutomationTagsPostResponse401Type(TypedDict):
-    """AgentsReposOwnerRepoAutomationTagsPostResponse401
+class AgentsReposOwnerRepoAutomationTagsPostBodyType(TypedDict):
+    """AgentsReposOwnerRepoAutomationTagsPostBody
 
-    Structured error response following GitHub REST API conventions.
-    For 422 Unprocessable Entity the errors array contains validation
-    details; for other error status codes only message and
-    documentation_url are returned.
+    Display fields and an idempotency key for creating an automation tag.
     """
 
-    message: str
-    errors: NotRequired[
-        list[AgentsReposOwnerRepoAutomationTagsPostResponse401PropErrorsItemsType]
-    ]
-    documentation_url: str
-    error_code: NotRequired[str]
-    limited_resource: NotRequired[str]
+    name: str
+    description: NotRequired[str]
+    idempotency_key: str
 
 
-class AgentsReposOwnerRepoAutomationTagsPostResponse401TypeForResponse(TypedDict):
-    """AgentsReposOwnerRepoAutomationTagsPostResponse401
+class AgentsReposOwnerRepoAutomationTagsPostBodyTypeForResponse(TypedDict):
+    """AgentsReposOwnerRepoAutomationTagsPostBody
 
-    Structured error response following GitHub REST API conventions.
-    For 422 Unprocessable Entity the errors array contains validation
-    details; for other error status codes only message and
-    documentation_url are returned.
+    Display fields and an idempotency key for creating an automation tag.
     """
 
-    message: str
-    errors: NotRequired[
-        list[
-            AgentsReposOwnerRepoAutomationTagsPostResponse401PropErrorsItemsTypeForResponse
-        ]
-    ]
-    documentation_url: str
-    error_code: NotRequired[str]
-    limited_resource: NotRequired[str]
-
-
-class AgentsReposOwnerRepoAutomationTagsPostResponse401PropErrorsItemsType(TypedDict):
-    """AgentsReposOwnerRepoAutomationTagsPostResponse401PropErrorsItems
-
-    A single validation error
-    """
-
-    code: Literal[
-        "missing",
-        "missing_field",
-        "invalid",
-        "already_exists",
-        "unprocessable",
-        "custom",
-    ]
-    message: NotRequired[str]
-
-
-class AgentsReposOwnerRepoAutomationTagsPostResponse401PropErrorsItemsTypeForResponse(
-    TypedDict
-):
-    """AgentsReposOwnerRepoAutomationTagsPostResponse401PropErrorsItems
-
-    A single validation error
-    """
-
-    code: Literal[
-        "missing",
-        "missing_field",
-        "invalid",
-        "already_exists",
-        "unprocessable",
-        "custom",
-    ]
-    message: NotRequired[str]
+    name: str
+    description: NotRequired[str]
+    idempotency_key: str
 
 
 __all__ = (
-    "AgentsReposOwnerRepoAutomationTagsPostResponse401PropErrorsItemsType",
-    "AgentsReposOwnerRepoAutomationTagsPostResponse401PropErrorsItemsTypeForResponse",
-    "AgentsReposOwnerRepoAutomationTagsPostResponse401Type",
-    "AgentsReposOwnerRepoAutomationTagsPostResponse401TypeForResponse",
+    "AgentsReposOwnerRepoAutomationTagsPostBodyType",
+    "AgentsReposOwnerRepoAutomationTagsPostBodyTypeForResponse",
 )

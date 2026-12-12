@@ -14,14 +14,12 @@ from pydantic import Field
 from githubkit.compat import GitHubModel, model_rebuild
 
 
-class ReposOwnerRepoIssuesIssueNumberRelatesToPostBody(GitHubModel):
-    """ReposOwnerRepoIssuesIssueNumberRelatesToPostBody"""
+class ReposOwnerRepoIssuesIssueNumberCommentsPostBody(GitHubModel):
+    """ReposOwnerRepoIssuesIssueNumberCommentsPostBody"""
 
-    issue_id: int = Field(
-        description="The id of the issue to mark as related to the current issue"
-    )
+    body: str = Field(description="The contents of the comment.")
 
 
-model_rebuild(ReposOwnerRepoIssuesIssueNumberRelatesToPostBody)
+model_rebuild(ReposOwnerRepoIssuesIssueNumberCommentsPostBody)
 
-__all__ = ("ReposOwnerRepoIssuesIssueNumberRelatesToPostBody",)
+__all__ = ("ReposOwnerRepoIssuesIssueNumberCommentsPostBody",)

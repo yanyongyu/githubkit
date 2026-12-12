@@ -18,19 +18,17 @@ from githubkit.typing import Missing
 from githubkit.utils import UNSET
 
 from .group_0003 import SimpleUser
-from .group_0243 import Discussion
-from .group_0673 import EnterpriseWebhooks
-from .group_0674 import SimpleInstallation
-from .group_0675 import OrganizationSimpleWebhooks
-from .group_0676 import RepositoryWebhooks
-from .group_0690 import WebhooksComment
+from .group_0245 import Discussion
+from .group_0675 import EnterpriseWebhooks
+from .group_0676 import SimpleInstallation
+from .group_0677 import OrganizationSimpleWebhooks
+from .group_0678 import RepositoryWebhooks
 
 
-class WebhookDiscussionCommentDeleted(GitHubModel):
-    """discussion_comment deleted event"""
+class WebhookDiscussionClosed(GitHubModel):
+    """discussion closed event"""
 
-    action: Literal["deleted"] = Field()
-    comment: WebhooksComment = Field()
+    action: Literal["closed"] = Field()
     discussion: Discussion = Field(
         title="Discussion", description="A Discussion in a repository."
     )
@@ -56,6 +54,6 @@ class WebhookDiscussionCommentDeleted(GitHubModel):
     sender: SimpleUser = Field(title="Simple User", description="A GitHub user.")
 
 
-model_rebuild(WebhookDiscussionCommentDeleted)
+model_rebuild(WebhookDiscussionClosed)
 
-__all__ = ("WebhookDiscussionCommentDeleted",)
+__all__ = ("WebhookDiscussionClosed",)

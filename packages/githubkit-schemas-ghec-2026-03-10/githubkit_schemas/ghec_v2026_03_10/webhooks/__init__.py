@@ -294,6 +294,10 @@ if TYPE_CHECKING or is_lazy_disabled():
         SecretScanningAlertLocationEvent as SecretScanningAlertLocationEvent,
         secret_scanning_alert_location_action_types as secret_scanning_alert_location_action_types,
     )
+    from .secret_scanning_custom_pattern import (
+        SecretScanningCustomPatternEvent as SecretScanningCustomPatternEvent,
+        secret_scanning_custom_pattern_action_types as secret_scanning_custom_pattern_action_types,
+    )
     from .secret_scanning_public_monitoring_alert import (
         SecretScanningPublicMonitoringAlertEvent as SecretScanningPublicMonitoringAlertEvent,
         secret_scanning_public_monitoring_alert_action_types as secret_scanning_public_monitoring_alert_action_types,
@@ -515,6 +519,10 @@ else:
         ".secret_scanning_alert_location": (
             "SecretScanningAlertLocationEvent",
             "secret_scanning_alert_location_action_types",
+        ),
+        ".secret_scanning_custom_pattern": (
+            "SecretScanningCustomPatternEvent",
+            "secret_scanning_custom_pattern_action_types",
         ),
         ".secret_scanning_public_monitoring_alert": (
             "SecretScanningPublicMonitoringAlertEvent",

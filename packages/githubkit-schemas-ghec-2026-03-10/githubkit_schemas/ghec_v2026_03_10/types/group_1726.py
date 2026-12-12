@@ -10,22 +10,28 @@ See https://github.com/github/rest-api-description for more information.
 from __future__ import annotations
 
 from typing import Literal
-from typing_extensions import NotRequired, TypedDict
+from typing_extensions import TypedDict
 
 
-class OrgsOrgTeamsTeamSlugMembershipsUsernamePutBodyType(TypedDict):
-    """OrgsOrgTeamsTeamSlugMembershipsUsernamePutBody"""
+class OrgsOrgSecretScanningCustomPatternsDryRunsDryRunIdDeleteResponse202Type(
+    TypedDict
+):
+    """OrgsOrgSecretScanningCustomPatternsDryRunsDryRunIdDeleteResponse202"""
 
-    role: NotRequired[Literal["member", "maintainer"]]
+    dry_run_id: int
+    status: Literal["cancelling"]
 
 
-class OrgsOrgTeamsTeamSlugMembershipsUsernamePutBodyTypeForResponse(TypedDict):
-    """OrgsOrgTeamsTeamSlugMembershipsUsernamePutBody"""
+class OrgsOrgSecretScanningCustomPatternsDryRunsDryRunIdDeleteResponse202TypeForResponse(
+    TypedDict
+):
+    """OrgsOrgSecretScanningCustomPatternsDryRunsDryRunIdDeleteResponse202"""
 
-    role: NotRequired[Literal["member", "maintainer"]]
+    dry_run_id: int
+    status: Literal["cancelling"]
 
 
 __all__ = (
-    "OrgsOrgTeamsTeamSlugMembershipsUsernamePutBodyType",
-    "OrgsOrgTeamsTeamSlugMembershipsUsernamePutBodyTypeForResponse",
+    "OrgsOrgSecretScanningCustomPatternsDryRunsDryRunIdDeleteResponse202Type",
+    "OrgsOrgSecretScanningCustomPatternsDryRunsDryRunIdDeleteResponse202TypeForResponse",
 )

@@ -14,22 +14,20 @@ from typing import Union
 from pydantic import Field
 
 from githubkit.compat import GitHubModel, model_rebuild
-from githubkit.typing import Missing
-from githubkit.utils import UNSET
 
 
-class PublicMonitoringRepository(GitHubModel):
-    """PublicMonitoringRepository
+class SecretScanningCustomPatternToDryRun(GitHubModel):
+    """Secret Scanning Custom Pattern To Dry Run
 
-    Delivered details for the public repository where the secret was found.
+    A custom pattern to dry run in a bulk operation.
     """
 
-    name: str = Field()
-    full_name: str = Field()
-    private: bool = Field()
-    html_url: Missing[Union[str, None]] = Field(default=UNSET)
+    pattern_id: int = Field(description="The ID of the custom pattern to dry run.")
+    custom_pattern_version: Union[str, None] = Field(
+        description="The version of the entity. This is used to confirm you're updating the current version of the entity and mitigate unintentionally overriding someone else's update."
+    )
 
 
-model_rebuild(PublicMonitoringRepository)
+model_rebuild(SecretScanningCustomPatternToDryRun)
 
-__all__ = ("PublicMonitoringRepository",)
+__all__ = ("SecretScanningCustomPatternToDryRun",)

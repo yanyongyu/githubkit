@@ -11,15 +11,41 @@ from __future__ import annotations
 
 from pydantic import Field
 
-from githubkit.compat import GitHubModel, model_rebuild
+from githubkit.compat import ExtraGitHubModel, GitHubModel, model_rebuild
+from githubkit.typing import Missing
+from githubkit.utils import UNSET
 
 
-class OrgsOrgTeamsTeamSlugExternalGroupsPatchBody(GitHubModel):
-    """OrgsOrgTeamsTeamSlugExternalGroupsPatchBody"""
+class OrgsOrgSecretScanningCustomPatternsDryRunsPostResponse422(GitHubModel):
+    """OrgsOrgSecretScanningCustomPatternsDryRunsPostResponse422"""
 
-    group_id: int = Field(description="External Group Id")
+    message: Missing[str] = Field(
+        default=UNSET, description="A summary message describing the error."
+    )
+    validation_errors: Missing[
+        OrgsOrgSecretScanningCustomPatternsDryRunsPostResponse422PropValidationErrors
+    ] = Field(
+        default=UNSET,
+        description="A map of validation errors keyed by the zero-based index of the pattern that failed.",
+    )
 
 
-model_rebuild(OrgsOrgTeamsTeamSlugExternalGroupsPatchBody)
+class OrgsOrgSecretScanningCustomPatternsDryRunsPostResponse422PropValidationErrors(
+    ExtraGitHubModel
+):
+    """OrgsOrgSecretScanningCustomPatternsDryRunsPostResponse422PropValidationErrors
 
-__all__ = ("OrgsOrgTeamsTeamSlugExternalGroupsPatchBody",)
+    A map of validation errors keyed by the zero-based index of the pattern that
+    failed.
+    """
+
+
+model_rebuild(OrgsOrgSecretScanningCustomPatternsDryRunsPostResponse422)
+model_rebuild(
+    OrgsOrgSecretScanningCustomPatternsDryRunsPostResponse422PropValidationErrors
+)
+
+__all__ = (
+    "OrgsOrgSecretScanningCustomPatternsDryRunsPostResponse422",
+    "OrgsOrgSecretScanningCustomPatternsDryRunsPostResponse422PropValidationErrors",
+)

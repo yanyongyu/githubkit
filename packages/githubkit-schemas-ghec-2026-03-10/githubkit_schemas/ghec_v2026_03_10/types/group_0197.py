@@ -10,22 +10,39 @@ See https://github.com/github/rest-api-description for more information.
 from __future__ import annotations
 
 from typing import Literal
-from typing_extensions import TypedDict
+from typing_extensions import NotRequired, TypedDict
+
+from .group_0198 import (
+    RepositoryRuleCodeQualityPropParametersType,
+    RepositoryRuleCodeQualityPropParametersTypeForResponse,
+)
 
 
-class RepositoryRuleCodeQualityPropParametersType(TypedDict):
-    """RepositoryRuleCodeQualityPropParameters"""
+class RepositoryRuleCodeQualityType(TypedDict):
+    """code_quality
 
-    severity: Literal["errors", "warnings", "notes", "all"]
+    Choose which severity levels of code quality results should block pull request
+    merges. When configured, a code quality analysis must be done on the pull
+    request before the changes can be merged.
+    """
+
+    type: Literal["code_quality"]
+    parameters: NotRequired[RepositoryRuleCodeQualityPropParametersType]
 
 
-class RepositoryRuleCodeQualityPropParametersTypeForResponse(TypedDict):
-    """RepositoryRuleCodeQualityPropParameters"""
+class RepositoryRuleCodeQualityTypeForResponse(TypedDict):
+    """code_quality
 
-    severity: Literal["errors", "warnings", "notes", "all"]
+    Choose which severity levels of code quality results should block pull request
+    merges. When configured, a code quality analysis must be done on the pull
+    request before the changes can be merged.
+    """
+
+    type: Literal["code_quality"]
+    parameters: NotRequired[RepositoryRuleCodeQualityPropParametersTypeForResponse]
 
 
 __all__ = (
-    "RepositoryRuleCodeQualityPropParametersType",
-    "RepositoryRuleCodeQualityPropParametersTypeForResponse",
+    "RepositoryRuleCodeQualityType",
+    "RepositoryRuleCodeQualityTypeForResponse",
 )

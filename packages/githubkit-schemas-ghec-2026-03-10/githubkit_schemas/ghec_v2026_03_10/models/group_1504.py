@@ -11,35 +11,44 @@ from __future__ import annotations
 
 from pydantic import Field
 
-from githubkit.compat import GitHubModel, model_rebuild
+from githubkit.compat import ExtraGitHubModel, GitHubModel, model_rebuild
 from githubkit.typing import Missing
 from githubkit.utils import UNSET
 
 
-class EnterprisesEnterpriseSettingsBillingCostCentersCostCenterIdResourcePostBody(
+class EnterprisesEnterpriseSecretScanningCustomPatternsDryRunsPostResponse422(
     GitHubModel
 ):
-    """EnterprisesEnterpriseSettingsBillingCostCentersCostCenterIdResourcePostBody"""
+    """EnterprisesEnterpriseSecretScanningCustomPatternsDryRunsPostResponse422"""
 
-    users: Missing[list[str]] = Field(
+    message: Missing[str] = Field(
+        default=UNSET, description="A summary message describing the error."
+    )
+    validation_errors: Missing[
+        EnterprisesEnterpriseSecretScanningCustomPatternsDryRunsPostResponse422PropValidationErrors
+    ] = Field(
         default=UNSET,
-        description="The usernames of the users to add to the cost center.",
-    )
-    organizations: Missing[list[str]] = Field(
-        default=UNSET, description="The organizations to add to the cost center."
-    )
-    repositories: Missing[list[str]] = Field(
-        default=UNSET, description="The repositories to add to the cost center."
-    )
-    enterprise_teams: Missing[list[str]] = Field(
-        default=UNSET, description="The enterprise teams to add to the cost center."
+        description="A map of validation errors keyed by the zero-based index of the pattern that failed.",
     )
 
 
+class EnterprisesEnterpriseSecretScanningCustomPatternsDryRunsPostResponse422PropValidationErrors(
+    ExtraGitHubModel
+):
+    """EnterprisesEnterpriseSecretScanningCustomPatternsDryRunsPostResponse422PropValid
+    ationErrors
+
+    A map of validation errors keyed by the zero-based index of the pattern that
+    failed.
+    """
+
+
+model_rebuild(EnterprisesEnterpriseSecretScanningCustomPatternsDryRunsPostResponse422)
 model_rebuild(
-    EnterprisesEnterpriseSettingsBillingCostCentersCostCenterIdResourcePostBody
+    EnterprisesEnterpriseSecretScanningCustomPatternsDryRunsPostResponse422PropValidationErrors
 )
 
 __all__ = (
-    "EnterprisesEnterpriseSettingsBillingCostCentersCostCenterIdResourcePostBody",
+    "EnterprisesEnterpriseSecretScanningCustomPatternsDryRunsPostResponse422",
+    "EnterprisesEnterpriseSecretScanningCustomPatternsDryRunsPostResponse422PropValidationErrors",
 )

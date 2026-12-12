@@ -9,34 +9,93 @@ See https://github.com/github/rest-api-description for more information.
 
 from __future__ import annotations
 
+from typing import Literal
 from typing_extensions import NotRequired, TypedDict
 
 
-class AgentsReposOwnerRepoAutomationTagsTagIdPatchBodyType(TypedDict):
-    """AgentsReposOwnerRepoAutomationTagsTagIdPatchBody
+class AgentsReposOwnerRepoAutomationTagsTagIdDeleteResponse429Type(TypedDict):
+    """AgentsReposOwnerRepoAutomationTagsTagIdDeleteResponse429
 
-    Display fields to change and the expected catalog version. Omitted fields remain
-    unchanged.
+    Structured error response following GitHub REST API conventions.
+    For 422 Unprocessable Entity the errors array contains validation
+    details; for other error status codes only message and
+    documentation_url are returned.
     """
 
-    name: NotRequired[str]
-    description: NotRequired[str]
-    expected_tag_version: str
+    message: str
+    errors: NotRequired[
+        list[
+            AgentsReposOwnerRepoAutomationTagsTagIdDeleteResponse429PropErrorsItemsType
+        ]
+    ]
+    documentation_url: str
+    error_code: NotRequired[str]
+    limited_resource: NotRequired[str]
 
 
-class AgentsReposOwnerRepoAutomationTagsTagIdPatchBodyTypeForResponse(TypedDict):
-    """AgentsReposOwnerRepoAutomationTagsTagIdPatchBody
+class AgentsReposOwnerRepoAutomationTagsTagIdDeleteResponse429TypeForResponse(
+    TypedDict
+):
+    """AgentsReposOwnerRepoAutomationTagsTagIdDeleteResponse429
 
-    Display fields to change and the expected catalog version. Omitted fields remain
-    unchanged.
+    Structured error response following GitHub REST API conventions.
+    For 422 Unprocessable Entity the errors array contains validation
+    details; for other error status codes only message and
+    documentation_url are returned.
     """
 
-    name: NotRequired[str]
-    description: NotRequired[str]
-    expected_tag_version: str
+    message: str
+    errors: NotRequired[
+        list[
+            AgentsReposOwnerRepoAutomationTagsTagIdDeleteResponse429PropErrorsItemsTypeForResponse
+        ]
+    ]
+    documentation_url: str
+    error_code: NotRequired[str]
+    limited_resource: NotRequired[str]
+
+
+class AgentsReposOwnerRepoAutomationTagsTagIdDeleteResponse429PropErrorsItemsType(
+    TypedDict
+):
+    """AgentsReposOwnerRepoAutomationTagsTagIdDeleteResponse429PropErrorsItems
+
+    A single validation error
+    """
+
+    code: Literal[
+        "missing",
+        "missing_field",
+        "invalid",
+        "already_exists",
+        "unprocessable",
+        "custom",
+    ]
+    message: NotRequired[str]
+
+
+class AgentsReposOwnerRepoAutomationTagsTagIdDeleteResponse429PropErrorsItemsTypeForResponse(
+    TypedDict
+):
+    """AgentsReposOwnerRepoAutomationTagsTagIdDeleteResponse429PropErrorsItems
+
+    A single validation error
+    """
+
+    code: Literal[
+        "missing",
+        "missing_field",
+        "invalid",
+        "already_exists",
+        "unprocessable",
+        "custom",
+    ]
+    message: NotRequired[str]
 
 
 __all__ = (
-    "AgentsReposOwnerRepoAutomationTagsTagIdPatchBodyType",
-    "AgentsReposOwnerRepoAutomationTagsTagIdPatchBodyTypeForResponse",
+    "AgentsReposOwnerRepoAutomationTagsTagIdDeleteResponse429PropErrorsItemsType",
+    "AgentsReposOwnerRepoAutomationTagsTagIdDeleteResponse429PropErrorsItemsTypeForResponse",
+    "AgentsReposOwnerRepoAutomationTagsTagIdDeleteResponse429Type",
+    "AgentsReposOwnerRepoAutomationTagsTagIdDeleteResponse429TypeForResponse",
 )

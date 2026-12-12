@@ -9,75 +9,51 @@ See https://github.com/github/rest-api-description for more information.
 
 from __future__ import annotations
 
-import datetime as _dt
-from typing import Union
+from typing import Literal, Union
 from typing_extensions import NotRequired, TypedDict
 
-from .group_0282 import (
-    MarketplaceListingPlanType,
-    MarketplaceListingPlanTypeForResponse,
-)
+
+class UserUpdateIssueFieldType(TypedDict):
+    """UserUpdateIssueField"""
+
+    name: NotRequired[str]
+    description: NotRequired[Union[str, None]]
+    visibility: NotRequired[Literal["restricted", "all"]]
+    options: NotRequired[list[UserUpdateIssueFieldPropOptionsItemsType]]
 
 
-class UserMarketplacePurchaseType(TypedDict):
-    """User Marketplace Purchase
+class UserUpdateIssueFieldTypeForResponse(TypedDict):
+    """UserUpdateIssueField"""
 
-    User Marketplace Purchase
-    """
-
-    billing_cycle: str
-    next_billing_date: Union[_dt.datetime, None]
-    unit_count: Union[int, None]
-    on_free_trial: bool
-    free_trial_ends_on: Union[_dt.datetime, None]
-    updated_at: Union[_dt.datetime, None]
-    account: MarketplaceAccountType
-    plan: MarketplaceListingPlanType
+    name: NotRequired[str]
+    description: NotRequired[Union[str, None]]
+    visibility: NotRequired[Literal["restricted", "all"]]
+    options: NotRequired[list[UserUpdateIssueFieldPropOptionsItemsTypeForResponse]]
 
 
-class UserMarketplacePurchaseTypeForResponse(TypedDict):
-    """User Marketplace Purchase
+class UserUpdateIssueFieldPropOptionsItemsType(TypedDict):
+    """UserUpdateIssueFieldPropOptionsItems"""
 
-    User Marketplace Purchase
-    """
-
-    billing_cycle: str
-    next_billing_date: Union[str, None]
-    unit_count: Union[int, None]
-    on_free_trial: bool
-    free_trial_ends_on: Union[str, None]
-    updated_at: Union[str, None]
-    account: MarketplaceAccountTypeForResponse
-    plan: MarketplaceListingPlanTypeForResponse
+    id: NotRequired[int]
+    name: str
+    description: NotRequired[Union[str, None]]
+    color: Literal["gray", "blue", "green", "yellow", "orange", "red", "pink", "purple"]
+    priority: int
 
 
-class MarketplaceAccountType(TypedDict):
-    """Marketplace Account"""
+class UserUpdateIssueFieldPropOptionsItemsTypeForResponse(TypedDict):
+    """UserUpdateIssueFieldPropOptionsItems"""
 
-    url: str
-    id: int
-    type: str
-    node_id: NotRequired[str]
-    login: str
-    email: NotRequired[Union[str, None]]
-    organization_billing_email: NotRequired[Union[str, None]]
-
-
-class MarketplaceAccountTypeForResponse(TypedDict):
-    """Marketplace Account"""
-
-    url: str
-    id: int
-    type: str
-    node_id: NotRequired[str]
-    login: str
-    email: NotRequired[Union[str, None]]
-    organization_billing_email: NotRequired[Union[str, None]]
+    id: NotRequired[int]
+    name: str
+    description: NotRequired[Union[str, None]]
+    color: Literal["gray", "blue", "green", "yellow", "orange", "red", "pink", "purple"]
+    priority: int
 
 
 __all__ = (
-    "MarketplaceAccountType",
-    "MarketplaceAccountTypeForResponse",
-    "UserMarketplacePurchaseType",
-    "UserMarketplacePurchaseTypeForResponse",
+    "UserUpdateIssueFieldPropOptionsItemsType",
+    "UserUpdateIssueFieldPropOptionsItemsTypeForResponse",
+    "UserUpdateIssueFieldType",
+    "UserUpdateIssueFieldTypeForResponse",
 )

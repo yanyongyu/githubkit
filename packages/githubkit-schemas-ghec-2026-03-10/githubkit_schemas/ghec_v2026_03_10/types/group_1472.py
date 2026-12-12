@@ -9,28 +9,29 @@ See https://github.com/github/rest-api-description for more information.
 
 from __future__ import annotations
 
-from typing_extensions import NotRequired, TypedDict
+from typing import Literal, Union
+from typing_extensions import TypedDict
+
+from githubkit.typing import UniqueList
 
 
-class EnterprisesEnterpriseCredentialAuthorizationsRevokeCredentialTypePostResponse202Type(
-    TypedDict
-):
-    """EnterprisesEnterpriseCredentialAuthorizationsRevokeCredentialTypePostResponse202"""
+class EnterprisesEnterpriseCredentialAuthorizationsPostBodyType(TypedDict):
+    """EnterprisesEnterpriseCredentialAuthorizationsPostBody"""
 
-    message: NotRequired[str]
-    warning: NotRequired[str]
+    credential_id: Union[int, str]
+    credential_type: Literal["classic_pat", "ssh_key"]
+    organizations: UniqueList[str]
 
 
-class EnterprisesEnterpriseCredentialAuthorizationsRevokeCredentialTypePostResponse202TypeForResponse(
-    TypedDict
-):
-    """EnterprisesEnterpriseCredentialAuthorizationsRevokeCredentialTypePostResponse202"""
+class EnterprisesEnterpriseCredentialAuthorizationsPostBodyTypeForResponse(TypedDict):
+    """EnterprisesEnterpriseCredentialAuthorizationsPostBody"""
 
-    message: NotRequired[str]
-    warning: NotRequired[str]
+    credential_id: Union[int, str]
+    credential_type: Literal["classic_pat", "ssh_key"]
+    organizations: UniqueList[str]
 
 
 __all__ = (
-    "EnterprisesEnterpriseCredentialAuthorizationsRevokeCredentialTypePostResponse202Type",
-    "EnterprisesEnterpriseCredentialAuthorizationsRevokeCredentialTypePostResponse202TypeForResponse",
+    "EnterprisesEnterpriseCredentialAuthorizationsPostBodyType",
+    "EnterprisesEnterpriseCredentialAuthorizationsPostBodyTypeForResponse",
 )

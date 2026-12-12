@@ -9,1229 +9,158 @@ See https://github.com/github/rest-api-description for more information.
 
 from __future__ import annotations
 
-import datetime as _dt
-from typing import Annotated, Literal
+from typing import Literal, Union
 
 from pydantic import Field
 
-from githubkit.compat import PYDANTIC_V2, GitHubModel, model_rebuild
-from githubkit.typing import Missing, UniqueList
+from githubkit.compat import GitHubModel, model_rebuild
+from githubkit.typing import Missing
 from githubkit.utils import UNSET
 
 
-class AgentsReposOwnerRepoAutomationsAutomationIdGetResponse200(GitHubModel):
-    """AgentsReposOwnerRepoAutomationsAutomationIdGetResponse200
+class AgentsReposOwnerRepoAutomationsAvailableTriggersGetResponse200Items(GitHubModel):
+    """AgentsReposOwnerRepoAutomationsAvailableTriggersGetResponse200Items
 
-    A full representation of an automation including all configuration fields.
+    An available trigger for automations
     """
 
-    id: str = Field(description="The unique identifier of the automation.")
-    tag_ids: Missing[UniqueList[str]] = Field(
-        default=UNSET,
-        description="Active tag IDs on a repository read that includes tag membership fields. Empty does not exclude unavailable stored references; unavailable_tag_ids lists those references. Absent is not evidence that the automation is untagged.",
+    id: str = Field(description="The unique identifier of the trigger.")
+    title: str = Field(description="The human-readable name of the trigger.")
+    description: str = Field(
+        description="A short description of when the trigger fires."
     )
-    unavailable_tag_ids: Missing[UniqueList[str]] = Field(
-        default=UNSET,
-        description="Stored IDs with no active same-scope catalog entry, returned alongside tag_ids on a repository read that includes tag membership fields. These references count toward the one-group limit and can be explicitly detached. No names or other catalog metadata are returned. Absent means membership was not requested or is unavailable in a legacy response.",
-    )
-    tag_membership_version: Missing[str] = Field(
-        default=UNSET,
-        description="Opaque membership version, separate from catalog and automation revision versions.",
-    )
-    name: str = Field(description="The name of the automation.")
-    enabled: Missing[bool] = Field(
-        default=UNSET, description="Whether the automation is currently enabled."
-    )
-    type: Missing[Literal["personal", "shared"]] = Field(
-        default=UNSET,
-        description="The type of automation. `personal` keeps it private to its creator and its runs act as that user. `shared` makes it belong to the repository, visible to anyone with read access to the repository, and its runs act as the Copilot app rather than as a person.",
-    )
-    require_actor_write_permission: Missing[bool] = Field(
-        default=UNSET,
-        description="When true, event-triggered runs require the event actor to have repo write permission, even when the org's allow_read_access_triggers policy is enabled. Does not apply to interval-scheduled runs, which always run as the automation owner.",
-    )
-    continuous_history: Missing[bool] = Field(
-        default=UNSET,
-        description="When true, runs of this automation build on the session history of its previous runs, and runs of the same automation are serialized. Not tracked in revision history.",
-    )
-    triggers: Missing[
-        AgentsReposOwnerRepoAutomationsAutomationIdGetResponse200PropTriggers
-    ] = Field(default=UNSET, description="Trigger configuration for the automation.")
-    prompt: str = Field(description="The prompt for the automation.")
-    tools: Missing[list[str]] = Field(
-        default=UNSET, description="The tools available to the automation."
-    )
-    model: Missing[str] = Field(
-        default=UNSET,
-        description="The model override for sessions triggered by this automation. Absent when the platform selects the model.",
-    )
-    reasoning_effort: Missing[str] = Field(
-        default=UNSET,
-        description="The reasoning effort override for sessions triggered by this automation. Absent when the model's default is used.",
-    )
-    created_at: _dt.datetime = Field(description="When the automation was created.")
-    updated_at: _dt.datetime = Field(
-        description="When the automation was last updated."
-    )
-    created_by: AgentsReposOwnerRepoAutomationsAutomationIdGetResponse200PropCreatedBy = Field(
-        description="A GitHub user"
-    )
+    fields: list[
+        AgentsReposOwnerRepoAutomationsAvailableTriggersGetResponse200ItemsPropFieldsItems
+    ] = Field(description="The fields that can be specified to configure this trigger.")
 
 
-class AgentsReposOwnerRepoAutomationsAutomationIdGetResponse200PropCreatedBy(
+class AgentsReposOwnerRepoAutomationsAvailableTriggersGetResponse200ItemsPropFieldsItems(
     GitHubModel
 ):
-    """AgentsReposOwnerRepoAutomationsAutomationIdGetResponse200PropCreatedBy
+    """AgentsReposOwnerRepoAutomationsAvailableTriggersGetResponse200ItemsPropFieldsIte
+    ms
 
-    A GitHub user
+    A filter that can be configured when using a trigger in an automation.
     """
 
-    id: Missing[int] = Field(
-        default=UNSET, description="The unique identifier of the user"
+    id: str = Field(description="The stable identifier of the field.")
+    label: str = Field(description="The human-readable name of the field.")
+    required: bool = Field(description="Whether the field must be provided.")
+    description: Missing[str] = Field(
+        default=UNSET, description="The human-readable description of the field."
     )
-
-
-class AgentsReposOwnerRepoAutomationsAutomationIdGetResponse200PropTriggers(
-    GitHubModel
-):
-    """AgentsReposOwnerRepoAutomationsAutomationIdGetResponse200PropTriggers
-
-    Trigger configuration for the automation.
-    """
-
-    interval: Missing[
-        AgentsReposOwnerRepoAutomationsAutomationIdGetResponse200PropTriggersPropInterval
-    ] = Field(default=UNSET)
-    issue_opened: Missing[
-        AgentsReposOwnerRepoAutomationsAutomationIdGetResponse200PropTriggersPropIssueOpened
-    ] = Field(default=UNSET)
-    issue_labeled: Missing[
-        AgentsReposOwnerRepoAutomationsAutomationIdGetResponse200PropTriggersPropIssueLabeled
-    ] = Field(default=UNSET)
-    workflow_run: Missing[
-        AgentsReposOwnerRepoAutomationsAutomationIdGetResponse200PropTriggersPropWorkflowRun
-    ] = Field(default=UNSET)
-    pull_request_opened: Missing[
-        AgentsReposOwnerRepoAutomationsAutomationIdGetResponse200PropTriggersPropPullRequestOpened
-    ] = Field(default=UNSET)
-    pull_request_synchronize: Missing[
-        AgentsReposOwnerRepoAutomationsAutomationIdGetResponse200PropTriggersPropPullRequestSynchronize
-    ] = Field(default=UNSET)
-    pull_request_merged: Missing[
-        AgentsReposOwnerRepoAutomationsAutomationIdGetResponse200PropTriggersPropPullRequestMerged
-    ] = Field(default=UNSET)
-    issue_comment: Missing[
-        AgentsReposOwnerRepoAutomationsAutomationIdGetResponse200PropTriggersPropIssueComment
-    ] = Field(default=UNSET)
-    pull_request_comment: Missing[
-        AgentsReposOwnerRepoAutomationsAutomationIdGetResponse200PropTriggersPropPullRequestComment
-    ] = Field(default=UNSET)
-    discussion_opened: Missing[
-        AgentsReposOwnerRepoAutomationsAutomationIdGetResponse200PropTriggersPropDiscussionOpened
-    ] = Field(default=UNSET)
-    discussion_updated: Missing[
-        AgentsReposOwnerRepoAutomationsAutomationIdGetResponse200PropTriggersPropDiscussionUpdated
-    ] = Field(default=UNSET)
-    discussion_comment: Missing[
-        AgentsReposOwnerRepoAutomationsAutomationIdGetResponse200PropTriggersPropDiscussionComment
-    ] = Field(default=UNSET)
-    issue_assigned: Missing[
-        AgentsReposOwnerRepoAutomationsAutomationIdGetResponse200PropTriggersPropIssueAssigned
-    ] = Field(default=UNSET)
-    pull_request_assigned: Missing[
-        AgentsReposOwnerRepoAutomationsAutomationIdGetResponse200PropTriggersPropPullRequestAssigned
-    ] = Field(default=UNSET)
-    sub_issue_added: Missing[
-        AgentsReposOwnerRepoAutomationsAutomationIdGetResponse200PropTriggersPropSubIssueAdded
-    ] = Field(default=UNSET)
-    pull_request_ready_for_review: Missing[
-        AgentsReposOwnerRepoAutomationsAutomationIdGetResponse200PropTriggersPropPullRequestReadyForReview
-    ] = Field(default=UNSET)
-    pull_request_labeled: Missing[
-        AgentsReposOwnerRepoAutomationsAutomationIdGetResponse200PropTriggersPropPullRequestLabeled
-    ] = Field(default=UNSET)
-    pull_request_merge_conflict: Missing[
-        AgentsReposOwnerRepoAutomationsAutomationIdGetResponse200PropTriggersPropPullRequestMergeConflict
-    ] = Field(default=UNSET)
-    pull_request_review_submitted: Missing[
-        AgentsReposOwnerRepoAutomationsAutomationIdGetResponse200PropTriggersPropPullRequestReviewSubmitted
-    ] = Field(default=UNSET)
-    pull_request_review_requested: Missing[
-        AgentsReposOwnerRepoAutomationsAutomationIdGetResponse200PropTriggersPropPullRequestReviewRequested
-    ] = Field(default=UNSET)
-    issue_closed: Missing[
-        AgentsReposOwnerRepoAutomationsAutomationIdGetResponse200PropTriggersPropIssueClosed
-    ] = Field(default=UNSET)
-    issue_reopened: Missing[
-        AgentsReposOwnerRepoAutomationsAutomationIdGetResponse200PropTriggersPropIssueReopened
-    ] = Field(default=UNSET)
-    pull_request_closed: Missing[
-        AgentsReposOwnerRepoAutomationsAutomationIdGetResponse200PropTriggersPropPullRequestClosed
-    ] = Field(default=UNSET)
-    pull_request_reopened: Missing[
-        AgentsReposOwnerRepoAutomationsAutomationIdGetResponse200PropTriggersPropPullRequestReopened
-    ] = Field(default=UNSET)
-    pull_request_converted_to_draft: Missing[
-        AgentsReposOwnerRepoAutomationsAutomationIdGetResponse200PropTriggersPropPullRequestConvertedToDraft
-    ] = Field(default=UNSET)
-    pull_request_review_dismissed: Missing[
-        AgentsReposOwnerRepoAutomationsAutomationIdGetResponse200PropTriggersPropPullRequestReviewDismissed
-    ] = Field(default=UNSET)
-    pull_request_review_thread_resolved: Missing[
-        AgentsReposOwnerRepoAutomationsAutomationIdGetResponse200PropTriggersPropPullRequestReviewThreadResolved
-    ] = Field(default=UNSET)
-    pull_request_review_thread_unresolved: Missing[
-        AgentsReposOwnerRepoAutomationsAutomationIdGetResponse200PropTriggersPropPullRequestReviewThreadUnresolved
-    ] = Field(default=UNSET)
-    automation_completed: Missing[
-        AgentsReposOwnerRepoAutomationsAutomationIdGetResponse200PropTriggersPropAutomationCompleted
-    ] = Field(default=UNSET)
-    automation_failed: Missing[
-        AgentsReposOwnerRepoAutomationsAutomationIdGetResponse200PropTriggersPropAutomationFailed
-    ] = Field(default=UNSET)
-    code_scanning_alert: Missing[
-        AgentsReposOwnerRepoAutomationsAutomationIdGetResponse200PropTriggersPropCodeScanningAlert
+    schema: Union[
+        AgentsReposOwnerRepoAutomationsAvailableTriggersGetResponse200ItemsPropFieldsItemsPropSchemaOneof0,
+        AgentsReposOwnerRepoAutomationsAvailableTriggersGetResponse200ItemsPropFieldsItemsPropSchemaOneof1,
+        AgentsReposOwnerRepoAutomationsAvailableTriggersGetResponse200ItemsPropFieldsItemsPropSchemaOneof2,
     ] = Field(
-        default=UNSET,
-        description="Runs on the default branch when a security alert of this kind is created in the repository. These are system events without an issue, pull request, or human actor, and cannot be run manually.",
-    )
-    secret_scanning_alert: Missing[
-        AgentsReposOwnerRepoAutomationsAutomationIdGetResponse200PropTriggersPropSecretScanningAlert
-    ] = Field(
-        default=UNSET,
-        description="Runs on the default branch when a security alert of this kind is created in the repository. These are system events without an issue, pull request, or human actor, and cannot be run manually.",
-    )
-    dependabot_alert: Missing[
-        AgentsReposOwnerRepoAutomationsAutomationIdGetResponse200PropTriggersPropDependabotAlert
-    ] = Field(
-        default=UNSET,
-        description="Runs on the default branch when a security alert of this kind is created in the repository. These are system events without an issue, pull request, or human actor, and cannot be run manually.",
+        description="A JSON Schema fragment describing the expected structure of the field value."
     )
 
 
-class AgentsReposOwnerRepoAutomationsAutomationIdGetResponse200PropTriggersPropInterval(
+class AgentsReposOwnerRepoAutomationsAvailableTriggersGetResponse200ItemsPropFieldsItemsPropSchemaOneof0(
     GitHubModel
 ):
-    """AgentsReposOwnerRepoAutomationsAutomationIdGetResponse200PropTriggersPropInterva
-    l
+    """AgentsReposOwnerRepoAutomationsAvailableTriggersGetResponse200ItemsPropFieldsIte
+    msPropSchemaOneof0
     """
 
-    cadence: UniqueList[Literal["hourly", "daily", "weekly"]] = Field(
-        min_length=1 if PYDANTIC_V2 else None,
-        description="One or more schedules on which the Automation runs.",
+    type: Literal["string"] = Field()
+    enum: Missing[list[str]] = Field(
+        default=UNSET, description="The allowed string values."
     )
-    hour_utc: Missing[int] = Field(
-        le=23.0,
+    min_length: Missing[int] = Field(
         default=UNSET,
-        description="UTC hour anchor (0 through 23) for daily and weekly schedules. Omitted daily and weekly values default to `0` (midnight UTC).",
-    )
-    day_of_week: Missing[int] = Field(
-        le=6.0,
-        default=UNSET,
-        description="UTC weekday anchor for weekly schedules, where `0` is Sunday and `6` is Saturday. Omitted weekly values default to Monday (`1`).",
-    )
-    minute_utc: Missing[Literal[0, 15, 30, 45]] = Field(
-        default=UNSET,
-        description="UTC minute anchor for daily and weekly schedules. Omitted daily and weekly values default to `0`. Must be omitted whenever `cadence` includes `hourly`.",
-    )
-    write_scope: Missing[Literal["trigger", "repository"]] = Field(
-        default=UNSET,
-        description="Has no effect: scheduled runs can change any resource in the repository, and an organization or repository policy requiring trigger-scoped writes does not apply to them.",
-    )
-    allow_copilot_triggers: Missing[bool] = Field(
-        default=UNSET,
-        description="When true, events Copilot creates, including from other automations and Copilot sessions, can start this automation through this trigger. Defaults to false. The Copilot coding agent app cannot turn it on: creating a trigger with true, or changing it from false to true, returns 422.",
+        alias="minLength",
+        description="The minimum accepted string length.",
     )
 
 
-class AgentsReposOwnerRepoAutomationsAutomationIdGetResponse200PropTriggersPropIssueOpened(
+class AgentsReposOwnerRepoAutomationsAvailableTriggersGetResponse200ItemsPropFieldsItemsPropSchemaOneof2(
     GitHubModel
 ):
-    """AgentsReposOwnerRepoAutomationsAutomationIdGetResponse200PropTriggersPropIssueOp
-    ened
+    """AgentsReposOwnerRepoAutomationsAvailableTriggersGetResponse200ItemsPropFieldsIte
+    msPropSchemaOneof2
     """
 
-    query: Missing[str] = Field(
-        min_length=1,
-        default=UNSET,
-        description="A GitHub issue or pull request search query.",
+    type: Literal["integer"] = Field()
+    enum: Missing[list[int]] = Field(
+        default=UNSET, description="The allowed integer values."
     )
-    write_scope: Missing[Literal["trigger", "repository"]] = Field(
-        default=UNSET,
-        description="Sets the write scope for this trigger's runs. Omit to inherit the automation's effective scope (default `trigger`). Organization or repository policy may restrict the effective scope to `trigger`. Explicitly setting `repository` on create or edit returns 422 when policy validation is enabled and that policy applies.",
+    minimum: Missing[int] = Field(
+        default=UNSET, description="The minimum accepted integer value."
     )
-    allow_copilot_triggers: Missing[bool] = Field(
-        default=UNSET,
-        description="When true, events Copilot creates, including from other automations and Copilot sessions, can start this automation through this trigger. Defaults to false. The Copilot coding agent app cannot turn it on: creating a trigger with true, or changing it from false to true, returns 422.",
+    maximum: Missing[int] = Field(
+        default=UNSET, description="The maximum accepted integer value."
     )
 
 
-class AgentsReposOwnerRepoAutomationsAutomationIdGetResponse200PropTriggersPropIssueLabeled(
+class AgentsReposOwnerRepoAutomationsAvailableTriggersGetResponse200ItemsPropFieldsItemsPropSchemaOneof1(
     GitHubModel
 ):
-    """AgentsReposOwnerRepoAutomationsAutomationIdGetResponse200PropTriggersPropIssueLa
-    beled
+    """AgentsReposOwnerRepoAutomationsAvailableTriggersGetResponse200ItemsPropFieldsIte
+    msPropSchemaOneof1
     """
 
-    query: Missing[str] = Field(
-        min_length=1,
+    type: Literal["array"] = Field()
+    items: AgentsReposOwnerRepoAutomationsAvailableTriggersGetResponse200ItemsPropFieldsItemsPropSchemaOneof1PropItems = Field()
+    min_items: Missing[int] = Field(
         default=UNSET,
-        description="A GitHub issue or pull request search query.",
+        alias="minItems",
+        description="The minimum accepted number of array items.",
     )
-    labels: Missing[UniqueList[str]] = Field(
+    max_items: Missing[int] = Field(
         default=UNSET,
-        description="Label names matched case-insensitively against the label added by the event. Omit or use an empty array to match every added label.",
+        alias="maxItems",
+        description="The maximum accepted number of array items.",
     )
-    write_scope: Missing[Literal["trigger", "repository"]] = Field(
+    unique_items: Missing[bool] = Field(
         default=UNSET,
-        description="Sets the write scope for this trigger's runs. Omit to inherit the automation's effective scope (default `trigger`). Organization or repository policy may restrict the effective scope to `trigger`. Explicitly setting `repository` on create or edit returns 422 when policy validation is enabled and that policy applies.",
-    )
-    allow_copilot_triggers: Missing[bool] = Field(
-        default=UNSET,
-        description="When true, events Copilot creates, including from other automations and Copilot sessions, can start this automation through this trigger. Defaults to false. The Copilot coding agent app cannot turn it on: creating a trigger with true, or changing it from false to true, returns 422.",
+        alias="uniqueItems",
+        description="Whether duplicate array items are rejected.",
     )
 
 
-class AgentsReposOwnerRepoAutomationsAutomationIdGetResponse200PropTriggersPropWorkflowRun(
+class AgentsReposOwnerRepoAutomationsAvailableTriggersGetResponse200ItemsPropFieldsItemsPropSchemaOneof1PropItems(
     GitHubModel
 ):
-    """AgentsReposOwnerRepoAutomationsAutomationIdGetResponse200PropTriggersPropWorkflo
-    wRun
+    """AgentsReposOwnerRepoAutomationsAvailableTriggersGetResponse200ItemsPropFieldsIte
+    msPropSchemaOneof1PropItems
     """
 
-    workflows: list[Annotated[str, Field(min_length=1)]] = Field(
-        min_length=1 if PYDANTIC_V2 else None,
-        description="Workflow names matched against the name in each workflow YAML file.",
+    type: Literal["string"] = Field()
+    enum: Missing[list[str]] = Field(
+        default=UNSET, description="The allowed string item values."
     )
-    conclusions: list[Literal["failure"]] = Field(
-        max_length=1 if PYDANTIC_V2 else None,
-        min_length=1 if PYDANTIC_V2 else None,
-        description="Workflow conclusions to match. The current trigger supports failure.",
-    )
-    query: Missing[str] = Field(
-        min_length=1,
-        default=UNSET,
-        description="A GitHub issue or pull request search query.",
-    )
-    write_scope: Missing[Literal["trigger", "repository"]] = Field(
-        default=UNSET,
-        description="Sets the write scope for this trigger's runs. Omit to inherit the automation's effective scope (default `trigger`). Organization or repository policy may restrict the effective scope to `trigger`. Explicitly setting `repository` on create or edit returns 422 when policy validation is enabled and that policy applies.",
-    )
-    allow_copilot_triggers: Missing[bool] = Field(
-        default=UNSET,
-        description="When true, events Copilot creates, including from other automations and Copilot sessions, can start this automation through this trigger. Defaults to false. The Copilot coding agent app cannot turn it on: creating a trigger with true, or changing it from false to true, returns 422.",
-    )
-
-
-class AgentsReposOwnerRepoAutomationsAutomationIdGetResponse200PropTriggersPropPullRequestOpened(
-    GitHubModel
-):
-    """AgentsReposOwnerRepoAutomationsAutomationIdGetResponse200PropTriggersPropPullReq
-    uestOpened
-    """
-
-    query: Missing[str] = Field(
-        min_length=1,
-        default=UNSET,
-        description="A GitHub issue or pull request search query.",
-    )
-    paths: Missing[list[Annotated[str, Field(min_length=1)]]] = Field(
-        min_length=1 if PYDANTIC_V2 else None,
-        default=UNSET,
-        description="Gitignore-style changed-file path globs.",
-    )
-    write_scope: Missing[Literal["trigger", "repository"]] = Field(
-        default=UNSET,
-        description="Sets the write scope for this trigger's runs. Omit to inherit the automation's effective scope (default `trigger`). Organization or repository policy may restrict the effective scope to `trigger`. Explicitly setting `repository` on create or edit returns 422 when policy validation is enabled and that policy applies.",
-    )
-    allow_copilot_triggers: Missing[bool] = Field(
-        default=UNSET,
-        description="When true, events Copilot creates, including from other automations and Copilot sessions, can start this automation through this trigger. Defaults to false. The Copilot coding agent app cannot turn it on: creating a trigger with true, or changing it from false to true, returns 422.",
-    )
-
-
-class AgentsReposOwnerRepoAutomationsAutomationIdGetResponse200PropTriggersPropPullRequestSynchronize(
-    GitHubModel
-):
-    """AgentsReposOwnerRepoAutomationsAutomationIdGetResponse200PropTriggersPropPullReq
-    uestSynchronize
-    """
-
-    query: Missing[str] = Field(
-        min_length=1,
-        default=UNSET,
-        description="A GitHub issue or pull request search query.",
-    )
-    paths: Missing[list[Annotated[str, Field(min_length=1)]]] = Field(
-        min_length=1 if PYDANTIC_V2 else None,
-        default=UNSET,
-        description="Gitignore-style changed-file path globs.",
-    )
-    write_scope: Missing[Literal["trigger", "repository"]] = Field(
-        default=UNSET,
-        description="Sets the write scope for this trigger's runs. Omit to inherit the automation's effective scope (default `trigger`). Organization or repository policy may restrict the effective scope to `trigger`. Explicitly setting `repository` on create or edit returns 422 when policy validation is enabled and that policy applies.",
-    )
-    allow_copilot_triggers: Missing[bool] = Field(
-        default=UNSET,
-        description="When true, events Copilot creates, including from other automations and Copilot sessions, can start this automation through this trigger. Defaults to false. The Copilot coding agent app cannot turn it on: creating a trigger with true, or changing it from false to true, returns 422.",
-    )
-
-
-class AgentsReposOwnerRepoAutomationsAutomationIdGetResponse200PropTriggersPropPullRequestMerged(
-    GitHubModel
-):
-    """AgentsReposOwnerRepoAutomationsAutomationIdGetResponse200PropTriggersPropPullReq
-    uestMerged
-    """
-
-    query: Missing[str] = Field(
-        min_length=1,
-        default=UNSET,
-        description="A GitHub issue or pull request search query.",
-    )
-    paths: Missing[list[Annotated[str, Field(min_length=1)]]] = Field(
-        min_length=1 if PYDANTIC_V2 else None,
-        default=UNSET,
-        description="Gitignore-style changed-file path globs.",
-    )
-    write_scope: Missing[Literal["trigger", "repository"]] = Field(
-        default=UNSET,
-        description="Sets the write scope for this trigger's runs. Omit to inherit the automation's effective scope (default `trigger`). Organization or repository policy may restrict the effective scope to `trigger`. Explicitly setting `repository` on create or edit returns 422 when policy validation is enabled and that policy applies.",
-    )
-    allow_copilot_triggers: Missing[bool] = Field(
-        default=UNSET,
-        description="When true, events Copilot creates, including from other automations and Copilot sessions, can start this automation through this trigger. Defaults to false. The Copilot coding agent app cannot turn it on: creating a trigger with true, or changing it from false to true, returns 422.",
-    )
-
-
-class AgentsReposOwnerRepoAutomationsAutomationIdGetResponse200PropTriggersPropIssueComment(
-    GitHubModel
-):
-    """AgentsReposOwnerRepoAutomationsAutomationIdGetResponse200PropTriggersPropIssueCo
-    mment
-    """
-
-    query: Missing[str] = Field(
-        min_length=1,
-        default=UNSET,
-        description="A GitHub issue or pull request search query.",
-    )
-    body_substring: Missing[str] = Field(
-        default=UNSET,
-        description="A case-insensitive substring matched against the event body.",
-    )
-    write_scope: Missing[Literal["trigger", "repository"]] = Field(
-        default=UNSET,
-        description="Sets the write scope for this trigger's runs. Omit to inherit the automation's effective scope (default `trigger`). Organization or repository policy may restrict the effective scope to `trigger`. Explicitly setting `repository` on create or edit returns 422 when policy validation is enabled and that policy applies.",
-    )
-    allow_copilot_triggers: Missing[bool] = Field(
-        default=UNSET,
-        description="When true, events Copilot creates, including from other automations and Copilot sessions, can start this automation through this trigger. Defaults to false. The Copilot coding agent app cannot turn it on: creating a trigger with true, or changing it from false to true, returns 422.",
-    )
-
-
-class AgentsReposOwnerRepoAutomationsAutomationIdGetResponse200PropTriggersPropPullRequestComment(
-    GitHubModel
-):
-    """AgentsReposOwnerRepoAutomationsAutomationIdGetResponse200PropTriggersPropPullReq
-    uestComment
-    """
-
-    comment_types: UniqueList[Literal["timeline_comment", "review_comment"]] = Field(
-        max_length=2 if PYDANTIC_V2 else None,
-        min_length=1 if PYDANTIC_V2 else None,
-        description="Pull request conversation and inline review comment types to match.",
-    )
-    query: Missing[str] = Field(
-        min_length=1,
-        default=UNSET,
-        description="A GitHub issue or pull request search query.",
-    )
-    paths: Missing[list[Annotated[str, Field(min_length=1)]]] = Field(
-        min_length=1 if PYDANTIC_V2 else None,
-        default=UNSET,
-        description="Gitignore-style changed-file path globs.",
-    )
-    body_substring: Missing[str] = Field(
-        default=UNSET,
-        description="A case-insensitive substring matched against the event body.",
-    )
-    write_scope: Missing[Literal["trigger", "repository"]] = Field(
-        default=UNSET,
-        description="Sets the write scope for this trigger's runs. Omit to inherit the automation's effective scope (default `trigger`). Organization or repository policy may restrict the effective scope to `trigger`. Explicitly setting `repository` on create or edit returns 422 when policy validation is enabled and that policy applies.",
-    )
-    allow_copilot_triggers: Missing[bool] = Field(
-        default=UNSET,
-        description="When true, events Copilot creates, including from other automations and Copilot sessions, can start this automation through this trigger. Defaults to false. The Copilot coding agent app cannot turn it on: creating a trigger with true, or changing it from false to true, returns 422.",
-    )
-
-
-class AgentsReposOwnerRepoAutomationsAutomationIdGetResponse200PropTriggersPropDiscussionOpened(
-    GitHubModel
-):
-    """AgentsReposOwnerRepoAutomationsAutomationIdGetResponse200PropTriggersPropDiscuss
-    ionOpened
-    """
-
-    categories: Missing[UniqueList[str]] = Field(
-        min_length=1 if PYDANTIC_V2 else None,
-        default=UNSET,
-        description="Discussion category names matched case-insensitively.",
-    )
-    body_substring: Missing[str] = Field(
-        default=UNSET,
-        description="A case-insensitive substring matched against the event body.",
-    )
-    write_scope: Missing[Literal["trigger", "repository"]] = Field(
-        default=UNSET,
-        description="Sets the write scope for this trigger's runs. Omit to inherit the automation's effective scope (default `trigger`). Organization or repository policy may restrict the effective scope to `trigger`. Explicitly setting `repository` on create or edit returns 422 when policy validation is enabled and that policy applies.",
-    )
-    allow_copilot_triggers: Missing[bool] = Field(
-        default=UNSET,
-        description="When true, events Copilot creates, including from other automations and Copilot sessions, can start this automation through this trigger. Defaults to false. The Copilot coding agent app cannot turn it on: creating a trigger with true, or changing it from false to true, returns 422.",
-    )
-
-
-class AgentsReposOwnerRepoAutomationsAutomationIdGetResponse200PropTriggersPropDiscussionUpdated(
-    GitHubModel
-):
-    """AgentsReposOwnerRepoAutomationsAutomationIdGetResponse200PropTriggersPropDiscuss
-    ionUpdated
-    """
-
-    categories: Missing[UniqueList[str]] = Field(
-        min_length=1 if PYDANTIC_V2 else None,
-        default=UNSET,
-        description="Discussion category names matched case-insensitively.",
-    )
-    body_substring: Missing[str] = Field(
-        default=UNSET,
-        description="A case-insensitive substring matched against the event body.",
-    )
-    write_scope: Missing[Literal["trigger", "repository"]] = Field(
-        default=UNSET,
-        description="Sets the write scope for this trigger's runs. Omit to inherit the automation's effective scope (default `trigger`). Organization or repository policy may restrict the effective scope to `trigger`. Explicitly setting `repository` on create or edit returns 422 when policy validation is enabled and that policy applies.",
-    )
-    allow_copilot_triggers: Missing[bool] = Field(
-        default=UNSET,
-        description="When true, events Copilot creates, including from other automations and Copilot sessions, can start this automation through this trigger. Defaults to false. The Copilot coding agent app cannot turn it on: creating a trigger with true, or changing it from false to true, returns 422.",
-    )
-
-
-class AgentsReposOwnerRepoAutomationsAutomationIdGetResponse200PropTriggersPropDiscussionComment(
-    GitHubModel
-):
-    """AgentsReposOwnerRepoAutomationsAutomationIdGetResponse200PropTriggersPropDiscuss
-    ionComment
-    """
-
-    comment_types: Missing[UniqueList[Literal["comment", "reply"]]] = Field(
-        max_length=2 if PYDANTIC_V2 else None,
-        min_length=1 if PYDANTIC_V2 else None,
-        default=UNSET,
-        description="Top-level discussion comments and replies to match. Omit to match both.",
-    )
-    categories: Missing[UniqueList[str]] = Field(
-        min_length=1 if PYDANTIC_V2 else None,
-        default=UNSET,
-        description="Discussion category names matched case-insensitively.",
-    )
-    body_substring: Missing[str] = Field(
-        default=UNSET,
-        description="A case-insensitive substring matched against the event body.",
-    )
-    write_scope: Missing[Literal["trigger", "repository"]] = Field(
-        default=UNSET,
-        description="Sets the write scope for this trigger's runs. Omit to inherit the automation's effective scope (default `trigger`). Organization or repository policy may restrict the effective scope to `trigger`. Explicitly setting `repository` on create or edit returns 422 when policy validation is enabled and that policy applies.",
-    )
-    allow_copilot_triggers: Missing[bool] = Field(
-        default=UNSET,
-        description="When true, events Copilot creates, including from other automations and Copilot sessions, can start this automation through this trigger. Defaults to false. The Copilot coding agent app cannot turn it on: creating a trigger with true, or changing it from false to true, returns 422.",
-    )
-
-
-class AgentsReposOwnerRepoAutomationsAutomationIdGetResponse200PropTriggersPropIssueAssigned(
-    GitHubModel
-):
-    """AgentsReposOwnerRepoAutomationsAutomationIdGetResponse200PropTriggersPropIssueAs
-    signed
-    """
-
-    query: Missing[str] = Field(
-        min_length=1,
-        default=UNSET,
-        description="A GitHub issue or pull request search query.",
-    )
-    assignees: Missing[UniqueList[str]] = Field(
-        min_length=1 if PYDANTIC_V2 else None,
-        default=UNSET,
-        description="Affected assignee logins matched case-insensitively.",
-    )
-    write_scope: Missing[Literal["trigger", "repository"]] = Field(
-        default=UNSET,
-        description="Sets the write scope for this trigger's runs. Omit to inherit the automation's effective scope (default `trigger`). Organization or repository policy may restrict the effective scope to `trigger`. Explicitly setting `repository` on create or edit returns 422 when policy validation is enabled and that policy applies.",
-    )
-    allow_copilot_triggers: Missing[bool] = Field(
-        default=UNSET,
-        description="When true, events Copilot creates, including from other automations and Copilot sessions, can start this automation through this trigger. Defaults to false. The Copilot coding agent app cannot turn it on: creating a trigger with true, or changing it from false to true, returns 422.",
-    )
-
-
-class AgentsReposOwnerRepoAutomationsAutomationIdGetResponse200PropTriggersPropPullRequestAssigned(
-    GitHubModel
-):
-    """AgentsReposOwnerRepoAutomationsAutomationIdGetResponse200PropTriggersPropPullReq
-    uestAssigned
-    """
-
-    query: Missing[str] = Field(
-        min_length=1,
-        default=UNSET,
-        description="A GitHub issue or pull request search query.",
-    )
-    paths: Missing[list[Annotated[str, Field(min_length=1)]]] = Field(
-        min_length=1 if PYDANTIC_V2 else None,
-        default=UNSET,
-        description="Gitignore-style changed-file path globs.",
-    )
-    assignees: Missing[UniqueList[str]] = Field(
-        min_length=1 if PYDANTIC_V2 else None,
-        default=UNSET,
-        description="Affected assignee logins matched case-insensitively.",
-    )
-    write_scope: Missing[Literal["trigger", "repository"]] = Field(
-        default=UNSET,
-        description="Sets the write scope for this trigger's runs. Omit to inherit the automation's effective scope (default `trigger`). Organization or repository policy may restrict the effective scope to `trigger`. Explicitly setting `repository` on create or edit returns 422 when policy validation is enabled and that policy applies.",
-    )
-    allow_copilot_triggers: Missing[bool] = Field(
-        default=UNSET,
-        description="When true, events Copilot creates, including from other automations and Copilot sessions, can start this automation through this trigger. Defaults to false. The Copilot coding agent app cannot turn it on: creating a trigger with true, or changing it from false to true, returns 422.",
-    )
-
-
-class AgentsReposOwnerRepoAutomationsAutomationIdGetResponse200PropTriggersPropSubIssueAdded(
-    GitHubModel
-):
-    """AgentsReposOwnerRepoAutomationsAutomationIdGetResponse200PropTriggersPropSubIssu
-    eAdded
-    """
-
-    query: Missing[str] = Field(
-        min_length=1,
-        default=UNSET,
-        description="A GitHub issue or pull request search query.",
-    )
-    write_scope: Missing[Literal["trigger", "repository"]] = Field(
-        default=UNSET,
-        description="Sets the write scope for this trigger's runs. Omit to inherit the automation's effective scope (default `trigger`). Organization or repository policy may restrict the effective scope to `trigger`. Explicitly setting `repository` on create or edit returns 422 when policy validation is enabled and that policy applies.",
-    )
-    allow_copilot_triggers: Missing[bool] = Field(
-        default=UNSET,
-        description="When true, events Copilot creates, including from other automations and Copilot sessions, can start this automation through this trigger. Defaults to false. The Copilot coding agent app cannot turn it on: creating a trigger with true, or changing it from false to true, returns 422.",
-    )
-
-
-class AgentsReposOwnerRepoAutomationsAutomationIdGetResponse200PropTriggersPropPullRequestReadyForReview(
-    GitHubModel
-):
-    """AgentsReposOwnerRepoAutomationsAutomationIdGetResponse200PropTriggersPropPullReq
-    uestReadyForReview
-    """
-
-    query: Missing[str] = Field(
-        min_length=1,
-        default=UNSET,
-        description="A GitHub issue or pull request search query.",
-    )
-    paths: Missing[list[Annotated[str, Field(min_length=1)]]] = Field(
-        min_length=1 if PYDANTIC_V2 else None,
-        default=UNSET,
-        description="Gitignore-style changed-file path globs.",
-    )
-    write_scope: Missing[Literal["trigger", "repository"]] = Field(
-        default=UNSET,
-        description="Sets the write scope for this trigger's runs. Omit to inherit the automation's effective scope (default `trigger`). Organization or repository policy may restrict the effective scope to `trigger`. Explicitly setting `repository` on create or edit returns 422 when policy validation is enabled and that policy applies.",
-    )
-    allow_copilot_triggers: Missing[bool] = Field(
-        default=UNSET,
-        description="When true, events Copilot creates, including from other automations and Copilot sessions, can start this automation through this trigger. Defaults to false. The Copilot coding agent app cannot turn it on: creating a trigger with true, or changing it from false to true, returns 422.",
-    )
-
-
-class AgentsReposOwnerRepoAutomationsAutomationIdGetResponse200PropTriggersPropPullRequestLabeled(
-    GitHubModel
-):
-    """AgentsReposOwnerRepoAutomationsAutomationIdGetResponse200PropTriggersPropPullReq
-    uestLabeled
-    """
-
-    query: Missing[str] = Field(
-        min_length=1,
-        default=UNSET,
-        description="A GitHub issue or pull request search query.",
-    )
-    paths: Missing[list[Annotated[str, Field(min_length=1)]]] = Field(
-        min_length=1 if PYDANTIC_V2 else None,
-        default=UNSET,
-        description="Gitignore-style changed-file path globs.",
-    )
-    labels: Missing[UniqueList[str]] = Field(
-        default=UNSET,
-        description="Label names matched case-insensitively against the label added by the event. Omit or use an empty array to match every added label.",
-    )
-    write_scope: Missing[Literal["trigger", "repository"]] = Field(
-        default=UNSET,
-        description="Sets the write scope for this trigger's runs. Omit to inherit the automation's effective scope (default `trigger`). Organization or repository policy may restrict the effective scope to `trigger`. Explicitly setting `repository` on create or edit returns 422 when policy validation is enabled and that policy applies.",
-    )
-    allow_copilot_triggers: Missing[bool] = Field(
-        default=UNSET,
-        description="When true, events Copilot creates, including from other automations and Copilot sessions, can start this automation through this trigger. Defaults to false. The Copilot coding agent app cannot turn it on: creating a trigger with true, or changing it from false to true, returns 422.",
-    )
-
-
-class AgentsReposOwnerRepoAutomationsAutomationIdGetResponse200PropTriggersPropPullRequestMergeConflict(
-    GitHubModel
-):
-    """AgentsReposOwnerRepoAutomationsAutomationIdGetResponse200PropTriggersPropPullReq
-    uestMergeConflict
-    """
-
-    query: Missing[str] = Field(
-        min_length=1,
-        default=UNSET,
-        description="A GitHub issue or pull request search query.",
-    )
-    paths: Missing[list[Annotated[str, Field(min_length=1)]]] = Field(
-        min_length=1 if PYDANTIC_V2 else None,
-        default=UNSET,
-        description="Gitignore-style changed-file path globs.",
-    )
-    write_scope: Missing[Literal["trigger", "repository"]] = Field(
-        default=UNSET,
-        description="Sets the write scope for this trigger's runs. Omit to inherit the automation's effective scope (default `trigger`). Organization or repository policy may restrict the effective scope to `trigger`. Explicitly setting `repository` on create or edit returns 422 when policy validation is enabled and that policy applies.",
-    )
-    allow_copilot_triggers: Missing[bool] = Field(
-        default=UNSET,
-        description="When true, events Copilot creates, including from other automations and Copilot sessions, can start this automation through this trigger. Defaults to false. The Copilot coding agent app cannot turn it on: creating a trigger with true, or changing it from false to true, returns 422.",
-    )
-
-
-class AgentsReposOwnerRepoAutomationsAutomationIdGetResponse200PropTriggersPropPullRequestReviewSubmitted(
-    GitHubModel
-):
-    """AgentsReposOwnerRepoAutomationsAutomationIdGetResponse200PropTriggersPropPullReq
-    uestReviewSubmitted
-    """
-
-    query: Missing[str] = Field(
-        min_length=1,
-        default=UNSET,
-        description="A GitHub issue or pull request search query.",
-    )
-    paths: Missing[list[Annotated[str, Field(min_length=1)]]] = Field(
-        min_length=1 if PYDANTIC_V2 else None,
-        default=UNSET,
-        description="Gitignore-style changed-file path globs.",
-    )
-    states: UniqueList[Literal["approved", "changes_requested", "commented"]] = Field(
-        max_length=3 if PYDANTIC_V2 else None,
-        min_length=1 if PYDANTIC_V2 else None,
-        description="Submitted review states to match.",
-    )
-    write_scope: Missing[Literal["trigger", "repository"]] = Field(
-        default=UNSET,
-        description="Sets the write scope for this trigger's runs. Omit to inherit the automation's effective scope (default `trigger`). Organization or repository policy may restrict the effective scope to `trigger`. Explicitly setting `repository` on create or edit returns 422 when policy validation is enabled and that policy applies.",
-    )
-    allow_copilot_triggers: Missing[bool] = Field(
-        default=UNSET,
-        description="When true, events Copilot creates, including from other automations and Copilot sessions, can start this automation through this trigger. Defaults to false. The Copilot coding agent app cannot turn it on: creating a trigger with true, or changing it from false to true, returns 422.",
-    )
-
-
-class AgentsReposOwnerRepoAutomationsAutomationIdGetResponse200PropTriggersPropPullRequestReviewRequested(
-    GitHubModel
-):
-    """AgentsReposOwnerRepoAutomationsAutomationIdGetResponse200PropTriggersPropPullReq
-    uestReviewRequested
-    """
-
-    query: Missing[str] = Field(
-        min_length=1,
-        default=UNSET,
-        description="A GitHub issue or pull request search query.",
-    )
-    paths: Missing[list[Annotated[str, Field(min_length=1)]]] = Field(
-        min_length=1 if PYDANTIC_V2 else None,
-        default=UNSET,
-        description="Gitignore-style changed-file path globs.",
-    )
-    write_scope: Missing[Literal["trigger", "repository"]] = Field(
-        default=UNSET,
-        description="Sets the write scope for this trigger's runs. Omit to inherit the automation's effective scope (default `trigger`). Organization or repository policy may restrict the effective scope to `trigger`. Explicitly setting `repository` on create or edit returns 422 when policy validation is enabled and that policy applies.",
-    )
-    allow_copilot_triggers: Missing[bool] = Field(
-        default=UNSET,
-        description="When true, events Copilot creates, including from other automations and Copilot sessions, can start this automation through this trigger. Defaults to false. The Copilot coding agent app cannot turn it on: creating a trigger with true, or changing it from false to true, returns 422.",
-    )
-
-
-class AgentsReposOwnerRepoAutomationsAutomationIdGetResponse200PropTriggersPropIssueClosed(
-    GitHubModel
-):
-    """AgentsReposOwnerRepoAutomationsAutomationIdGetResponse200PropTriggersPropIssueCl
-    osed
-    """
-
-    query: Missing[str] = Field(
-        min_length=1,
-        default=UNSET,
-        description="A GitHub issue or pull request search query.",
-    )
-    write_scope: Missing[Literal["trigger", "repository"]] = Field(
-        default=UNSET,
-        description="Sets the write scope for this trigger's runs. Omit to inherit the automation's effective scope (default `trigger`). Organization or repository policy may restrict the effective scope to `trigger`. Explicitly setting `repository` on create or edit returns 422 when policy validation is enabled and that policy applies.",
-    )
-    allow_copilot_triggers: Missing[bool] = Field(
-        default=UNSET,
-        description="When true, events Copilot creates, including from other automations and Copilot sessions, can start this automation through this trigger. Defaults to false. The Copilot coding agent app cannot turn it on: creating a trigger with true, or changing it from false to true, returns 422.",
-    )
-
-
-class AgentsReposOwnerRepoAutomationsAutomationIdGetResponse200PropTriggersPropIssueReopened(
-    GitHubModel
-):
-    """AgentsReposOwnerRepoAutomationsAutomationIdGetResponse200PropTriggersPropIssueRe
-    opened
-    """
-
-    query: Missing[str] = Field(
-        min_length=1,
-        default=UNSET,
-        description="A GitHub issue or pull request search query.",
-    )
-    write_scope: Missing[Literal["trigger", "repository"]] = Field(
-        default=UNSET,
-        description="Sets the write scope for this trigger's runs. Omit to inherit the automation's effective scope (default `trigger`). Organization or repository policy may restrict the effective scope to `trigger`. Explicitly setting `repository` on create or edit returns 422 when policy validation is enabled and that policy applies.",
-    )
-    allow_copilot_triggers: Missing[bool] = Field(
-        default=UNSET,
-        description="When true, events Copilot creates, including from other automations and Copilot sessions, can start this automation through this trigger. Defaults to false. The Copilot coding agent app cannot turn it on: creating a trigger with true, or changing it from false to true, returns 422.",
-    )
-
-
-class AgentsReposOwnerRepoAutomationsAutomationIdGetResponse200PropTriggersPropPullRequestClosed(
-    GitHubModel
-):
-    """AgentsReposOwnerRepoAutomationsAutomationIdGetResponse200PropTriggersPropPullReq
-    uestClosed
-    """
-
-    query: Missing[str] = Field(
-        min_length=1,
-        default=UNSET,
-        description="A GitHub issue or pull request search query.",
-    )
-    paths: Missing[list[Annotated[str, Field(min_length=1)]]] = Field(
-        min_length=1 if PYDANTIC_V2 else None,
-        default=UNSET,
-        description="Gitignore-style changed-file path globs.",
-    )
-    write_scope: Missing[Literal["trigger", "repository"]] = Field(
-        default=UNSET,
-        description="Sets the write scope for this trigger's runs. Omit to inherit the automation's effective scope (default `trigger`). Organization or repository policy may restrict the effective scope to `trigger`. Explicitly setting `repository` on create or edit returns 422 when policy validation is enabled and that policy applies.",
-    )
-    allow_copilot_triggers: Missing[bool] = Field(
-        default=UNSET,
-        description="When true, events Copilot creates, including from other automations and Copilot sessions, can start this automation through this trigger. Defaults to false. The Copilot coding agent app cannot turn it on: creating a trigger with true, or changing it from false to true, returns 422.",
-    )
-
-
-class AgentsReposOwnerRepoAutomationsAutomationIdGetResponse200PropTriggersPropPullRequestReopened(
-    GitHubModel
-):
-    """AgentsReposOwnerRepoAutomationsAutomationIdGetResponse200PropTriggersPropPullReq
-    uestReopened
-    """
-
-    query: Missing[str] = Field(
-        min_length=1,
-        default=UNSET,
-        description="A GitHub issue or pull request search query.",
-    )
-    paths: Missing[list[Annotated[str, Field(min_length=1)]]] = Field(
-        min_length=1 if PYDANTIC_V2 else None,
-        default=UNSET,
-        description="Gitignore-style changed-file path globs.",
-    )
-    write_scope: Missing[Literal["trigger", "repository"]] = Field(
-        default=UNSET,
-        description="Sets the write scope for this trigger's runs. Omit to inherit the automation's effective scope (default `trigger`). Organization or repository policy may restrict the effective scope to `trigger`. Explicitly setting `repository` on create or edit returns 422 when policy validation is enabled and that policy applies.",
-    )
-    allow_copilot_triggers: Missing[bool] = Field(
-        default=UNSET,
-        description="When true, events Copilot creates, including from other automations and Copilot sessions, can start this automation through this trigger. Defaults to false. The Copilot coding agent app cannot turn it on: creating a trigger with true, or changing it from false to true, returns 422.",
-    )
-
-
-class AgentsReposOwnerRepoAutomationsAutomationIdGetResponse200PropTriggersPropPullRequestConvertedToDraft(
-    GitHubModel
-):
-    """AgentsReposOwnerRepoAutomationsAutomationIdGetResponse200PropTriggersPropPullReq
-    uestConvertedToDraft
-    """
-
-    query: Missing[str] = Field(
-        min_length=1,
-        default=UNSET,
-        description="A GitHub issue or pull request search query.",
-    )
-    paths: Missing[list[Annotated[str, Field(min_length=1)]]] = Field(
-        min_length=1 if PYDANTIC_V2 else None,
-        default=UNSET,
-        description="Gitignore-style changed-file path globs.",
-    )
-    write_scope: Missing[Literal["trigger", "repository"]] = Field(
-        default=UNSET,
-        description="Sets the write scope for this trigger's runs. Omit to inherit the automation's effective scope (default `trigger`). Organization or repository policy may restrict the effective scope to `trigger`. Explicitly setting `repository` on create or edit returns 422 when policy validation is enabled and that policy applies.",
-    )
-    allow_copilot_triggers: Missing[bool] = Field(
-        default=UNSET,
-        description="When true, events Copilot creates, including from other automations and Copilot sessions, can start this automation through this trigger. Defaults to false. The Copilot coding agent app cannot turn it on: creating a trigger with true, or changing it from false to true, returns 422.",
-    )
-
-
-class AgentsReposOwnerRepoAutomationsAutomationIdGetResponse200PropTriggersPropPullRequestReviewDismissed(
-    GitHubModel
-):
-    """AgentsReposOwnerRepoAutomationsAutomationIdGetResponse200PropTriggersPropPullReq
-    uestReviewDismissed
-    """
-
-    query: Missing[str] = Field(
-        min_length=1,
-        default=UNSET,
-        description="A GitHub issue or pull request search query.",
-    )
-    paths: Missing[list[Annotated[str, Field(min_length=1)]]] = Field(
-        min_length=1 if PYDANTIC_V2 else None,
-        default=UNSET,
-        description="Gitignore-style changed-file path globs.",
-    )
-    write_scope: Missing[Literal["trigger", "repository"]] = Field(
-        default=UNSET,
-        description="Sets the write scope for this trigger's runs. Omit to inherit the automation's effective scope (default `trigger`). Organization or repository policy may restrict the effective scope to `trigger`. Explicitly setting `repository` on create or edit returns 422 when policy validation is enabled and that policy applies.",
-    )
-    allow_copilot_triggers: Missing[bool] = Field(
-        default=UNSET,
-        description="When true, events Copilot creates, including from other automations and Copilot sessions, can start this automation through this trigger. Defaults to false. The Copilot coding agent app cannot turn it on: creating a trigger with true, or changing it from false to true, returns 422.",
-    )
-
-
-class AgentsReposOwnerRepoAutomationsAutomationIdGetResponse200PropTriggersPropPullRequestReviewThreadResolved(
-    GitHubModel
-):
-    """AgentsReposOwnerRepoAutomationsAutomationIdGetResponse200PropTriggersPropPullReq
-    uestReviewThreadResolved
-    """
-
-    query: Missing[str] = Field(
-        min_length=1,
-        default=UNSET,
-        description="A GitHub issue or pull request search query.",
-    )
-    paths: Missing[list[Annotated[str, Field(min_length=1)]]] = Field(
-        min_length=1 if PYDANTIC_V2 else None,
-        default=UNSET,
-        description="Gitignore-style changed-file path globs.",
-    )
-    write_scope: Missing[Literal["trigger", "repository"]] = Field(
-        default=UNSET,
-        description="Sets the write scope for this trigger's runs. Omit to inherit the automation's effective scope (default `trigger`). Organization or repository policy may restrict the effective scope to `trigger`. Explicitly setting `repository` on create or edit returns 422 when policy validation is enabled and that policy applies.",
-    )
-    allow_copilot_triggers: Missing[bool] = Field(
-        default=UNSET,
-        description="When true, events Copilot creates, including from other automations and Copilot sessions, can start this automation through this trigger. Defaults to false. The Copilot coding agent app cannot turn it on: creating a trigger with true, or changing it from false to true, returns 422.",
-    )
-
-
-class AgentsReposOwnerRepoAutomationsAutomationIdGetResponse200PropTriggersPropPullRequestReviewThreadUnresolved(
-    GitHubModel
-):
-    """AgentsReposOwnerRepoAutomationsAutomationIdGetResponse200PropTriggersPropPullReq
-    uestReviewThreadUnresolved
-    """
-
-    query: Missing[str] = Field(
-        min_length=1,
-        default=UNSET,
-        description="A GitHub issue or pull request search query.",
-    )
-    paths: Missing[list[Annotated[str, Field(min_length=1)]]] = Field(
-        min_length=1 if PYDANTIC_V2 else None,
-        default=UNSET,
-        description="Gitignore-style changed-file path globs.",
-    )
-    write_scope: Missing[Literal["trigger", "repository"]] = Field(
-        default=UNSET,
-        description="Sets the write scope for this trigger's runs. Omit to inherit the automation's effective scope (default `trigger`). Organization or repository policy may restrict the effective scope to `trigger`. Explicitly setting `repository` on create or edit returns 422 when policy validation is enabled and that policy applies.",
-    )
-    allow_copilot_triggers: Missing[bool] = Field(
-        default=UNSET,
-        description="When true, events Copilot creates, including from other automations and Copilot sessions, can start this automation through this trigger. Defaults to false. The Copilot coding agent app cannot turn it on: creating a trigger with true, or changing it from false to true, returns 422.",
-    )
-
-
-class AgentsReposOwnerRepoAutomationsAutomationIdGetResponse200PropTriggersPropAutomationCompleted(
-    GitHubModel
-):
-    """AgentsReposOwnerRepoAutomationsAutomationIdGetResponse200PropTriggersPropAutomat
-    ionCompleted
-    """
-
-    automation_ids: UniqueList[str] = Field(
-        max_length=3 if PYDANTIC_V2 else None,
-        min_length=1 if PYDANTIC_V2 else None,
-        description="Upstream Automation IDs in the same repository.",
-    )
-    write_scope: Missing[Literal["trigger", "repository"]] = Field(
-        default=UNSET,
-        description="Sets the write scope for this trigger's runs. Omit to inherit the automation's effective scope (default `trigger`). Organization or repository policy may restrict the effective scope to `trigger`. Explicitly setting `repository` on create or edit returns 422 when policy validation is enabled and that policy applies.",
-    )
-    allow_copilot_triggers: Missing[bool] = Field(
-        default=UNSET,
-        description="When true, events Copilot creates, including from other automations and Copilot sessions, can start this automation through this trigger. Defaults to false. The Copilot coding agent app cannot turn it on: creating a trigger with true, or changing it from false to true, returns 422.",
-    )
-
-
-class AgentsReposOwnerRepoAutomationsAutomationIdGetResponse200PropTriggersPropAutomationFailed(
-    GitHubModel
-):
-    """AgentsReposOwnerRepoAutomationsAutomationIdGetResponse200PropTriggersPropAutomat
-    ionFailed
-    """
-
-    automation_ids: UniqueList[str] = Field(
-        max_length=3 if PYDANTIC_V2 else None,
-        min_length=1 if PYDANTIC_V2 else None,
-        description="Upstream Automation IDs in the same repository. An Automation cannot list itself, and a user-owned Automation can only be listed by its creator's user-owned Automations.",
-    )
-    reasons: Missing[UniqueList[Literal["reported", "crashed", "timed_out"]]] = Field(
-        max_length=3 if PYDANTIC_V2 else None,
-        min_length=1 if PYDANTIC_V2 else None,
-        default=UNSET,
-        description="Failure reasons to match. Omit to match only reported failures.",
-    )
-    write_scope: Missing[Literal["trigger", "repository"]] = Field(
-        default=UNSET,
-        description="Sets the write scope for this trigger's runs. Omit to inherit the automation's effective scope (default `trigger`). Organization or repository policy may restrict the effective scope to `trigger`. Explicitly setting `repository` on create or edit returns 422 when policy validation is enabled and that policy applies.",
-    )
-    allow_copilot_triggers: Missing[bool] = Field(
-        default=UNSET,
-        description="When true, events Copilot creates, including from other automations and Copilot sessions, can start this automation through this trigger. Defaults to false. The Copilot coding agent app cannot turn it on: creating a trigger with true, or changing it from false to true, returns 422.",
-    )
-
-
-class AgentsReposOwnerRepoAutomationsAutomationIdGetResponse200PropTriggersPropCodeScanningAlert(
-    GitHubModel
-):
-    """AgentsReposOwnerRepoAutomationsAutomationIdGetResponse200PropTriggersPropCodeSca
-    nningAlert
-
-    Runs on the default branch when a security alert of this kind is created in the
-    repository. These are system events without an issue, pull request, or human
-    actor, and cannot be run manually.
-    """
-
-    write_scope: Missing[Literal["trigger", "repository"]] = Field(
-        default=UNSET,
-        description="Sets the write scope for this trigger's runs. Omit to inherit the automation's effective scope (default `trigger`). Organization or repository policy may restrict the effective scope to `trigger`. Explicitly setting `repository` on create or edit returns 422 when policy validation is enabled and that policy applies.",
-    )
-    allow_copilot_triggers: Missing[bool] = Field(
-        default=UNSET,
-        description="When true, events Copilot creates, including from other automations and Copilot sessions, can start this automation through this trigger. Defaults to false. The Copilot coding agent app cannot turn it on: creating a trigger with true, or changing it from false to true, returns 422.",
-    )
-
-
-class AgentsReposOwnerRepoAutomationsAutomationIdGetResponse200PropTriggersPropSecretScanningAlert(
-    GitHubModel
-):
-    """AgentsReposOwnerRepoAutomationsAutomationIdGetResponse200PropTriggersPropSecretS
-    canningAlert
-
-    Runs on the default branch when a security alert of this kind is created in the
-    repository. These are system events without an issue, pull request, or human
-    actor, and cannot be run manually.
-    """
-
-    write_scope: Missing[Literal["trigger", "repository"]] = Field(
-        default=UNSET,
-        description="Sets the write scope for this trigger's runs. Omit to inherit the automation's effective scope (default `trigger`). Organization or repository policy may restrict the effective scope to `trigger`. Explicitly setting `repository` on create or edit returns 422 when policy validation is enabled and that policy applies.",
-    )
-    allow_copilot_triggers: Missing[bool] = Field(
-        default=UNSET,
-        description="When true, events Copilot creates, including from other automations and Copilot sessions, can start this automation through this trigger. Defaults to false. The Copilot coding agent app cannot turn it on: creating a trigger with true, or changing it from false to true, returns 422.",
-    )
-
-
-class AgentsReposOwnerRepoAutomationsAutomationIdGetResponse200PropTriggersPropDependabotAlert(
-    GitHubModel
-):
-    """AgentsReposOwnerRepoAutomationsAutomationIdGetResponse200PropTriggersPropDependa
-    botAlert
-
-    Runs on the default branch when a security alert of this kind is created in the
-    repository. These are system events without an issue, pull request, or human
-    actor, and cannot be run manually.
-    """
-
-    write_scope: Missing[Literal["trigger", "repository"]] = Field(
-        default=UNSET,
-        description="Sets the write scope for this trigger's runs. Omit to inherit the automation's effective scope (default `trigger`). Organization or repository policy may restrict the effective scope to `trigger`. Explicitly setting `repository` on create or edit returns 422 when policy validation is enabled and that policy applies.",
-    )
-    allow_copilot_triggers: Missing[bool] = Field(
+    min_length: Missing[int] = Field(
         default=UNSET,
-        description="When true, events Copilot creates, including from other automations and Copilot sessions, can start this automation through this trigger. Defaults to false. The Copilot coding agent app cannot turn it on: creating a trigger with true, or changing it from false to true, returns 422.",
+        alias="minLength",
+        description="The minimum accepted string item length.",
     )
 
 
-model_rebuild(AgentsReposOwnerRepoAutomationsAutomationIdGetResponse200)
-model_rebuild(AgentsReposOwnerRepoAutomationsAutomationIdGetResponse200PropCreatedBy)
-model_rebuild(AgentsReposOwnerRepoAutomationsAutomationIdGetResponse200PropTriggers)
+model_rebuild(AgentsReposOwnerRepoAutomationsAvailableTriggersGetResponse200Items)
 model_rebuild(
-    AgentsReposOwnerRepoAutomationsAutomationIdGetResponse200PropTriggersPropInterval
+    AgentsReposOwnerRepoAutomationsAvailableTriggersGetResponse200ItemsPropFieldsItems
 )
 model_rebuild(
-    AgentsReposOwnerRepoAutomationsAutomationIdGetResponse200PropTriggersPropIssueOpened
+    AgentsReposOwnerRepoAutomationsAvailableTriggersGetResponse200ItemsPropFieldsItemsPropSchemaOneof0
 )
 model_rebuild(
-    AgentsReposOwnerRepoAutomationsAutomationIdGetResponse200PropTriggersPropIssueLabeled
+    AgentsReposOwnerRepoAutomationsAvailableTriggersGetResponse200ItemsPropFieldsItemsPropSchemaOneof2
 )
 model_rebuild(
-    AgentsReposOwnerRepoAutomationsAutomationIdGetResponse200PropTriggersPropWorkflowRun
+    AgentsReposOwnerRepoAutomationsAvailableTriggersGetResponse200ItemsPropFieldsItemsPropSchemaOneof1
 )
 model_rebuild(
-    AgentsReposOwnerRepoAutomationsAutomationIdGetResponse200PropTriggersPropPullRequestOpened
-)
-model_rebuild(
-    AgentsReposOwnerRepoAutomationsAutomationIdGetResponse200PropTriggersPropPullRequestSynchronize
-)
-model_rebuild(
-    AgentsReposOwnerRepoAutomationsAutomationIdGetResponse200PropTriggersPropPullRequestMerged
-)
-model_rebuild(
-    AgentsReposOwnerRepoAutomationsAutomationIdGetResponse200PropTriggersPropIssueComment
-)
-model_rebuild(
-    AgentsReposOwnerRepoAutomationsAutomationIdGetResponse200PropTriggersPropPullRequestComment
-)
-model_rebuild(
-    AgentsReposOwnerRepoAutomationsAutomationIdGetResponse200PropTriggersPropDiscussionOpened
-)
-model_rebuild(
-    AgentsReposOwnerRepoAutomationsAutomationIdGetResponse200PropTriggersPropDiscussionUpdated
-)
-model_rebuild(
-    AgentsReposOwnerRepoAutomationsAutomationIdGetResponse200PropTriggersPropDiscussionComment
-)
-model_rebuild(
-    AgentsReposOwnerRepoAutomationsAutomationIdGetResponse200PropTriggersPropIssueAssigned
-)
-model_rebuild(
-    AgentsReposOwnerRepoAutomationsAutomationIdGetResponse200PropTriggersPropPullRequestAssigned
-)
-model_rebuild(
-    AgentsReposOwnerRepoAutomationsAutomationIdGetResponse200PropTriggersPropSubIssueAdded
-)
-model_rebuild(
-    AgentsReposOwnerRepoAutomationsAutomationIdGetResponse200PropTriggersPropPullRequestReadyForReview
-)
-model_rebuild(
-    AgentsReposOwnerRepoAutomationsAutomationIdGetResponse200PropTriggersPropPullRequestLabeled
-)
-model_rebuild(
-    AgentsReposOwnerRepoAutomationsAutomationIdGetResponse200PropTriggersPropPullRequestMergeConflict
-)
-model_rebuild(
-    AgentsReposOwnerRepoAutomationsAutomationIdGetResponse200PropTriggersPropPullRequestReviewSubmitted
-)
-model_rebuild(
-    AgentsReposOwnerRepoAutomationsAutomationIdGetResponse200PropTriggersPropPullRequestReviewRequested
-)
-model_rebuild(
-    AgentsReposOwnerRepoAutomationsAutomationIdGetResponse200PropTriggersPropIssueClosed
-)
-model_rebuild(
-    AgentsReposOwnerRepoAutomationsAutomationIdGetResponse200PropTriggersPropIssueReopened
-)
-model_rebuild(
-    AgentsReposOwnerRepoAutomationsAutomationIdGetResponse200PropTriggersPropPullRequestClosed
-)
-model_rebuild(
-    AgentsReposOwnerRepoAutomationsAutomationIdGetResponse200PropTriggersPropPullRequestReopened
-)
-model_rebuild(
-    AgentsReposOwnerRepoAutomationsAutomationIdGetResponse200PropTriggersPropPullRequestConvertedToDraft
-)
-model_rebuild(
-    AgentsReposOwnerRepoAutomationsAutomationIdGetResponse200PropTriggersPropPullRequestReviewDismissed
-)
-model_rebuild(
-    AgentsReposOwnerRepoAutomationsAutomationIdGetResponse200PropTriggersPropPullRequestReviewThreadResolved
-)
-model_rebuild(
-    AgentsReposOwnerRepoAutomationsAutomationIdGetResponse200PropTriggersPropPullRequestReviewThreadUnresolved
-)
-model_rebuild(
-    AgentsReposOwnerRepoAutomationsAutomationIdGetResponse200PropTriggersPropAutomationCompleted
-)
-model_rebuild(
-    AgentsReposOwnerRepoAutomationsAutomationIdGetResponse200PropTriggersPropAutomationFailed
-)
-model_rebuild(
-    AgentsReposOwnerRepoAutomationsAutomationIdGetResponse200PropTriggersPropCodeScanningAlert
-)
-model_rebuild(
-    AgentsReposOwnerRepoAutomationsAutomationIdGetResponse200PropTriggersPropSecretScanningAlert
-)
-model_rebuild(
-    AgentsReposOwnerRepoAutomationsAutomationIdGetResponse200PropTriggersPropDependabotAlert
+    AgentsReposOwnerRepoAutomationsAvailableTriggersGetResponse200ItemsPropFieldsItemsPropSchemaOneof1PropItems
 )
 
 __all__ = (
-    "AgentsReposOwnerRepoAutomationsAutomationIdGetResponse200",
-    "AgentsReposOwnerRepoAutomationsAutomationIdGetResponse200PropCreatedBy",
-    "AgentsReposOwnerRepoAutomationsAutomationIdGetResponse200PropTriggers",
-    "AgentsReposOwnerRepoAutomationsAutomationIdGetResponse200PropTriggersPropAutomationCompleted",
-    "AgentsReposOwnerRepoAutomationsAutomationIdGetResponse200PropTriggersPropAutomationFailed",
-    "AgentsReposOwnerRepoAutomationsAutomationIdGetResponse200PropTriggersPropCodeScanningAlert",
-    "AgentsReposOwnerRepoAutomationsAutomationIdGetResponse200PropTriggersPropDependabotAlert",
-    "AgentsReposOwnerRepoAutomationsAutomationIdGetResponse200PropTriggersPropDiscussionComment",
-    "AgentsReposOwnerRepoAutomationsAutomationIdGetResponse200PropTriggersPropDiscussionOpened",
-    "AgentsReposOwnerRepoAutomationsAutomationIdGetResponse200PropTriggersPropDiscussionUpdated",
-    "AgentsReposOwnerRepoAutomationsAutomationIdGetResponse200PropTriggersPropInterval",
-    "AgentsReposOwnerRepoAutomationsAutomationIdGetResponse200PropTriggersPropIssueAssigned",
-    "AgentsReposOwnerRepoAutomationsAutomationIdGetResponse200PropTriggersPropIssueClosed",
-    "AgentsReposOwnerRepoAutomationsAutomationIdGetResponse200PropTriggersPropIssueComment",
-    "AgentsReposOwnerRepoAutomationsAutomationIdGetResponse200PropTriggersPropIssueLabeled",
-    "AgentsReposOwnerRepoAutomationsAutomationIdGetResponse200PropTriggersPropIssueOpened",
-    "AgentsReposOwnerRepoAutomationsAutomationIdGetResponse200PropTriggersPropIssueReopened",
-    "AgentsReposOwnerRepoAutomationsAutomationIdGetResponse200PropTriggersPropPullRequestAssigned",
-    "AgentsReposOwnerRepoAutomationsAutomationIdGetResponse200PropTriggersPropPullRequestClosed",
-    "AgentsReposOwnerRepoAutomationsAutomationIdGetResponse200PropTriggersPropPullRequestComment",
-    "AgentsReposOwnerRepoAutomationsAutomationIdGetResponse200PropTriggersPropPullRequestConvertedToDraft",
-    "AgentsReposOwnerRepoAutomationsAutomationIdGetResponse200PropTriggersPropPullRequestLabeled",
-    "AgentsReposOwnerRepoAutomationsAutomationIdGetResponse200PropTriggersPropPullRequestMergeConflict",
-    "AgentsReposOwnerRepoAutomationsAutomationIdGetResponse200PropTriggersPropPullRequestMerged",
-    "AgentsReposOwnerRepoAutomationsAutomationIdGetResponse200PropTriggersPropPullRequestOpened",
-    "AgentsReposOwnerRepoAutomationsAutomationIdGetResponse200PropTriggersPropPullRequestReadyForReview",
-    "AgentsReposOwnerRepoAutomationsAutomationIdGetResponse200PropTriggersPropPullRequestReopened",
-    "AgentsReposOwnerRepoAutomationsAutomationIdGetResponse200PropTriggersPropPullRequestReviewDismissed",
-    "AgentsReposOwnerRepoAutomationsAutomationIdGetResponse200PropTriggersPropPullRequestReviewRequested",
-    "AgentsReposOwnerRepoAutomationsAutomationIdGetResponse200PropTriggersPropPullRequestReviewSubmitted",
-    "AgentsReposOwnerRepoAutomationsAutomationIdGetResponse200PropTriggersPropPullRequestReviewThreadResolved",
-    "AgentsReposOwnerRepoAutomationsAutomationIdGetResponse200PropTriggersPropPullRequestReviewThreadUnresolved",
-    "AgentsReposOwnerRepoAutomationsAutomationIdGetResponse200PropTriggersPropPullRequestSynchronize",
-    "AgentsReposOwnerRepoAutomationsAutomationIdGetResponse200PropTriggersPropSecretScanningAlert",
-    "AgentsReposOwnerRepoAutomationsAutomationIdGetResponse200PropTriggersPropSubIssueAdded",
-    "AgentsReposOwnerRepoAutomationsAutomationIdGetResponse200PropTriggersPropWorkflowRun",
+    "AgentsReposOwnerRepoAutomationsAvailableTriggersGetResponse200Items",
+    "AgentsReposOwnerRepoAutomationsAvailableTriggersGetResponse200ItemsPropFieldsItems",
+    "AgentsReposOwnerRepoAutomationsAvailableTriggersGetResponse200ItemsPropFieldsItemsPropSchemaOneof0",
+    "AgentsReposOwnerRepoAutomationsAvailableTriggersGetResponse200ItemsPropFieldsItemsPropSchemaOneof1",
+    "AgentsReposOwnerRepoAutomationsAvailableTriggersGetResponse200ItemsPropFieldsItemsPropSchemaOneof1PropItems",
+    "AgentsReposOwnerRepoAutomationsAvailableTriggersGetResponse200ItemsPropFieldsItemsPropSchemaOneof2",
 )

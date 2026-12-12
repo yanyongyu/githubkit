@@ -11,25 +11,24 @@ from __future__ import annotations
 
 from typing_extensions import TypedDict
 
-from .group_0287 import (
-    SecretScanningCustomPatternToCreateType,
-    SecretScanningCustomPatternToCreateTypeForResponse,
-)
+from .group_0220 import CustomPropertyValueType, CustomPropertyValueTypeForResponse
 
 
-class OrgsOrgSecretScanningCustomPatternsPostBodyType(TypedDict):
-    """OrgsOrgSecretScanningCustomPatternsPostBody"""
+class OrgsOrgPropertiesInstallationsValuesPatchBodyType(TypedDict):
+    """OrgsOrgPropertiesInstallationsValuesPatchBody"""
 
-    patterns: list[SecretScanningCustomPatternToCreateType]
+    repository_names: list[str]
+    properties: list[CustomPropertyValueType]
 
 
-class OrgsOrgSecretScanningCustomPatternsPostBodyTypeForResponse(TypedDict):
-    """OrgsOrgSecretScanningCustomPatternsPostBody"""
+class OrgsOrgPropertiesInstallationsValuesPatchBodyTypeForResponse(TypedDict):
+    """OrgsOrgPropertiesInstallationsValuesPatchBody"""
 
-    patterns: list[SecretScanningCustomPatternToCreateTypeForResponse]
+    repository_names: list[str]
+    properties: list[CustomPropertyValueTypeForResponse]
 
 
 __all__ = (
-    "OrgsOrgSecretScanningCustomPatternsPostBodyType",
-    "OrgsOrgSecretScanningCustomPatternsPostBodyTypeForResponse",
+    "OrgsOrgPropertiesInstallationsValuesPatchBodyType",
+    "OrgsOrgPropertiesInstallationsValuesPatchBodyTypeForResponse",
 )

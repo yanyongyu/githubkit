@@ -151,6 +151,7 @@ if TYPE_CHECKING:
         ActionsPolicyTypeForResponse,
         ActionsPublicKeyTypeForResponse,
         ActionsRepositoryPermissionsTypeForResponse,
+        ActionsRuleRequireLockfileType,
         ActionsRuleRestrictActionEventsType,
         ActionsRuleRestrictActionsActorsType,
         ActionsSecretTypeForResponse,
@@ -4945,6 +4946,7 @@ class ActionsClient:
                 Union[
                     ActionsRuleRestrictActionsActorsType,
                     ActionsRuleRestrictActionEventsType,
+                    ActionsRuleRequireLockfileType,
                 ]
             ]
         ] = UNSET,
@@ -5035,6 +5037,7 @@ class ActionsClient:
                 Union[
                     ActionsRuleRestrictActionsActorsType,
                     ActionsRuleRestrictActionEventsType,
+                    ActionsRuleRequireLockfileType,
                 ]
             ]
         ] = UNSET,
@@ -5197,6 +5200,7 @@ class ActionsClient:
                 Union[
                     ActionsRuleRestrictActionsActorsType,
                     ActionsRuleRestrictActionEventsType,
+                    ActionsRuleRequireLockfileType,
                 ]
             ]
         ] = UNSET,
@@ -5290,6 +5294,7 @@ class ActionsClient:
                 Union[
                     ActionsRuleRestrictActionsActorsType,
                     ActionsRuleRestrictActionEventsType,
+                    ActionsRuleRequireLockfileType,
                 ]
             ]
         ] = UNSET,
@@ -13616,6 +13621,7 @@ class ActionsClient:
                 Union[
                     ActionsRuleRestrictActionsActorsType,
                     ActionsRuleRestrictActionEventsType,
+                    ActionsRuleRequireLockfileType,
                 ]
             ]
         ] = UNSET,
@@ -13708,6 +13714,7 @@ class ActionsClient:
                 Union[
                     ActionsRuleRestrictActionsActorsType,
                     ActionsRuleRestrictActionEventsType,
+                    ActionsRuleRequireLockfileType,
                 ]
             ]
         ] = UNSET,
@@ -13874,6 +13881,7 @@ class ActionsClient:
                 Union[
                     ActionsRuleRestrictActionsActorsType,
                     ActionsRuleRestrictActionEventsType,
+                    ActionsRuleRequireLockfileType,
                 ]
             ]
         ] = UNSET,
@@ -13971,6 +13979,7 @@ class ActionsClient:
                 Union[
                     ActionsRuleRestrictActionsActorsType,
                     ActionsRuleRestrictActionEventsType,
+                    ActionsRuleRequireLockfileType,
                 ]
             ]
         ] = UNSET,

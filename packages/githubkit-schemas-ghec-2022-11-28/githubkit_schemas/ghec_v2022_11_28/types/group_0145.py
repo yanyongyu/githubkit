@@ -13,12 +13,14 @@ from typing import Literal, Union
 from typing_extensions import NotRequired, TypedDict
 
 
-class CustomPropertySetPayloadType(TypedDict):
-    """Custom Property Set Payload
+class CustomPropertyBatchItemPayloadType(TypedDict):
+    """Custom Property Batch Item Payload
 
-    Custom property set payload
+    Payload for a single custom property definition when creating or updating custom
+    properties in a batch
     """
 
+    property_name: str
     value_type: Literal["string", "single_select", "multi_select", "true_false", "url"]
     required: NotRequired[bool]
     default_value: NotRequired[Union[str, list[str], None]]
@@ -31,12 +33,14 @@ class CustomPropertySetPayloadType(TypedDict):
     require_explicit_values: NotRequired[bool]
 
 
-class CustomPropertySetPayloadTypeForResponse(TypedDict):
-    """Custom Property Set Payload
+class CustomPropertyBatchItemPayloadTypeForResponse(TypedDict):
+    """Custom Property Batch Item Payload
 
-    Custom property set payload
+    Payload for a single custom property definition when creating or updating custom
+    properties in a batch
     """
 
+    property_name: str
     value_type: Literal["string", "single_select", "multi_select", "true_false", "url"]
     required: NotRequired[bool]
     default_value: NotRequired[Union[str, list[str], None]]
@@ -50,6 +54,6 @@ class CustomPropertySetPayloadTypeForResponse(TypedDict):
 
 
 __all__ = (
-    "CustomPropertySetPayloadType",
-    "CustomPropertySetPayloadTypeForResponse",
+    "CustomPropertyBatchItemPayloadType",
+    "CustomPropertyBatchItemPayloadTypeForResponse",
 )

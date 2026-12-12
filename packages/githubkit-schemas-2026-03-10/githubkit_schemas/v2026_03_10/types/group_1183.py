@@ -13,10 +13,8 @@ from typing import Literal
 from typing_extensions import NotRequired, TypedDict
 
 
-class AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdDeleteResponse408Type(
-    TypedDict
-):
-    """AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdDeleteResponse408
+class AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdPutResponse429Type(TypedDict):
+    """AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdPutResponse429
 
     Structured error response following GitHub REST API conventions.
     For 422 Unprocessable Entity the errors array contains validation
@@ -27,7 +25,7 @@ class AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdDeleteResponse408Type(
     message: str
     errors: NotRequired[
         list[
-            AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdDeleteResponse408PropErrorsItemsType
+            AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdPutResponse429PropErrorsItemsType
         ]
     ]
     documentation_url: str
@@ -35,10 +33,10 @@ class AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdDeleteResponse408Type(
     limited_resource: NotRequired[str]
 
 
-class AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdDeleteResponse408TypeForResponse(
+class AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdPutResponse429TypeForResponse(
     TypedDict
 ):
-    """AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdDeleteResponse408
+    """AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdPutResponse429
 
     Structured error response following GitHub REST API conventions.
     For 422 Unprocessable Entity the errors array contains validation
@@ -49,7 +47,7 @@ class AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdDeleteResponse408TypeF
     message: str
     errors: NotRequired[
         list[
-            AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdDeleteResponse408PropErrorsItemsTypeForResponse
+            AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdPutResponse429PropErrorsItemsTypeForResponse
         ]
     ]
     documentation_url: str
@@ -57,11 +55,11 @@ class AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdDeleteResponse408TypeF
     limited_resource: NotRequired[str]
 
 
-class AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdDeleteResponse408PropErrorsItemsType(
+class AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdPutResponse429PropErrorsItemsType(
     TypedDict
 ):
-    """AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdDeleteResponse408PropErrorsI
-    tems
+    """AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdPutResponse429PropErrorsItem
+    s
 
     A single validation error
     """
@@ -77,11 +75,11 @@ class AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdDeleteResponse408PropE
     message: NotRequired[str]
 
 
-class AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdDeleteResponse408PropErrorsItemsTypeForResponse(
+class AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdPutResponse429PropErrorsItemsTypeForResponse(
     TypedDict
 ):
-    """AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdDeleteResponse408PropErrorsI
-    tems
+    """AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdPutResponse429PropErrorsItem
+    s
 
     A single validation error
     """
@@ -98,8 +96,8 @@ class AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdDeleteResponse408PropE
 
 
 __all__ = (
-    "AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdDeleteResponse408PropErrorsItemsType",
-    "AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdDeleteResponse408PropErrorsItemsTypeForResponse",
-    "AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdDeleteResponse408Type",
-    "AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdDeleteResponse408TypeForResponse",
+    "AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdPutResponse429PropErrorsItemsType",
+    "AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdPutResponse429PropErrorsItemsTypeForResponse",
+    "AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdPutResponse429Type",
+    "AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdPutResponse429TypeForResponse",
 )

@@ -12,19 +12,19 @@ from __future__ import annotations
 from typing_extensions import NotRequired, TypedDict
 
 
-class OrgsOrgCopilotContentExclusionPutResponse200Type(TypedDict):
-    """OrgsOrgCopilotContentExclusionPutResponse200"""
+class OrgsOrgCopilotCodeReviewSettingsPatchBodyType(TypedDict):
+    """OrgsOrgCopilotCodeReviewSettingsPatchBody"""
 
-    message: NotRequired[str]
+    default_review_effort: NotRequired[str]
 
 
-class OrgsOrgCopilotContentExclusionPutResponse200TypeForResponse(TypedDict):
-    """OrgsOrgCopilotContentExclusionPutResponse200"""
+class OrgsOrgCopilotCodeReviewSettingsPatchBodyTypeForResponse(TypedDict):
+    """OrgsOrgCopilotCodeReviewSettingsPatchBody"""
 
-    message: NotRequired[str]
+    default_review_effort: NotRequired[str]
 
 
 __all__ = (
-    "OrgsOrgCopilotContentExclusionPutResponse200Type",
-    "OrgsOrgCopilotContentExclusionPutResponse200TypeForResponse",
+    "OrgsOrgCopilotCodeReviewSettingsPatchBodyType",
+    "OrgsOrgCopilotCodeReviewSettingsPatchBodyTypeForResponse",
 )

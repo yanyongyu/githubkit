@@ -9,37 +9,111 @@ See https://github.com/github/rest-api-description for more information.
 
 from __future__ import annotations
 
+import datetime as _dt
 from typing import Literal, Union
 
 from pydantic import Field
 
 from githubkit.compat import GitHubModel, model_rebuild
+from githubkit.typing import Missing
+from githubkit.utils import UNSET
+
+from .group_0003 import SimpleUser
+from .group_0093 import OrganizationSimple
+from .group_0159 import Team
 
 
-class OrganizationCopilotCodeReviewRunner(GitHubModel):
-    """Organization Copilot Code Review Runner Configuration
+class CopilotSeatDetails(GitHubModel):
+    """Copilot Business Seat Detail
 
-    The effective runner configuration that Copilot code review uses for the
+    Information about a Copilot Business seat assignment for a user, team, or
     organization.
     """
 
-    runner_type: Literal["standard", "labeled"] = Field(
-        description="The type of runner. `standard` uses GitHub-hosted runners. `labeled` uses runners that match the configured labels or runner group."
+    assignee: Missing[Union[SimpleUser, None]] = Field(default=UNSET)
+    organization: Missing[Union[OrganizationSimple, None]] = Field(default=UNSET)
+    assigning_team: Missing[Union[Team, EnterpriseTeam, None]] = Field(
+        default=UNSET,
+        description="The team through which the assignee is granted access to GitHub Copilot, if applicable.",
     )
-    runner_labels: list[str] = Field(
-        description="The runner labels used for a labeled runner."
+    pending_cancellation_date: Missing[Union[_dt.date, None]] = Field(
+        default=UNSET,
+        description="The pending cancellation date for the seat, in `YYYY-MM-DD` format. This will be null unless the assignee's Copilot access has been canceled during the current billing cycle. If the seat has been cancelled, this corresponds to the start of the organization's next billing cycle.",
     )
-    runner_group_name: Union[str, None] = Field(
-        description="The runner group used for a labeled runner, or null when none is set."
+    last_activity_at: Missing[Union[_dt.datetime, None]] = Field(
+        default=UNSET,
+        description="Timestamp of user's last GitHub Copilot activity, in ISO 8601 format.",
     )
-    allow_repository_customization: bool = Field(
-        description="Whether repositories can use their own runner configuration."
+    last_activity_editor: Missing[Union[str, None]] = Field(
+        default=UNSET,
+        description="Last editor that was used by the user for a GitHub Copilot completion.",
     )
-    configured_by: Literal["code_review", "coding_agent"] = Field(
-        description="Which configuration the values come from. `code_review` means the organization has saved a Copilot code review runner configuration. `coding_agent` means it has not, and the values are inherited from the organization's Copilot coding agent runner configuration."
+    last_authenticated_at: Missing[Union[_dt.datetime, None]] = Field(
+        default=UNSET,
+        description="Timestamp of the last time the user authenticated with GitHub Copilot, in ISO 8601 format.",
+    )
+    created_at: _dt.datetime = Field(
+        description="Timestamp of when the assignee was last granted access to GitHub Copilot, in ISO 8601 format."
+    )
+    updated_at: Missing[_dt.datetime] = Field(
+        default=UNSET,
+        description="**Closing down notice:** This field is no longer relevant and is closing down. Use the `created_at` field to determine when the assignee was last granted access to GitHub Copilot. Timestamp of when the assignee's GitHub Copilot access was last updated, in ISO 8601 format.",
+    )
+    plan_type: Missing[Literal["business", "enterprise", "unknown", "access"]] = Field(
+        default=UNSET,
+        description="The Copilot plan of the organization, or the parent enterprise, when applicable.",
     )
 
 
-model_rebuild(OrganizationCopilotCodeReviewRunner)
+class EnterpriseTeam(GitHubModel):
+    """Enterprise Team
 
-__all__ = ("OrganizationCopilotCodeReviewRunner",)
+    Group of enterprise owners and/or members
+    """
+
+    id: int = Field()
+    name: str = Field()
+    description: Missing[str] = Field(default=UNSET)
+    slug: str = Field()
+    url: str = Field()
+    sync_to_organizations: Missing[str] = Field(
+        default=UNSET,
+        description="Retired: this field will not be returned with GHEC enterprise teams.",
+    )
+    organization_selection_type: Missing[str] = Field(default=UNSET)
+    group_id: Union[str, None] = Field()
+    group_name: Missing[Union[str, None]] = Field(
+        default=UNSET,
+        description="Retired: this field will not be returned with GHEC enterprise teams.",
+    )
+    html_url: str = Field()
+    members_url: str = Field()
+    created_at: _dt.datetime = Field()
+    updated_at: _dt.datetime = Field()
+    notification_setting: Missing[
+        Literal["notifications_enabled", "notifications_disabled"]
+    ] = Field(
+        default=UNSET,
+        description="Whether team members will receive notifications when the team is mentioned.",
+    )
+
+
+class OrgsOrgCopilotBillingSeatsGetResponse200(GitHubModel):
+    """OrgsOrgCopilotBillingSeatsGetResponse200"""
+
+    total_seats: Missing[int] = Field(
+        default=UNSET,
+        description="Total number of Copilot seats for the organization currently being billed.",
+    )
+    seats: Missing[list[CopilotSeatDetails]] = Field(default=UNSET)
+
+
+model_rebuild(CopilotSeatDetails)
+model_rebuild(EnterpriseTeam)
+model_rebuild(OrgsOrgCopilotBillingSeatsGetResponse200)
+
+__all__ = (
+    "CopilotSeatDetails",
+    "EnterpriseTeam",
+    "OrgsOrgCopilotBillingSeatsGetResponse200",
+)

@@ -9,42 +9,56 @@ See https://github.com/github/rest-api-description for more information.
 
 from __future__ import annotations
 
-import datetime as _dt
 from typing import Literal
 
 from pydantic import Field
 
 from githubkit.compat import GitHubModel, model_rebuild
-from githubkit.typing import Missing
-from githubkit.utils import UNSET
 
 
-class OrgsOrgDependabotSecretsGetResponse200(GitHubModel):
-    """OrgsOrgDependabotSecretsGetResponse200"""
+class OrgsOrgCopilotModelPoliciesPatchResponse200(GitHubModel):
+    """OrgsOrgCopilotModelPoliciesPatchResponse200"""
 
-    total_count: int = Field()
-    secrets: list[OrganizationDependabotSecret] = Field()
+    default_availability: OrgsOrgCopilotModelPoliciesPatchResponse200PropDefaultAvailability = Field(
+        description="The effective default availability for models reported as `delegate_to_default`."
+    )
+    models: list[OrgsOrgCopilotModelPoliciesPatchResponse200PropModelsItems] = Field(
+        description="The effective policies for all models available to the organization."
+    )
 
 
-class OrganizationDependabotSecret(GitHubModel):
-    """Dependabot Secret for an Organization
+class OrgsOrgCopilotModelPoliciesPatchResponse200PropDefaultAvailability(GitHubModel):
+    """OrgsOrgCopilotModelPoliciesPatchResponse200PropDefaultAvailability
 
-    Secrets for GitHub Dependabot for an organization.
+    The effective default availability for models reported as `delegate_to_default`.
     """
 
-    name: str = Field(description="The name of the secret.")
-    created_at: _dt.datetime = Field()
-    updated_at: _dt.datetime = Field()
-    visibility: Literal["all", "private", "selected"] = Field(
-        description="Visibility of a secret"
+    policy_state: Literal["enabled", "disabled"] = Field(
+        description="The effective default availability. The enterprise default is used when it\nis configured. Otherwise, the organization's default is used."
     )
-    selected_repositories_url: Missing[str] = Field(default=UNSET)
+    editable: bool = Field(
+        description="Whether the organization can update its default availability."
+    )
 
 
-model_rebuild(OrgsOrgDependabotSecretsGetResponse200)
-model_rebuild(OrganizationDependabotSecret)
+class OrgsOrgCopilotModelPoliciesPatchResponse200PropModelsItems(GitHubModel):
+    """OrgsOrgCopilotModelPoliciesPatchResponse200PropModelsItems"""
+
+    model_name: str = Field(description="The public identifier of the model.")
+    display_name: str = Field(description="The human-readable name of the model.")
+    policy_state: Literal[
+        "enabled", "disabled", "delegate_to_default", "unconfigured"
+    ] = Field(
+        description="The policy state after applying inheritance. `enabled` and `disabled` are\nexplicit policies configured for the organization or inherited from its\nenterprise. `delegate_to_default` means the model has no explicit policy and\nfollows `default_availability`. `unconfigured` means the model has no explicit\npolicy and is not eligible for default availability, so it is disabled."
+    )
+
+
+model_rebuild(OrgsOrgCopilotModelPoliciesPatchResponse200)
+model_rebuild(OrgsOrgCopilotModelPoliciesPatchResponse200PropDefaultAvailability)
+model_rebuild(OrgsOrgCopilotModelPoliciesPatchResponse200PropModelsItems)
 
 __all__ = (
-    "OrganizationDependabotSecret",
-    "OrgsOrgDependabotSecretsGetResponse200",
+    "OrgsOrgCopilotModelPoliciesPatchResponse200",
+    "OrgsOrgCopilotModelPoliciesPatchResponse200PropDefaultAvailability",
+    "OrgsOrgCopilotModelPoliciesPatchResponse200PropModelsItems",
 )

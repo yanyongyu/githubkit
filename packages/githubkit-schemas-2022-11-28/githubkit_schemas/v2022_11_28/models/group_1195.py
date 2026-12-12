@@ -18,8 +18,10 @@ from githubkit.typing import Missing
 from githubkit.utils import UNSET
 
 
-class AgentsReposOwnerRepoAutomationsAutomationIdTasksPostResponse400(GitHubModel):
-    """AgentsReposOwnerRepoAutomationsAutomationIdTasksPostResponse400
+class AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdDeleteResponse500(
+    GitHubModel
+):
+    """AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdDeleteResponse500
 
     Structured error response following GitHub REST API conventions.
     For 422 Unprocessable Entity the errors array contains validation
@@ -32,7 +34,7 @@ class AgentsReposOwnerRepoAutomationsAutomationIdTasksPostResponse400(GitHubMode
     )
     errors: Missing[
         list[
-            AgentsReposOwnerRepoAutomationsAutomationIdTasksPostResponse400PropErrorsItems
+            AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdDeleteResponse500PropErrorsItems
         ]
     ] = Field(
         default=UNSET,
@@ -49,10 +51,11 @@ class AgentsReposOwnerRepoAutomationsAutomationIdTasksPostResponse400(GitHubMode
     )
 
 
-class AgentsReposOwnerRepoAutomationsAutomationIdTasksPostResponse400PropErrorsItems(
+class AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdDeleteResponse500PropErrorsItems(
     GitHubModel
 ):
-    """AgentsReposOwnerRepoAutomationsAutomationIdTasksPostResponse400PropErrorsItems
+    """AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdDeleteResponse500PropErrorsI
+    tems
 
     A single validation error
     """
@@ -71,12 +74,12 @@ class AgentsReposOwnerRepoAutomationsAutomationIdTasksPostResponse400PropErrorsI
     )
 
 
-model_rebuild(AgentsReposOwnerRepoAutomationsAutomationIdTasksPostResponse400)
+model_rebuild(AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdDeleteResponse500)
 model_rebuild(
-    AgentsReposOwnerRepoAutomationsAutomationIdTasksPostResponse400PropErrorsItems
+    AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdDeleteResponse500PropErrorsItems
 )
 
 __all__ = (
-    "AgentsReposOwnerRepoAutomationsAutomationIdTasksPostResponse400",
-    "AgentsReposOwnerRepoAutomationsAutomationIdTasksPostResponse400PropErrorsItems",
+    "AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdDeleteResponse500",
+    "AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdDeleteResponse500PropErrorsItems",
 )

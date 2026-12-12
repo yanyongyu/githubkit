@@ -12,32 +12,43 @@ from __future__ import annotations
 from typing import Literal, Union
 from typing_extensions import NotRequired, TypedDict
 
+from .group_0037 import (
+    DependabotAlertPackageType,
+    DependabotAlertPackageTypeForResponse,
+)
 
-class DependabotRunnerSettingsUpdateType(TypedDict):
-    """Dependabot runner settings update
 
-    The runner Dependabot uses for this repository. `standard` accepts only
-    `runner_type`.
+class DependabotAlertPropDependencyType(TypedDict):
+    """DependabotAlertPropDependency
+
+    Details for the vulnerable dependency.
     """
 
-    runner_type: Literal["standard", "labeled"]
-    runner_labels: NotRequired[list[str]]
-    runner_group: NotRequired[Union[str, None]]
+    package: NotRequired[DependabotAlertPackageType]
+    manifest_path: NotRequired[str]
+    version_requirement: NotRequired[Union[str, None]]
+    scope: NotRequired[Union[Literal["development", "runtime"], None]]
+    relationship: NotRequired[
+        Union[Literal["unknown", "direct", "transitive", "inconclusive"], None]
+    ]
 
 
-class DependabotRunnerSettingsUpdateTypeForResponse(TypedDict):
-    """Dependabot runner settings update
+class DependabotAlertPropDependencyTypeForResponse(TypedDict):
+    """DependabotAlertPropDependency
 
-    The runner Dependabot uses for this repository. `standard` accepts only
-    `runner_type`.
+    Details for the vulnerable dependency.
     """
 
-    runner_type: Literal["standard", "labeled"]
-    runner_labels: NotRequired[list[str]]
-    runner_group: NotRequired[Union[str, None]]
+    package: NotRequired[DependabotAlertPackageTypeForResponse]
+    manifest_path: NotRequired[str]
+    version_requirement: NotRequired[Union[str, None]]
+    scope: NotRequired[Union[Literal["development", "runtime"], None]]
+    relationship: NotRequired[
+        Union[Literal["unknown", "direct", "transitive", "inconclusive"], None]
+    ]
 
 
 __all__ = (
-    "DependabotRunnerSettingsUpdateType",
-    "DependabotRunnerSettingsUpdateTypeForResponse",
+    "DependabotAlertPropDependencyType",
+    "DependabotAlertPropDependencyTypeForResponse",
 )

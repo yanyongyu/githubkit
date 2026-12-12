@@ -9,7 +9,7 @@ See https://github.com/github/rest-api-description for more information.
 
 from __future__ import annotations
 
-from typing import Literal, Union
+from typing import Literal
 
 from pydantic import Field
 
@@ -18,149 +18,113 @@ from githubkit.typing import Missing
 from githubkit.utils import UNSET
 
 
-class AgentsReposOwnerRepoAutomationsAvailableTriggersGetResponse200Items(GitHubModel):
-    """AgentsReposOwnerRepoAutomationsAvailableTriggersGetResponse200Items
+class AgentsReposOwnerRepoAutomationsAvailableToolsGetResponse200(GitHubModel):
+    """AgentsReposOwnerRepoAutomationsAvailableToolsGetResponse200
 
-    An available trigger for automations
+    Tools available to the authenticated caller for configuring automations in a
+    repository.
     """
 
-    id: str = Field(description="The unique identifier of the trigger.")
-    title: str = Field(description="The human-readable name of the trigger.")
-    description: str = Field(
-        description="A short description of when the trigger fires."
-    )
-    fields: list[
-        AgentsReposOwnerRepoAutomationsAvailableTriggersGetResponse200ItemsPropFieldsItems
-    ] = Field(description="The fields that can be specified to configure this trigger.")
-
-
-class AgentsReposOwnerRepoAutomationsAvailableTriggersGetResponse200ItemsPropFieldsItems(
-    GitHubModel
-):
-    """AgentsReposOwnerRepoAutomationsAvailableTriggersGetResponse200ItemsPropFieldsIte
-    ms
-
-    A filter that can be configured when using a trigger in an automation.
-    """
-
-    id: str = Field(description="The stable identifier of the field.")
-    label: str = Field(description="The human-readable name of the field.")
-    required: bool = Field(description="Whether the field must be provided.")
-    description: Missing[str] = Field(
-        default=UNSET, description="The human-readable description of the field."
-    )
-    schema: Union[
-        AgentsReposOwnerRepoAutomationsAvailableTriggersGetResponse200ItemsPropFieldsItemsPropSchemaOneof0,
-        AgentsReposOwnerRepoAutomationsAvailableTriggersGetResponse200ItemsPropFieldsItemsPropSchemaOneof1,
-        AgentsReposOwnerRepoAutomationsAvailableTriggersGetResponse200ItemsPropFieldsItemsPropSchemaOneof2,
+    tool_groups: list[
+        AgentsReposOwnerRepoAutomationsAvailableToolsGetResponse200PropToolGroupsItems
+    ] = Field(description="Caller-filtered built-in automation tool groups.")
+    mcp_servers: list[
+        AgentsReposOwnerRepoAutomationsAvailableToolsGetResponse200PropMcpServersItems
     ] = Field(
-        description="A JSON Schema fragment describing the expected structure of the field value."
+        description="Configured repository MCP servers, sorted by name. Empty when repository MCP is disabled or unconfigured."
     )
 
 
-class AgentsReposOwnerRepoAutomationsAvailableTriggersGetResponse200ItemsPropFieldsItemsPropSchemaOneof0(
+class AgentsReposOwnerRepoAutomationsAvailableToolsGetResponse200PropToolGroupsItems(
     GitHubModel
 ):
-    """AgentsReposOwnerRepoAutomationsAvailableTriggersGetResponse200ItemsPropFieldsIte
-    msPropSchemaOneof0
+    """AgentsReposOwnerRepoAutomationsAvailableToolsGetResponse200PropToolGroupsItems
+
+    A group of tools available for use in automations
     """
 
-    type: Literal["string"] = Field()
-    enum: Missing[list[str]] = Field(
-        default=UNSET, description="The allowed string values."
-    )
-    min_length: Missing[int] = Field(
-        default=UNSET,
-        alias="minLength",
-        description="The minimum accepted string length.",
-    )
+    id: str = Field(description="The unique identifier of the group.")
+    title: str = Field(description="The human-readable name of the group.")
+    tools: list[
+        AgentsReposOwnerRepoAutomationsAvailableToolsGetResponse200PropToolGroupsItemsPropToolsItems
+    ] = Field(description="The tools currently available in this group.")
 
 
-class AgentsReposOwnerRepoAutomationsAvailableTriggersGetResponse200ItemsPropFieldsItemsPropSchemaOneof2(
+class AgentsReposOwnerRepoAutomationsAvailableToolsGetResponse200PropToolGroupsItemsPropToolsItems(
     GitHubModel
 ):
-    """AgentsReposOwnerRepoAutomationsAvailableTriggersGetResponse200ItemsPropFieldsIte
-    msPropSchemaOneof2
+    """AgentsReposOwnerRepoAutomationsAvailableToolsGetResponse200PropToolGroupsItemsPr
+    opToolsItems
+
+    A tool that can be selected for use in an automation.
     """
 
-    type: Literal["integer"] = Field()
-    enum: Missing[list[int]] = Field(
-        default=UNSET, description="The allowed integer values."
+    id: str = Field(
+        description="The unique identifier of the tool accepted when creating or updating an automation."
     )
-    minimum: Missing[int] = Field(
-        default=UNSET, description="The minimum accepted integer value."
-    )
-    maximum: Missing[int] = Field(
-        default=UNSET, description="The maximum accepted integer value."
+    title: str = Field(description="The human-readable name of the tool.")
+    description: str = Field(description="A short description of what the tool does.")
+    scope: Missing[Literal["read", "write"]] = Field(
+        default=UNSET,
+        description="The tool's behavior level. `read` tools only retrieve data. `write` tools can change data. This is not a GitHub token permission.",
     )
 
 
-class AgentsReposOwnerRepoAutomationsAvailableTriggersGetResponse200ItemsPropFieldsItemsPropSchemaOneof1(
+class AgentsReposOwnerRepoAutomationsAvailableToolsGetResponse200PropMcpServersItems(
     GitHubModel
 ):
-    """AgentsReposOwnerRepoAutomationsAvailableTriggersGetResponse200ItemsPropFieldsIte
-    msPropSchemaOneof1
+    """AgentsReposOwnerRepoAutomationsAvailableToolsGetResponse200PropMcpServersItems
+
+    A projection of a repository MCP server's configured tool allowlist, not live
+    tool discovery or a guarantee of runtime availability.
     """
 
-    type: Literal["array"] = Field()
-    items: AgentsReposOwnerRepoAutomationsAvailableTriggersGetResponse200ItemsPropFieldsItemsPropSchemaOneof1PropItems = Field()
-    min_items: Missing[int] = Field(
-        default=UNSET,
-        alias="minItems",
-        description="The minimum accepted number of array items.",
+    name: str = Field(
+        description="The server name from the repository MCP configuration."
     )
-    max_items: Missing[int] = Field(
-        default=UNSET,
-        alias="maxItems",
-        description="The maximum accepted number of array items.",
+    tools: list[
+        AgentsReposOwnerRepoAutomationsAvailableToolsGetResponse200PropMcpServersItemsPropToolsItems
+    ] = Field(
+        description='Explicitly configured tools with server-qualified IDs, in configuration order. Empty when the server\'s allowlist is ["*"].'
     )
-    unique_items: Missing[bool] = Field(
-        default=UNSET,
-        alias="uniqueItems",
-        description="Whether duplicate array items are rejected.",
+    supports_wildcard: bool = Field(
+        description='Whether the effective repository configuration permits selecting all tools on this server using ["*"], including future tools. Mutually exclusive with a non-empty tools list.'
     )
 
 
-class AgentsReposOwnerRepoAutomationsAvailableTriggersGetResponse200ItemsPropFieldsItemsPropSchemaOneof1PropItems(
+class AgentsReposOwnerRepoAutomationsAvailableToolsGetResponse200PropMcpServersItemsPropToolsItems(
     GitHubModel
 ):
-    """AgentsReposOwnerRepoAutomationsAvailableTriggersGetResponse200ItemsPropFieldsIte
-    msPropSchemaOneof1PropItems
+    """AgentsReposOwnerRepoAutomationsAvailableToolsGetResponse200PropMcpServersItemsPr
+    opToolsItems
+
+    An explicitly configured MCP tool with a server-qualified ID. Descriptions and
+    input schemas are not discovered.
     """
 
-    type: Literal["string"] = Field()
-    enum: Missing[list[str]] = Field(
-        default=UNSET, description="The allowed string item values."
-    )
-    min_length: Missing[int] = Field(
-        default=UNSET,
-        alias="minLength",
-        description="The minimum accepted string item length.",
+    id: str = Field(
+        description="The tool identifier in `<server-name>/<tool-name>` format, for example `sentry/list_issues`."
     )
 
 
-model_rebuild(AgentsReposOwnerRepoAutomationsAvailableTriggersGetResponse200Items)
+model_rebuild(AgentsReposOwnerRepoAutomationsAvailableToolsGetResponse200)
 model_rebuild(
-    AgentsReposOwnerRepoAutomationsAvailableTriggersGetResponse200ItemsPropFieldsItems
+    AgentsReposOwnerRepoAutomationsAvailableToolsGetResponse200PropToolGroupsItems
 )
 model_rebuild(
-    AgentsReposOwnerRepoAutomationsAvailableTriggersGetResponse200ItemsPropFieldsItemsPropSchemaOneof0
+    AgentsReposOwnerRepoAutomationsAvailableToolsGetResponse200PropToolGroupsItemsPropToolsItems
 )
 model_rebuild(
-    AgentsReposOwnerRepoAutomationsAvailableTriggersGetResponse200ItemsPropFieldsItemsPropSchemaOneof2
+    AgentsReposOwnerRepoAutomationsAvailableToolsGetResponse200PropMcpServersItems
 )
 model_rebuild(
-    AgentsReposOwnerRepoAutomationsAvailableTriggersGetResponse200ItemsPropFieldsItemsPropSchemaOneof1
-)
-model_rebuild(
-    AgentsReposOwnerRepoAutomationsAvailableTriggersGetResponse200ItemsPropFieldsItemsPropSchemaOneof1PropItems
+    AgentsReposOwnerRepoAutomationsAvailableToolsGetResponse200PropMcpServersItemsPropToolsItems
 )
 
 __all__ = (
-    "AgentsReposOwnerRepoAutomationsAvailableTriggersGetResponse200Items",
-    "AgentsReposOwnerRepoAutomationsAvailableTriggersGetResponse200ItemsPropFieldsItems",
-    "AgentsReposOwnerRepoAutomationsAvailableTriggersGetResponse200ItemsPropFieldsItemsPropSchemaOneof0",
-    "AgentsReposOwnerRepoAutomationsAvailableTriggersGetResponse200ItemsPropFieldsItemsPropSchemaOneof1",
-    "AgentsReposOwnerRepoAutomationsAvailableTriggersGetResponse200ItemsPropFieldsItemsPropSchemaOneof1PropItems",
-    "AgentsReposOwnerRepoAutomationsAvailableTriggersGetResponse200ItemsPropFieldsItemsPropSchemaOneof2",
+    "AgentsReposOwnerRepoAutomationsAvailableToolsGetResponse200",
+    "AgentsReposOwnerRepoAutomationsAvailableToolsGetResponse200PropMcpServersItems",
+    "AgentsReposOwnerRepoAutomationsAvailableToolsGetResponse200PropMcpServersItemsPropToolsItems",
+    "AgentsReposOwnerRepoAutomationsAvailableToolsGetResponse200PropToolGroupsItems",
+    "AgentsReposOwnerRepoAutomationsAvailableToolsGetResponse200PropToolGroupsItemsPropToolsItems",
 )

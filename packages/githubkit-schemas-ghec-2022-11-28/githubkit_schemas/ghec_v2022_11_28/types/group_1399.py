@@ -11,24 +11,24 @@ from __future__ import annotations
 
 from typing_extensions import TypedDict
 
-from .group_0075 import ActionsPolicyType, ActionsPolicyTypeForResponse
 
-
-class EnterprisesEnterpriseActionsPoliciesGetResponse200Type(TypedDict):
-    """EnterprisesEnterpriseActionsPoliciesGetResponse200"""
+class EnterprisesEnterpriseActionsHostedRunnersPlatformsGetResponse200Type(TypedDict):
+    """EnterprisesEnterpriseActionsHostedRunnersPlatformsGetResponse200"""
 
     total_count: int
-    policies: list[ActionsPolicyType]
+    platforms: list[str]
 
 
-class EnterprisesEnterpriseActionsPoliciesGetResponse200TypeForResponse(TypedDict):
-    """EnterprisesEnterpriseActionsPoliciesGetResponse200"""
+class EnterprisesEnterpriseActionsHostedRunnersPlatformsGetResponse200TypeForResponse(
+    TypedDict
+):
+    """EnterprisesEnterpriseActionsHostedRunnersPlatformsGetResponse200"""
 
     total_count: int
-    policies: list[ActionsPolicyTypeForResponse]
+    platforms: list[str]
 
 
 __all__ = (
-    "EnterprisesEnterpriseActionsPoliciesGetResponse200Type",
-    "EnterprisesEnterpriseActionsPoliciesGetResponse200TypeForResponse",
+    "EnterprisesEnterpriseActionsHostedRunnersPlatformsGetResponse200Type",
+    "EnterprisesEnterpriseActionsHostedRunnersPlatformsGetResponse200TypeForResponse",
 )

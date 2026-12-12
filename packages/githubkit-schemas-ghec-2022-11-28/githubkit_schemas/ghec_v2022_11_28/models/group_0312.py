@@ -9,37 +9,57 @@ See https://github.com/github/rest-api-description for more information.
 
 from __future__ import annotations
 
+import datetime as _dt
 from typing import Literal, Union
 
 from pydantic import Field
 
-from githubkit.compat import GitHubModel, model_rebuild
+from githubkit.compat import ExtraGitHubModel, GitHubModel, model_rebuild
+from githubkit.typing import Missing
+from githubkit.utils import UNSET
 
 
-class OrganizationCopilotCodeReviewRunner(GitHubModel):
-    """Organization Copilot Code Review Runner Configuration
+class CopilotSpaceResource(GitHubModel):
+    """Copilot Space Resource
 
-    The effective runner configuration that Copilot code review uses for the
-    organization.
+    A resource attached to a Copilot Space.
     """
 
-    runner_type: Literal["standard", "labeled"] = Field(
-        description="The type of runner. `standard` uses GitHub-hosted runners. `labeled` uses runners that match the configured labels or runner group."
+    id: int = Field(description="The unique identifier of the resource.")
+    resource_type: Literal[
+        "repository",
+        "github_file",
+        "free_text",
+        "github_issue",
+        "github_pull_request",
+        "media_content",
+        "uploaded_text_file",
+    ] = Field(description="The type of the resource.")
+    copilot_chat_attachment_id: Missing[Union[int, None]] = Field(
+        default=UNSET, description="The ID of the associated chat attachment, if any."
     )
-    runner_labels: list[str] = Field(
-        description="The runner labels used for a labeled runner."
+    metadata: CopilotSpaceResourcePropMetadata = Field(
+        description="Resource-specific metadata. The keys and values depend on the resource type."
     )
-    runner_group_name: Union[str, None] = Field(
-        description="The runner group used for a labeled runner, or null when none is set."
+    created_at: _dt.datetime = Field(
+        description="The date and time the resource was created."
     )
-    allow_repository_customization: bool = Field(
-        description="Whether repositories can use their own runner configuration."
-    )
-    configured_by: Literal["code_review", "coding_agent"] = Field(
-        description="Which configuration the values come from. `code_review` means the organization has saved a Copilot code review runner configuration. `coding_agent` means it has not, and the values are inherited from the organization's Copilot coding agent runner configuration."
+    updated_at: _dt.datetime = Field(
+        description="The date and time the resource was last updated."
     )
 
 
-model_rebuild(OrganizationCopilotCodeReviewRunner)
+class CopilotSpaceResourcePropMetadata(ExtraGitHubModel):
+    """CopilotSpaceResourcePropMetadata
 
-__all__ = ("OrganizationCopilotCodeReviewRunner",)
+    Resource-specific metadata. The keys and values depend on the resource type.
+    """
+
+
+model_rebuild(CopilotSpaceResource)
+model_rebuild(CopilotSpaceResourcePropMetadata)
+
+__all__ = (
+    "CopilotSpaceResource",
+    "CopilotSpaceResourcePropMetadata",
+)

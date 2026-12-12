@@ -9,8 +9,6 @@ See https://github.com/github/rest-api-description for more information.
 
 from __future__ import annotations
 
-from typing import Literal
-
 from pydantic import Field
 
 from githubkit.compat import GitHubModel, model_rebuild
@@ -18,49 +16,78 @@ from githubkit.typing import Missing
 from githubkit.utils import UNSET
 
 
-class EnterprisesEnterpriseCopilotFusionModelPoliciesPatchResponse200(GitHubModel):
-    """EnterprisesEnterpriseCopilotFusionModelPoliciesPatchResponse200"""
+class EnterprisesEnterpriseCopilotCustomAgentsSourcePutResponse200(GitHubModel):
+    """EnterprisesEnterpriseCopilotCustomAgentsSourcePutResponse200"""
 
-    models: list[
-        EnterprisesEnterpriseCopilotFusionModelPoliciesPatchResponse200PropModelsItems
-    ] = Field()
+    organization: Missing[
+        EnterprisesEnterpriseCopilotCustomAgentsSourcePutResponse200PropOrganization
+    ] = Field(default=UNSET)
+    repository: Missing[
+        EnterprisesEnterpriseCopilotCustomAgentsSourcePutResponse200PropRepository
+    ] = Field(default=UNSET)
+    ruleset: Missing[
+        EnterprisesEnterpriseCopilotCustomAgentsSourcePutResponse200PropRuleset
+    ] = Field(
+        default=UNSET,
+        description="The created or existing ruleset (if create_ruleset was true).",
+    )
 
 
-class EnterprisesEnterpriseCopilotFusionModelPoliciesPatchResponse200PropModelsItems(
+class EnterprisesEnterpriseCopilotCustomAgentsSourcePutResponse200PropOrganization(
     GitHubModel
 ):
-    """EnterprisesEnterpriseCopilotFusionModelPoliciesPatchResponse200PropModelsItems"""
+    """EnterprisesEnterpriseCopilotCustomAgentsSourcePutResponse200PropOrganization"""
 
-    model_name: str = Field()
-    display_name: str = Field()
-    policy_state: Literal["enabled", "disabled"] = Field(
-        description="When editable, the Copilot Fusion layer's configured value, or `enabled` if the Copilot Fusion layer has not configured this model,\nbecause Copilot Fusion only restricts models it explicitly disables.\nWhen locked, the enterprise's explicit value or its applied default availability for an eligible model.\nReturns `enabled` when locked to an applied default availability that is delegated to organizations.\nReturns `disabled` when locked without an explicit enterprise value and the model is excluded from default availability."
+    id: Missing[int] = Field(default=UNSET, description="The ID of the organization.")
+    login: Missing[str] = Field(
+        default=UNSET, description="The login name of the organization."
     )
-    enterprise_policy_state: Literal[
-        "enabled",
-        "disabled",
-        "delegate_to_teams_and_apps",
-        "delegate_to_organizations",
-        "delegate_to_default",
-        "unconfigured",
-    ] = Field(
-        description="The separately read enterprise-layer policy for this model, used to determine whether the Copilot Fusion layer can edit its policy."
-    )
-    editable: bool = Field(
-        description="Whether the enterprise policy allows the Copilot Fusion layer's policy to be updated."
-    )
-    required_for_copilot_fusion_max: Missing[Literal[True]] = Field(
-        default=UNSET,
-        description="Indicates that the model registry explicitly marks this model as required for Copilot Fusion Max.\nOnly present with the value `true`; otherwise omitted.\nOmission does not guarantee that the model is optional or that Copilot Fusion Max is available.\nThis read-only metadata does not change model policy.",
+    avatar_url: Missing[str] = Field(
+        default=UNSET, description="The avatar URL of the organization."
     )
 
 
-model_rebuild(EnterprisesEnterpriseCopilotFusionModelPoliciesPatchResponse200)
+class EnterprisesEnterpriseCopilotCustomAgentsSourcePutResponse200PropRepository(
+    GitHubModel
+):
+    """EnterprisesEnterpriseCopilotCustomAgentsSourcePutResponse200PropRepository"""
+
+    id: Missing[int] = Field(
+        default=UNSET, description="The ID of the .github-private repository."
+    )
+    name: Missing[str] = Field(default=UNSET, description="The name of the repository.")
+    full_name: Missing[str] = Field(
+        default=UNSET, description="The full name of the repository (owner/name)."
+    )
+
+
+class EnterprisesEnterpriseCopilotCustomAgentsSourcePutResponse200PropRuleset(
+    GitHubModel
+):
+    """EnterprisesEnterpriseCopilotCustomAgentsSourcePutResponse200PropRuleset
+
+    The created or existing ruleset (if create_ruleset was true).
+    """
+
+    id: Missing[int] = Field(default=UNSET, description="The ID of the ruleset.")
+    name: Missing[str] = Field(default=UNSET, description="The name of the ruleset.")
+    enforcement: Missing[str] = Field(
+        default=UNSET, description="The enforcement level of the ruleset."
+    )
+
+
+model_rebuild(EnterprisesEnterpriseCopilotCustomAgentsSourcePutResponse200)
 model_rebuild(
-    EnterprisesEnterpriseCopilotFusionModelPoliciesPatchResponse200PropModelsItems
+    EnterprisesEnterpriseCopilotCustomAgentsSourcePutResponse200PropOrganization
 )
+model_rebuild(
+    EnterprisesEnterpriseCopilotCustomAgentsSourcePutResponse200PropRepository
+)
+model_rebuild(EnterprisesEnterpriseCopilotCustomAgentsSourcePutResponse200PropRuleset)
 
 __all__ = (
-    "EnterprisesEnterpriseCopilotFusionModelPoliciesPatchResponse200",
-    "EnterprisesEnterpriseCopilotFusionModelPoliciesPatchResponse200PropModelsItems",
+    "EnterprisesEnterpriseCopilotCustomAgentsSourcePutResponse200",
+    "EnterprisesEnterpriseCopilotCustomAgentsSourcePutResponse200PropOrganization",
+    "EnterprisesEnterpriseCopilotCustomAgentsSourcePutResponse200PropRepository",
+    "EnterprisesEnterpriseCopilotCustomAgentsSourcePutResponse200PropRuleset",
 )

@@ -11,15 +11,21 @@ from __future__ import annotations
 
 from pydantic import Field
 
-from githubkit.compat import GitHubModel, model_rebuild
+from githubkit.compat import PYDANTIC_V2, GitHubModel, model_rebuild
+
+from .group_0292 import SecretScanningCustomPatternToDryRun
 
 
-class ReposOwnerRepoStargazersCountGetResponse200(GitHubModel):
-    """ReposOwnerRepoStargazersCountGetResponse200"""
+class ReposOwnerRepoSecretScanningCustomPatternsDryRunsPostBody(GitHubModel):
+    """ReposOwnerRepoSecretScanningCustomPatternsDryRunsPostBody"""
 
-    count: int = Field()
+    patterns: list[SecretScanningCustomPatternToDryRun] = Field(
+        max_length=100 if PYDANTIC_V2 else None,
+        min_length=1 if PYDANTIC_V2 else None,
+        description="The list of custom patterns to dry run (maximum 100).",
+    )
 
 
-model_rebuild(ReposOwnerRepoStargazersCountGetResponse200)
+model_rebuild(ReposOwnerRepoSecretScanningCustomPatternsDryRunsPostBody)
 
-__all__ = ("ReposOwnerRepoStargazersCountGetResponse200",)
+__all__ = ("ReposOwnerRepoSecretScanningCustomPatternsDryRunsPostBody",)

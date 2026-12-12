@@ -76,6 +76,7 @@ if TYPE_CHECKING or is_lazy_disabled():
         RepositoryVulnerabilityAlertEvent as RepositoryVulnerabilityAlertEvent,
         SecretScanningAlertEvent as SecretScanningAlertEvent,
         SecretScanningAlertLocationEvent as SecretScanningAlertLocationEvent,
+        SecretScanningCustomPatternEvent as SecretScanningCustomPatternEvent,
         SecretScanningScanEvent as SecretScanningScanEvent,
         SecurityAdvisoryEvent as SecurityAdvisoryEvent,
         SecurityAndAnalysisEvent as SecurityAndAnalysisEvent,
@@ -152,6 +153,7 @@ if TYPE_CHECKING or is_lazy_disabled():
         repository_vulnerability_alert_action_types as repository_vulnerability_alert_action_types,
         secret_scanning_alert_action_types as secret_scanning_alert_action_types,
         secret_scanning_alert_location_action_types as secret_scanning_alert_location_action_types,
+        secret_scanning_custom_pattern_action_types as secret_scanning_custom_pattern_action_types,
         secret_scanning_scan_action_types as secret_scanning_scan_action_types,
         security_advisory_action_types as security_advisory_action_types,
         security_and_analysis_action_types as security_and_analysis_action_types,
@@ -429,6 +431,10 @@ else:
         "githubkit_schemas.v2026_03_10.webhooks.secret_scanning_alert_location": (
             "SecretScanningAlertLocationEvent",
             "secret_scanning_alert_location_action_types",
+        ),
+        "githubkit_schemas.v2026_03_10.webhooks.secret_scanning_custom_pattern": (
+            "SecretScanningCustomPatternEvent",
+            "secret_scanning_custom_pattern_action_types",
         ),
         "githubkit_schemas.v2026_03_10.webhooks.secret_scanning_scan": (
             "SecretScanningScanEvent",

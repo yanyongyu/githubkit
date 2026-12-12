@@ -14,17 +14,17 @@ from pydantic import Field
 from githubkit.compat import GitHubModel, model_rebuild
 
 
-class AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdPutResponse409(GitHubModel):
-    """AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdPutResponse409
+class AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdPutBody(GitHubModel):
+    """AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdPutBody
 
-    Structured error response with a stable machine-readable code.
+    Membership version used to guard the attachment.
     """
 
-    message: str = Field(description="Human-readable summary of the error.")
-    code: str = Field(description="Stable machine-readable error code.")
-    documentation_url: str = Field(description="URL to relevant API documentation.")
+    expected_tag_membership_version: str = Field(
+        description="The tag_membership_version from the caller's automation read, or version from its membership read, copied unchanged. Empty or stale versions return 409 without a write."
+    )
 
 
-model_rebuild(AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdPutResponse409)
+model_rebuild(AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdPutBody)
 
-__all__ = ("AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdPutResponse409",)
+__all__ = ("AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdPutBody",)

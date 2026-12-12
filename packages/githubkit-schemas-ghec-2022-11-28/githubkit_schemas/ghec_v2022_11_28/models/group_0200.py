@@ -9,23 +9,28 @@ See https://github.com/github/rest-api-description for more information.
 
 from __future__ import annotations
 
-from typing import Literal
-
 from pydantic import Field
 
 from githubkit.compat import GitHubModel, model_rebuild
+from githubkit.typing import Missing
+from githubkit.utils import UNSET
 
 
-class RepositoryRuleLicenseComplianceScanning(GitHubModel):
-    """license_compliance_scanning
+class RepositoryRuleCodeCoveragePropParameters(GitHubModel):
+    """RepositoryRuleCodeCoveragePropParameters"""
 
-    Enforce any added or changed dependencies to comply with the organization's
-    license policy.
-    """
+    max_coverage_drop: Missing[float] = Field(
+        le=100.0,
+        default=UNSET,
+        description="The maximum percentage points that line coverage may drop relative to the default branch. Pull requests that reduce line coverage by more than this amount will be blocked.",
+    )
+    minimum_coverage: Missing[float] = Field(
+        le=100.0,
+        default=UNSET,
+        description="The absolute minimum line coverage percentage required. Pull requests with line coverage below this threshold will be blocked.",
+    )
 
-    type: Literal["license_compliance_scanning"] = Field()
 
+model_rebuild(RepositoryRuleCodeCoveragePropParameters)
 
-model_rebuild(RepositoryRuleLicenseComplianceScanning)
-
-__all__ = ("RepositoryRuleLicenseComplianceScanning",)
+__all__ = ("RepositoryRuleCodeCoveragePropParameters",)

@@ -13,10 +13,10 @@ from typing import Literal
 from typing_extensions import NotRequired, TypedDict
 
 
-class AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdDeleteResponse429Type(
+class AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdDeleteResponse400Type(
     TypedDict
 ):
-    """AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdDeleteResponse429
+    """AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdDeleteResponse400
 
     Structured error response following GitHub REST API conventions.
     For 422 Unprocessable Entity the errors array contains validation
@@ -27,7 +27,7 @@ class AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdDeleteResponse429Type(
     message: str
     errors: NotRequired[
         list[
-            AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdDeleteResponse429PropErrorsItemsType
+            AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdDeleteResponse400PropErrorsItemsType
         ]
     ]
     documentation_url: str
@@ -35,10 +35,10 @@ class AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdDeleteResponse429Type(
     limited_resource: NotRequired[str]
 
 
-class AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdDeleteResponse429TypeForResponse(
+class AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdDeleteResponse400TypeForResponse(
     TypedDict
 ):
-    """AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdDeleteResponse429
+    """AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdDeleteResponse400
 
     Structured error response following GitHub REST API conventions.
     For 422 Unprocessable Entity the errors array contains validation
@@ -49,7 +49,7 @@ class AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdDeleteResponse429TypeF
     message: str
     errors: NotRequired[
         list[
-            AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdDeleteResponse429PropErrorsItemsTypeForResponse
+            AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdDeleteResponse400PropErrorsItemsTypeForResponse
         ]
     ]
     documentation_url: str
@@ -57,10 +57,10 @@ class AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdDeleteResponse429TypeF
     limited_resource: NotRequired[str]
 
 
-class AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdDeleteResponse429PropErrorsItemsType(
+class AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdDeleteResponse400PropErrorsItemsType(
     TypedDict
 ):
-    """AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdDeleteResponse429PropErrorsI
+    """AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdDeleteResponse400PropErrorsI
     tems
 
     A single validation error
@@ -77,10 +77,10 @@ class AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdDeleteResponse429PropE
     message: NotRequired[str]
 
 
-class AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdDeleteResponse429PropErrorsItemsTypeForResponse(
+class AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdDeleteResponse400PropErrorsItemsTypeForResponse(
     TypedDict
 ):
-    """AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdDeleteResponse429PropErrorsI
+    """AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdDeleteResponse400PropErrorsI
     tems
 
     A single validation error
@@ -98,8 +98,8 @@ class AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdDeleteResponse429PropE
 
 
 __all__ = (
-    "AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdDeleteResponse429PropErrorsItemsType",
-    "AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdDeleteResponse429PropErrorsItemsTypeForResponse",
-    "AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdDeleteResponse429Type",
-    "AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdDeleteResponse429TypeForResponse",
+    "AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdDeleteResponse400PropErrorsItemsType",
+    "AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdDeleteResponse400PropErrorsItemsTypeForResponse",
+    "AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdDeleteResponse400Type",
+    "AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdDeleteResponse400TypeForResponse",
 )

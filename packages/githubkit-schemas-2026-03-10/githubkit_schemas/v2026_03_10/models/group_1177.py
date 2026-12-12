@@ -18,8 +18,8 @@ from githubkit.typing import Missing
 from githubkit.utils import UNSET
 
 
-class AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdPutResponse500(GitHubModel):
-    """AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdPutResponse500
+class AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdPutResponse401(GitHubModel):
+    """AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdPutResponse401
 
     Structured error response following GitHub REST API conventions.
     For 422 Unprocessable Entity the errors array contains validation
@@ -32,7 +32,7 @@ class AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdPutResponse500(GitHubM
     )
     errors: Missing[
         list[
-            AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdPutResponse500PropErrorsItems
+            AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdPutResponse401PropErrorsItems
         ]
     ] = Field(
         default=UNSET,
@@ -49,10 +49,10 @@ class AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdPutResponse500(GitHubM
     )
 
 
-class AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdPutResponse500PropErrorsItems(
+class AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdPutResponse401PropErrorsItems(
     GitHubModel
 ):
-    """AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdPutResponse500PropErrorsItem
+    """AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdPutResponse401PropErrorsItem
     s
 
     A single validation error
@@ -72,12 +72,12 @@ class AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdPutResponse500PropErro
     )
 
 
-model_rebuild(AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdPutResponse500)
+model_rebuild(AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdPutResponse401)
 model_rebuild(
-    AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdPutResponse500PropErrorsItems
+    AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdPutResponse401PropErrorsItems
 )
 
 __all__ = (
-    "AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdPutResponse500",
-    "AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdPutResponse500PropErrorsItems",
+    "AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdPutResponse401",
+    "AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdPutResponse401PropErrorsItems",
 )

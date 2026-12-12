@@ -9,21 +9,56 @@ See https://github.com/github/rest-api-description for more information.
 
 from __future__ import annotations
 
-from typing import Literal
-
 from pydantic import Field
 
-from githubkit.compat import GitHubModel, model_rebuild
+from githubkit.compat import ExtraGitHubModel, GitHubModel, model_rebuild
+from githubkit.typing import Missing
+from githubkit.utils import UNSET
 
 
-class UserEmailVisibilityPatchBody(GitHubModel):
-    """UserEmailVisibilityPatchBody"""
+class ReposTemplateOwnerTemplateRepoGeneratePostBody(GitHubModel):
+    """ReposTemplateOwnerTemplateRepoGeneratePostBody"""
 
-    visibility: Literal["public", "private"] = Field(
-        description="Denotes whether an email is publicly visible."
+    owner: Missing[str] = Field(
+        default=UNSET,
+        description="The organization or person who will own the new repository. To create a new repository in an organization, the authenticated user must be a member of the specified organization.",
+    )
+    name: str = Field(description="The name of the new repository.")
+    description: Missing[str] = Field(
+        default=UNSET, description="A short description of the new repository."
+    )
+    include_all_branches: Missing[bool] = Field(
+        default=UNSET,
+        description="Set to `true` to include the directory structure and files from all branches in the template repository, and not just the default branch. Default: `false`.",
+    )
+    private: Missing[bool] = Field(
+        default=UNSET,
+        description="Either `true` to create a new private repository or `false` to create a new public one.",
+    )
+    custom_properties: Missing[
+        ReposTemplateOwnerTemplateRepoGeneratePostBodyPropCustomProperties
+    ] = Field(
+        default=UNSET,
+        description="The custom properties for the new repository. The keys are the custom property names, and the values are the corresponding custom property values.\nThis parameter is only supported for organization-owned repositories. Providing it when the owner is a user returns HTTP 422.",
     )
 
 
-model_rebuild(UserEmailVisibilityPatchBody)
+class ReposTemplateOwnerTemplateRepoGeneratePostBodyPropCustomProperties(
+    ExtraGitHubModel
+):
+    """ReposTemplateOwnerTemplateRepoGeneratePostBodyPropCustomProperties
 
-__all__ = ("UserEmailVisibilityPatchBody",)
+    The custom properties for the new repository. The keys are the custom property
+    names, and the values are the corresponding custom property values.
+    This parameter is only supported for organization-owned repositories. Providing
+    it when the owner is a user returns HTTP 422.
+    """
+
+
+model_rebuild(ReposTemplateOwnerTemplateRepoGeneratePostBody)
+model_rebuild(ReposTemplateOwnerTemplateRepoGeneratePostBodyPropCustomProperties)
+
+__all__ = (
+    "ReposTemplateOwnerTemplateRepoGeneratePostBody",
+    "ReposTemplateOwnerTemplateRepoGeneratePostBodyPropCustomProperties",
+)

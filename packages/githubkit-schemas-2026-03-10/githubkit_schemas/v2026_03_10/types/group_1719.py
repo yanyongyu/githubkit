@@ -9,67 +9,22 @@ See https://github.com/github/rest-api-description for more information.
 
 from __future__ import annotations
 
-from typing import Any, TypeAlias
-from typing_extensions import NotRequired, TypedDict
+from typing_extensions import TypedDict
 
 
-class ReposTemplateOwnerTemplateRepoGeneratePostBodyType(TypedDict):
-    """ReposTemplateOwnerTemplateRepoGeneratePostBody"""
+class ReposOwnerRepoSecurityAdvisoriesGhsaIdCommentsPostBodyType(TypedDict):
+    """ReposOwnerRepoSecurityAdvisoriesGhsaIdCommentsPostBody"""
 
-    owner: NotRequired[str]
-    name: str
-    description: NotRequired[str]
-    include_all_branches: NotRequired[bool]
-    private: NotRequired[bool]
-    custom_properties: NotRequired[
-        ReposTemplateOwnerTemplateRepoGeneratePostBodyPropCustomPropertiesType
-    ]
+    body: str
 
 
-class ReposTemplateOwnerTemplateRepoGeneratePostBodyTypeForResponse(TypedDict):
-    """ReposTemplateOwnerTemplateRepoGeneratePostBody"""
+class ReposOwnerRepoSecurityAdvisoriesGhsaIdCommentsPostBodyTypeForResponse(TypedDict):
+    """ReposOwnerRepoSecurityAdvisoriesGhsaIdCommentsPostBody"""
 
-    owner: NotRequired[str]
-    name: str
-    description: NotRequired[str]
-    include_all_branches: NotRequired[bool]
-    private: NotRequired[bool]
-    custom_properties: NotRequired[
-        ReposTemplateOwnerTemplateRepoGeneratePostBodyPropCustomPropertiesTypeForResponse
-    ]
-
-
-ReposTemplateOwnerTemplateRepoGeneratePostBodyPropCustomPropertiesType: TypeAlias = (
-    dict[str, Any]
-)
-"""ReposTemplateOwnerTemplateRepoGeneratePostBodyPropCustomProperties
-
-The custom properties for the new repository. The keys are the custom property
-names, and the values are the corresponding custom property values.
-During rollout, this parameter is available only for organization-owned
-repositories when template repository custom properties support has been enabled
-for the destination organization. Otherwise, providing this parameter returns
-HTTP 422.
-"""
-
-
-ReposTemplateOwnerTemplateRepoGeneratePostBodyPropCustomPropertiesTypeForResponse: TypeAlias = dict[
-    str, Any
-]
-"""ReposTemplateOwnerTemplateRepoGeneratePostBodyPropCustomProperties
-
-The custom properties for the new repository. The keys are the custom property
-names, and the values are the corresponding custom property values.
-During rollout, this parameter is available only for organization-owned
-repositories when template repository custom properties support has been enabled
-for the destination organization. Otherwise, providing this parameter returns
-HTTP 422.
-"""
+    body: str
 
 
 __all__ = (
-    "ReposTemplateOwnerTemplateRepoGeneratePostBodyPropCustomPropertiesType",
-    "ReposTemplateOwnerTemplateRepoGeneratePostBodyPropCustomPropertiesTypeForResponse",
-    "ReposTemplateOwnerTemplateRepoGeneratePostBodyType",
-    "ReposTemplateOwnerTemplateRepoGeneratePostBodyTypeForResponse",
+    "ReposOwnerRepoSecurityAdvisoriesGhsaIdCommentsPostBodyType",
+    "ReposOwnerRepoSecurityAdvisoriesGhsaIdCommentsPostBodyTypeForResponse",
 )

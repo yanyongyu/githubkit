@@ -18,8 +18,8 @@ from githubkit.typing import Missing
 from githubkit.utils import UNSET
 
 
-class AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse400(GitHubModel):
-    """AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse400
+class AgentsReposOwnerRepoAutomationTagsTagIdDeleteResponse503(GitHubModel):
+    """AgentsReposOwnerRepoAutomationTagsTagIdDeleteResponse503
 
     Structured error response following GitHub REST API conventions.
     For 422 Unprocessable Entity the errors array contains validation
@@ -31,7 +31,7 @@ class AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse400(GitHubModel):
         description='Summary message (e.g. "Validation Failed", "Not Found")'
     )
     errors: Missing[
-        list[AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse400PropErrorsItems]
+        list[AgentsReposOwnerRepoAutomationTagsTagIdDeleteResponse503PropErrorsItems]
     ] = Field(
         default=UNSET,
         description="List of validation errors (present only for 422 responses)",
@@ -47,10 +47,10 @@ class AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse400(GitHubModel):
     )
 
 
-class AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse400PropErrorsItems(
+class AgentsReposOwnerRepoAutomationTagsTagIdDeleteResponse503PropErrorsItems(
     GitHubModel
 ):
-    """AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse400PropErrorsItems
+    """AgentsReposOwnerRepoAutomationTagsTagIdDeleteResponse503PropErrorsItems
 
     A single validation error
     """
@@ -69,10 +69,10 @@ class AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse400PropErrorsItems(
     )
 
 
-model_rebuild(AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse400)
-model_rebuild(AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse400PropErrorsItems)
+model_rebuild(AgentsReposOwnerRepoAutomationTagsTagIdDeleteResponse503)
+model_rebuild(AgentsReposOwnerRepoAutomationTagsTagIdDeleteResponse503PropErrorsItems)
 
 __all__ = (
-    "AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse400",
-    "AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse400PropErrorsItems",
+    "AgentsReposOwnerRepoAutomationTagsTagIdDeleteResponse503",
+    "AgentsReposOwnerRepoAutomationTagsTagIdDeleteResponse503PropErrorsItems",
 )

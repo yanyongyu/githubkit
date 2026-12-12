@@ -9,69 +9,100 @@ See https://github.com/github/rest-api-description for more information.
 
 from __future__ import annotations
 
-from typing import Literal, Union
-from typing_extensions import TypedDict
+from typing_extensions import NotRequired, TypedDict
 
 
-class RepositoryCopilotCodeReviewSettingsType(TypedDict):
-    """Repository Copilot Code Review Settings
+class RepositoryRuleViolationErrorType(TypedDict):
+    """RepositoryRuleViolationError
 
-    The repository's Copilot code review settings. These settings tune reviews; they
-    do not enable Copilot code review.
+    Repository rule violation was detected
     """
 
-    review_effort: RepositoryCopilotCodeReviewSettingsPropReviewEffortType
-    available_review_efforts: list[str]
-    severity_filter: Literal["no_filter", "low", "low_and_medium"]
-    custom_instructions_enabled: bool
-    mcp_enabled: bool
-    cross_repo_context_enabled: bool
+    message: NotRequired[str]
+    documentation_url: NotRequired[str]
+    status: NotRequired[str]
+    metadata: NotRequired[RepositoryRuleViolationErrorPropMetadataType]
 
 
-class RepositoryCopilotCodeReviewSettingsTypeForResponse(TypedDict):
-    """Repository Copilot Code Review Settings
+class RepositoryRuleViolationErrorTypeForResponse(TypedDict):
+    """RepositoryRuleViolationError
 
-    The repository's Copilot code review settings. These settings tune reviews; they
-    do not enable Copilot code review.
+    Repository rule violation was detected
     """
 
-    review_effort: RepositoryCopilotCodeReviewSettingsPropReviewEffortTypeForResponse
-    available_review_efforts: list[str]
-    severity_filter: Literal["no_filter", "low", "low_and_medium"]
-    custom_instructions_enabled: bool
-    mcp_enabled: bool
-    cross_repo_context_enabled: bool
+    message: NotRequired[str]
+    documentation_url: NotRequired[str]
+    status: NotRequired[str]
+    metadata: NotRequired[RepositoryRuleViolationErrorPropMetadataTypeForResponse]
 
 
-class RepositoryCopilotCodeReviewSettingsPropReviewEffortType(TypedDict):
-    """RepositoryCopilotCodeReviewSettingsPropReviewEffort
+class RepositoryRuleViolationErrorPropMetadataType(TypedDict):
+    """RepositoryRuleViolationErrorPropMetadata"""
 
-    The review effort for the repository. For more information, see [Review effort
-    level](https://docs.github.com/enterprise-cloud@latest/copilot/concepts/agent-
-    capabilities/agent-powered-workflows-and-operations/code-review#review-effort-
-    level).
+    secret_scanning: NotRequired[
+        RepositoryRuleViolationErrorPropMetadataPropSecretScanningType
+    ]
+
+
+class RepositoryRuleViolationErrorPropMetadataTypeForResponse(TypedDict):
+    """RepositoryRuleViolationErrorPropMetadata"""
+
+    secret_scanning: NotRequired[
+        RepositoryRuleViolationErrorPropMetadataPropSecretScanningTypeForResponse
+    ]
+
+
+class RepositoryRuleViolationErrorPropMetadataPropSecretScanningType(TypedDict):
+    """RepositoryRuleViolationErrorPropMetadataPropSecretScanning"""
+
+    bypass_placeholders: NotRequired[
+        list[
+            RepositoryRuleViolationErrorPropMetadataPropSecretScanningPropBypassPlaceholdersItemsType
+        ]
+    ]
+
+
+class RepositoryRuleViolationErrorPropMetadataPropSecretScanningTypeForResponse(
+    TypedDict
+):
+    """RepositoryRuleViolationErrorPropMetadataPropSecretScanning"""
+
+    bypass_placeholders: NotRequired[
+        list[
+            RepositoryRuleViolationErrorPropMetadataPropSecretScanningPropBypassPlaceholdersItemsTypeForResponse
+        ]
+    ]
+
+
+class RepositoryRuleViolationErrorPropMetadataPropSecretScanningPropBypassPlaceholdersItemsType(
+    TypedDict
+):
+    """RepositoryRuleViolationErrorPropMetadataPropSecretScanningPropBypassPlaceholders
+    Items
     """
 
-    configured: Union[str, None]
-    effective: str
+    placeholder_id: NotRequired[str]
+    token_type: NotRequired[str]
 
 
-class RepositoryCopilotCodeReviewSettingsPropReviewEffortTypeForResponse(TypedDict):
-    """RepositoryCopilotCodeReviewSettingsPropReviewEffort
-
-    The review effort for the repository. For more information, see [Review effort
-    level](https://docs.github.com/enterprise-cloud@latest/copilot/concepts/agent-
-    capabilities/agent-powered-workflows-and-operations/code-review#review-effort-
-    level).
+class RepositoryRuleViolationErrorPropMetadataPropSecretScanningPropBypassPlaceholdersItemsTypeForResponse(
+    TypedDict
+):
+    """RepositoryRuleViolationErrorPropMetadataPropSecretScanningPropBypassPlaceholders
+    Items
     """
 
-    configured: Union[str, None]
-    effective: str
+    placeholder_id: NotRequired[str]
+    token_type: NotRequired[str]
 
 
 __all__ = (
-    "RepositoryCopilotCodeReviewSettingsPropReviewEffortType",
-    "RepositoryCopilotCodeReviewSettingsPropReviewEffortTypeForResponse",
-    "RepositoryCopilotCodeReviewSettingsType",
-    "RepositoryCopilotCodeReviewSettingsTypeForResponse",
+    "RepositoryRuleViolationErrorPropMetadataPropSecretScanningPropBypassPlaceholdersItemsType",
+    "RepositoryRuleViolationErrorPropMetadataPropSecretScanningPropBypassPlaceholdersItemsTypeForResponse",
+    "RepositoryRuleViolationErrorPropMetadataPropSecretScanningType",
+    "RepositoryRuleViolationErrorPropMetadataPropSecretScanningTypeForResponse",
+    "RepositoryRuleViolationErrorPropMetadataType",
+    "RepositoryRuleViolationErrorPropMetadataTypeForResponse",
+    "RepositoryRuleViolationErrorType",
+    "RepositoryRuleViolationErrorTypeForResponse",
 )

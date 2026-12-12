@@ -9,8 +9,7 @@ See https://github.com/github/rest-api-description for more information.
 
 from __future__ import annotations
 
-import datetime as _dt
-from typing import Union
+from typing import Literal, Union
 
 from pydantic import Field
 
@@ -19,22 +18,43 @@ from githubkit.typing import Missing
 from githubkit.utils import UNSET
 
 
-class Key(GitHubModel):
-    """Key
+class UserCreateIssueField(GitHubModel):
+    """UserCreateIssueField"""
 
-    Key
-    """
+    name: str = Field(description="Name of the issue field.")
+    description: Missing[Union[str, None]] = Field(
+        default=UNSET, description="Description of the issue field."
+    )
+    data_type: Literal["text", "date", "single_select", "multi_select", "number"] = (
+        Field(description="The data type of the issue field.")
+    )
+    visibility: Missing[Literal["restricted", "all"]] = Field(
+        default=UNSET,
+        description="The visibility of the issue field. Can be `restricted` (visible only to the owner and to collaborators on the repository the field is read through) or `all` (visible to all users who can see issues). Defaults to `restricted`.",
+    )
+    options: Missing[Union[list[UserCreateIssueFieldPropOptionsItems], None]] = Field(
+        default=UNSET,
+        description="Options for select fields. Required when data_type is 'single_select' or 'multi_select'.",
+    )
 
-    key: str = Field()
-    id: int = Field()
-    url: str = Field()
-    title: str = Field()
-    created_at: _dt.datetime = Field()
-    verified: bool = Field()
-    read_only: bool = Field()
-    last_used: Missing[Union[_dt.datetime, None]] = Field(default=UNSET)
+
+class UserCreateIssueFieldPropOptionsItems(GitHubModel):
+    """UserCreateIssueFieldPropOptionsItems"""
+
+    name: str = Field(description="Name of the option.")
+    description: Missing[Union[str, None]] = Field(
+        default=UNSET, description="Description of the option."
+    )
+    color: Literal[
+        "gray", "blue", "green", "yellow", "orange", "red", "pink", "purple"
+    ] = Field(description="Color for the option.")
+    priority: int = Field(description="Priority of the option for ordering.")
 
 
-model_rebuild(Key)
+model_rebuild(UserCreateIssueField)
+model_rebuild(UserCreateIssueFieldPropOptionsItems)
 
-__all__ = ("Key",)
+__all__ = (
+    "UserCreateIssueField",
+    "UserCreateIssueFieldPropOptionsItems",
+)

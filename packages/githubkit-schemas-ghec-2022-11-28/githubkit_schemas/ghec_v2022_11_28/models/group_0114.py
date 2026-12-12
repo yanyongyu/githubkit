@@ -9,32 +9,31 @@ See https://github.com/github/rest-api-description for more information.
 
 from __future__ import annotations
 
-from typing import Literal, Union
+import datetime as _dt
 
 from pydantic import Field
 
 from githubkit.compat import GitHubModel, model_rebuild
 
 
-class EnterpriseCopilotCodeReviewPolicy(GitHubModel):
-    """Enterprise Copilot Code Review Policy
+class CopilotUsageMetrics28DayReport(GitHubModel):
+    """Copilot Metrics 28 Day Report
 
-    The configured enterprise policy, rather than a user's effective Copilot code
-    review access.
+    Links to download the latest Copilot usage metrics report for an
+    enterprise/organization.
     """
 
-    policy_state: Union[
-        Literal[
-            "enabled_for_all_organizations",
-            "disabled_for_all_organizations",
-            "configured_by_organization_admins",
-        ],
-        None,
-    ] = Field(
-        description="The configured policy. Null means the enterprise has not configured a policy."
+    download_links: list[str] = Field(
+        description="The URLs to download the latest Copilot usage metrics report for the enterprise/organization."
+    )
+    report_start_day: _dt.date = Field(
+        description="The start date of the report period in `YYYY-MM-DD` format."
+    )
+    report_end_day: _dt.date = Field(
+        description="The end date of the report period in `YYYY-MM-DD` format."
     )
 
 
-model_rebuild(EnterpriseCopilotCodeReviewPolicy)
+model_rebuild(CopilotUsageMetrics28DayReport)
 
-__all__ = ("EnterpriseCopilotCodeReviewPolicy",)
+__all__ = ("CopilotUsageMetrics28DayReport",)

@@ -19,7 +19,7 @@ from githubkit.typing import Missing
 from githubkit.utils import UNSET
 
 from .group_0003 import SimpleUser
-from .group_0282 import (
+from .group_0283 import (
     SecretScanningLocationActionsLog,
     SecretScanningLocationCommit,
     SecretScanningLocationDiscussionComment,
@@ -29,21 +29,20 @@ from .group_0282 import (
     SecretScanningLocationPullRequestReview,
     SecretScanningLocationWikiCommit,
 )
-from .group_0283 import (
+from .group_0284 import (
     SecretScanningLocationIssueComment,
     SecretScanningLocationIssueTitle,
     SecretScanningLocationPullRequestReviewComment,
     SecretScanningLocationPullRequestTitle,
 )
-from .group_0284 import (
+from .group_0285 import (
     SecretScanningLocationDiscussionBody,
     SecretScanningLocationPullRequestComment,
 )
-from .group_0526 import SecretScanningAlertMetadataItems
 
 
-class SecretScanningAlertWithMetadata(GitHubModel):
-    """SecretScanningAlertWithMetadata"""
+class SecretScanningAlert(GitHubModel):
+    """SecretScanningAlert"""
 
     number: Missing[int] = Field(
         default=UNSET, description="The security alert number."
@@ -168,12 +167,8 @@ class SecretScanningAlertWithMetadata(GitHubModel):
         description="An optional comment from the closure request reviewer.",
     )
     closure_request_reviewer: Missing[Union[SimpleUser, None]] = Field(default=UNSET)
-    metadata: Missing[list[SecretScanningAlertMetadataItems]] = Field(
-        default=UNSET,
-        description="A list of metadata key/value pairs associated with the secret scanning alert.",
-    )
 
 
-model_rebuild(SecretScanningAlertWithMetadata)
+model_rebuild(SecretScanningAlert)
 
-__all__ = ("SecretScanningAlertWithMetadata",)
+__all__ = ("SecretScanningAlert",)

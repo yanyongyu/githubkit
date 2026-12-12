@@ -18,93 +18,78 @@ from githubkit.compat import GitHubModel, model_rebuild
 from githubkit.typing import Missing
 from githubkit.utils import UNSET
 
-from .group_0647 import SearchResultTextMatchesItems
+from .group_0649 import SearchResultTextMatchesItems
 
 
-class TopicSearchResultItem(GitHubModel):
-    """Topic Search Result Item
+class LabelSearchResultItem(GitHubModel):
+    """Label Search Result Item
 
-    Topic Search Result Item
+    Label Search Result Item
     """
 
+    id: int = Field()
+    node_id: str = Field()
+    url: str = Field()
     name: str = Field()
-    display_name: Union[str, None] = Field()
-    short_description: Union[str, None] = Field()
+    color: str = Field()
+    default: bool = Field()
     description: Union[str, None] = Field()
-    created_by: Union[str, None] = Field()
-    released: Union[str, None] = Field()
-    created_at: _dt.datetime = Field()
-    updated_at: _dt.datetime = Field()
-    featured: bool = Field()
-    curated: bool = Field()
+    archived_at: Union[_dt.datetime, None] = Field(
+        description="Timestamp indicating when the label was archived, or `null` if it has not been archived."
+    )
+    archived_by: Union[LabelSearchResultItemPropArchivedBy, None] = Field(
+        description="The user who archived the label, or `null` if it has not been archived."
+    )
     score: float = Field()
-    repository_count: Missing[Union[int, None]] = Field(default=UNSET)
-    logo_url: Missing[Union[str, None]] = Field(default=UNSET)
     text_matches: Missing[list[SearchResultTextMatchesItems]] = Field(
         default=UNSET, title="Search Result Text Matches"
     )
-    related: Missing[Union[list[TopicSearchResultItemPropRelatedItems], None]] = Field(
-        default=UNSET
-    )
-    aliases: Missing[Union[list[TopicSearchResultItemPropAliasesItems], None]] = Field(
-        default=UNSET
-    )
 
 
-class TopicSearchResultItemPropRelatedItems(GitHubModel):
-    """TopicSearchResultItemPropRelatedItems"""
+class LabelSearchResultItemPropArchivedBy(GitHubModel):
+    """LabelSearchResultItemPropArchivedBy
 
-    topic_relation: Missing[TopicSearchResultItemPropRelatedItemsPropTopicRelation] = (
-        Field(default=UNSET)
-    )
+    The user who archived the label, or `null` if it has not been archived.
+    """
 
-
-class TopicSearchResultItemPropRelatedItemsPropTopicRelation(GitHubModel):
-    """TopicSearchResultItemPropRelatedItemsPropTopicRelation"""
-
-    id: Missing[int] = Field(default=UNSET)
-    name: Missing[str] = Field(default=UNSET)
-    topic_id: Missing[int] = Field(default=UNSET)
-    relation_type: Missing[str] = Field(default=UNSET)
-
-
-class TopicSearchResultItemPropAliasesItems(GitHubModel):
-    """TopicSearchResultItemPropAliasesItems"""
-
-    topic_relation: Missing[TopicSearchResultItemPropAliasesItemsPropTopicRelation] = (
-        Field(default=UNSET)
-    )
-
-
-class TopicSearchResultItemPropAliasesItemsPropTopicRelation(GitHubModel):
-    """TopicSearchResultItemPropAliasesItemsPropTopicRelation"""
-
-    id: Missing[int] = Field(default=UNSET)
-    name: Missing[str] = Field(default=UNSET)
-    topic_id: Missing[int] = Field(default=UNSET)
-    relation_type: Missing[str] = Field(default=UNSET)
+    name: Missing[Union[str, None]] = Field(default=UNSET)
+    email: Missing[Union[str, None]] = Field(default=UNSET)
+    login: str = Field()
+    id: int = Field()
+    node_id: str = Field()
+    avatar_url: str = Field()
+    gravatar_id: Union[str, None] = Field()
+    url: str = Field()
+    html_url: str = Field()
+    followers_url: str = Field()
+    following_url: str = Field()
+    gists_url: str = Field()
+    starred_url: str = Field()
+    subscriptions_url: str = Field()
+    organizations_url: str = Field()
+    repos_url: str = Field()
+    events_url: str = Field()
+    received_events_url: str = Field()
+    type: str = Field()
+    site_admin: bool = Field()
+    starred_at: Missing[str] = Field(default=UNSET)
+    user_view_type: Missing[str] = Field(default=UNSET)
 
 
-class SearchTopicsGetResponse200(GitHubModel):
-    """SearchTopicsGetResponse200"""
+class SearchLabelsGetResponse200(GitHubModel):
+    """SearchLabelsGetResponse200"""
 
     total_count: int = Field()
     incomplete_results: bool = Field()
-    items: list[TopicSearchResultItem] = Field()
+    items: list[LabelSearchResultItem] = Field()
 
 
-model_rebuild(TopicSearchResultItem)
-model_rebuild(TopicSearchResultItemPropRelatedItems)
-model_rebuild(TopicSearchResultItemPropRelatedItemsPropTopicRelation)
-model_rebuild(TopicSearchResultItemPropAliasesItems)
-model_rebuild(TopicSearchResultItemPropAliasesItemsPropTopicRelation)
-model_rebuild(SearchTopicsGetResponse200)
+model_rebuild(LabelSearchResultItem)
+model_rebuild(LabelSearchResultItemPropArchivedBy)
+model_rebuild(SearchLabelsGetResponse200)
 
 __all__ = (
-    "SearchTopicsGetResponse200",
-    "TopicSearchResultItem",
-    "TopicSearchResultItemPropAliasesItems",
-    "TopicSearchResultItemPropAliasesItemsPropTopicRelation",
-    "TopicSearchResultItemPropRelatedItems",
-    "TopicSearchResultItemPropRelatedItemsPropTopicRelation",
+    "LabelSearchResultItem",
+    "LabelSearchResultItemPropArchivedBy",
+    "SearchLabelsGetResponse200",
 )

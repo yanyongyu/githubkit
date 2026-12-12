@@ -9,59 +9,57 @@ See https://github.com/github/rest-api-description for more information.
 
 from __future__ import annotations
 
-from typing import Union
+from typing import Literal, Union
 from typing_extensions import NotRequired, TypedDict
 
 
-class OrgsOrgHooksPostBodyType(TypedDict):
-    """OrgsOrgHooksPostBody"""
+class OrgsOrgCopilotPoliciesCodeReviewPutResponse409Type(TypedDict):
+    """OrgsOrgCopilotPoliciesCodeReviewPutResponse409"""
 
-    name: str
-    config: OrgsOrgHooksPostBodyPropConfigType
-    events: NotRequired[list[str]]
-    active: NotRequired[bool]
-
-
-class OrgsOrgHooksPostBodyTypeForResponse(TypedDict):
-    """OrgsOrgHooksPostBody"""
-
-    name: str
-    config: OrgsOrgHooksPostBodyPropConfigTypeForResponse
-    events: NotRequired[list[str]]
-    active: NotRequired[bool]
+    message: str
+    documentation_url: NotRequired[str]
+    status: NotRequired[str]
+    code: Literal["POLICY_MANAGED_BY_ENTERPRISE"]
+    policy: OrganizationCopilotCodeReviewPolicyType
 
 
-class OrgsOrgHooksPostBodyPropConfigType(TypedDict):
-    """OrgsOrgHooksPostBodyPropConfig
+class OrgsOrgCopilotPoliciesCodeReviewPutResponse409TypeForResponse(TypedDict):
+    """OrgsOrgCopilotPoliciesCodeReviewPutResponse409"""
 
-    Key/value pairs to provide settings for this webhook.
+    message: str
+    documentation_url: NotRequired[str]
+    status: NotRequired[str]
+    code: Literal["POLICY_MANAGED_BY_ENTERPRISE"]
+    policy: OrganizationCopilotCodeReviewPolicyTypeForResponse
+
+
+class OrganizationCopilotCodeReviewPolicyType(TypedDict):
+    """Organization Copilot Code Review Policy
+
+    The organization's configured and effective Copilot code review policy.
     """
 
-    url: str
-    content_type: NotRequired[str]
-    secret: NotRequired[str]
-    insecure_ssl: NotRequired[Union[str, float]]
-    username: NotRequired[str]
-    password: NotRequired[str]
+    configured_state: Union[Literal["enabled", "disabled"], None]
+    effective_state: Literal["enabled", "disabled"]
+    editable: bool
+    managed_by: Literal["enterprise", "organization"]
 
 
-class OrgsOrgHooksPostBodyPropConfigTypeForResponse(TypedDict):
-    """OrgsOrgHooksPostBodyPropConfig
+class OrganizationCopilotCodeReviewPolicyTypeForResponse(TypedDict):
+    """Organization Copilot Code Review Policy
 
-    Key/value pairs to provide settings for this webhook.
+    The organization's configured and effective Copilot code review policy.
     """
 
-    url: str
-    content_type: NotRequired[str]
-    secret: NotRequired[str]
-    insecure_ssl: NotRequired[Union[str, float]]
-    username: NotRequired[str]
-    password: NotRequired[str]
+    configured_state: Union[Literal["enabled", "disabled"], None]
+    effective_state: Literal["enabled", "disabled"]
+    editable: bool
+    managed_by: Literal["enterprise", "organization"]
 
 
 __all__ = (
-    "OrgsOrgHooksPostBodyPropConfigType",
-    "OrgsOrgHooksPostBodyPropConfigTypeForResponse",
-    "OrgsOrgHooksPostBodyType",
-    "OrgsOrgHooksPostBodyTypeForResponse",
+    "OrganizationCopilotCodeReviewPolicyType",
+    "OrganizationCopilotCodeReviewPolicyTypeForResponse",
+    "OrgsOrgCopilotPoliciesCodeReviewPutResponse409Type",
+    "OrgsOrgCopilotPoliciesCodeReviewPutResponse409TypeForResponse",
 )

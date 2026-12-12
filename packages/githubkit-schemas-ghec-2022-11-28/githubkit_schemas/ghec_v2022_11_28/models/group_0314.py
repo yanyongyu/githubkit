@@ -9,63 +9,37 @@ See https://github.com/github/rest-api-description for more information.
 
 from __future__ import annotations
 
-import datetime as _dt
 from typing import Literal, Union
 
 from pydantic import Field
 
 from githubkit.compat import GitHubModel, model_rebuild
-from githubkit.typing import Missing
-from githubkit.utils import UNSET
 
 
-class CredentialAuthorization(GitHubModel):
-    """Credential Authorization
+class OrganizationCopilotCodeReviewRunner(GitHubModel):
+    """Organization Copilot Code Review Runner Configuration
 
-    Credential Authorization
+    The effective runner configuration that Copilot code review uses for the
+    organization.
     """
 
-    login: str = Field(description="User login that owns the underlying credential.")
-    credential_id: int = Field(
-        description="Unique identifier for the authorization of the credential. Use this to revoke authorization of the underlying token or key."
+    runner_type: Literal["standard", "labeled"] = Field(
+        description="The type of runner. `standard` uses GitHub-hosted runners. `labeled` uses runners that match the configured labels or runner group."
     )
-    credential_type: Literal[
-        "personal access token", "SSH key", "OAuth app token", "GitHub app token"
-    ] = Field(description="Human-readable description of the credential type.")
-    token_last_eight: Missing[str] = Field(
-        default=UNSET,
-        description="Last eight characters of the credential. Only included in responses with a credential_type of personal access token, OAuth app token, or GitHub app token.",
+    runner_labels: list[str] = Field(
+        description="The runner labels used for a labeled runner."
     )
-    credential_authorized_at: _dt.datetime = Field(
-        description="Date when the credential was authorized for use."
+    runner_group_name: Union[str, None] = Field(
+        description="The runner group used for a labeled runner, or null when none is set."
     )
-    scopes: Missing[list[str]] = Field(
-        default=UNSET, description="List of OAuth scopes the token has been granted."
+    allow_repository_customization: bool = Field(
+        description="Whether repositories can use their own runner configuration."
     )
-    fingerprint: Missing[str] = Field(
-        default=UNSET,
-        description="Unique string to distinguish the credential. Only included in responses with a credential_type of SSH key.",
-    )
-    credential_accessed_at: Union[_dt.datetime, None] = Field(
-        description="Date when the credential was last accessed. May be null if it was never accessed"
-    )
-    authorized_credential_id: Union[int, None] = Field(
-        description="The ID of the underlying token or key that was authorized by the user. This will remain unchanged across authorizations of the token or key."
-    )
-    authorized_credential_title: Missing[Union[str, None]] = Field(
-        default=UNSET,
-        description="The title given to the ssh key. This will only be present when the credential is an ssh key.",
-    )
-    authorized_credential_note: Missing[Union[str, None]] = Field(
-        default=UNSET,
-        description="The note given to the token. This will only be present when the credential is a token.",
-    )
-    authorized_credential_expires_at: Missing[Union[_dt.datetime, None]] = Field(
-        default=UNSET,
-        description="The expiry for the token. This will only be present when the credential is a token.",
+    configured_by: Literal["code_review", "coding_agent"] = Field(
+        description="Which configuration the values come from. `code_review` means the organization has saved a Copilot code review runner configuration. `coding_agent` means it has not, and the values are inherited from the organization's Copilot coding agent runner configuration."
     )
 
 
-model_rebuild(CredentialAuthorization)
+model_rebuild(OrganizationCopilotCodeReviewRunner)
 
-__all__ = ("CredentialAuthorization",)
+__all__ = ("OrganizationCopilotCodeReviewRunner",)

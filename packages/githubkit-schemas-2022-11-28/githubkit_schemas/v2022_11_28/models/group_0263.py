@@ -9,30 +9,28 @@ See https://github.com/github/rest-api-description for more information.
 
 from __future__ import annotations
 
-from typing import Literal
-
 from pydantic import Field
 
 from githubkit.compat import GitHubModel, model_rebuild
 from githubkit.typing import Missing
 from githubkit.utils import UNSET
 
-from .group_0264 import RepositoryRuleCopilotCodeReviewPropParameters
 
+class RepositoryRuleCodeCoveragePropParameters(GitHubModel):
+    """RepositoryRuleCodeCoveragePropParameters"""
 
-class RepositoryRuleCopilotCodeReview(GitHubModel):
-    """copilot_code_review
-
-    Request Copilot code review for new pull requests automatically if the author
-    has access to Copilot code review and AI credits.
-    """
-
-    type: Literal["copilot_code_review"] = Field()
-    parameters: Missing[RepositoryRuleCopilotCodeReviewPropParameters] = Field(
-        default=UNSET
+    max_coverage_drop: Missing[float] = Field(
+        le=100.0,
+        default=UNSET,
+        description="The maximum percentage points that line coverage may drop relative to the default branch. Pull requests that reduce line coverage by more than this amount will be blocked.",
+    )
+    minimum_coverage: Missing[float] = Field(
+        le=100.0,
+        default=UNSET,
+        description="The absolute minimum line coverage percentage required. Pull requests with line coverage below this threshold will be blocked.",
     )
 
 
-model_rebuild(RepositoryRuleCopilotCodeReview)
+model_rebuild(RepositoryRuleCodeCoveragePropParameters)
 
-__all__ = ("RepositoryRuleCopilotCodeReview",)
+__all__ = ("RepositoryRuleCodeCoveragePropParameters",)

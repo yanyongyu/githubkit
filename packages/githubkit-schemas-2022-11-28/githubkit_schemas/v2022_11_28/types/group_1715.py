@@ -11,20 +11,27 @@ from __future__ import annotations
 
 from typing_extensions import TypedDict
 
+from .group_0292 import (
+    SecretScanningCustomPatternToDryRunType,
+    SecretScanningCustomPatternToDryRunTypeForResponse,
+)
 
-class ReposOwnerRepoStargazersCountGetResponse200Type(TypedDict):
-    """ReposOwnerRepoStargazersCountGetResponse200"""
 
-    count: int
+class ReposOwnerRepoSecretScanningCustomPatternsDryRunsPostBodyType(TypedDict):
+    """ReposOwnerRepoSecretScanningCustomPatternsDryRunsPostBody"""
+
+    patterns: list[SecretScanningCustomPatternToDryRunType]
 
 
-class ReposOwnerRepoStargazersCountGetResponse200TypeForResponse(TypedDict):
-    """ReposOwnerRepoStargazersCountGetResponse200"""
+class ReposOwnerRepoSecretScanningCustomPatternsDryRunsPostBodyTypeForResponse(
+    TypedDict
+):
+    """ReposOwnerRepoSecretScanningCustomPatternsDryRunsPostBody"""
 
-    count: int
+    patterns: list[SecretScanningCustomPatternToDryRunTypeForResponse]
 
 
 __all__ = (
-    "ReposOwnerRepoStargazersCountGetResponse200Type",
-    "ReposOwnerRepoStargazersCountGetResponse200TypeForResponse",
+    "ReposOwnerRepoSecretScanningCustomPatternsDryRunsPostBodyType",
+    "ReposOwnerRepoSecretScanningCustomPatternsDryRunsPostBodyTypeForResponse",
 )

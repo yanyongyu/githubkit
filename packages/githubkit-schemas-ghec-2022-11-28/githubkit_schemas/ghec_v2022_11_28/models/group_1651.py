@@ -9,31 +9,20 @@ See https://github.com/github/rest-api-description for more information.
 
 from __future__ import annotations
 
-from typing import Literal
-
 from pydantic import Field
 
 from githubkit.compat import GitHubModel, model_rebuild
 
 
-class OrgsOrgCopilotFeaturePoliciesPatchBody(GitHubModel):
-    """OrgsOrgCopilotFeaturePoliciesPatchBody"""
+class OrgsOrgCopilotBillingSelectedUsersDeleteResponse200(GitHubModel):
+    """OrgsOrgCopilotBillingSelectedUsersDeleteResponse200
 
-    default_availability: OrgsOrgCopilotFeaturePoliciesPatchBodyPropDefaultAvailability = Field()
+    The total number of seats set to "pending cancellation" for the specified users.
+    """
 
-
-class OrgsOrgCopilotFeaturePoliciesPatchBodyPropDefaultAvailability(GitHubModel):
-    """OrgsOrgCopilotFeaturePoliciesPatchBodyPropDefaultAvailability"""
-
-    policy_state: Literal["enabled", "disabled"] = Field(
-        description="The organization default policy applied to newly released Copilot features and clients."
-    )
+    seats_cancelled: int = Field()
 
 
-model_rebuild(OrgsOrgCopilotFeaturePoliciesPatchBody)
-model_rebuild(OrgsOrgCopilotFeaturePoliciesPatchBodyPropDefaultAvailability)
+model_rebuild(OrgsOrgCopilotBillingSelectedUsersDeleteResponse200)
 
-__all__ = (
-    "OrgsOrgCopilotFeaturePoliciesPatchBody",
-    "OrgsOrgCopilotFeaturePoliciesPatchBodyPropDefaultAvailability",
-)
+__all__ = ("OrgsOrgCopilotBillingSelectedUsersDeleteResponse200",)

@@ -13,19 +13,19 @@ from typing import Literal
 from typing_extensions import TypedDict
 
 
-class OrgsOrgCopilotPoliciesCodeReviewPutBodyType(TypedDict):
-    """OrgsOrgCopilotPoliciesCodeReviewPutBody"""
+class OrgsOrgCopilotCodingAgentPermissionsPutBodyType(TypedDict):
+    """OrgsOrgCopilotCodingAgentPermissionsPutBody"""
 
-    state: Literal["enabled", "disabled"]
+    enabled_repositories: Literal["all", "selected", "none"]
 
 
-class OrgsOrgCopilotPoliciesCodeReviewPutBodyTypeForResponse(TypedDict):
-    """OrgsOrgCopilotPoliciesCodeReviewPutBody"""
+class OrgsOrgCopilotCodingAgentPermissionsPutBodyTypeForResponse(TypedDict):
+    """OrgsOrgCopilotCodingAgentPermissionsPutBody"""
 
-    state: Literal["enabled", "disabled"]
+    enabled_repositories: Literal["all", "selected", "none"]
 
 
 __all__ = (
-    "OrgsOrgCopilotPoliciesCodeReviewPutBodyType",
-    "OrgsOrgCopilotPoliciesCodeReviewPutBodyTypeForResponse",
+    "OrgsOrgCopilotCodingAgentPermissionsPutBodyType",
+    "OrgsOrgCopilotCodingAgentPermissionsPutBodyTypeForResponse",
 )

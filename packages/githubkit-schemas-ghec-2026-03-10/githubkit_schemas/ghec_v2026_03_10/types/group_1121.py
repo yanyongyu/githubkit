@@ -9,48 +9,107 @@ See https://github.com/github/rest-api-description for more information.
 
 from __future__ import annotations
 
-from typing import Literal
+import datetime as _dt
+from typing import Literal, Union
 from typing_extensions import NotRequired, TypedDict
 
 from .group_0003 import SimpleUserType, SimpleUserTypeForResponse
-from .group_0673 import EnterpriseWebhooksType, EnterpriseWebhooksTypeForResponse
-from .group_0674 import SimpleInstallationType, SimpleInstallationTypeForResponse
-from .group_0675 import (
+from .group_0675 import EnterpriseWebhooksType, EnterpriseWebhooksTypeForResponse
+from .group_0676 import SimpleInstallationType, SimpleInstallationTypeForResponse
+from .group_0677 import (
     OrganizationSimpleWebhooksType,
     OrganizationSimpleWebhooksTypeForResponse,
 )
-from .group_0676 import RepositoryWebhooksType, RepositoryWebhooksTypeForResponse
-from .group_0727 import (
-    PublicMonitoringAlertWebhookType,
-    PublicMonitoringAlertWebhookTypeForResponse,
-)
+from .group_0678 import RepositoryWebhooksType, RepositoryWebhooksTypeForResponse
 
 
-class WebhookSecretScanningPublicMonitoringAlertReopenedType(TypedDict):
-    """secret_scanning_public_monitoring_alert reopened event"""
+class WebhookSecretScanningCustomPatternBulkDryRunCompletedType(TypedDict):
+    """secret_scanning_custom_pattern bulk_dry_run_completed event"""
 
-    action: Literal["reopened"]
-    alert: PublicMonitoringAlertWebhookType
-    enterprise: EnterpriseWebhooksType
+    action: Literal["bulk_dry_run_completed"]
+    dry_run: SecretScanningCustomPatternBulkDryRunStatusType
+    enterprise: NotRequired[EnterpriseWebhooksType]
     installation: NotRequired[SimpleInstallationType]
     organization: NotRequired[OrganizationSimpleWebhooksType]
     repository: NotRequired[RepositoryWebhooksType]
-    sender: NotRequired[SimpleUserType]
+    sender: SimpleUserType
 
 
-class WebhookSecretScanningPublicMonitoringAlertReopenedTypeForResponse(TypedDict):
-    """secret_scanning_public_monitoring_alert reopened event"""
+class WebhookSecretScanningCustomPatternBulkDryRunCompletedTypeForResponse(TypedDict):
+    """secret_scanning_custom_pattern bulk_dry_run_completed event"""
 
-    action: Literal["reopened"]
-    alert: PublicMonitoringAlertWebhookTypeForResponse
-    enterprise: EnterpriseWebhooksTypeForResponse
+    action: Literal["bulk_dry_run_completed"]
+    dry_run: SecretScanningCustomPatternBulkDryRunStatusTypeForResponse
+    enterprise: NotRequired[EnterpriseWebhooksTypeForResponse]
     installation: NotRequired[SimpleInstallationTypeForResponse]
     organization: NotRequired[OrganizationSimpleWebhooksTypeForResponse]
     repository: NotRequired[RepositoryWebhooksTypeForResponse]
-    sender: NotRequired[SimpleUserTypeForResponse]
+    sender: SimpleUserTypeForResponse
+
+
+class SecretScanningCustomPatternBulkDryRunStatusType(TypedDict):
+    """Secret Scanning Custom Pattern Bulk Dry Run Status
+
+    The status of a bulk dry run, including the dry run result for each custom
+    pattern in the run.
+    """
+
+    dry_run_id: int
+    status: Literal["pending", "in_progress", "completed", "failed", "cancelled"]
+    total_repos: int
+    started_at: Union[_dt.datetime, None]
+    finished_at: Union[_dt.datetime, None]
+    patterns: list[SecretScanningCustomPatternDryRunResultType]
+
+
+class SecretScanningCustomPatternBulkDryRunStatusTypeForResponse(TypedDict):
+    """Secret Scanning Custom Pattern Bulk Dry Run Status
+
+    The status of a bulk dry run, including the dry run result for each custom
+    pattern in the run.
+    """
+
+    dry_run_id: int
+    status: Literal["pending", "in_progress", "completed", "failed", "cancelled"]
+    total_repos: int
+    started_at: Union[str, None]
+    finished_at: Union[str, None]
+    patterns: list[SecretScanningCustomPatternDryRunResultTypeForResponse]
+
+
+class SecretScanningCustomPatternDryRunResultType(TypedDict):
+    """Secret Scanning Custom Pattern Dry Run Result
+
+    The result of a dry run for a single secret scanning custom pattern.
+    """
+
+    id: int
+    name: str
+    custom_pattern_version: Union[str, None]
+    status: Literal["pending", "in_progress", "completed", "failed", "cancelled"]
+    match_count: int
+    reason: Union[str, None]
+
+
+class SecretScanningCustomPatternDryRunResultTypeForResponse(TypedDict):
+    """Secret Scanning Custom Pattern Dry Run Result
+
+    The result of a dry run for a single secret scanning custom pattern.
+    """
+
+    id: int
+    name: str
+    custom_pattern_version: Union[str, None]
+    status: Literal["pending", "in_progress", "completed", "failed", "cancelled"]
+    match_count: int
+    reason: Union[str, None]
 
 
 __all__ = (
-    "WebhookSecretScanningPublicMonitoringAlertReopenedType",
-    "WebhookSecretScanningPublicMonitoringAlertReopenedTypeForResponse",
+    "SecretScanningCustomPatternBulkDryRunStatusType",
+    "SecretScanningCustomPatternBulkDryRunStatusTypeForResponse",
+    "SecretScanningCustomPatternDryRunResultType",
+    "SecretScanningCustomPatternDryRunResultTypeForResponse",
+    "WebhookSecretScanningCustomPatternBulkDryRunCompletedType",
+    "WebhookSecretScanningCustomPatternBulkDryRunCompletedTypeForResponse",
 )

@@ -12,21 +12,19 @@ from __future__ import annotations
 from typing_extensions import NotRequired, TypedDict
 
 
-class ReposOwnerRepoPullsPullNumberUpdateBranchPutResponse202Type(TypedDict):
-    """ReposOwnerRepoPullsPullNumberUpdateBranchPutResponse202"""
+class ReposOwnerRepoPullsPullNumberCopilotCodeReviewPostBodyType(TypedDict):
+    """ReposOwnerRepoPullsPullNumberCopilotCodeReviewPostBody"""
 
-    message: NotRequired[str]
-    url: NotRequired[str]
+    review_effort: NotRequired[str]
 
 
-class ReposOwnerRepoPullsPullNumberUpdateBranchPutResponse202TypeForResponse(TypedDict):
-    """ReposOwnerRepoPullsPullNumberUpdateBranchPutResponse202"""
+class ReposOwnerRepoPullsPullNumberCopilotCodeReviewPostBodyTypeForResponse(TypedDict):
+    """ReposOwnerRepoPullsPullNumberCopilotCodeReviewPostBody"""
 
-    message: NotRequired[str]
-    url: NotRequired[str]
+    review_effort: NotRequired[str]
 
 
 __all__ = (
-    "ReposOwnerRepoPullsPullNumberUpdateBranchPutResponse202Type",
-    "ReposOwnerRepoPullsPullNumberUpdateBranchPutResponse202TypeForResponse",
+    "ReposOwnerRepoPullsPullNumberCopilotCodeReviewPostBodyType",
+    "ReposOwnerRepoPullsPullNumberCopilotCodeReviewPostBodyTypeForResponse",
 )

@@ -9,7 +9,7 @@ See https://github.com/github/rest-api-description for more information.
 
 from __future__ import annotations
 
-from typing import Literal, Union
+from typing import Literal
 
 from pydantic import Field
 
@@ -18,78 +18,30 @@ from githubkit.typing import Missing
 from githubkit.utils import UNSET
 
 
-class PullRequestMergeAsyncResult(GitHubModel):
-    """Pull Request Merge Async Result
+class CopilotCodeReviewRequestDeniedAllof1(GitHubModel):
+    """CopilotCodeReviewRequestDeniedAllof1"""
 
-    Pull Request Merge Async Result
-    """
-
-    status: Literal["pending", "merged", "enqueued", "failed"] = Field()
-    details: Union[
-        PullRequestMergeAsyncResultPropDetailsAnyof0,
-        PullRequestMergeAsyncResultPropDetailsAnyof1,
-        PullRequestMergeAsyncResultPropDetailsAnyof2,
-        PullRequestMergeAsyncResultPropDetailsAnyof3,
-    ] = Field()
-
-
-class PullRequestMergeAsyncResultPropDetailsAnyof0(GitHubModel):
-    """PullRequestMergeAsyncResultPropDetailsAnyof0
-
-    When the asynchronous merge request is pending
-    """
-
-    message: str = Field()
-    uuid: str = Field()
-    merge_method: Literal["default", "merge", "squash", "rebase"] = Field()
-    merge_action: Literal["default", "merge_queue", "direct_merge"] = Field()
-    expected_head_sha: str = Field(
-        description="SHA that the pull request head must match for the enqueued merge to proceed."
-    )
-    bypass_rules: Missing[bool] = Field(
+    failure_reason: Missing[
+        Literal[
+            "ACTOR_INELIGIBLE",
+            "REPOSITORY_INELIGIBLE",
+            "APP_NOT_INSTALLED",
+            "NO_QUOTA_REMAINING",
+            "LICENSED_ORGANIZATION_UNAVAILABLE",
+            "INVALID_REVIEW_EFFORT",
+            "REQUEST_FAILED",
+            "REQUEST_CONFLICT",
+            "REVIEWER_UNAVAILABLE",
+            "REQUEST_UNAVAILABLE",
+            "ACTOR_FLAGGED",
+            "RATE_LIMITED",
+        ]
+    ] = Field(
         default=UNSET,
-        description="Whether the asynchronous merge request will attempt to bypass repository rules that the authenticated actor is permitted to bypass.",
+        description="The stable reason the request was denied, conflicted with an existing request, or could not be serviced.",
     )
 
 
-class PullRequestMergeAsyncResultPropDetailsAnyof1(GitHubModel):
-    """PullRequestMergeAsyncResultPropDetailsAnyof1
+model_rebuild(CopilotCodeReviewRequestDeniedAllof1)
 
-    When the pull request is in a merge queue
-    """
-
-    message: str = Field()
-
-
-class PullRequestMergeAsyncResultPropDetailsAnyof2(GitHubModel):
-    """PullRequestMergeAsyncResultPropDetailsAnyof2
-
-    When the asynchronous merge request failed
-    """
-
-    message: str = Field()
-
-
-class PullRequestMergeAsyncResultPropDetailsAnyof3(GitHubModel):
-    """PullRequestMergeAsyncResultPropDetailsAnyof3
-
-    When the pull request has been merged
-    """
-
-    message: str = Field()
-    sha: str = Field()
-
-
-model_rebuild(PullRequestMergeAsyncResult)
-model_rebuild(PullRequestMergeAsyncResultPropDetailsAnyof0)
-model_rebuild(PullRequestMergeAsyncResultPropDetailsAnyof1)
-model_rebuild(PullRequestMergeAsyncResultPropDetailsAnyof2)
-model_rebuild(PullRequestMergeAsyncResultPropDetailsAnyof3)
-
-__all__ = (
-    "PullRequestMergeAsyncResult",
-    "PullRequestMergeAsyncResultPropDetailsAnyof0",
-    "PullRequestMergeAsyncResultPropDetailsAnyof1",
-    "PullRequestMergeAsyncResultPropDetailsAnyof2",
-    "PullRequestMergeAsyncResultPropDetailsAnyof3",
-)
+__all__ = ("CopilotCodeReviewRequestDeniedAllof1",)

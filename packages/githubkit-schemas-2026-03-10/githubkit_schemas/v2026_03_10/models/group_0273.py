@@ -9,27 +9,28 @@ See https://github.com/github/rest-api-description for more information.
 
 from __future__ import annotations
 
+from typing import Literal
+
 from pydantic import Field
 
 from githubkit.compat import GitHubModel, model_rebuild
 from githubkit.typing import Missing
 from githubkit.utils import UNSET
 
-
-class RepositoryRuleMaxFileSizePropParameters(GitHubModel):
-    """RepositoryRuleMaxFileSizePropParameters"""
-
-    ignored_file_paths: Missing[list[str]] = Field(
-        default=UNSET,
-        description="Files matching these patterns may exceed the maximum size.",
-    )
-    max_file_size: int = Field(
-        le=100.0,
-        ge=1.0,
-        description="The maximum file size allowed in megabytes. This limit does not apply to Git Large File Storage (Git LFS).",
-    )
+from .group_0274 import RepositoryRuleMaxFileSizePropParameters
 
 
-model_rebuild(RepositoryRuleMaxFileSizePropParameters)
+class RepositoryRuleMaxFileSize(GitHubModel):
+    """max_file_size
 
-__all__ = ("RepositoryRuleMaxFileSizePropParameters",)
+    Prevent commits with individual files that exceed the specified limit from being
+    pushed to the commit graph.
+    """
+
+    type: Literal["max_file_size"] = Field()
+    parameters: Missing[RepositoryRuleMaxFileSizePropParameters] = Field(default=UNSET)
+
+
+model_rebuild(RepositoryRuleMaxFileSize)
+
+__all__ = ("RepositoryRuleMaxFileSize",)

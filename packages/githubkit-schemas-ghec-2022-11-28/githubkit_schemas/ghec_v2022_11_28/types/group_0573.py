@@ -10,52 +10,30 @@ See https://github.com/github/rest-api-description for more information.
 from __future__ import annotations
 
 from typing import Literal
-from typing_extensions import NotRequired, TypedDict
+from typing_extensions import TypedDict
 
 
-class CopilotCodeReviewRequestDeniedAllof1Type(TypedDict):
-    """CopilotCodeReviewRequestDeniedAllof1"""
+class CopilotCodeReviewRequestType(TypedDict):
+    """Copilot Code Review Request
 
-    failure_reason: NotRequired[
-        Literal[
-            "ACTOR_INELIGIBLE",
-            "REPOSITORY_INELIGIBLE",
-            "APP_NOT_INSTALLED",
-            "NO_QUOTA_REMAINING",
-            "LICENSED_ORGANIZATION_UNAVAILABLE",
-            "INVALID_REVIEW_EFFORT",
-            "REQUEST_FAILED",
-            "REQUEST_CONFLICT",
-            "REVIEWER_UNAVAILABLE",
-            "REQUEST_UNAVAILABLE",
-            "ACTOR_FLAGGED",
-            "RATE_LIMITED",
-        ]
-    ]
+    A request for Copilot to review a pull request.
+    """
+
+    node_id: str
+    state: Literal["PENDING"]
 
 
-class CopilotCodeReviewRequestDeniedAllof1TypeForResponse(TypedDict):
-    """CopilotCodeReviewRequestDeniedAllof1"""
+class CopilotCodeReviewRequestTypeForResponse(TypedDict):
+    """Copilot Code Review Request
 
-    failure_reason: NotRequired[
-        Literal[
-            "ACTOR_INELIGIBLE",
-            "REPOSITORY_INELIGIBLE",
-            "APP_NOT_INSTALLED",
-            "NO_QUOTA_REMAINING",
-            "LICENSED_ORGANIZATION_UNAVAILABLE",
-            "INVALID_REVIEW_EFFORT",
-            "REQUEST_FAILED",
-            "REQUEST_CONFLICT",
-            "REVIEWER_UNAVAILABLE",
-            "REQUEST_UNAVAILABLE",
-            "ACTOR_FLAGGED",
-            "RATE_LIMITED",
-        ]
-    ]
+    A request for Copilot to review a pull request.
+    """
+
+    node_id: str
+    state: Literal["PENDING"]
 
 
 __all__ = (
-    "CopilotCodeReviewRequestDeniedAllof1Type",
-    "CopilotCodeReviewRequestDeniedAllof1TypeForResponse",
+    "CopilotCodeReviewRequestType",
+    "CopilotCodeReviewRequestTypeForResponse",
 )

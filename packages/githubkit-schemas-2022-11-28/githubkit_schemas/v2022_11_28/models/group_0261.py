@@ -14,25 +14,16 @@ from typing import Literal
 from pydantic import Field
 
 from githubkit.compat import GitHubModel, model_rebuild
-from githubkit.typing import Missing
-from githubkit.utils import UNSET
-
-from .group_0262 import RepositoryRuleCodeCoveragePropParameters
 
 
-class RepositoryRuleCodeCoverage(GitHubModel):
-    """code_coverage
+class RepositoryRuleCodeQualityPropParameters(GitHubModel):
+    """RepositoryRuleCodeQualityPropParameters"""
 
-    Enforce minimum line coverage thresholds on pull requests. This rule evaluates
-    uploaded coverage data but does not wait for coverage uploads. To ensure
-    coverage is evaluated before merging, make each status check associated with a
-    coverage upload a required status check.
-    """
-
-    type: Literal["code_coverage"] = Field()
-    parameters: Missing[RepositoryRuleCodeCoveragePropParameters] = Field(default=UNSET)
+    severity: Literal["errors", "warnings", "notes", "all"] = Field(
+        description="The lowest severity level at which code quality reviews need to be resolved before commits can be merged."
+    )
 
 
-model_rebuild(RepositoryRuleCodeCoverage)
+model_rebuild(RepositoryRuleCodeQualityPropParameters)
 
-__all__ = ("RepositoryRuleCodeCoverage",)
+__all__ = ("RepositoryRuleCodeQualityPropParameters",)

@@ -9,57 +9,28 @@ See https://github.com/github/rest-api-description for more information.
 
 from __future__ import annotations
 
-from typing import Literal, Union
-from typing_extensions import NotRequired, TypedDict
+from typing_extensions import TypedDict
+
+from .group_0289 import MinimalRepositoryType, MinimalRepositoryTypeForResponse
 
 
-class OrgsOrgCopilotPoliciesCodeReviewPutResponse409Type(TypedDict):
-    """OrgsOrgCopilotPoliciesCodeReviewPutResponse409"""
+class OrgsOrgCopilotCodingAgentPermissionsRepositoriesGetResponse200Type(TypedDict):
+    """OrgsOrgCopilotCodingAgentPermissionsRepositoriesGetResponse200"""
 
-    message: str
-    documentation_url: NotRequired[str]
-    status: NotRequired[str]
-    code: Literal["POLICY_MANAGED_BY_ENTERPRISE"]
-    policy: OrganizationCopilotCodeReviewPolicyType
+    total_count: int
+    repositories: list[MinimalRepositoryType]
 
 
-class OrgsOrgCopilotPoliciesCodeReviewPutResponse409TypeForResponse(TypedDict):
-    """OrgsOrgCopilotPoliciesCodeReviewPutResponse409"""
+class OrgsOrgCopilotCodingAgentPermissionsRepositoriesGetResponse200TypeForResponse(
+    TypedDict
+):
+    """OrgsOrgCopilotCodingAgentPermissionsRepositoriesGetResponse200"""
 
-    message: str
-    documentation_url: NotRequired[str]
-    status: NotRequired[str]
-    code: Literal["POLICY_MANAGED_BY_ENTERPRISE"]
-    policy: OrganizationCopilotCodeReviewPolicyTypeForResponse
-
-
-class OrganizationCopilotCodeReviewPolicyType(TypedDict):
-    """Organization Copilot Code Review Policy
-
-    The organization's configured and effective Copilot code review policy.
-    """
-
-    configured_state: Union[Literal["enabled", "disabled"], None]
-    effective_state: Literal["enabled", "disabled"]
-    editable: bool
-    managed_by: Literal["enterprise", "organization"]
-
-
-class OrganizationCopilotCodeReviewPolicyTypeForResponse(TypedDict):
-    """Organization Copilot Code Review Policy
-
-    The organization's configured and effective Copilot code review policy.
-    """
-
-    configured_state: Union[Literal["enabled", "disabled"], None]
-    effective_state: Literal["enabled", "disabled"]
-    editable: bool
-    managed_by: Literal["enterprise", "organization"]
+    total_count: int
+    repositories: list[MinimalRepositoryTypeForResponse]
 
 
 __all__ = (
-    "OrganizationCopilotCodeReviewPolicyType",
-    "OrganizationCopilotCodeReviewPolicyTypeForResponse",
-    "OrgsOrgCopilotPoliciesCodeReviewPutResponse409Type",
-    "OrgsOrgCopilotPoliciesCodeReviewPutResponse409TypeForResponse",
+    "OrgsOrgCopilotCodingAgentPermissionsRepositoriesGetResponse200Type",
+    "OrgsOrgCopilotCodingAgentPermissionsRepositoriesGetResponse200TypeForResponse",
 )

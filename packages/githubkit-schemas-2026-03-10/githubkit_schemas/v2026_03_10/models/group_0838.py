@@ -18,17 +18,17 @@ from githubkit.typing import Missing
 from githubkit.utils import UNSET
 
 from .group_0003 import SimpleUser
-from .group_0583 import EnterpriseWebhooks
-from .group_0584 import SimpleInstallation
-from .group_0585 import OrganizationSimpleWebhooks
-from .group_0586 import RepositoryWebhooks
-from .group_0612 import WebhooksLabelUnarchived
+from .group_0585 import EnterpriseWebhooks
+from .group_0586 import SimpleInstallation
+from .group_0587 import OrganizationSimpleWebhooks
+from .group_0588 import RepositoryWebhooks
+from .group_0601 import WebhooksLabel
 
 
-class WebhookLabelUnarchived(GitHubModel):
-    """label unarchived event"""
+class WebhookLabelDeleted(GitHubModel):
+    """label deleted event"""
 
-    action: Literal["unarchived"] = Field()
+    action: Literal["deleted"] = Field()
     enterprise: Missing[EnterpriseWebhooks] = Field(
         default=UNSET,
         title="Enterprise",
@@ -39,7 +39,7 @@ class WebhookLabelUnarchived(GitHubModel):
         title="Simple Installation",
         description='The GitHub App installation. Webhook payloads contain the `installation` property when the event is configured\nfor and sent to a GitHub App. For more information,\nsee "[Using webhooks with GitHub Apps](https://docs.github.com/apps/creating-github-apps/registering-a-github-app/using-webhooks-with-github-apps)."',
     )
-    label: WebhooksLabelUnarchived = Field(title="Unarchived label")
+    label: WebhooksLabel = Field(title="Label")
     organization: Missing[OrganizationSimpleWebhooks] = Field(
         default=UNSET,
         title="Organization Simple",
@@ -52,6 +52,6 @@ class WebhookLabelUnarchived(GitHubModel):
     sender: SimpleUser = Field(title="Simple User", description="A GitHub user.")
 
 
-model_rebuild(WebhookLabelUnarchived)
+model_rebuild(WebhookLabelDeleted)
 
-__all__ = ("WebhookLabelUnarchived",)
+__all__ = ("WebhookLabelDeleted",)

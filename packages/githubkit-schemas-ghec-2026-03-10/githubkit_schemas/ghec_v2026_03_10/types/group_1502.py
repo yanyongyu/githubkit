@@ -9,28 +9,31 @@ See https://github.com/github/rest-api-description for more information.
 
 from __future__ import annotations
 
-from typing_extensions import NotRequired, TypedDict
+from typing_extensions import TypedDict
+
+from .group_0218 import (
+    SecretScanningCustomPatternToDryRunType,
+    SecretScanningCustomPatternToDryRunTypeForResponse,
+)
 
 
-class EnterprisesEnterpriseSettingsBillingCostCentersCostCenterIdPatchBodyAnyof0Type(
+class EnterprisesEnterpriseSecretScanningCustomPatternsDryRunsPostBodyType(TypedDict):
+    """EnterprisesEnterpriseSecretScanningCustomPatternsDryRunsPostBody"""
+
+    patterns: list[SecretScanningCustomPatternToDryRunType]
+    selected_repository_ids: list[int]
+
+
+class EnterprisesEnterpriseSecretScanningCustomPatternsDryRunsPostBodyTypeForResponse(
     TypedDict
 ):
-    """EnterprisesEnterpriseSettingsBillingCostCentersCostCenterIdPatchBodyAnyof0"""
+    """EnterprisesEnterpriseSecretScanningCustomPatternsDryRunsPostBody"""
 
-    name: str
-    ai_credit_pool_enabled: NotRequired[bool]
-
-
-class EnterprisesEnterpriseSettingsBillingCostCentersCostCenterIdPatchBodyAnyof0TypeForResponse(
-    TypedDict
-):
-    """EnterprisesEnterpriseSettingsBillingCostCentersCostCenterIdPatchBodyAnyof0"""
-
-    name: str
-    ai_credit_pool_enabled: NotRequired[bool]
+    patterns: list[SecretScanningCustomPatternToDryRunTypeForResponse]
+    selected_repository_ids: list[int]
 
 
 __all__ = (
-    "EnterprisesEnterpriseSettingsBillingCostCentersCostCenterIdPatchBodyAnyof0Type",
-    "EnterprisesEnterpriseSettingsBillingCostCentersCostCenterIdPatchBodyAnyof0TypeForResponse",
+    "EnterprisesEnterpriseSecretScanningCustomPatternsDryRunsPostBodyType",
+    "EnterprisesEnterpriseSecretScanningCustomPatternsDryRunsPostBodyTypeForResponse",
 )

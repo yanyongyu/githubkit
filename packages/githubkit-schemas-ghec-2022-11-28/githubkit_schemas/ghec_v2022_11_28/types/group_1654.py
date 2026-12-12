@@ -9,71 +9,95 @@ See https://github.com/github/rest-api-description for more information.
 
 from __future__ import annotations
 
-from typing import Literal
+from typing import Literal, Union
 from typing_extensions import NotRequired, TypedDict
 
 
-class OrgsOrgCopilotModelPoliciesPatchBodyType(TypedDict):
-    """OrgsOrgCopilotModelPoliciesPatchBody"""
+class OrgsOrgCopilotCodeReviewSettingsPatchResponse409Type(TypedDict):
+    """OrgsOrgCopilotCodeReviewSettingsPatchResponse409"""
 
-    default_availability: NotRequired[
-        OrgsOrgCopilotModelPoliciesPatchBodyPropDefaultAvailabilityType
-    ]
-    models: NotRequired[list[OrgsOrgCopilotModelPoliciesPatchBodyPropModelsItemsType]]
-
-
-class OrgsOrgCopilotModelPoliciesPatchBodyTypeForResponse(TypedDict):
-    """OrgsOrgCopilotModelPoliciesPatchBody"""
-
-    default_availability: NotRequired[
-        OrgsOrgCopilotModelPoliciesPatchBodyPropDefaultAvailabilityTypeForResponse
-    ]
-    models: NotRequired[
-        list[OrgsOrgCopilotModelPoliciesPatchBodyPropModelsItemsTypeForResponse]
-    ]
+    message: str
+    documentation_url: NotRequired[str]
+    status: NotRequired[str]
+    code: Literal["SETTING_NOT_EDITABLE"]
+    settings: OrganizationCopilotCodeReviewSettingsType
 
 
-class OrgsOrgCopilotModelPoliciesPatchBodyPropDefaultAvailabilityType(TypedDict):
-    """OrgsOrgCopilotModelPoliciesPatchBodyPropDefaultAvailability
+class OrgsOrgCopilotCodeReviewSettingsPatchResponse409TypeForResponse(TypedDict):
+    """OrgsOrgCopilotCodeReviewSettingsPatchResponse409"""
 
-    The organization's default availability for eligible models without an explicit
-    policy. It cannot be updated when it is inherited from the enterprise.
+    message: str
+    documentation_url: NotRequired[str]
+    status: NotRequired[str]
+    code: Literal["SETTING_NOT_EDITABLE"]
+    settings: OrganizationCopilotCodeReviewSettingsTypeForResponse
+
+
+class OrganizationCopilotCodeReviewSettingsType(TypedDict):
+    """Organization Copilot Code Review Settings
+
+    The organization's Copilot code review settings.
     """
 
-    policy_state: Literal["enabled", "disabled"]
+    default_review_effort: (
+        OrganizationCopilotCodeReviewSettingsPropDefaultReviewEffortType
+    )
+    available_review_efforts: list[str]
 
 
-class OrgsOrgCopilotModelPoliciesPatchBodyPropDefaultAvailabilityTypeForResponse(
+class OrganizationCopilotCodeReviewSettingsTypeForResponse(TypedDict):
+    """Organization Copilot Code Review Settings
+
+    The organization's Copilot code review settings.
+    """
+
+    default_review_effort: (
+        OrganizationCopilotCodeReviewSettingsPropDefaultReviewEffortTypeForResponse
+    )
+    available_review_efforts: list[str]
+
+
+class OrganizationCopilotCodeReviewSettingsPropDefaultReviewEffortType(TypedDict):
+    """OrganizationCopilotCodeReviewSettingsPropDefaultReviewEffort
+
+    The default review effort for repositories in the organization that do not
+    choose their own. For more information, see [Review effort
+    level](https://docs.github.com/enterprise-cloud@latest/copilot/concepts/agent-
+    capabilities/agent-powered-workflows-and-operations/code-review#review-effort-
+    level).
+    """
+
+    configured: Union[str, None]
+    effective: str
+    github_default: str
+    editable: bool
+    managed_by: Literal["enterprise", "organization"]
+
+
+class OrganizationCopilotCodeReviewSettingsPropDefaultReviewEffortTypeForResponse(
     TypedDict
 ):
-    """OrgsOrgCopilotModelPoliciesPatchBodyPropDefaultAvailability
+    """OrganizationCopilotCodeReviewSettingsPropDefaultReviewEffort
 
-    The organization's default availability for eligible models without an explicit
-    policy. It cannot be updated when it is inherited from the enterprise.
+    The default review effort for repositories in the organization that do not
+    choose their own. For more information, see [Review effort
+    level](https://docs.github.com/enterprise-cloud@latest/copilot/concepts/agent-
+    capabilities/agent-powered-workflows-and-operations/code-review#review-effort-
+    level).
     """
 
-    policy_state: Literal["enabled", "disabled"]
-
-
-class OrgsOrgCopilotModelPoliciesPatchBodyPropModelsItemsType(TypedDict):
-    """OrgsOrgCopilotModelPoliciesPatchBodyPropModelsItems"""
-
-    model_name: str
-    policy_state: Literal["enabled", "disabled"]
-
-
-class OrgsOrgCopilotModelPoliciesPatchBodyPropModelsItemsTypeForResponse(TypedDict):
-    """OrgsOrgCopilotModelPoliciesPatchBodyPropModelsItems"""
-
-    model_name: str
-    policy_state: Literal["enabled", "disabled"]
+    configured: Union[str, None]
+    effective: str
+    github_default: str
+    editable: bool
+    managed_by: Literal["enterprise", "organization"]
 
 
 __all__ = (
-    "OrgsOrgCopilotModelPoliciesPatchBodyPropDefaultAvailabilityType",
-    "OrgsOrgCopilotModelPoliciesPatchBodyPropDefaultAvailabilityTypeForResponse",
-    "OrgsOrgCopilotModelPoliciesPatchBodyPropModelsItemsType",
-    "OrgsOrgCopilotModelPoliciesPatchBodyPropModelsItemsTypeForResponse",
-    "OrgsOrgCopilotModelPoliciesPatchBodyType",
-    "OrgsOrgCopilotModelPoliciesPatchBodyTypeForResponse",
+    "OrganizationCopilotCodeReviewSettingsPropDefaultReviewEffortType",
+    "OrganizationCopilotCodeReviewSettingsPropDefaultReviewEffortTypeForResponse",
+    "OrganizationCopilotCodeReviewSettingsType",
+    "OrganizationCopilotCodeReviewSettingsTypeForResponse",
+    "OrgsOrgCopilotCodeReviewSettingsPatchResponse409Type",
+    "OrgsOrgCopilotCodeReviewSettingsPatchResponse409TypeForResponse",
 )

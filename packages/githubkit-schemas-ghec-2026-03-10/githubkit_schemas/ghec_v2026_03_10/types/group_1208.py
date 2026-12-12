@@ -9,93 +9,34 @@ See https://github.com/github/rest-api-description for more information.
 
 from __future__ import annotations
 
-from typing import Literal
-from typing_extensions import NotRequired, TypedDict
+from typing_extensions import TypedDict
 
 
-class AgentsReposOwnerRepoAutomationTagsTagIdDeleteResponse500Type(TypedDict):
-    """AgentsReposOwnerRepoAutomationTagsTagIdDeleteResponse500
+class AgentsReposOwnerRepoAutomationTagsTagIdDeleteResponse409Type(TypedDict):
+    """AgentsReposOwnerRepoAutomationTagsTagIdDeleteResponse409
 
-    Structured error response following GitHub REST API conventions.
-    For 422 Unprocessable Entity the errors array contains validation
-    details; for other error status codes only message and
-    documentation_url are returned.
+    Structured error response with a stable machine-readable code.
     """
 
     message: str
-    errors: NotRequired[
-        list[
-            AgentsReposOwnerRepoAutomationTagsTagIdDeleteResponse500PropErrorsItemsType
-        ]
-    ]
+    code: str
     documentation_url: str
-    error_code: NotRequired[str]
-    limited_resource: NotRequired[str]
 
 
-class AgentsReposOwnerRepoAutomationTagsTagIdDeleteResponse500TypeForResponse(
+class AgentsReposOwnerRepoAutomationTagsTagIdDeleteResponse409TypeForResponse(
     TypedDict
 ):
-    """AgentsReposOwnerRepoAutomationTagsTagIdDeleteResponse500
+    """AgentsReposOwnerRepoAutomationTagsTagIdDeleteResponse409
 
-    Structured error response following GitHub REST API conventions.
-    For 422 Unprocessable Entity the errors array contains validation
-    details; for other error status codes only message and
-    documentation_url are returned.
+    Structured error response with a stable machine-readable code.
     """
 
     message: str
-    errors: NotRequired[
-        list[
-            AgentsReposOwnerRepoAutomationTagsTagIdDeleteResponse500PropErrorsItemsTypeForResponse
-        ]
-    ]
+    code: str
     documentation_url: str
-    error_code: NotRequired[str]
-    limited_resource: NotRequired[str]
-
-
-class AgentsReposOwnerRepoAutomationTagsTagIdDeleteResponse500PropErrorsItemsType(
-    TypedDict
-):
-    """AgentsReposOwnerRepoAutomationTagsTagIdDeleteResponse500PropErrorsItems
-
-    A single validation error
-    """
-
-    code: Literal[
-        "missing",
-        "missing_field",
-        "invalid",
-        "already_exists",
-        "unprocessable",
-        "custom",
-    ]
-    message: NotRequired[str]
-
-
-class AgentsReposOwnerRepoAutomationTagsTagIdDeleteResponse500PropErrorsItemsTypeForResponse(
-    TypedDict
-):
-    """AgentsReposOwnerRepoAutomationTagsTagIdDeleteResponse500PropErrorsItems
-
-    A single validation error
-    """
-
-    code: Literal[
-        "missing",
-        "missing_field",
-        "invalid",
-        "already_exists",
-        "unprocessable",
-        "custom",
-    ]
-    message: NotRequired[str]
 
 
 __all__ = (
-    "AgentsReposOwnerRepoAutomationTagsTagIdDeleteResponse500PropErrorsItemsType",
-    "AgentsReposOwnerRepoAutomationTagsTagIdDeleteResponse500PropErrorsItemsTypeForResponse",
-    "AgentsReposOwnerRepoAutomationTagsTagIdDeleteResponse500Type",
-    "AgentsReposOwnerRepoAutomationTagsTagIdDeleteResponse500TypeForResponse",
+    "AgentsReposOwnerRepoAutomationTagsTagIdDeleteResponse409Type",
+    "AgentsReposOwnerRepoAutomationTagsTagIdDeleteResponse409TypeForResponse",
 )

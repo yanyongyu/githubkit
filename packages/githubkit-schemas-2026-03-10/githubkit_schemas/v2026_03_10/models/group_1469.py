@@ -13,18 +13,22 @@ from pydantic import Field
 
 from githubkit.compat import PYDANTIC_V2, GitHubModel, model_rebuild
 
-from .group_0287 import SecretScanningCustomPatternToCreate
+from .group_0220 import CustomPropertyValue
 
 
-class OrgsOrgSecretScanningCustomPatternsPostBody(GitHubModel):
-    """OrgsOrgSecretScanningCustomPatternsPostBody"""
+class OrgsOrgPropertiesInstallationsValuesPatchBody(GitHubModel):
+    """OrgsOrgPropertiesInstallationsValuesPatchBody"""
 
-    patterns: list[SecretScanningCustomPatternToCreate] = Field(
-        max_length=100 if PYDANTIC_V2 else None,
-        description="The list of custom patterns to create (maximum 100).",
+    repository_names: list[str] = Field(
+        max_length=30 if PYDANTIC_V2 else None,
+        min_length=1 if PYDANTIC_V2 else None,
+        description="The names of repositories that the external custom property values will be applied to.",
+    )
+    properties: list[CustomPropertyValue] = Field(
+        description="List of external custom property names and associated values to apply to the repositories."
     )
 
 
-model_rebuild(OrgsOrgSecretScanningCustomPatternsPostBody)
+model_rebuild(OrgsOrgPropertiesInstallationsValuesPatchBody)
 
-__all__ = ("OrgsOrgSecretScanningCustomPatternsPostBody",)
+__all__ = ("OrgsOrgPropertiesInstallationsValuesPatchBody",)

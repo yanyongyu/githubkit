@@ -13,24 +13,21 @@ from typing import Literal
 from typing_extensions import NotRequired, TypedDict
 
 from .group_0003 import SimpleUserType, SimpleUserTypeForResponse
-from .group_0674 import EnterpriseWebhooksType, EnterpriseWebhooksTypeForResponse
-from .group_0675 import SimpleInstallationType, SimpleInstallationTypeForResponse
-from .group_0676 import (
+from .group_0483 import DependabotAlertType, DependabotAlertTypeForResponse
+from .group_0676 import EnterpriseWebhooksType, EnterpriseWebhooksTypeForResponse
+from .group_0677 import SimpleInstallationType, SimpleInstallationTypeForResponse
+from .group_0678 import (
     OrganizationSimpleWebhooksType,
     OrganizationSimpleWebhooksTypeForResponse,
 )
-from .group_0677 import RepositoryWebhooksType, RepositoryWebhooksTypeForResponse
-from .group_0683 import (
-    DependabotAlertWithdrawnWebhookType,
-    DependabotAlertWithdrawnWebhookTypeForResponse,
-)
+from .group_0679 import RepositoryWebhooksType, RepositoryWebhooksTypeForResponse
 
 
-class WebhookDependabotAlertWithdrawnType(TypedDict):
-    """Dependabot alert withdrawn event"""
+class WebhookDependabotAlertReintroducedType(TypedDict):
+    """Dependabot alert reintroduced event"""
 
-    action: Literal["withdrawn"]
-    alert: DependabotAlertWithdrawnWebhookType
+    action: Literal["reintroduced"]
+    alert: DependabotAlertType
     installation: NotRequired[SimpleInstallationType]
     organization: NotRequired[OrganizationSimpleWebhooksType]
     enterprise: NotRequired[EnterpriseWebhooksType]
@@ -38,11 +35,11 @@ class WebhookDependabotAlertWithdrawnType(TypedDict):
     sender: SimpleUserType
 
 
-class WebhookDependabotAlertWithdrawnTypeForResponse(TypedDict):
-    """Dependabot alert withdrawn event"""
+class WebhookDependabotAlertReintroducedTypeForResponse(TypedDict):
+    """Dependabot alert reintroduced event"""
 
-    action: Literal["withdrawn"]
-    alert: DependabotAlertWithdrawnWebhookTypeForResponse
+    action: Literal["reintroduced"]
+    alert: DependabotAlertTypeForResponse
     installation: NotRequired[SimpleInstallationTypeForResponse]
     organization: NotRequired[OrganizationSimpleWebhooksTypeForResponse]
     enterprise: NotRequired[EnterpriseWebhooksTypeForResponse]
@@ -51,6 +48,6 @@ class WebhookDependabotAlertWithdrawnTypeForResponse(TypedDict):
 
 
 __all__ = (
-    "WebhookDependabotAlertWithdrawnType",
-    "WebhookDependabotAlertWithdrawnTypeForResponse",
+    "WebhookDependabotAlertReintroducedType",
+    "WebhookDependabotAlertReintroducedTypeForResponse",
 )

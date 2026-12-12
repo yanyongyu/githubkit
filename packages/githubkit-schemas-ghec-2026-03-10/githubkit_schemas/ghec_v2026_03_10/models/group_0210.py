@@ -12,33 +12,42 @@ from __future__ import annotations
 from pydantic import Field
 
 from githubkit.compat import GitHubModel, model_rebuild
+from githubkit.typing import Missing
+from githubkit.utils import UNSET
 
 
-class SecretScanningLocationActionsLog(GitHubModel):
-    """SecretScanningLocationActionsLog
+class SecretScanningLocationDiscussionBody(GitHubModel):
+    """SecretScanningLocationDiscussionBody
 
-    Represents an 'actions_log' secret scanning location type. The path identifies
-    the workflow definition, while line and column positions identify the secret in
-    the raw job log, not in the workflow file.
+    Represents a 'discussion_body' secret scanning location type. This location type
+    shows that a secret was detected in the body of a discussion.
     """
 
-    path: str = Field(
-        description="The workflow definition path. Dynamically generated workflows can have a synthetic path."
-    )
-    start_line: float = Field(
-        description="Line number at which the secret starts in the raw job log."
-    )
-    end_line: float = Field(
-        description="Line number at which the secret ends in the raw job log."
-    )
-    start_column: float = Field(
-        description="The one-based column at which the secret starts within the start line of the raw job log."
-    )
-    end_column: float = Field(
-        description="The one-based column at which the secret ends within the end line of the raw job log."
+    discussion_body_url: str = Field(
+        description="The URL to the discussion where the secret was detected."
     )
 
 
-model_rebuild(SecretScanningLocationActionsLog)
+class SecretScanningLocationPullRequestComment(GitHubModel):
+    """SecretScanningLocationPullRequestComment
 
-__all__ = ("SecretScanningLocationActionsLog",)
+    Represents a 'pull_request_comment' secret scanning location type. This location
+    type shows that a secret was detected in a comment on a pull request.
+    """
+
+    pull_request_comment_url: str = Field(
+        description="The API URL to get the pull request comment where the secret was detected."
+    )
+    html_url: Missing[str] = Field(
+        default=UNSET,
+        description="The GitHub URL for the pull request comment where the secret was detected.",
+    )
+
+
+model_rebuild(SecretScanningLocationDiscussionBody)
+model_rebuild(SecretScanningLocationPullRequestComment)
+
+__all__ = (
+    "SecretScanningLocationDiscussionBody",
+    "SecretScanningLocationPullRequestComment",
+)

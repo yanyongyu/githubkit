@@ -9,51 +9,26 @@ See https://github.com/github/rest-api-description for more information.
 
 from __future__ import annotations
 
-from typing import Literal
-
 from pydantic import Field
 
 from githubkit.compat import GitHubModel, model_rebuild
-from githubkit.typing import Missing
-from githubkit.utils import UNSET
+
+from .group_0354 import Link
 
 
-class CopilotCodeReviewRequestDenied(GitHubModel):
-    """Copilot Code Review Request Denied
+class PullRequestPropLinks(GitHubModel):
+    """PullRequestPropLinks"""
 
-    A Copilot code review request was denied, conflicted with an existing request,
-    or could not be serviced. The `failure_reason` field is present for stable,
-    machine-readable denials -- overlapping with the reasons returned by the
-    `failureReason` field on the `requestCopilotCodeReview` GraphQL mutation, plus a
-    few additional reasons this REST endpoint reports explicitly rather than as an
-    opaque error -- and is absent for generic validation failures.
-    """
-
-    message: Missing[str] = Field(default=UNSET)
-    documentation_url: Missing[str] = Field(default=UNSET)
-    url: Missing[str] = Field(default=UNSET)
-    status: Missing[str] = Field(default=UNSET)
-    failure_reason: Missing[
-        Literal[
-            "ACTOR_INELIGIBLE",
-            "REPOSITORY_INELIGIBLE",
-            "APP_NOT_INSTALLED",
-            "NO_QUOTA_REMAINING",
-            "LICENSED_ORGANIZATION_UNAVAILABLE",
-            "INVALID_REVIEW_EFFORT",
-            "REQUEST_FAILED",
-            "REQUEST_CONFLICT",
-            "REVIEWER_UNAVAILABLE",
-            "REQUEST_UNAVAILABLE",
-            "ACTOR_FLAGGED",
-            "RATE_LIMITED",
-        ]
-    ] = Field(
-        default=UNSET,
-        description="The stable reason the request was denied, conflicted with an existing request, or could not be serviced.",
-    )
+    comments: Link = Field(title="Link", description="Hypermedia Link")
+    commits: Link = Field(title="Link", description="Hypermedia Link")
+    statuses: Link = Field(title="Link", description="Hypermedia Link")
+    html: Link = Field(title="Link", description="Hypermedia Link")
+    issue: Link = Field(title="Link", description="Hypermedia Link")
+    review_comments: Link = Field(title="Link", description="Hypermedia Link")
+    review_comment: Link = Field(title="Link", description="Hypermedia Link")
+    self_: Link = Field(alias="self", title="Link", description="Hypermedia Link")
 
 
-model_rebuild(CopilotCodeReviewRequestDenied)
+model_rebuild(PullRequestPropLinks)
 
-__all__ = ("CopilotCodeReviewRequestDenied",)
+__all__ = ("PullRequestPropLinks",)

@@ -9,24 +9,42 @@ See https://github.com/github/rest-api-description for more information.
 
 from __future__ import annotations
 
+from typing import Literal
 from typing_extensions import NotRequired, TypedDict
 
-
-class RepositoryRuleCodeCoveragePropParametersType(TypedDict):
-    """RepositoryRuleCodeCoveragePropParameters"""
-
-    max_coverage_drop: NotRequired[float]
-    minimum_coverage: NotRequired[float]
+from .group_0263 import (
+    RepositoryRuleCodeCoveragePropParametersType,
+    RepositoryRuleCodeCoveragePropParametersTypeForResponse,
+)
 
 
-class RepositoryRuleCodeCoveragePropParametersTypeForResponse(TypedDict):
-    """RepositoryRuleCodeCoveragePropParameters"""
+class RepositoryRuleCodeCoverageType(TypedDict):
+    """code_coverage
 
-    max_coverage_drop: NotRequired[float]
-    minimum_coverage: NotRequired[float]
+    Enforce minimum line coverage thresholds on pull requests. This rule evaluates
+    uploaded coverage data but does not wait for coverage uploads. To ensure
+    coverage is evaluated before merging, make each status check associated with a
+    coverage upload a required status check.
+    """
+
+    type: Literal["code_coverage"]
+    parameters: NotRequired[RepositoryRuleCodeCoveragePropParametersType]
+
+
+class RepositoryRuleCodeCoverageTypeForResponse(TypedDict):
+    """code_coverage
+
+    Enforce minimum line coverage thresholds on pull requests. This rule evaluates
+    uploaded coverage data but does not wait for coverage uploads. To ensure
+    coverage is evaluated before merging, make each status check associated with a
+    coverage upload a required status check.
+    """
+
+    type: Literal["code_coverage"]
+    parameters: NotRequired[RepositoryRuleCodeCoveragePropParametersTypeForResponse]
 
 
 __all__ = (
-    "RepositoryRuleCodeCoveragePropParametersType",
-    "RepositoryRuleCodeCoveragePropParametersTypeForResponse",
+    "RepositoryRuleCodeCoverageType",
+    "RepositoryRuleCodeCoverageTypeForResponse",
 )

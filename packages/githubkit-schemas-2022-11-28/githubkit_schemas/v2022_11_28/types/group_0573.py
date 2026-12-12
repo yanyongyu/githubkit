@@ -9,44 +9,53 @@ See https://github.com/github/rest-api-description for more information.
 
 from __future__ import annotations
 
-import datetime as _dt
-from typing import Union
+from typing import Literal, Union
 from typing_extensions import NotRequired, TypedDict
 
 
-class KeyType(TypedDict):
-    """Key
+class UserCreateIssueFieldType(TypedDict):
+    """UserCreateIssueField"""
 
-    Key
-    """
-
-    key: str
-    id: int
-    url: str
-    title: str
-    created_at: _dt.datetime
-    verified: bool
-    read_only: bool
-    last_used: NotRequired[Union[_dt.datetime, None]]
+    name: str
+    description: NotRequired[Union[str, None]]
+    data_type: Literal["text", "date", "single_select", "multi_select", "number"]
+    visibility: NotRequired[Literal["restricted", "all"]]
+    options: NotRequired[Union[list[UserCreateIssueFieldPropOptionsItemsType], None]]
 
 
-class KeyTypeForResponse(TypedDict):
-    """Key
+class UserCreateIssueFieldTypeForResponse(TypedDict):
+    """UserCreateIssueField"""
 
-    Key
-    """
+    name: str
+    description: NotRequired[Union[str, None]]
+    data_type: Literal["text", "date", "single_select", "multi_select", "number"]
+    visibility: NotRequired[Literal["restricted", "all"]]
+    options: NotRequired[
+        Union[list[UserCreateIssueFieldPropOptionsItemsTypeForResponse], None]
+    ]
 
-    key: str
-    id: int
-    url: str
-    title: str
-    created_at: str
-    verified: bool
-    read_only: bool
-    last_used: NotRequired[Union[str, None]]
+
+class UserCreateIssueFieldPropOptionsItemsType(TypedDict):
+    """UserCreateIssueFieldPropOptionsItems"""
+
+    name: str
+    description: NotRequired[Union[str, None]]
+    color: Literal["gray", "blue", "green", "yellow", "orange", "red", "pink", "purple"]
+    priority: int
+
+
+class UserCreateIssueFieldPropOptionsItemsTypeForResponse(TypedDict):
+    """UserCreateIssueFieldPropOptionsItems"""
+
+    name: str
+    description: NotRequired[Union[str, None]]
+    color: Literal["gray", "blue", "green", "yellow", "orange", "red", "pink", "purple"]
+    priority: int
 
 
 __all__ = (
-    "KeyType",
-    "KeyTypeForResponse",
+    "UserCreateIssueFieldPropOptionsItemsType",
+    "UserCreateIssueFieldPropOptionsItemsTypeForResponse",
+    "UserCreateIssueFieldType",
+    "UserCreateIssueFieldTypeForResponse",
 )

@@ -9,30 +9,27 @@ See https://github.com/github/rest-api-description for more information.
 
 from __future__ import annotations
 
-from typing import Literal
-
 from pydantic import Field
 
 from githubkit.compat import GitHubModel, model_rebuild
-from githubkit.typing import Missing
-from githubkit.utils import UNSET
 
 
-class ReposOwnerRepoIssuesIssueNumberArtifactsPostBody(GitHubModel):
-    """ReposOwnerRepoIssuesIssueNumberArtifactsPostBody"""
+class ReposOwnerRepoInteractionLimitsPullsCreationCapGetResponse200(GitHubModel):
+    """ReposOwnerRepoInteractionLimitsPullsCreationCapGetResponse200"""
 
-    type: Missing[Literal["generic", "link", "plan", "embedded_html"]] = Field(
-        default=UNSET, description="The artifact type."
+    enabled: bool = Field(
+        description="Whether the pull request creation cap is enabled"
     )
-    name: str = Field(
-        min_length=1, description="The human-readable name of the artifact."
+    max_open_pull_requests: int = Field(
+        le=1000.0,
+        ge=1.0,
+        description="The maximum number of open pull requests a user can have at one time",
     )
-    body: str = Field(
-        min_length=1,
-        description="The artifact content. For `embedded_html` artifacts, provide the HTML source.",
+    include_drafts: bool = Field(
+        description="Whether draft pull requests count toward the pull request creation cap"
     )
 
 
-model_rebuild(ReposOwnerRepoIssuesIssueNumberArtifactsPostBody)
+model_rebuild(ReposOwnerRepoInteractionLimitsPullsCreationCapGetResponse200)
 
-__all__ = ("ReposOwnerRepoIssuesIssueNumberArtifactsPostBody",)
+__all__ = ("ReposOwnerRepoInteractionLimitsPullsCreationCapGetResponse200",)

@@ -17,13 +17,13 @@ from githubkit.compat import GitHubModel, model_rebuild
 
 from .group_0003 import SimpleUser
 from .group_0010 import Integration
-from .group_0433 import IssueReference
+from .group_0435 import IssueReference
 
 
-class ParentIssueAddedIssueEvent(GitHubModel):
-    """Parent-issue Added Issue Event
+class SubIssueAddedIssueEvent(GitHubModel):
+    """Sub-issue Added Issue Event
 
-    Parent-issue Added Issue Event
+    Sub-issue Added Issue Event
     """
 
     id: int = Field()
@@ -35,9 +35,9 @@ class ParentIssueAddedIssueEvent(GitHubModel):
     commit_url: Union[str, None] = Field()
     created_at: str = Field()
     performed_via_github_app: Union[Integration, None] = Field()
-    parent_issue: Union[IssueReference, None] = Field()
+    sub_issue: Union[IssueReference, None] = Field()
 
 
-model_rebuild(ParentIssueAddedIssueEvent)
+model_rebuild(SubIssueAddedIssueEvent)
 
-__all__ = ("ParentIssueAddedIssueEvent",)
+__all__ = ("SubIssueAddedIssueEvent",)

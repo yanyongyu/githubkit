@@ -14,7 +14,7 @@ from typing import Literal, Union
 from typing_extensions import NotRequired, TypedDict
 
 from .group_0003 import SimpleUserType, SimpleUserTypeForResponse
-from .group_0282 import (
+from .group_0283 import (
     SecretScanningLocationActionsLogType,
     SecretScanningLocationActionsLogTypeForResponse,
     SecretScanningLocationCommitType,
@@ -32,7 +32,7 @@ from .group_0282 import (
     SecretScanningLocationWikiCommitType,
     SecretScanningLocationWikiCommitTypeForResponse,
 )
-from .group_0283 import (
+from .group_0284 import (
     SecretScanningLocationIssueCommentType,
     SecretScanningLocationIssueCommentTypeForResponse,
     SecretScanningLocationIssueTitleType,
@@ -42,20 +42,16 @@ from .group_0283 import (
     SecretScanningLocationPullRequestTitleType,
     SecretScanningLocationPullRequestTitleTypeForResponse,
 )
-from .group_0284 import (
+from .group_0285 import (
     SecretScanningLocationDiscussionBodyType,
     SecretScanningLocationDiscussionBodyTypeForResponse,
     SecretScanningLocationPullRequestCommentType,
     SecretScanningLocationPullRequestCommentTypeForResponse,
 )
-from .group_0528 import (
-    SecretScanningAlertMetadataItemsType,
-    SecretScanningAlertMetadataItemsTypeForResponse,
-)
 
 
-class SecretScanningAlertWithMetadataType(TypedDict):
-    """SecretScanningAlertWithMetadata"""
+class SecretScanningAlertType(TypedDict):
+    """SecretScanningAlert"""
 
     number: NotRequired[int]
     created_at: NotRequired[_dt.datetime]
@@ -110,11 +106,10 @@ class SecretScanningAlertWithMetadataType(TypedDict):
     closure_request_comment: NotRequired[Union[str, None]]
     closure_request_reviewer_comment: NotRequired[Union[str, None]]
     closure_request_reviewer: NotRequired[Union[SimpleUserType, None]]
-    metadata: NotRequired[list[SecretScanningAlertMetadataItemsType]]
 
 
-class SecretScanningAlertWithMetadataTypeForResponse(TypedDict):
-    """SecretScanningAlertWithMetadata"""
+class SecretScanningAlertTypeForResponse(TypedDict):
+    """SecretScanningAlert"""
 
     number: NotRequired[int]
     created_at: NotRequired[str]
@@ -171,10 +166,9 @@ class SecretScanningAlertWithMetadataTypeForResponse(TypedDict):
     closure_request_comment: NotRequired[Union[str, None]]
     closure_request_reviewer_comment: NotRequired[Union[str, None]]
     closure_request_reviewer: NotRequired[Union[SimpleUserTypeForResponse, None]]
-    metadata: NotRequired[list[SecretScanningAlertMetadataItemsTypeForResponse]]
 
 
 __all__ = (
-    "SecretScanningAlertWithMetadataType",
-    "SecretScanningAlertWithMetadataTypeForResponse",
+    "SecretScanningAlertType",
+    "SecretScanningAlertTypeForResponse",
 )

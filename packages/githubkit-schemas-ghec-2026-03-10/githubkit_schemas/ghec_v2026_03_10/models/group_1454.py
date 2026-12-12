@@ -9,58 +9,54 @@ See https://github.com/github/rest-api-description for more information.
 
 from __future__ import annotations
 
-from typing import Literal
+from typing import Union
 
 from pydantic import Field
 
 from githubkit.compat import GitHubModel, model_rebuild
-from githubkit.typing import Missing
-from githubkit.utils import UNSET
 
 
-class EnterprisesEnterpriseCopilotFusionModelPoliciesGetResponse200(GitHubModel):
-    """EnterprisesEnterpriseCopilotFusionModelPoliciesGetResponse200"""
+class EnterprisesEnterpriseCopilotCustomAgentsSourceGetResponse200(GitHubModel):
+    """EnterprisesEnterpriseCopilotCustomAgentsSourceGetResponse200"""
 
-    models: list[
-        EnterprisesEnterpriseCopilotFusionModelPoliciesGetResponse200PropModelsItems
+    organization: Union[
+        EnterprisesEnterpriseCopilotCustomAgentsSourceGetResponse200PropOrganization,
+        None,
+    ] = Field()
+    repository: Union[
+        EnterprisesEnterpriseCopilotCustomAgentsSourceGetResponse200PropRepository, None
     ] = Field()
 
 
-class EnterprisesEnterpriseCopilotFusionModelPoliciesGetResponse200PropModelsItems(
+class EnterprisesEnterpriseCopilotCustomAgentsSourceGetResponse200PropOrganization(
     GitHubModel
 ):
-    """EnterprisesEnterpriseCopilotFusionModelPoliciesGetResponse200PropModelsItems"""
+    """EnterprisesEnterpriseCopilotCustomAgentsSourceGetResponse200PropOrganization"""
 
-    model_name: str = Field()
-    display_name: str = Field()
-    policy_state: Literal["enabled", "disabled"] = Field(
-        description="When editable, the Copilot Fusion layer's configured value, or `enabled` if the Copilot Fusion layer has not configured this model,\nbecause Copilot Fusion only restricts models it explicitly disables.\nWhen locked, the enterprise's explicit value or its applied default availability for an eligible model.\nReturns `enabled` when locked to an applied default availability that is delegated to organizations.\nReturns `disabled` when locked without an explicit enterprise value and the model is excluded from default availability."
-    )
-    enterprise_policy_state: Literal[
-        "enabled",
-        "disabled",
-        "delegate_to_teams_and_apps",
-        "delegate_to_organizations",
-        "delegate_to_default",
-        "unconfigured",
-    ] = Field(
-        description="The separately read enterprise-layer policy for this model, used to determine whether the Copilot Fusion layer can edit its policy."
-    )
-    editable: bool = Field(
-        description="Whether the enterprise policy allows the Copilot Fusion layer's policy to be updated."
-    )
-    required_for_copilot_fusion_max: Missing[Literal[True]] = Field(
-        default=UNSET,
-        description="Indicates that the model registry explicitly marks this model as required for Copilot Fusion Max.\nOnly present with the value `true`; otherwise omitted.\nOmission does not guarantee that the model is optional or that Copilot Fusion Max is available.\nThis read-only metadata does not change model policy.",
-    )
+    id: int = Field(description="Unique identifier of the organization")
+    login: str = Field(description="Login of the organization")
 
 
-model_rebuild(EnterprisesEnterpriseCopilotFusionModelPoliciesGetResponse200)
+class EnterprisesEnterpriseCopilotCustomAgentsSourceGetResponse200PropRepository(
+    GitHubModel
+):
+    """EnterprisesEnterpriseCopilotCustomAgentsSourceGetResponse200PropRepository"""
+
+    id: int = Field(description="Unique identifier of the repository")
+    name: str = Field(description="Name of the repository")
+    full_name: str = Field(description="Full name of the repository including owner")
+
+
+model_rebuild(EnterprisesEnterpriseCopilotCustomAgentsSourceGetResponse200)
 model_rebuild(
-    EnterprisesEnterpriseCopilotFusionModelPoliciesGetResponse200PropModelsItems
+    EnterprisesEnterpriseCopilotCustomAgentsSourceGetResponse200PropOrganization
+)
+model_rebuild(
+    EnterprisesEnterpriseCopilotCustomAgentsSourceGetResponse200PropRepository
 )
 
 __all__ = (
-    "EnterprisesEnterpriseCopilotFusionModelPoliciesGetResponse200",
-    "EnterprisesEnterpriseCopilotFusionModelPoliciesGetResponse200PropModelsItems",
+    "EnterprisesEnterpriseCopilotCustomAgentsSourceGetResponse200",
+    "EnterprisesEnterpriseCopilotCustomAgentsSourceGetResponse200PropOrganization",
+    "EnterprisesEnterpriseCopilotCustomAgentsSourceGetResponse200PropRepository",
 )

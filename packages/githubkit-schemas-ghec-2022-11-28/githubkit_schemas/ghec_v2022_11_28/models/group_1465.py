@@ -9,42 +9,63 @@ See https://github.com/github/rest-api-description for more information.
 
 from __future__ import annotations
 
+from typing import Literal
+
 from pydantic import Field
 
-from githubkit.compat import ExtraGitHubModel, model_rebuild
+from githubkit.compat import GitHubModel, model_rebuild
 from githubkit.typing import Missing
 from githubkit.utils import UNSET
 
 
-class EnterprisesEnterpriseCopilotUsageRecordsGetResponse200Items(ExtraGitHubModel):
-    """EnterprisesEnterpriseCopilotUsageRecordsGetResponse200Items"""
+class EnterprisesEnterpriseCopilotModelPoliciesGetResponse200(GitHubModel):
+    """EnterprisesEnterpriseCopilotModelPoliciesGetResponse200"""
 
-    type: Missing[str] = Field(
-        default=UNSET, description="The record type (request or response)."
-    )
-    user_id: Missing[int] = Field(
-        default=UNSET, description="The ID of the user who made the request."
-    )
-    enterprise_id: Missing[int] = Field(
-        default=UNSET, description="The ID of the enterprise."
-    )
-    github_request_id: Missing[str] = Field(
-        default=UNSET, description="The GitHub request ID."
-    )
-    endpoint: Missing[str] = Field(
-        default=UNSET, description="The API endpoint called."
-    )
-    body: Missing[str] = Field(
-        default=UNSET, description="The request or response body."
-    )
-    timestamp: Missing[int] = Field(
-        default=UNSET, alias="@timestamp", description="Milliseconds since Unix epoch."
-    )
-    event_id: Missing[str] = Field(
-        default=UNSET, description="The source-assigned event ID."
+    default_availability: Missing[
+        EnterprisesEnterpriseCopilotModelPoliciesGetResponse200PropDefaultAvailability
+    ] = Field(default=UNSET)
+    models: list[
+        EnterprisesEnterpriseCopilotModelPoliciesGetResponse200PropModelsItems
+    ] = Field()
+
+
+class EnterprisesEnterpriseCopilotModelPoliciesGetResponse200PropDefaultAvailability(
+    GitHubModel
+):
+    """EnterprisesEnterpriseCopilotModelPoliciesGetResponse200PropDefaultAvailability"""
+
+    policy_state: Literal["enabled", "disabled", "delegate_to_organizations"] = Field(
+        description="The enterprise default availability for models that have not been configured. `delegate_to_organizations` is only returned for enterprises that manage Copilot through organizations."
     )
 
 
-model_rebuild(EnterprisesEnterpriseCopilotUsageRecordsGetResponse200Items)
+class EnterprisesEnterpriseCopilotModelPoliciesGetResponse200PropModelsItems(
+    GitHubModel
+):
+    """EnterprisesEnterpriseCopilotModelPoliciesGetResponse200PropModelsItems"""
 
-__all__ = ("EnterprisesEnterpriseCopilotUsageRecordsGetResponse200Items",)
+    model_name: str = Field()
+    display_name: str = Field()
+    policy_state: Literal[
+        "enabled",
+        "disabled",
+        "delegate_to_teams_and_apps",
+        "delegate_to_organizations",
+        "delegate_to_default",
+        "unconfigured",
+    ] = Field(
+        description="The enterprise policy for the model. `delegate_to_organizations` is returned for enterprises that manage Copilot through organizations."
+    )
+
+
+model_rebuild(EnterprisesEnterpriseCopilotModelPoliciesGetResponse200)
+model_rebuild(
+    EnterprisesEnterpriseCopilotModelPoliciesGetResponse200PropDefaultAvailability
+)
+model_rebuild(EnterprisesEnterpriseCopilotModelPoliciesGetResponse200PropModelsItems)
+
+__all__ = (
+    "EnterprisesEnterpriseCopilotModelPoliciesGetResponse200",
+    "EnterprisesEnterpriseCopilotModelPoliciesGetResponse200PropDefaultAvailability",
+    "EnterprisesEnterpriseCopilotModelPoliciesGetResponse200PropModelsItems",
+)

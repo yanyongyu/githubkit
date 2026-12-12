@@ -16,16 +16,20 @@ from githubkit.typing import Missing
 from githubkit.utils import UNSET
 
 
-class RepositoryRuleParamsRestrictedCommits(GitHubModel):
-    """RestrictedCommits
+class RepositoryRuleMaxFileSizePropParameters(GitHubModel):
+    """RepositoryRuleMaxFileSizePropParameters"""
 
-    Restricted commit
-    """
+    ignored_file_paths: Missing[list[str]] = Field(
+        default=UNSET,
+        description="Files matching these patterns may exceed the maximum size.",
+    )
+    max_file_size: int = Field(
+        le=100.0,
+        ge=1.0,
+        description="The maximum file size allowed in megabytes. This limit does not apply to Git Large File Storage (Git LFS).",
+    )
 
-    oid: str = Field(description="Full or abbreviated commit hash to reject")
-    reason: Missing[str] = Field(default=UNSET, description="Reason for restriction")
 
+model_rebuild(RepositoryRuleMaxFileSizePropParameters)
 
-model_rebuild(RepositoryRuleParamsRestrictedCommits)
-
-__all__ = ("RepositoryRuleParamsRestrictedCommits",)
+__all__ = ("RepositoryRuleMaxFileSizePropParameters",)

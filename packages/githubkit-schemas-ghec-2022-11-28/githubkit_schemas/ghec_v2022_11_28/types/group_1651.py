@@ -9,43 +9,28 @@ See https://github.com/github/rest-api-description for more information.
 
 from __future__ import annotations
 
-from typing import Literal
 from typing_extensions import TypedDict
 
 
-class OrgsOrgCopilotFeaturePoliciesPatchBodyType(TypedDict):
-    """OrgsOrgCopilotFeaturePoliciesPatchBody"""
+class OrgsOrgCopilotBillingSelectedUsersDeleteResponse200Type(TypedDict):
+    """OrgsOrgCopilotBillingSelectedUsersDeleteResponse200
 
-    default_availability: (
-        OrgsOrgCopilotFeaturePoliciesPatchBodyPropDefaultAvailabilityType
-    )
+    The total number of seats set to "pending cancellation" for the specified users.
+    """
 
-
-class OrgsOrgCopilotFeaturePoliciesPatchBodyTypeForResponse(TypedDict):
-    """OrgsOrgCopilotFeaturePoliciesPatchBody"""
-
-    default_availability: (
-        OrgsOrgCopilotFeaturePoliciesPatchBodyPropDefaultAvailabilityTypeForResponse
-    )
+    seats_cancelled: int
 
 
-class OrgsOrgCopilotFeaturePoliciesPatchBodyPropDefaultAvailabilityType(TypedDict):
-    """OrgsOrgCopilotFeaturePoliciesPatchBodyPropDefaultAvailability"""
+class OrgsOrgCopilotBillingSelectedUsersDeleteResponse200TypeForResponse(TypedDict):
+    """OrgsOrgCopilotBillingSelectedUsersDeleteResponse200
 
-    policy_state: Literal["enabled", "disabled"]
+    The total number of seats set to "pending cancellation" for the specified users.
+    """
 
-
-class OrgsOrgCopilotFeaturePoliciesPatchBodyPropDefaultAvailabilityTypeForResponse(
-    TypedDict
-):
-    """OrgsOrgCopilotFeaturePoliciesPatchBodyPropDefaultAvailability"""
-
-    policy_state: Literal["enabled", "disabled"]
+    seats_cancelled: int
 
 
 __all__ = (
-    "OrgsOrgCopilotFeaturePoliciesPatchBodyPropDefaultAvailabilityType",
-    "OrgsOrgCopilotFeaturePoliciesPatchBodyPropDefaultAvailabilityTypeForResponse",
-    "OrgsOrgCopilotFeaturePoliciesPatchBodyType",
-    "OrgsOrgCopilotFeaturePoliciesPatchBodyTypeForResponse",
+    "OrgsOrgCopilotBillingSelectedUsersDeleteResponse200Type",
+    "OrgsOrgCopilotBillingSelectedUsersDeleteResponse200TypeForResponse",
 )

@@ -9,7 +9,8 @@ See https://github.com/github/rest-api-description for more information.
 
 from __future__ import annotations
 
-from typing import Literal
+import datetime as _dt
+from typing import Literal, Union
 
 from pydantic import Field
 
@@ -18,22 +19,22 @@ from githubkit.typing import Missing
 from githubkit.utils import UNSET
 
 from .group_0003 import SimpleUser
-from .group_0674 import EnterpriseWebhooks
-from .group_0675 import SimpleInstallation
-from .group_0676 import OrganizationSimpleWebhooks
-from .group_0677 import RepositoryWebhooks
-from .group_0728 import PublicMonitoringAlertWebhook
+from .group_0676 import EnterpriseWebhooks
+from .group_0677 import SimpleInstallation
+from .group_0678 import OrganizationSimpleWebhooks
+from .group_0679 import RepositoryWebhooks
 
 
-class WebhookSecretScanningPublicMonitoringAlertReopened(GitHubModel):
-    """secret_scanning_public_monitoring_alert reopened event"""
+class WebhookSecretScanningCustomPatternBulkDryRunCompleted(GitHubModel):
+    """secret_scanning_custom_pattern bulk_dry_run_completed event"""
 
-    action: Literal["reopened"] = Field()
-    alert: PublicMonitoringAlertWebhook = Field(
-        title="Public Monitoring Alert Webhook",
-        description="A public monitoring alert as delivered via webhook.",
+    action: Literal["bulk_dry_run_completed"] = Field()
+    dry_run: SecretScanningCustomPatternBulkDryRunStatus = Field(
+        title="Secret Scanning Custom Pattern Bulk Dry Run Status",
+        description="The status of a bulk dry run, including the dry run result for each custom pattern in the run.",
     )
-    enterprise: EnterpriseWebhooks = Field(
+    enterprise: Missing[EnterpriseWebhooks] = Field(
+        default=UNSET,
         title="Enterprise",
         description='An enterprise on GitHub. Webhook payloads contain the `enterprise` property when the webhook is configured\non an enterprise account or an organization that\'s part of an enterprise account. For more information,\nsee "[About enterprise accounts](https://docs.github.com/enterprise-cloud@latest/admin/overview/about-enterprise-accounts)."',
     )
@@ -52,11 +53,60 @@ class WebhookSecretScanningPublicMonitoringAlertReopened(GitHubModel):
         title="Repository",
         description="The repository on GitHub where the event occurred. Webhook payloads contain the `repository` property\nwhen the event occurs from activity in a repository.",
     )
-    sender: Missing[SimpleUser] = Field(
-        default=UNSET, title="Simple User", description="A GitHub user."
+    sender: SimpleUser = Field(title="Simple User", description="A GitHub user.")
+
+
+class SecretScanningCustomPatternBulkDryRunStatus(GitHubModel):
+    """Secret Scanning Custom Pattern Bulk Dry Run Status
+
+    The status of a bulk dry run, including the dry run result for each custom
+    pattern in the run.
+    """
+
+    dry_run_id: int = Field(description="The ID of the dry run.")
+    status: Literal["pending", "in_progress", "completed", "failed", "cancelled"] = (
+        Field(description="The overall status of the dry run.")
+    )
+    total_repos: int = Field(
+        description="The number of repositories being scanned by the dry run."
+    )
+    started_at: Union[_dt.datetime, None] = Field(
+        description="The date and time the dry run started in ISO 8601 format. `null` if it has not started."
+    )
+    finished_at: Union[_dt.datetime, None] = Field(
+        description="The date and time the dry run finished in ISO 8601 format. `null` if it has not finished."
+    )
+    patterns: list[SecretScanningCustomPatternDryRunResult] = Field(
+        description="The results for each custom pattern in the dry run. Deleted patterns are not included."
     )
 
 
-model_rebuild(WebhookSecretScanningPublicMonitoringAlertReopened)
+class SecretScanningCustomPatternDryRunResult(GitHubModel):
+    """Secret Scanning Custom Pattern Dry Run Result
 
-__all__ = ("WebhookSecretScanningPublicMonitoringAlertReopened",)
+    The result of a dry run for a single secret scanning custom pattern.
+    """
+
+    id: int = Field(description="The ID of the custom pattern.")
+    name: str = Field(description="The current name of the custom pattern.")
+    custom_pattern_version: Union[str, None] = Field(
+        description="The version of the entity. This is used to confirm you're updating the current version of the entity and mitigate unintentionally overriding someone else's update."
+    )
+    status: Literal["pending", "in_progress", "completed", "failed", "cancelled"] = (
+        Field(description="The status of the dry run for this pattern.")
+    )
+    match_count: int = Field(description="The number of matches found so far.")
+    reason: Union[str, None] = Field(
+        description="Why the dry run for this pattern finished early. `result_cap_reached` means the match count\nreached the maximum that is recorded. `null` otherwise."
+    )
+
+
+model_rebuild(WebhookSecretScanningCustomPatternBulkDryRunCompleted)
+model_rebuild(SecretScanningCustomPatternBulkDryRunStatus)
+model_rebuild(SecretScanningCustomPatternDryRunResult)
+
+__all__ = (
+    "SecretScanningCustomPatternBulkDryRunStatus",
+    "SecretScanningCustomPatternDryRunResult",
+    "WebhookSecretScanningCustomPatternBulkDryRunCompleted",
+)

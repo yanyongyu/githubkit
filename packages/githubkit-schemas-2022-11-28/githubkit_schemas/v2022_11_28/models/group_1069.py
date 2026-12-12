@@ -18,8 +18,8 @@ from githubkit.typing import Missing
 from githubkit.utils import UNSET
 
 
-class AgentsReposOwnerRepoAutomationTagsGetResponse408(GitHubModel):
-    """AgentsReposOwnerRepoAutomationTagsGetResponse408
+class AgentsReposOwnerRepoAutomationTagsGetResponse401(GitHubModel):
+    """AgentsReposOwnerRepoAutomationTagsGetResponse401
 
     Structured error response following GitHub REST API conventions.
     For 422 Unprocessable Entity the errors array contains validation
@@ -31,7 +31,7 @@ class AgentsReposOwnerRepoAutomationTagsGetResponse408(GitHubModel):
         description='Summary message (e.g. "Validation Failed", "Not Found")'
     )
     errors: Missing[
-        list[AgentsReposOwnerRepoAutomationTagsGetResponse408PropErrorsItems]
+        list[AgentsReposOwnerRepoAutomationTagsGetResponse401PropErrorsItems]
     ] = Field(
         default=UNSET,
         description="List of validation errors (present only for 422 responses)",
@@ -47,8 +47,8 @@ class AgentsReposOwnerRepoAutomationTagsGetResponse408(GitHubModel):
     )
 
 
-class AgentsReposOwnerRepoAutomationTagsGetResponse408PropErrorsItems(GitHubModel):
-    """AgentsReposOwnerRepoAutomationTagsGetResponse408PropErrorsItems
+class AgentsReposOwnerRepoAutomationTagsGetResponse401PropErrorsItems(GitHubModel):
+    """AgentsReposOwnerRepoAutomationTagsGetResponse401PropErrorsItems
 
     A single validation error
     """
@@ -67,10 +67,10 @@ class AgentsReposOwnerRepoAutomationTagsGetResponse408PropErrorsItems(GitHubMode
     )
 
 
-model_rebuild(AgentsReposOwnerRepoAutomationTagsGetResponse408)
-model_rebuild(AgentsReposOwnerRepoAutomationTagsGetResponse408PropErrorsItems)
+model_rebuild(AgentsReposOwnerRepoAutomationTagsGetResponse401)
+model_rebuild(AgentsReposOwnerRepoAutomationTagsGetResponse401PropErrorsItems)
 
 __all__ = (
-    "AgentsReposOwnerRepoAutomationTagsGetResponse408",
-    "AgentsReposOwnerRepoAutomationTagsGetResponse408PropErrorsItems",
+    "AgentsReposOwnerRepoAutomationTagsGetResponse401",
+    "AgentsReposOwnerRepoAutomationTagsGetResponse401PropErrorsItems",
 )

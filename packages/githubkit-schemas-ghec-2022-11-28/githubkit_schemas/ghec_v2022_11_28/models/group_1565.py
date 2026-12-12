@@ -9,8 +9,7 @@ See https://github.com/github/rest-api-description for more information.
 
 from __future__ import annotations
 
-import datetime as _dt
-from typing import Union
+from typing import Literal, Union
 
 from pydantic import Field
 
@@ -18,21 +17,45 @@ from githubkit.compat import GitHubModel, model_rebuild
 from githubkit.typing import Missing
 from githubkit.utils import UNSET
 
+from .group_0059 import ActionsPolicyOrgConditionsOneof0
+from .group_0060 import ActionsPolicyOrgConditionsOneof1
+from .group_0061 import ActionsPolicyOrgConditionsOneof2
+from .group_0074 import (
+    ActionsRuleRestrictActionEvents,
+    ActionsRuleRestrictActionsActors,
+)
+from .group_0075 import ActionsRuleRequireLockfile
 
-class OrgsOrgActionsRunnersDeprecationsVersionGetResponse200(GitHubModel):
-    """OrgsOrgActionsRunnersDeprecationsVersionGetResponse200"""
 
-    runner_version: str = Field(description="The runner version string.")
-    registration_deprecates_at: Missing[Union[_dt.datetime, None]] = Field(
-        default=UNSET,
-        description="The date after which this runner version can no longer register. Only set for runner versions below the minimum version required to register (currently 2.329.0); `null` for versions with no registration end date.",
+class OrgsOrgActionsPoliciesPostBody(GitHubModel):
+    """OrgsOrgActionsPoliciesPostBody"""
+
+    name: str = Field(description="The name of the policy.")
+    enforcement: Literal["disabled", "active", "evaluate"] = Field(
+        description="The enforcement level of the ruleset. `evaluate` allows admins to test rules before enforcing them. Admins can view insights on the Rule Insights page. `evaluate` is not available for the `repository` target."
     )
-    runtime_deprecates_at: Missing[Union[_dt.datetime, None]] = Field(
+    conditions: Missing[
+        Union[
+            ActionsPolicyOrgConditionsOneof0,
+            ActionsPolicyOrgConditionsOneof1,
+            ActionsPolicyOrgConditionsOneof2,
+        ]
+    ] = Field(
         default=UNSET,
-        description="The date after which jobs will no longer be dispatched to runners on this version. `null` when no newer runner release exists yet.",
+        title="Organization Actions policy conditions",
+        description="Conditions for an organization Actions policy. The conditions object should contain one of\n`repository_name`, `repository_id`, or `repository_property`, and may also contain `workflow_path`.",
     )
+    rules: Missing[
+        list[
+            Union[
+                ActionsRuleRestrictActionsActors,
+                ActionsRuleRestrictActionEvents,
+                ActionsRuleRequireLockfile,
+            ]
+        ]
+    ] = Field(default=UNSET, description="An array of rules within the policy.")
 
 
-model_rebuild(OrgsOrgActionsRunnersDeprecationsVersionGetResponse200)
+model_rebuild(OrgsOrgActionsPoliciesPostBody)
 
-__all__ = ("OrgsOrgActionsRunnersDeprecationsVersionGetResponse200",)
+__all__ = ("OrgsOrgActionsPoliciesPostBody",)

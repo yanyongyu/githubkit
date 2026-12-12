@@ -9,20 +9,23 @@ See https://github.com/github/rest-api-description for more information.
 
 from __future__ import annotations
 
+from typing import Literal
+
 from pydantic import Field
 
 from githubkit.compat import GitHubModel, model_rebuild
-
-from .group_0148 import ActionsPolicy
-
-
-class ReposOwnerRepoActionsPoliciesGetResponse200(GitHubModel):
-    """ReposOwnerRepoActionsPoliciesGetResponse200"""
-
-    total_count: int = Field(description="The total number of Actions policies.")
-    policies: list[ActionsPolicy] = Field(description="An array of Actions policies.")
+from githubkit.typing import Missing
+from githubkit.utils import UNSET
 
 
-model_rebuild(ReposOwnerRepoActionsPoliciesGetResponse200)
+class OrgsOrgTeamsTeamSlugMembershipsUsernamePutBody(GitHubModel):
+    """OrgsOrgTeamsTeamSlugMembershipsUsernamePutBody"""
 
-__all__ = ("ReposOwnerRepoActionsPoliciesGetResponse200",)
+    role: Missing[Literal["member", "maintainer"]] = Field(
+        default=UNSET, description="The role that this user should have in the team."
+    )
+
+
+model_rebuild(OrgsOrgTeamsTeamSlugMembershipsUsernamePutBody)
+
+__all__ = ("OrgsOrgTeamsTeamSlugMembershipsUsernamePutBody",)

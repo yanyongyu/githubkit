@@ -236,6 +236,10 @@ from .secret_scanning_alert_location import (
     Event as SecretScanningAlertLocationEvent,
     action_types as secret_scanning_alert_location_action_types,
 )
+from .secret_scanning_custom_pattern import (
+    Event as SecretScanningCustomPatternEvent,
+    action_types as secret_scanning_custom_pattern_action_types,
+)
 from .secret_scanning_public_monitoring_alert import (
     Event as SecretScanningPublicMonitoringAlertEvent,
     action_types as secret_scanning_public_monitoring_alert_action_types,
@@ -347,6 +351,7 @@ WebhookEvent = Union[
     RepositoryVulnerabilityAlertEvent,
     SecretScanningAlertEvent,
     SecretScanningAlertLocationEvent,
+    SecretScanningCustomPatternEvent,
     SecretScanningPublicMonitoringAlertEvent,
     SecretScanningScanEvent,
     SecurityAdvisoryEvent,
@@ -435,6 +440,7 @@ webhook_action_types = {
     "repository_vulnerability_alert": repository_vulnerability_alert_action_types,
     "secret_scanning_alert": secret_scanning_alert_action_types,
     "secret_scanning_alert_location": secret_scanning_alert_location_action_types,
+    "secret_scanning_custom_pattern": secret_scanning_custom_pattern_action_types,
     "secret_scanning_public_monitoring_alert": secret_scanning_public_monitoring_alert_action_types,
     "secret_scanning_scan": secret_scanning_scan_action_types,
     "security_advisory": security_advisory_action_types,
@@ -523,6 +529,7 @@ webhook_event_types = {
     "repository_vulnerability_alert": RepositoryVulnerabilityAlertEvent,
     "secret_scanning_alert": SecretScanningAlertEvent,
     "secret_scanning_alert_location": SecretScanningAlertLocationEvent,
+    "secret_scanning_custom_pattern": SecretScanningCustomPatternEvent,
     "secret_scanning_public_monitoring_alert": SecretScanningPublicMonitoringAlertEvent,
     "secret_scanning_scan": SecretScanningScanEvent,
     "security_advisory": SecurityAdvisoryEvent,

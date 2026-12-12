@@ -11,60 +11,29 @@ from __future__ import annotations
 
 from pydantic import Field
 
-from githubkit.compat import ExtraGitHubModel, model_rebuild
+from githubkit.compat import PYDANTIC_V2, GitHubModel, model_rebuild
 from githubkit.typing import Missing
 from githubkit.utils import UNSET
 
+from .group_0218 import SecretScanningCustomPatternToDryRun
 
-class OrgsOrgTeamsTeamSlugCopilotCustomizationsPutBody(ExtraGitHubModel):
-    """OrgsOrgTeamsTeamSlugCopilotCustomizationsPutBody
 
-    The team's customization document. Only the keys `pluginAssignments` and
-    `extraKnownMarketplaces` are supported.
-    """
+class OrgsOrgSecretScanningCustomPatternsDryRunsPostBody(GitHubModel):
+    """OrgsOrgSecretScanningCustomPatternsDryRunsPostBody"""
 
-    plugin_assignments: Missing[
-        OrgsOrgTeamsTeamSlugCopilotCustomizationsPutBodyPropPluginAssignments
-    ] = Field(
-        default=UNSET,
-        alias="pluginAssignments",
-        description="Plugins assigned to the team, keyed by `PLUGIN@MARKETPLACE`.",
+    patterns: list[SecretScanningCustomPatternToDryRun] = Field(
+        max_length=100 if PYDANTIC_V2 else None,
+        min_length=1 if PYDANTIC_V2 else None,
+        description="The list of custom patterns to dry run (maximum 100).",
     )
-    extra_known_marketplaces: Missing[
-        OrgsOrgTeamsTeamSlugCopilotCustomizationsPutBodyPropExtraKnownMarketplaces
-    ] = Field(
+    selected_repository_ids: Missing[list[int]] = Field(
+        max_length=10 if PYDANTIC_V2 else None,
+        min_length=1 if PYDANTIC_V2 else None,
         default=UNSET,
-        alias="extraKnownMarketplaces",
-        description="Additional plugin marketplaces available to the team, keyed by marketplace name.",
+        description="The IDs of the repositories to dry run the patterns against (minimum 1, maximum 10).\nIf omitted, the dry run covers all repositories in the organization.",
     )
 
 
-class OrgsOrgTeamsTeamSlugCopilotCustomizationsPutBodyPropPluginAssignments(
-    ExtraGitHubModel
-):
-    """OrgsOrgTeamsTeamSlugCopilotCustomizationsPutBodyPropPluginAssignments
+model_rebuild(OrgsOrgSecretScanningCustomPatternsDryRunsPostBody)
 
-    Plugins assigned to the team, keyed by `PLUGIN@MARKETPLACE`.
-    """
-
-
-class OrgsOrgTeamsTeamSlugCopilotCustomizationsPutBodyPropExtraKnownMarketplaces(
-    ExtraGitHubModel
-):
-    """OrgsOrgTeamsTeamSlugCopilotCustomizationsPutBodyPropExtraKnownMarketplaces
-
-    Additional plugin marketplaces available to the team, keyed by marketplace name.
-    """
-
-
-model_rebuild(OrgsOrgTeamsTeamSlugCopilotCustomizationsPutBody)
-model_rebuild(OrgsOrgTeamsTeamSlugCopilotCustomizationsPutBodyPropPluginAssignments)
-model_rebuild(
-    OrgsOrgTeamsTeamSlugCopilotCustomizationsPutBodyPropExtraKnownMarketplaces
-)
-
-__all__ = (
-    "OrgsOrgTeamsTeamSlugCopilotCustomizationsPutBody",
-    "OrgsOrgTeamsTeamSlugCopilotCustomizationsPutBodyPropExtraKnownMarketplaces",
-    "OrgsOrgTeamsTeamSlugCopilotCustomizationsPutBodyPropPluginAssignments",
-)
+__all__ = ("OrgsOrgSecretScanningCustomPatternsDryRunsPostBody",)

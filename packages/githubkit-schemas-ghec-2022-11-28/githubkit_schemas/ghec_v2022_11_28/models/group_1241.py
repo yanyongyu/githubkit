@@ -18,8 +18,8 @@ from githubkit.typing import Missing
 from githubkit.utils import UNSET
 
 
-class AgentsReposOwnerRepoAutomationsAvailableToolsGetResponse404(GitHubModel):
-    """AgentsReposOwnerRepoAutomationsAvailableToolsGetResponse404
+class AgentsReposOwnerRepoAutomationsPostResponse422(GitHubModel):
+    """AgentsReposOwnerRepoAutomationsPostResponse422
 
     Structured error response following GitHub REST API conventions.
     For 422 Unprocessable Entity the errors array contains validation
@@ -31,7 +31,7 @@ class AgentsReposOwnerRepoAutomationsAvailableToolsGetResponse404(GitHubModel):
         description='Summary message (e.g. "Validation Failed", "Not Found")'
     )
     errors: Missing[
-        list[AgentsReposOwnerRepoAutomationsAvailableToolsGetResponse404PropErrorsItems]
+        list[AgentsReposOwnerRepoAutomationsPostResponse422PropErrorsItems]
     ] = Field(
         default=UNSET,
         description="List of validation errors (present only for 422 responses)",
@@ -47,10 +47,8 @@ class AgentsReposOwnerRepoAutomationsAvailableToolsGetResponse404(GitHubModel):
     )
 
 
-class AgentsReposOwnerRepoAutomationsAvailableToolsGetResponse404PropErrorsItems(
-    GitHubModel
-):
-    """AgentsReposOwnerRepoAutomationsAvailableToolsGetResponse404PropErrorsItems
+class AgentsReposOwnerRepoAutomationsPostResponse422PropErrorsItems(GitHubModel):
+    """AgentsReposOwnerRepoAutomationsPostResponse422PropErrorsItems
 
     A single validation error
     """
@@ -69,12 +67,10 @@ class AgentsReposOwnerRepoAutomationsAvailableToolsGetResponse404PropErrorsItems
     )
 
 
-model_rebuild(AgentsReposOwnerRepoAutomationsAvailableToolsGetResponse404)
-model_rebuild(
-    AgentsReposOwnerRepoAutomationsAvailableToolsGetResponse404PropErrorsItems
-)
+model_rebuild(AgentsReposOwnerRepoAutomationsPostResponse422)
+model_rebuild(AgentsReposOwnerRepoAutomationsPostResponse422PropErrorsItems)
 
 __all__ = (
-    "AgentsReposOwnerRepoAutomationsAvailableToolsGetResponse404",
-    "AgentsReposOwnerRepoAutomationsAvailableToolsGetResponse404PropErrorsItems",
+    "AgentsReposOwnerRepoAutomationsPostResponse422",
+    "AgentsReposOwnerRepoAutomationsPostResponse422PropErrorsItems",
 )

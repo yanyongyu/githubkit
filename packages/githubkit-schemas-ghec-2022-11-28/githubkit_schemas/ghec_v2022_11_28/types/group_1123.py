@@ -12,23 +12,23 @@ from __future__ import annotations
 from typing import Literal
 from typing_extensions import NotRequired, TypedDict
 
-from .group_0674 import EnterpriseWebhooksType, EnterpriseWebhooksTypeForResponse
-from .group_0675 import SimpleInstallationType, SimpleInstallationTypeForResponse
-from .group_0676 import (
+from .group_0676 import EnterpriseWebhooksType, EnterpriseWebhooksTypeForResponse
+from .group_0677 import SimpleInstallationType, SimpleInstallationTypeForResponse
+from .group_0678 import (
     OrganizationSimpleWebhooksType,
     OrganizationSimpleWebhooksTypeForResponse,
 )
-from .group_0677 import RepositoryWebhooksType, RepositoryWebhooksTypeForResponse
-from .group_0728 import (
+from .group_0679 import RepositoryWebhooksType, RepositoryWebhooksTypeForResponse
+from .group_0730 import (
     PublicMonitoringAlertWebhookType,
     PublicMonitoringAlertWebhookTypeForResponse,
 )
 
 
-class WebhookSecretScanningPublicMonitoringAlertValidatedType(TypedDict):
-    """secret_scanning_public_monitoring_alert validated event"""
+class WebhookSecretScanningPublicMonitoringAlertCreatedType(TypedDict):
+    """secret_scanning_public_monitoring_alert created event"""
 
-    action: Literal["validated"]
+    action: Literal["created"]
     alert: PublicMonitoringAlertWebhookType
     enterprise: EnterpriseWebhooksType
     installation: NotRequired[SimpleInstallationType]
@@ -36,10 +36,10 @@ class WebhookSecretScanningPublicMonitoringAlertValidatedType(TypedDict):
     repository: NotRequired[RepositoryWebhooksType]
 
 
-class WebhookSecretScanningPublicMonitoringAlertValidatedTypeForResponse(TypedDict):
-    """secret_scanning_public_monitoring_alert validated event"""
+class WebhookSecretScanningPublicMonitoringAlertCreatedTypeForResponse(TypedDict):
+    """secret_scanning_public_monitoring_alert created event"""
 
-    action: Literal["validated"]
+    action: Literal["created"]
     alert: PublicMonitoringAlertWebhookTypeForResponse
     enterprise: EnterpriseWebhooksTypeForResponse
     installation: NotRequired[SimpleInstallationTypeForResponse]
@@ -48,6 +48,6 @@ class WebhookSecretScanningPublicMonitoringAlertValidatedTypeForResponse(TypedDi
 
 
 __all__ = (
-    "WebhookSecretScanningPublicMonitoringAlertValidatedType",
-    "WebhookSecretScanningPublicMonitoringAlertValidatedTypeForResponse",
+    "WebhookSecretScanningPublicMonitoringAlertCreatedType",
+    "WebhookSecretScanningPublicMonitoringAlertCreatedTypeForResponse",
 )

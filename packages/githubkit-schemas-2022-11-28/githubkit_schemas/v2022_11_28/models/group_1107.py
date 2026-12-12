@@ -9,8 +9,6 @@ See https://github.com/github/rest-api-description for more information.
 
 from __future__ import annotations
 
-from typing import Literal
-
 from pydantic import Field
 
 from githubkit.compat import GitHubModel, model_rebuild
@@ -18,61 +16,23 @@ from githubkit.typing import Missing
 from githubkit.utils import UNSET
 
 
-class AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse401(GitHubModel):
-    """AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse401
+class AgentsReposOwnerRepoAutomationTagsTagIdPatchBody(GitHubModel):
+    """AgentsReposOwnerRepoAutomationTagsTagIdPatchBody
 
-    Structured error response following GitHub REST API conventions.
-    For 422 Unprocessable Entity the errors array contains validation
-    details; for other error status codes only message and
-    documentation_url are returned.
+    Display fields to change and the expected catalog version. Omitted fields remain
+    unchanged.
     """
 
-    message: str = Field(
-        description='Summary message (e.g. "Validation Failed", "Not Found")'
-    )
-    errors: Missing[
-        list[AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse401PropErrorsItems]
-    ] = Field(
+    name: Missing[str] = Field(default=UNSET, description="Replacement display name.")
+    description: Missing[str] = Field(
         default=UNSET,
-        description="List of validation errors (present only for 422 responses)",
+        description="Replacement description. An empty string clears the description.",
     )
-    documentation_url: str = Field(description="URL to relevant API documentation")
-    error_code: Missing[str] = Field(
-        default=UNSET,
-        description="Stable machine-readable code identifying the specific known failure. Omitted for failures without a classified cause.",
-    )
-    limited_resource: Missing[str] = Field(
-        default=UNSET,
-        description="Which resource was rate limited, present when `error_code` is `rate_limit_exceeded` and the resource is known. One of `api`, `sandbox`, or `token_mint`. Clients should tolerate new values.",
+    expected_tag_version: str = Field(
+        description="The version from the caller's tag read, copied unchanged. Missing versions return 422; empty or stale versions return 409 without a write."
     )
 
 
-class AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse401PropErrorsItems(
-    GitHubModel
-):
-    """AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse401PropErrorsItems
+model_rebuild(AgentsReposOwnerRepoAutomationTagsTagIdPatchBody)
 
-    A single validation error
-    """
-
-    code: Literal[
-        "missing",
-        "missing_field",
-        "invalid",
-        "already_exists",
-        "unprocessable",
-        "custom",
-    ] = Field(description="Machine-readable error code")
-    message: Missing[str] = Field(
-        default=UNSET,
-        description='Human-readable message (populated when code is "custom")',
-    )
-
-
-model_rebuild(AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse401)
-model_rebuild(AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse401PropErrorsItems)
-
-__all__ = (
-    "AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse401",
-    "AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse401PropErrorsItems",
-)
+__all__ = ("AgentsReposOwnerRepoAutomationTagsTagIdPatchBody",)

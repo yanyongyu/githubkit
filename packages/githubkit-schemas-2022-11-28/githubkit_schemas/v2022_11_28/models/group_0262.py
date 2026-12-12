@@ -9,28 +9,30 @@ See https://github.com/github/rest-api-description for more information.
 
 from __future__ import annotations
 
+from typing import Literal
+
 from pydantic import Field
 
 from githubkit.compat import GitHubModel, model_rebuild
 from githubkit.typing import Missing
 from githubkit.utils import UNSET
 
-
-class RepositoryRuleCodeCoveragePropParameters(GitHubModel):
-    """RepositoryRuleCodeCoveragePropParameters"""
-
-    max_coverage_drop: Missing[float] = Field(
-        le=100.0,
-        default=UNSET,
-        description="The maximum percentage points that line coverage may drop relative to the default branch. Pull requests that reduce line coverage by more than this amount will be blocked.",
-    )
-    minimum_coverage: Missing[float] = Field(
-        le=100.0,
-        default=UNSET,
-        description="The absolute minimum line coverage percentage required. Pull requests with line coverage below this threshold will be blocked.",
-    )
+from .group_0263 import RepositoryRuleCodeCoveragePropParameters
 
 
-model_rebuild(RepositoryRuleCodeCoveragePropParameters)
+class RepositoryRuleCodeCoverage(GitHubModel):
+    """code_coverage
 
-__all__ = ("RepositoryRuleCodeCoveragePropParameters",)
+    Enforce minimum line coverage thresholds on pull requests. This rule evaluates
+    uploaded coverage data but does not wait for coverage uploads. To ensure
+    coverage is evaluated before merging, make each status check associated with a
+    coverage upload a required status check.
+    """
+
+    type: Literal["code_coverage"] = Field()
+    parameters: Missing[RepositoryRuleCodeCoveragePropParameters] = Field(default=UNSET)
+
+
+model_rebuild(RepositoryRuleCodeCoverage)
+
+__all__ = ("RepositoryRuleCodeCoverage",)

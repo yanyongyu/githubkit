@@ -119,8 +119,8 @@ if TYPE_CHECKING:
         OrgsOrgCopilotContentExclusionPutBodyType,
         OrgsOrgCopilotContentExclusionPutResponse200TypeForResponse,
         OrgsOrgCopilotFeaturePoliciesGetResponse200TypeForResponse,
+        OrgsOrgCopilotFeaturePoliciesPatchBodyAnyof0Type,
         OrgsOrgCopilotFeaturePoliciesPatchBodyPropDefaultAvailabilityType,
-        OrgsOrgCopilotFeaturePoliciesPatchBodyType,
         OrgsOrgCopilotFeaturePoliciesPatchResponse200TypeForResponse,
         OrgsOrgCopilotModelPoliciesGetResponse200TypeForResponse,
         OrgsOrgCopilotModelPoliciesPatchBodyPropDefaultAvailabilityType,
@@ -6173,7 +6173,7 @@ class CopilotClient:
         *,
         headers: Mapping[str, str] | None = None,
         stream: bool = False,
-        data: OrgsOrgCopilotFeaturePoliciesPatchBodyType,
+        data: OrgsOrgCopilotFeaturePoliciesPatchBodyAnyof0Type,
     ) -> Response[
         OrgsOrgCopilotFeaturePoliciesPatchResponse200,
         OrgsOrgCopilotFeaturePoliciesPatchResponse200TypeForResponse,
@@ -6199,7 +6199,7 @@ class CopilotClient:
         *,
         headers: Mapping[str, str] | None = None,
         stream: bool = False,
-        data: Missing[OrgsOrgCopilotFeaturePoliciesPatchBodyType] = UNSET,
+        data: Missing[OrgsOrgCopilotFeaturePoliciesPatchBodyAnyof0Type] = UNSET,
         **kwargs,
     ) -> Response[
         OrgsOrgCopilotFeaturePoliciesPatchResponse200,
@@ -6231,7 +6231,7 @@ class CopilotClient:
 
         from ..models import (
             BasicError,
-            OrgsOrgCopilotFeaturePoliciesPatchBody,
+            OrgsOrgCopilotFeaturePoliciesPatchBodyAnyof0,
             OrgsOrgCopilotFeaturePoliciesPatchResponse200,
             ValidationError,
         )
@@ -6246,7 +6246,9 @@ class CopilotClient:
 
         json = kwargs if data is UNSET else data
         if self._github.config.rest_api_validate_body:
-            json = type_validate_python(OrgsOrgCopilotFeaturePoliciesPatchBody, json)
+            json = type_validate_python(
+                OrgsOrgCopilotFeaturePoliciesPatchBodyAnyof0, json
+            )
         json = model_dump(json) if isinstance(json, BaseModel) else json
 
         return self._github.request(
@@ -6271,7 +6273,7 @@ class CopilotClient:
         *,
         headers: Mapping[str, str] | None = None,
         stream: bool = False,
-        data: OrgsOrgCopilotFeaturePoliciesPatchBodyType,
+        data: OrgsOrgCopilotFeaturePoliciesPatchBodyAnyof0Type,
     ) -> Response[
         OrgsOrgCopilotFeaturePoliciesPatchResponse200,
         OrgsOrgCopilotFeaturePoliciesPatchResponse200TypeForResponse,
@@ -6297,7 +6299,7 @@ class CopilotClient:
         *,
         headers: Mapping[str, str] | None = None,
         stream: bool = False,
-        data: Missing[OrgsOrgCopilotFeaturePoliciesPatchBodyType] = UNSET,
+        data: Missing[OrgsOrgCopilotFeaturePoliciesPatchBodyAnyof0Type] = UNSET,
         **kwargs,
     ) -> Response[
         OrgsOrgCopilotFeaturePoliciesPatchResponse200,
@@ -6329,7 +6331,7 @@ class CopilotClient:
 
         from ..models import (
             BasicError,
-            OrgsOrgCopilotFeaturePoliciesPatchBody,
+            OrgsOrgCopilotFeaturePoliciesPatchBodyAnyof0,
             OrgsOrgCopilotFeaturePoliciesPatchResponse200,
             ValidationError,
         )
@@ -6344,7 +6346,9 @@ class CopilotClient:
 
         json = kwargs if data is UNSET else data
         if self._github.config.rest_api_validate_body:
-            json = type_validate_python(OrgsOrgCopilotFeaturePoliciesPatchBody, json)
+            json = type_validate_python(
+                OrgsOrgCopilotFeaturePoliciesPatchBodyAnyof0, json
+            )
         json = model_dump(json) if isinstance(json, BaseModel) else json
 
         return await self._github.arequest(

@@ -10,73 +10,38 @@ See https://github.com/github/rest-api-description for more information.
 from __future__ import annotations
 
 import datetime as _dt
-from typing import Annotated, Literal, Union
+from typing import Literal, Union
 
 from pydantic import Field
 
 from githubkit.compat import GitHubModel, model_rebuild
-from githubkit.typing import Missing
-from githubkit.utils import UNSET
 
-from .group_0003 import SimpleUser
-from .group_0095 import CodeScanningAlertRuleSummary
-from .group_0096 import CodeScanningAnalysisTool
-from .group_0098 import CodeScanningAlertInstance
-from .group_0438 import PullRequestsOnAlerts
-from .group_0439 import CodeScanningAlertLinkedIssue
+from .group_0100 import SimpleRepository
 
 
-class CodeScanningAlertItems(GitHubModel):
-    """CodeScanningAlertItems"""
+class PullRequestsOnAlerts(GitHubModel):
+    """Pull Requests on Alerts
 
-    number: int = Field(description="The security alert number.")
-    created_at: _dt.datetime = Field(
-        description="The time that the alert was created in ISO 8601 format: `YYYY-MM-DDTHH:MM:SSZ`."
+    A pull request linked to a code scanning alert.
+    """
+
+    number: int = Field(description="The number of the linked pull request.")
+    id: int = Field(description="The ID of the linked pull request.")
+    repository: SimpleRepository = Field(
+        title="Simple Repository", description="A GitHub repository."
     )
-    updated_at: Missing[_dt.datetime] = Field(
-        default=UNSET,
-        description="The time that the alert was last updated in ISO 8601 format: `YYYY-MM-DDTHH:MM:SSZ`.",
+    title: str = Field(description="The title of the linked pull request.")
+    state: Literal["open", "closed", "merged"] = Field(
+        description="The state of the referenced pull request."
     )
-    url: str = Field(description="The REST API URL of the alert resource.")
-    html_url: str = Field(description="The GitHub URL of the alert resource.")
-    instances_url: str = Field(
-        description="The REST API URL for fetching the list of instances for an alert."
+    merged_at: Union[_dt.datetime, None] = Field(
+        description="The time the linked pull request was merged. Null if it has not been merged."
     )
-    state: Union[Literal["open", "dismissed", "fixed"], None] = Field(
-        description="State of a code scanning alert."
-    )
-    fixed_at: Missing[Union[_dt.datetime, None]] = Field(
-        default=UNSET,
-        description="The time that the alert was no longer detected and was considered fixed in ISO 8601 format: `YYYY-MM-DDTHH:MM:SSZ`.",
-    )
-    dismissed_by: Union[SimpleUser, None] = Field()
-    dismissed_at: Union[_dt.datetime, None] = Field(
-        description="The time that the alert was dismissed in ISO 8601 format: `YYYY-MM-DDTHH:MM:SSZ`."
-    )
-    dismissed_reason: Union[
-        Literal["false positive", "won't fix", "used in tests", "mitigated"], None
-    ] = Field(
-        description="**Required when the state is dismissed.** The reason for dismissing or closing the alert."
-    )
-    dismissed_comment: Missing[Union[Annotated[str, Field(max_length=280)], None]] = (
-        Field(
-            default=UNSET,
-            description="The dismissal comment associated with the dismissal of the alert.",
-        )
-    )
-    rule: CodeScanningAlertRuleSummary = Field()
-    tool: CodeScanningAnalysisTool = Field()
-    most_recent_instance: CodeScanningAlertInstance = Field()
-    dismissal_approved_by: Missing[Union[SimpleUser, None]] = Field(default=UNSET)
-    assignees: Missing[list[SimpleUser]] = Field(default=UNSET)
-    linked_pull_requests: Missing[list[PullRequestsOnAlerts]] = Field(
-        default=UNSET, description="Pull requests linked to this alert."
-    )
-    linked_issues: Missing[list[CodeScanningAlertLinkedIssue]] = Field(
-        default=UNSET, description="Issues linked to this alert."
-    )
+    html_url: str = Field(description="The URL of the linked pull request on GitHub.")
+    url: str = Field(description="The REST API URL for the linked pull request.")
+    draft: bool = Field(description="Whether the linked pull request is a draft.")
 
 
-model_rebuild(CodeScanningAlertItems)
+model_rebuild(PullRequestsOnAlerts)
 
-__all__ = ("CodeScanningAlertItems",)
+__all__ = ("PullRequestsOnAlerts",)

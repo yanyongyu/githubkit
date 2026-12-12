@@ -14,40 +14,54 @@ from typing import Literal, Union
 from pydantic import Field
 
 from githubkit.compat import GitHubModel, model_rebuild
-from githubkit.typing import Missing
-from githubkit.utils import UNSET
-
-from .group_0117 import DependabotAlertPackage
 
 
-class DependabotAlertPropDependency(GitHubModel):
-    """DependabotAlertPropDependency
+class RepositoryCopilotCodeReviewSettings(GitHubModel):
+    """Repository Copilot Code Review Settings
 
-    Details for the vulnerable dependency.
+    The repository's Copilot code review settings. These settings tune reviews; they
+    do not enable Copilot code review.
     """
 
-    package: Missing[DependabotAlertPackage] = Field(
-        default=UNSET, description="Details for the vulnerable package."
+    review_effort: RepositoryCopilotCodeReviewSettingsPropReviewEffort = Field(
+        description="The review effort for the repository. For more information, see [Review effort level](https://docs.github.com/enterprise-cloud@latest/copilot/concepts/agent-capabilities/agent-powered-workflows-and-operations/code-review#review-effort-level)."
     )
-    manifest_path: Missing[str] = Field(
-        default=UNSET,
-        description="The full path to the dependency manifest file, relative to the root of the repository.",
+    available_review_efforts: list[str] = Field(
+        description="The review efforts that can currently be set for this repository, in display order."
     )
-    version_requirement: Missing[Union[str, None]] = Field(
-        default=UNSET,
-        description="The dependency version or version constraint last recorded for the dependency associated with this alert.\nFor dependencies detected from a lockfile, this can be the resolved version.\nFor manifest-only dependencies, it can be the declared version constraint. Returns `null` when unavailable.\n\nAn empty string can indicate an unconstrained dependency. The stored value is limited to 64 bytes;\nlonger requirements may have been truncated and may no longer form a complete, valid version constraint.\n\nWhen multiple vulnerable versions of a dependency correspond to the same alert, this field contains one\nrecorded version or constraint and may not represent all vulnerable versions.\n",
+    severity_filter: Literal["no_filter", "low", "low_and_medium"] = Field(
+        description="Which review comment severities Copilot code review leaves out. `no_filter` keeps every comment, `low` leaves out low-severity comments, and `low_and_medium` leaves out low- and medium-severity comments."
     )
-    scope: Missing[Union[Literal["development", "runtime"], None]] = Field(
-        default=UNSET, description="The execution scope of the vulnerable dependency."
+    custom_instructions_enabled: bool = Field(
+        description="Whether reviews use the repository's custom instructions."
     )
-    relationship: Missing[
-        Union[Literal["unknown", "direct", "transitive", "inconclusive"], None]
-    ] = Field(
-        default=UNSET,
-        description='The vulnerable dependency\'s relationship to your project.\n\n> [!NOTE]\n> We are rolling out support for dependency relationship across ecosystems. This value will be "unknown" for all dependencies in unsupported ecosystems.\n',
+    mcp_enabled: bool = Field(description="Whether reviews can use MCP servers.")
+    cross_repo_context_enabled: bool = Field(
+        description="Whether reviews can use public repository search."
     )
 
 
-model_rebuild(DependabotAlertPropDependency)
+class RepositoryCopilotCodeReviewSettingsPropReviewEffort(GitHubModel):
+    """RepositoryCopilotCodeReviewSettingsPropReviewEffort
 
-__all__ = ("DependabotAlertPropDependency",)
+    The review effort for the repository. For more information, see [Review effort
+    level](https://docs.github.com/enterprise-cloud@latest/copilot/concepts/agent-
+    capabilities/agent-powered-workflows-and-operations/code-review#review-effort-
+    level).
+    """
+
+    configured: Union[str, None] = Field(
+        description="The review effort stored for the repository. Null means the repository inherits the default, or has stored a value that is not currently available."
+    )
+    effective: str = Field(
+        description="The review effort reviews use when the requester and the pull request do not choose one. When that effort is not currently available for the repository, this reports the effort reviews would use without it."
+    )
+
+
+model_rebuild(RepositoryCopilotCodeReviewSettings)
+model_rebuild(RepositoryCopilotCodeReviewSettingsPropReviewEffort)
+
+__all__ = (
+    "RepositoryCopilotCodeReviewSettings",
+    "RepositoryCopilotCodeReviewSettingsPropReviewEffort",
+)

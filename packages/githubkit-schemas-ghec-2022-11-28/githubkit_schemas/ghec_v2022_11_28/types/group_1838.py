@@ -10,26 +10,30 @@ See https://github.com/github/rest-api-description for more information.
 from __future__ import annotations
 
 from typing import Literal
-from typing_extensions import TypedDict
+from typing_extensions import NotRequired, TypedDict
 
 
-class ReposOwnerRepoDismissalRequestsSecretScanningAlertNumberPatchBodyType(TypedDict):
-    """ReposOwnerRepoDismissalRequestsSecretScanningAlertNumberPatchBody"""
+class ReposOwnerRepoCopilotCodeReviewSettingsPatchBodyType(TypedDict):
+    """ReposOwnerRepoCopilotCodeReviewSettingsPatchBody"""
 
-    status: Literal["approve", "deny"]
-    message: str
+    review_effort: NotRequired[str]
+    severity_filter: NotRequired[Literal["no_filter", "low", "low_and_medium"]]
+    custom_instructions_enabled: NotRequired[bool]
+    mcp_enabled: NotRequired[bool]
+    cross_repo_context_enabled: NotRequired[bool]
 
 
-class ReposOwnerRepoDismissalRequestsSecretScanningAlertNumberPatchBodyTypeForResponse(
-    TypedDict
-):
-    """ReposOwnerRepoDismissalRequestsSecretScanningAlertNumberPatchBody"""
+class ReposOwnerRepoCopilotCodeReviewSettingsPatchBodyTypeForResponse(TypedDict):
+    """ReposOwnerRepoCopilotCodeReviewSettingsPatchBody"""
 
-    status: Literal["approve", "deny"]
-    message: str
+    review_effort: NotRequired[str]
+    severity_filter: NotRequired[Literal["no_filter", "low", "low_and_medium"]]
+    custom_instructions_enabled: NotRequired[bool]
+    mcp_enabled: NotRequired[bool]
+    cross_repo_context_enabled: NotRequired[bool]
 
 
 __all__ = (
-    "ReposOwnerRepoDismissalRequestsSecretScanningAlertNumberPatchBodyType",
-    "ReposOwnerRepoDismissalRequestsSecretScanningAlertNumberPatchBodyTypeForResponse",
+    "ReposOwnerRepoCopilotCodeReviewSettingsPatchBodyType",
+    "ReposOwnerRepoCopilotCodeReviewSettingsPatchBodyTypeForResponse",
 )

@@ -18,12 +18,14 @@ from githubkit.typing import Missing
 from githubkit.utils import UNSET
 
 
-class CustomPropertySetPayload(GitHubModel):
-    """Custom Property Set Payload
+class CustomPropertyBatchItemPayload(GitHubModel):
+    """Custom Property Batch Item Payload
 
-    Custom property set payload
+    Payload for a single custom property definition when creating or updating custom
+    properties in a batch
     """
 
+    property_name: str = Field(description="The name of the property")
     value_type: Literal[
         "string", "single_select", "multi_select", "true_false", "url"
     ] = Field(description="The type of the value for the property")
@@ -52,6 +54,6 @@ class CustomPropertySetPayload(GitHubModel):
     )
 
 
-model_rebuild(CustomPropertySetPayload)
+model_rebuild(CustomPropertyBatchItemPayload)
 
-__all__ = ("CustomPropertySetPayload",)
+__all__ = ("CustomPropertyBatchItemPayload",)

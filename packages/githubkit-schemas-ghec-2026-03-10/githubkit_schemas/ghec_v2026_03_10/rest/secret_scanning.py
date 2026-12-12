@@ -28,19 +28,26 @@ if TYPE_CHECKING:
     from githubkit.utils import UNSET
 
     from ..models import (
+        EnterprisesEnterpriseSecretScanningCustomPatternsDryRunsDryRunIdDeleteResponse202,
+        EnterprisesEnterpriseSecretScanningCustomPatternsDryRunsPostResponse202,
         EnterprisesEnterpriseSecretScanningCustomPatternsPostResponse201,
         EnterprisesEnterpriseSecretScanningPatternConfigurationsPatchResponse200,
         OrganizationSecretScanningAlert,
+        OrgsOrgSecretScanningCustomPatternsDryRunsDryRunIdDeleteResponse202,
+        OrgsOrgSecretScanningCustomPatternsDryRunsPostResponse202,
         OrgsOrgSecretScanningCustomPatternsPostResponse201,
         OrgsOrgSecretScanningPatternConfigurationsPatchResponse200,
         PublicMonitoringAlert,
         ReposOwnerRepoBypassRequestsSecretScanningBypassRequestNumberPatchResponse200,
         ReposOwnerRepoDismissalRequestsSecretScanningAlertNumberPatchResponse200,
+        ReposOwnerRepoSecretScanningCustomPatternsDryRunsDryRunIdDeleteResponse202,
+        ReposOwnerRepoSecretScanningCustomPatternsDryRunsPostResponse202,
         ReposOwnerRepoSecretScanningCustomPatternsPostResponse201,
         SecretScanningAlert,
         SecretScanningAlertWithMetadata,
         SecretScanningBypassRequest,
         SecretScanningCustomPattern,
+        SecretScanningCustomPatternBulkDryRunStatus,
         SecretScanningCustomPatternWithDryRun,
         SecretScanningDismissalRequest,
         SecretScanningLocation,
@@ -50,6 +57,9 @@ if TYPE_CHECKING:
     )
     from ..types import (
         EnterprisesEnterpriseSecretScanningCustomPatternsDeleteBodyType,
+        EnterprisesEnterpriseSecretScanningCustomPatternsDryRunsDryRunIdDeleteResponse202TypeForResponse,
+        EnterprisesEnterpriseSecretScanningCustomPatternsDryRunsPostBodyType,
+        EnterprisesEnterpriseSecretScanningCustomPatternsDryRunsPostResponse202TypeForResponse,
         EnterprisesEnterpriseSecretScanningCustomPatternsPostBodyType,
         EnterprisesEnterpriseSecretScanningCustomPatternsPostResponse201TypeForResponse,
         EnterprisesEnterpriseSecretScanningPatternConfigurationsPatchBodyPropCustomPatternSettingsItemsType,
@@ -59,6 +69,9 @@ if TYPE_CHECKING:
         EnterprisesEnterpriseSecretScanningPublicMonitoringAlertsAlertNumberPatchBodyType,
         OrganizationSecretScanningAlertTypeForResponse,
         OrgsOrgSecretScanningCustomPatternsDeleteBodyType,
+        OrgsOrgSecretScanningCustomPatternsDryRunsDryRunIdDeleteResponse202TypeForResponse,
+        OrgsOrgSecretScanningCustomPatternsDryRunsPostBodyType,
+        OrgsOrgSecretScanningCustomPatternsDryRunsPostResponse202TypeForResponse,
         OrgsOrgSecretScanningCustomPatternsPostBodyType,
         OrgsOrgSecretScanningCustomPatternsPostResponse201TypeForResponse,
         OrgsOrgSecretScanningPatternConfigurationsPatchBodyPropCustomPatternSettingsItemsType,
@@ -74,14 +87,19 @@ if TYPE_CHECKING:
         ReposOwnerRepoSecretScanningAlertsAlertNumberPatchBodyAnyof1Type,
         ReposOwnerRepoSecretScanningAlertsAlertNumberPatchBodyAnyof2Type,
         ReposOwnerRepoSecretScanningCustomPatternsDeleteBodyType,
+        ReposOwnerRepoSecretScanningCustomPatternsDryRunsDryRunIdDeleteResponse202TypeForResponse,
+        ReposOwnerRepoSecretScanningCustomPatternsDryRunsPostBodyType,
+        ReposOwnerRepoSecretScanningCustomPatternsDryRunsPostResponse202TypeForResponse,
         ReposOwnerRepoSecretScanningCustomPatternsPostBodyType,
         ReposOwnerRepoSecretScanningCustomPatternsPostResponse201TypeForResponse,
         ReposOwnerRepoSecretScanningPushProtectionBypassesPostBodyType,
         SecretScanningAlertTypeForResponse,
         SecretScanningAlertWithMetadataTypeForResponse,
         SecretScanningBypassRequestTypeForResponse,
+        SecretScanningCustomPatternBulkDryRunStatusTypeForResponse,
         SecretScanningCustomPatternToCreateType,
         SecretScanningCustomPatternToDeleteType,
+        SecretScanningCustomPatternToDryRunType,
         SecretScanningCustomPatternTypeForResponse,
         SecretScanningCustomPatternWithDryRunTypeForResponse,
         SecretScanningDismissalRequestTypeForResponse,
@@ -545,6 +563,9 @@ class SecretScanningClient:
         *,
         state: Missing[Literal["published", "unpublished"]] = UNSET,
         push_protection: Missing[Literal["enabled", "disabled"]] = UNSET,
+        dry_run_status: Missing[
+            Literal["pending", "in_progress", "completed", "failed", "cancelled"]
+        ] = UNSET,
         sort: Missing[Literal["created", "updated", "name"]] = UNSET,
         direction: Missing[Literal["asc", "desc"]] = UNSET,
         before: Missing[str] = UNSET,
@@ -573,6 +594,7 @@ class SecretScanningClient:
         params = {
             "state": state,
             "push_protection": push_protection,
+            "dry_run_status": dry_run_status,
             "sort": sort,
             "direction": direction,
             "before": before,
@@ -600,6 +622,9 @@ class SecretScanningClient:
         *,
         state: Missing[Literal["published", "unpublished"]] = UNSET,
         push_protection: Missing[Literal["enabled", "disabled"]] = UNSET,
+        dry_run_status: Missing[
+            Literal["pending", "in_progress", "completed", "failed", "cancelled"]
+        ] = UNSET,
         sort: Missing[Literal["created", "updated", "name"]] = UNSET,
         direction: Missing[Literal["asc", "desc"]] = UNSET,
         before: Missing[str] = UNSET,
@@ -628,6 +653,7 @@ class SecretScanningClient:
         params = {
             "state": state,
             "push_protection": push_protection,
+            "dry_run_status": dry_run_status,
             "sort": sort,
             "direction": direction,
             "before": before,
@@ -980,6 +1006,398 @@ class SecretScanningClient:
                 "403": BasicError,
                 "404": BasicError,
                 "412": BasicError,
+            },
+        )
+
+    @overload
+    def bulk_dry_run_enterprise_custom_patterns(
+        self,
+        enterprise: str,
+        *,
+        headers: Mapping[str, str] | None = None,
+        stream: bool = False,
+        data: EnterprisesEnterpriseSecretScanningCustomPatternsDryRunsPostBodyType,
+    ) -> Response[
+        EnterprisesEnterpriseSecretScanningCustomPatternsDryRunsPostResponse202,
+        EnterprisesEnterpriseSecretScanningCustomPatternsDryRunsPostResponse202TypeForResponse,
+    ]: ...
+
+    @overload
+    def bulk_dry_run_enterprise_custom_patterns(
+        self,
+        enterprise: str,
+        *,
+        data: UnsetType = UNSET,
+        headers: Mapping[str, str] | None = None,
+        stream: bool = False,
+        patterns: list[SecretScanningCustomPatternToDryRunType],
+        selected_repository_ids: list[int],
+    ) -> Response[
+        EnterprisesEnterpriseSecretScanningCustomPatternsDryRunsPostResponse202,
+        EnterprisesEnterpriseSecretScanningCustomPatternsDryRunsPostResponse202TypeForResponse,
+    ]: ...
+
+    def bulk_dry_run_enterprise_custom_patterns(
+        self,
+        enterprise: str,
+        *,
+        headers: Mapping[str, str] | None = None,
+        stream: bool = False,
+        data: Missing[
+            EnterprisesEnterpriseSecretScanningCustomPatternsDryRunsPostBodyType
+        ] = UNSET,
+        **kwargs,
+    ) -> Response[
+        EnterprisesEnterpriseSecretScanningCustomPatternsDryRunsPostResponse202,
+        EnterprisesEnterpriseSecretScanningCustomPatternsDryRunsPostResponse202TypeForResponse,
+    ]:
+        """secret-scanning/bulk-dry-run-enterprise-custom-patterns
+
+        POST /enterprises/{enterprise}/secret-scanning/custom-patterns/dry-runs
+
+        Starts a dry run for several unpublished secret scanning custom patterns in an enterprise.
+        The request is all-or-nothing: if any pattern cannot be dry run, no dry run is started.
+
+        The authenticated user must be an enterprise owner or an enterprise security manager to use this endpoint.
+
+        `selected_repository_ids` must include at least one eligible repository in the enterprise with secret scanning enabled.
+        For organization-owned repositories, the authenticated user must have permission to manage secret scanning settings in the owning organization.
+        Repositories that do not meet these requirements are ignored. If no selected repositories are eligible, the request returns `422`.
+
+        Personal access tokens (classic) need the `admin:enterprise` scope to use this endpoint.
+
+        See also: https://docs.github.com/enterprise-cloud@latest/rest/secret-scanning/custom-patterns#bulk-dry-run-enterprise-custom-patterns
+        """
+
+        from ..models import (
+            BasicError,
+            EnterprisesEnterpriseSecretScanningCustomPatternsDryRunsPostBody,
+            EnterprisesEnterpriseSecretScanningCustomPatternsDryRunsPostResponse202,
+            EnterprisesEnterpriseSecretScanningCustomPatternsDryRunsPostResponse422,
+        )
+
+        url = f"/enterprises/{enterprise}/secret-scanning/custom-patterns/dry-runs"
+
+        headers = {
+            "Content-Type": "application/json",
+            "X-GitHub-Api-Version": self._REST_API_VERSION,
+            **(headers or {}),
+        }
+
+        json = kwargs if data is UNSET else data
+        if self._github.config.rest_api_validate_body:
+            json = type_validate_python(
+                EnterprisesEnterpriseSecretScanningCustomPatternsDryRunsPostBody, json
+            )
+        json = model_dump(json) if isinstance(json, BaseModel) else json
+
+        return self._github.request(
+            "POST",
+            url,
+            json=exclude_unset(json),
+            headers=exclude_unset(headers),
+            stream=stream,
+            response_model=EnterprisesEnterpriseSecretScanningCustomPatternsDryRunsPostResponse202,
+            error_models={
+                "400": BasicError,
+                "403": BasicError,
+                "404": BasicError,
+                "412": BasicError,
+                "422": EnterprisesEnterpriseSecretScanningCustomPatternsDryRunsPostResponse422,
+            },
+        )
+
+    @overload
+    async def async_bulk_dry_run_enterprise_custom_patterns(
+        self,
+        enterprise: str,
+        *,
+        headers: Mapping[str, str] | None = None,
+        stream: bool = False,
+        data: EnterprisesEnterpriseSecretScanningCustomPatternsDryRunsPostBodyType,
+    ) -> Response[
+        EnterprisesEnterpriseSecretScanningCustomPatternsDryRunsPostResponse202,
+        EnterprisesEnterpriseSecretScanningCustomPatternsDryRunsPostResponse202TypeForResponse,
+    ]: ...
+
+    @overload
+    async def async_bulk_dry_run_enterprise_custom_patterns(
+        self,
+        enterprise: str,
+        *,
+        data: UnsetType = UNSET,
+        headers: Mapping[str, str] | None = None,
+        stream: bool = False,
+        patterns: list[SecretScanningCustomPatternToDryRunType],
+        selected_repository_ids: list[int],
+    ) -> Response[
+        EnterprisesEnterpriseSecretScanningCustomPatternsDryRunsPostResponse202,
+        EnterprisesEnterpriseSecretScanningCustomPatternsDryRunsPostResponse202TypeForResponse,
+    ]: ...
+
+    async def async_bulk_dry_run_enterprise_custom_patterns(
+        self,
+        enterprise: str,
+        *,
+        headers: Mapping[str, str] | None = None,
+        stream: bool = False,
+        data: Missing[
+            EnterprisesEnterpriseSecretScanningCustomPatternsDryRunsPostBodyType
+        ] = UNSET,
+        **kwargs,
+    ) -> Response[
+        EnterprisesEnterpriseSecretScanningCustomPatternsDryRunsPostResponse202,
+        EnterprisesEnterpriseSecretScanningCustomPatternsDryRunsPostResponse202TypeForResponse,
+    ]:
+        """secret-scanning/bulk-dry-run-enterprise-custom-patterns
+
+        POST /enterprises/{enterprise}/secret-scanning/custom-patterns/dry-runs
+
+        Starts a dry run for several unpublished secret scanning custom patterns in an enterprise.
+        The request is all-or-nothing: if any pattern cannot be dry run, no dry run is started.
+
+        The authenticated user must be an enterprise owner or an enterprise security manager to use this endpoint.
+
+        `selected_repository_ids` must include at least one eligible repository in the enterprise with secret scanning enabled.
+        For organization-owned repositories, the authenticated user must have permission to manage secret scanning settings in the owning organization.
+        Repositories that do not meet these requirements are ignored. If no selected repositories are eligible, the request returns `422`.
+
+        Personal access tokens (classic) need the `admin:enterprise` scope to use this endpoint.
+
+        See also: https://docs.github.com/enterprise-cloud@latest/rest/secret-scanning/custom-patterns#bulk-dry-run-enterprise-custom-patterns
+        """
+
+        from ..models import (
+            BasicError,
+            EnterprisesEnterpriseSecretScanningCustomPatternsDryRunsPostBody,
+            EnterprisesEnterpriseSecretScanningCustomPatternsDryRunsPostResponse202,
+            EnterprisesEnterpriseSecretScanningCustomPatternsDryRunsPostResponse422,
+        )
+
+        url = f"/enterprises/{enterprise}/secret-scanning/custom-patterns/dry-runs"
+
+        headers = {
+            "Content-Type": "application/json",
+            "X-GitHub-Api-Version": self._REST_API_VERSION,
+            **(headers or {}),
+        }
+
+        json = kwargs if data is UNSET else data
+        if self._github.config.rest_api_validate_body:
+            json = type_validate_python(
+                EnterprisesEnterpriseSecretScanningCustomPatternsDryRunsPostBody, json
+            )
+        json = model_dump(json) if isinstance(json, BaseModel) else json
+
+        return await self._github.arequest(
+            "POST",
+            url,
+            json=exclude_unset(json),
+            headers=exclude_unset(headers),
+            stream=stream,
+            response_model=EnterprisesEnterpriseSecretScanningCustomPatternsDryRunsPostResponse202,
+            error_models={
+                "400": BasicError,
+                "403": BasicError,
+                "404": BasicError,
+                "412": BasicError,
+                "422": EnterprisesEnterpriseSecretScanningCustomPatternsDryRunsPostResponse422,
+            },
+        )
+
+    def get_bulk_dry_run_enterprise_custom_patterns(
+        self,
+        enterprise: str,
+        dry_run_id: int,
+        *,
+        headers: Mapping[str, str] | None = None,
+        stream: bool = False,
+    ) -> Response[
+        SecretScanningCustomPatternBulkDryRunStatus,
+        SecretScanningCustomPatternBulkDryRunStatusTypeForResponse,
+    ]:
+        """secret-scanning/get-bulk-dry-run-enterprise-custom-patterns
+
+        GET /enterprises/{enterprise}/secret-scanning/custom-patterns/dry-runs/{dry_run_id}
+
+        Gets the status of a bulk dry run of secret scanning custom patterns in an enterprise, as well as the dry run result for each custom pattern in the run.
+
+        The authenticated user must be an enterprise owner or an enterprise security manager to use this endpoint.
+
+        Personal access tokens (classic) need the `admin:enterprise` scope to use this endpoint.
+
+        See also: https://docs.github.com/enterprise-cloud@latest/rest/secret-scanning/custom-patterns#get-bulk-dry-run-status-for-enterprise-custom-patterns
+        """
+
+        from ..models import (
+            BasicError,
+            SecretScanningCustomPatternBulkDryRunStatus,
+            ValidationError,
+        )
+
+        url = f"/enterprises/{enterprise}/secret-scanning/custom-patterns/dry-runs/{dry_run_id}"
+
+        headers = {"X-GitHub-Api-Version": self._REST_API_VERSION, **(headers or {})}
+
+        return self._github.request(
+            "GET",
+            url,
+            headers=exclude_unset(headers),
+            stream=stream,
+            response_model=SecretScanningCustomPatternBulkDryRunStatus,
+            error_models={
+                "403": BasicError,
+                "404": BasicError,
+                "422": ValidationError,
+            },
+        )
+
+    async def async_get_bulk_dry_run_enterprise_custom_patterns(
+        self,
+        enterprise: str,
+        dry_run_id: int,
+        *,
+        headers: Mapping[str, str] | None = None,
+        stream: bool = False,
+    ) -> Response[
+        SecretScanningCustomPatternBulkDryRunStatus,
+        SecretScanningCustomPatternBulkDryRunStatusTypeForResponse,
+    ]:
+        """secret-scanning/get-bulk-dry-run-enterprise-custom-patterns
+
+        GET /enterprises/{enterprise}/secret-scanning/custom-patterns/dry-runs/{dry_run_id}
+
+        Gets the status of a bulk dry run of secret scanning custom patterns in an enterprise, as well as the dry run result for each custom pattern in the run.
+
+        The authenticated user must be an enterprise owner or an enterprise security manager to use this endpoint.
+
+        Personal access tokens (classic) need the `admin:enterprise` scope to use this endpoint.
+
+        See also: https://docs.github.com/enterprise-cloud@latest/rest/secret-scanning/custom-patterns#get-bulk-dry-run-status-for-enterprise-custom-patterns
+        """
+
+        from ..models import (
+            BasicError,
+            SecretScanningCustomPatternBulkDryRunStatus,
+            ValidationError,
+        )
+
+        url = f"/enterprises/{enterprise}/secret-scanning/custom-patterns/dry-runs/{dry_run_id}"
+
+        headers = {"X-GitHub-Api-Version": self._REST_API_VERSION, **(headers or {})}
+
+        return await self._github.arequest(
+            "GET",
+            url,
+            headers=exclude_unset(headers),
+            stream=stream,
+            response_model=SecretScanningCustomPatternBulkDryRunStatus,
+            error_models={
+                "403": BasicError,
+                "404": BasicError,
+                "422": ValidationError,
+            },
+        )
+
+    def cancel_bulk_dry_run_enterprise_custom_patterns(
+        self,
+        enterprise: str,
+        dry_run_id: int,
+        *,
+        headers: Mapping[str, str] | None = None,
+        stream: bool = False,
+    ) -> Response[
+        EnterprisesEnterpriseSecretScanningCustomPatternsDryRunsDryRunIdDeleteResponse202,
+        EnterprisesEnterpriseSecretScanningCustomPatternsDryRunsDryRunIdDeleteResponse202TypeForResponse,
+    ]:
+        """secret-scanning/cancel-bulk-dry-run-enterprise-custom-patterns
+
+        DELETE /enterprises/{enterprise}/secret-scanning/custom-patterns/dry-runs/{dry_run_id}
+
+        Cancels a bulk dry run of secret scanning custom patterns in an enterprise.
+        Cancellation is asynchronous: the response has a `status` of `cancelling` while the dry run is being stopped.
+
+        A dry run that has already completed or been cancelled cannot be cancelled.
+
+        The authenticated user must be an enterprise owner or an enterprise security manager to use this endpoint.
+
+        Personal access tokens (classic) need the `admin:enterprise` scope to use this endpoint.
+
+        See also: https://docs.github.com/enterprise-cloud@latest/rest/secret-scanning/custom-patterns#cancel-bulk-dry-run-for-enterprise-custom-patterns
+        """
+
+        from ..models import (
+            BasicError,
+            EnterprisesEnterpriseSecretScanningCustomPatternsDryRunsDryRunIdDeleteResponse202,
+            ValidationError,
+        )
+
+        url = f"/enterprises/{enterprise}/secret-scanning/custom-patterns/dry-runs/{dry_run_id}"
+
+        headers = {"X-GitHub-Api-Version": self._REST_API_VERSION, **(headers or {})}
+
+        return self._github.request(
+            "DELETE",
+            url,
+            headers=exclude_unset(headers),
+            stream=stream,
+            response_model=EnterprisesEnterpriseSecretScanningCustomPatternsDryRunsDryRunIdDeleteResponse202,
+            error_models={
+                "403": BasicError,
+                "404": BasicError,
+                "409": BasicError,
+                "422": ValidationError,
+            },
+        )
+
+    async def async_cancel_bulk_dry_run_enterprise_custom_patterns(
+        self,
+        enterprise: str,
+        dry_run_id: int,
+        *,
+        headers: Mapping[str, str] | None = None,
+        stream: bool = False,
+    ) -> Response[
+        EnterprisesEnterpriseSecretScanningCustomPatternsDryRunsDryRunIdDeleteResponse202,
+        EnterprisesEnterpriseSecretScanningCustomPatternsDryRunsDryRunIdDeleteResponse202TypeForResponse,
+    ]:
+        """secret-scanning/cancel-bulk-dry-run-enterprise-custom-patterns
+
+        DELETE /enterprises/{enterprise}/secret-scanning/custom-patterns/dry-runs/{dry_run_id}
+
+        Cancels a bulk dry run of secret scanning custom patterns in an enterprise.
+        Cancellation is asynchronous: the response has a `status` of `cancelling` while the dry run is being stopped.
+
+        A dry run that has already completed or been cancelled cannot be cancelled.
+
+        The authenticated user must be an enterprise owner or an enterprise security manager to use this endpoint.
+
+        Personal access tokens (classic) need the `admin:enterprise` scope to use this endpoint.
+
+        See also: https://docs.github.com/enterprise-cloud@latest/rest/secret-scanning/custom-patterns#cancel-bulk-dry-run-for-enterprise-custom-patterns
+        """
+
+        from ..models import (
+            BasicError,
+            EnterprisesEnterpriseSecretScanningCustomPatternsDryRunsDryRunIdDeleteResponse202,
+            ValidationError,
+        )
+
+        url = f"/enterprises/{enterprise}/secret-scanning/custom-patterns/dry-runs/{dry_run_id}"
+
+        headers = {"X-GitHub-Api-Version": self._REST_API_VERSION, **(headers or {})}
+
+        return await self._github.arequest(
+            "DELETE",
+            url,
+            headers=exclude_unset(headers),
+            stream=stream,
+            response_model=EnterprisesEnterpriseSecretScanningCustomPatternsDryRunsDryRunIdDeleteResponse202,
+            error_models={
+                "403": BasicError,
+                "404": BasicError,
+                "409": BasicError,
+                "422": ValidationError,
             },
         )
 
@@ -2247,6 +2665,9 @@ class SecretScanningClient:
         *,
         state: Missing[Literal["published", "unpublished"]] = UNSET,
         push_protection: Missing[Literal["enabled", "disabled"]] = UNSET,
+        dry_run_status: Missing[
+            Literal["pending", "in_progress", "completed", "failed", "cancelled"]
+        ] = UNSET,
         sort: Missing[Literal["created", "updated", "name"]] = UNSET,
         direction: Missing[Literal["asc", "desc"]] = UNSET,
         before: Missing[str] = UNSET,
@@ -2275,6 +2696,7 @@ class SecretScanningClient:
         params = {
             "state": state,
             "push_protection": push_protection,
+            "dry_run_status": dry_run_status,
             "sort": sort,
             "direction": direction,
             "before": before,
@@ -2302,6 +2724,9 @@ class SecretScanningClient:
         *,
         state: Missing[Literal["published", "unpublished"]] = UNSET,
         push_protection: Missing[Literal["enabled", "disabled"]] = UNSET,
+        dry_run_status: Missing[
+            Literal["pending", "in_progress", "completed", "failed", "cancelled"]
+        ] = UNSET,
         sort: Missing[Literal["created", "updated", "name"]] = UNSET,
         direction: Missing[Literal["asc", "desc"]] = UNSET,
         before: Missing[str] = UNSET,
@@ -2330,6 +2755,7 @@ class SecretScanningClient:
         params = {
             "state": state,
             "push_protection": push_protection,
+            "dry_run_status": dry_run_status,
             "sort": sort,
             "direction": direction,
             "before": before,
@@ -2668,6 +3094,382 @@ class SecretScanningClient:
                 "403": BasicError,
                 "404": BasicError,
                 "412": BasicError,
+            },
+        )
+
+    @overload
+    def bulk_dry_run_org_custom_patterns(
+        self,
+        org: str,
+        *,
+        headers: Mapping[str, str] | None = None,
+        stream: bool = False,
+        data: OrgsOrgSecretScanningCustomPatternsDryRunsPostBodyType,
+    ) -> Response[
+        OrgsOrgSecretScanningCustomPatternsDryRunsPostResponse202,
+        OrgsOrgSecretScanningCustomPatternsDryRunsPostResponse202TypeForResponse,
+    ]: ...
+
+    @overload
+    def bulk_dry_run_org_custom_patterns(
+        self,
+        org: str,
+        *,
+        data: UnsetType = UNSET,
+        headers: Mapping[str, str] | None = None,
+        stream: bool = False,
+        patterns: list[SecretScanningCustomPatternToDryRunType],
+        selected_repository_ids: Missing[list[int]] = UNSET,
+    ) -> Response[
+        OrgsOrgSecretScanningCustomPatternsDryRunsPostResponse202,
+        OrgsOrgSecretScanningCustomPatternsDryRunsPostResponse202TypeForResponse,
+    ]: ...
+
+    def bulk_dry_run_org_custom_patterns(
+        self,
+        org: str,
+        *,
+        headers: Mapping[str, str] | None = None,
+        stream: bool = False,
+        data: Missing[OrgsOrgSecretScanningCustomPatternsDryRunsPostBodyType] = UNSET,
+        **kwargs,
+    ) -> Response[
+        OrgsOrgSecretScanningCustomPatternsDryRunsPostResponse202,
+        OrgsOrgSecretScanningCustomPatternsDryRunsPostResponse202TypeForResponse,
+    ]:
+        """secret-scanning/bulk-dry-run-org-custom-patterns
+
+        POST /orgs/{org}/secret-scanning/custom-patterns/dry-runs
+
+        Starts a dry run for several unpublished secret scanning custom patterns in an organization.
+        The request is all-or-nothing: if any pattern cannot be dry run, no dry run is started.
+
+        If `selected_repository_ids` is omitted, the dry run covers all repositories in the organization.
+        Repositories that do not belong to the organization, or that do not have secret scanning
+        enabled, are ignored.
+
+        Personal access tokens (classic) need the `write:org` scope to use this endpoint.
+
+        See also: https://docs.github.com/enterprise-cloud@latest/rest/secret-scanning/custom-patterns#bulk-dry-run-organization-custom-patterns
+        """
+
+        from ..models import (
+            BasicError,
+            OrgsOrgSecretScanningCustomPatternsDryRunsPostBody,
+            OrgsOrgSecretScanningCustomPatternsDryRunsPostResponse202,
+            OrgsOrgSecretScanningCustomPatternsDryRunsPostResponse422,
+        )
+
+        url = f"/orgs/{org}/secret-scanning/custom-patterns/dry-runs"
+
+        headers = {
+            "Content-Type": "application/json",
+            "X-GitHub-Api-Version": self._REST_API_VERSION,
+            **(headers or {}),
+        }
+
+        json = kwargs if data is UNSET else data
+        if self._github.config.rest_api_validate_body:
+            json = type_validate_python(
+                OrgsOrgSecretScanningCustomPatternsDryRunsPostBody, json
+            )
+        json = model_dump(json) if isinstance(json, BaseModel) else json
+
+        return self._github.request(
+            "POST",
+            url,
+            json=exclude_unset(json),
+            headers=exclude_unset(headers),
+            stream=stream,
+            response_model=OrgsOrgSecretScanningCustomPatternsDryRunsPostResponse202,
+            error_models={
+                "400": BasicError,
+                "403": BasicError,
+                "404": BasicError,
+                "412": BasicError,
+                "422": OrgsOrgSecretScanningCustomPatternsDryRunsPostResponse422,
+            },
+        )
+
+    @overload
+    async def async_bulk_dry_run_org_custom_patterns(
+        self,
+        org: str,
+        *,
+        headers: Mapping[str, str] | None = None,
+        stream: bool = False,
+        data: OrgsOrgSecretScanningCustomPatternsDryRunsPostBodyType,
+    ) -> Response[
+        OrgsOrgSecretScanningCustomPatternsDryRunsPostResponse202,
+        OrgsOrgSecretScanningCustomPatternsDryRunsPostResponse202TypeForResponse,
+    ]: ...
+
+    @overload
+    async def async_bulk_dry_run_org_custom_patterns(
+        self,
+        org: str,
+        *,
+        data: UnsetType = UNSET,
+        headers: Mapping[str, str] | None = None,
+        stream: bool = False,
+        patterns: list[SecretScanningCustomPatternToDryRunType],
+        selected_repository_ids: Missing[list[int]] = UNSET,
+    ) -> Response[
+        OrgsOrgSecretScanningCustomPatternsDryRunsPostResponse202,
+        OrgsOrgSecretScanningCustomPatternsDryRunsPostResponse202TypeForResponse,
+    ]: ...
+
+    async def async_bulk_dry_run_org_custom_patterns(
+        self,
+        org: str,
+        *,
+        headers: Mapping[str, str] | None = None,
+        stream: bool = False,
+        data: Missing[OrgsOrgSecretScanningCustomPatternsDryRunsPostBodyType] = UNSET,
+        **kwargs,
+    ) -> Response[
+        OrgsOrgSecretScanningCustomPatternsDryRunsPostResponse202,
+        OrgsOrgSecretScanningCustomPatternsDryRunsPostResponse202TypeForResponse,
+    ]:
+        """secret-scanning/bulk-dry-run-org-custom-patterns
+
+        POST /orgs/{org}/secret-scanning/custom-patterns/dry-runs
+
+        Starts a dry run for several unpublished secret scanning custom patterns in an organization.
+        The request is all-or-nothing: if any pattern cannot be dry run, no dry run is started.
+
+        If `selected_repository_ids` is omitted, the dry run covers all repositories in the organization.
+        Repositories that do not belong to the organization, or that do not have secret scanning
+        enabled, are ignored.
+
+        Personal access tokens (classic) need the `write:org` scope to use this endpoint.
+
+        See also: https://docs.github.com/enterprise-cloud@latest/rest/secret-scanning/custom-patterns#bulk-dry-run-organization-custom-patterns
+        """
+
+        from ..models import (
+            BasicError,
+            OrgsOrgSecretScanningCustomPatternsDryRunsPostBody,
+            OrgsOrgSecretScanningCustomPatternsDryRunsPostResponse202,
+            OrgsOrgSecretScanningCustomPatternsDryRunsPostResponse422,
+        )
+
+        url = f"/orgs/{org}/secret-scanning/custom-patterns/dry-runs"
+
+        headers = {
+            "Content-Type": "application/json",
+            "X-GitHub-Api-Version": self._REST_API_VERSION,
+            **(headers or {}),
+        }
+
+        json = kwargs if data is UNSET else data
+        if self._github.config.rest_api_validate_body:
+            json = type_validate_python(
+                OrgsOrgSecretScanningCustomPatternsDryRunsPostBody, json
+            )
+        json = model_dump(json) if isinstance(json, BaseModel) else json
+
+        return await self._github.arequest(
+            "POST",
+            url,
+            json=exclude_unset(json),
+            headers=exclude_unset(headers),
+            stream=stream,
+            response_model=OrgsOrgSecretScanningCustomPatternsDryRunsPostResponse202,
+            error_models={
+                "400": BasicError,
+                "403": BasicError,
+                "404": BasicError,
+                "412": BasicError,
+                "422": OrgsOrgSecretScanningCustomPatternsDryRunsPostResponse422,
+            },
+        )
+
+    def get_bulk_dry_run_org_custom_patterns(
+        self,
+        org: str,
+        dry_run_id: int,
+        *,
+        headers: Mapping[str, str] | None = None,
+        stream: bool = False,
+    ) -> Response[
+        SecretScanningCustomPatternBulkDryRunStatus,
+        SecretScanningCustomPatternBulkDryRunStatusTypeForResponse,
+    ]:
+        """secret-scanning/get-bulk-dry-run-org-custom-patterns
+
+        GET /orgs/{org}/secret-scanning/custom-patterns/dry-runs/{dry_run_id}
+
+        Gets the status of a bulk dry run of secret scanning custom patterns in an organization, as well as the dry run result for each custom pattern in the run.
+
+        Personal access tokens (classic) need the `read:org` scope to use this endpoint.
+
+        See also: https://docs.github.com/enterprise-cloud@latest/rest/secret-scanning/custom-patterns#get-bulk-dry-run-status-for-organization-custom-patterns
+        """
+
+        from ..models import (
+            BasicError,
+            SecretScanningCustomPatternBulkDryRunStatus,
+            ValidationError,
+        )
+
+        url = f"/orgs/{org}/secret-scanning/custom-patterns/dry-runs/{dry_run_id}"
+
+        headers = {"X-GitHub-Api-Version": self._REST_API_VERSION, **(headers or {})}
+
+        return self._github.request(
+            "GET",
+            url,
+            headers=exclude_unset(headers),
+            stream=stream,
+            response_model=SecretScanningCustomPatternBulkDryRunStatus,
+            error_models={
+                "403": BasicError,
+                "404": BasicError,
+                "422": ValidationError,
+            },
+        )
+
+    async def async_get_bulk_dry_run_org_custom_patterns(
+        self,
+        org: str,
+        dry_run_id: int,
+        *,
+        headers: Mapping[str, str] | None = None,
+        stream: bool = False,
+    ) -> Response[
+        SecretScanningCustomPatternBulkDryRunStatus,
+        SecretScanningCustomPatternBulkDryRunStatusTypeForResponse,
+    ]:
+        """secret-scanning/get-bulk-dry-run-org-custom-patterns
+
+        GET /orgs/{org}/secret-scanning/custom-patterns/dry-runs/{dry_run_id}
+
+        Gets the status of a bulk dry run of secret scanning custom patterns in an organization, as well as the dry run result for each custom pattern in the run.
+
+        Personal access tokens (classic) need the `read:org` scope to use this endpoint.
+
+        See also: https://docs.github.com/enterprise-cloud@latest/rest/secret-scanning/custom-patterns#get-bulk-dry-run-status-for-organization-custom-patterns
+        """
+
+        from ..models import (
+            BasicError,
+            SecretScanningCustomPatternBulkDryRunStatus,
+            ValidationError,
+        )
+
+        url = f"/orgs/{org}/secret-scanning/custom-patterns/dry-runs/{dry_run_id}"
+
+        headers = {"X-GitHub-Api-Version": self._REST_API_VERSION, **(headers or {})}
+
+        return await self._github.arequest(
+            "GET",
+            url,
+            headers=exclude_unset(headers),
+            stream=stream,
+            response_model=SecretScanningCustomPatternBulkDryRunStatus,
+            error_models={
+                "403": BasicError,
+                "404": BasicError,
+                "422": ValidationError,
+            },
+        )
+
+    def cancel_bulk_dry_run_org_custom_patterns(
+        self,
+        org: str,
+        dry_run_id: int,
+        *,
+        headers: Mapping[str, str] | None = None,
+        stream: bool = False,
+    ) -> Response[
+        OrgsOrgSecretScanningCustomPatternsDryRunsDryRunIdDeleteResponse202,
+        OrgsOrgSecretScanningCustomPatternsDryRunsDryRunIdDeleteResponse202TypeForResponse,
+    ]:
+        """secret-scanning/cancel-bulk-dry-run-org-custom-patterns
+
+        DELETE /orgs/{org}/secret-scanning/custom-patterns/dry-runs/{dry_run_id}
+
+        Cancels a bulk dry run of secret scanning custom patterns in an organization.
+        Cancellation is asynchronous: the response has a `status` of `cancelling` while the dry run is being stopped.
+
+        A dry run that has already completed or been cancelled cannot be cancelled.
+
+        Personal access tokens (classic) need the `write:org` scope to use this endpoint.
+
+        See also: https://docs.github.com/enterprise-cloud@latest/rest/secret-scanning/custom-patterns#cancel-bulk-dry-run-for-organization-custom-patterns
+        """
+
+        from ..models import (
+            BasicError,
+            OrgsOrgSecretScanningCustomPatternsDryRunsDryRunIdDeleteResponse202,
+            ValidationError,
+        )
+
+        url = f"/orgs/{org}/secret-scanning/custom-patterns/dry-runs/{dry_run_id}"
+
+        headers = {"X-GitHub-Api-Version": self._REST_API_VERSION, **(headers or {})}
+
+        return self._github.request(
+            "DELETE",
+            url,
+            headers=exclude_unset(headers),
+            stream=stream,
+            response_model=OrgsOrgSecretScanningCustomPatternsDryRunsDryRunIdDeleteResponse202,
+            error_models={
+                "403": BasicError,
+                "404": BasicError,
+                "409": BasicError,
+                "422": ValidationError,
+            },
+        )
+
+    async def async_cancel_bulk_dry_run_org_custom_patterns(
+        self,
+        org: str,
+        dry_run_id: int,
+        *,
+        headers: Mapping[str, str] | None = None,
+        stream: bool = False,
+    ) -> Response[
+        OrgsOrgSecretScanningCustomPatternsDryRunsDryRunIdDeleteResponse202,
+        OrgsOrgSecretScanningCustomPatternsDryRunsDryRunIdDeleteResponse202TypeForResponse,
+    ]:
+        """secret-scanning/cancel-bulk-dry-run-org-custom-patterns
+
+        DELETE /orgs/{org}/secret-scanning/custom-patterns/dry-runs/{dry_run_id}
+
+        Cancels a bulk dry run of secret scanning custom patterns in an organization.
+        Cancellation is asynchronous: the response has a `status` of `cancelling` while the dry run is being stopped.
+
+        A dry run that has already completed or been cancelled cannot be cancelled.
+
+        Personal access tokens (classic) need the `write:org` scope to use this endpoint.
+
+        See also: https://docs.github.com/enterprise-cloud@latest/rest/secret-scanning/custom-patterns#cancel-bulk-dry-run-for-organization-custom-patterns
+        """
+
+        from ..models import (
+            BasicError,
+            OrgsOrgSecretScanningCustomPatternsDryRunsDryRunIdDeleteResponse202,
+            ValidationError,
+        )
+
+        url = f"/orgs/{org}/secret-scanning/custom-patterns/dry-runs/{dry_run_id}"
+
+        headers = {"X-GitHub-Api-Version": self._REST_API_VERSION, **(headers or {})}
+
+        return await self._github.arequest(
+            "DELETE",
+            url,
+            headers=exclude_unset(headers),
+            stream=stream,
+            response_model=OrgsOrgSecretScanningCustomPatternsDryRunsDryRunIdDeleteResponse202,
+            error_models={
+                "403": BasicError,
+                "404": BasicError,
+                "409": BasicError,
+                "422": ValidationError,
             },
         )
 
@@ -4672,6 +5474,9 @@ class SecretScanningClient:
         *,
         state: Missing[Literal["published", "unpublished"]] = UNSET,
         push_protection: Missing[Literal["enabled", "disabled"]] = UNSET,
+        dry_run_status: Missing[
+            Literal["pending", "in_progress", "completed", "failed", "cancelled"]
+        ] = UNSET,
         sort: Missing[Literal["created", "updated", "name"]] = UNSET,
         direction: Missing[Literal["asc", "desc"]] = UNSET,
         before: Missing[str] = UNSET,
@@ -4702,6 +5507,7 @@ class SecretScanningClient:
         params = {
             "state": state,
             "push_protection": push_protection,
+            "dry_run_status": dry_run_status,
             "sort": sort,
             "direction": direction,
             "before": before,
@@ -4730,6 +5536,9 @@ class SecretScanningClient:
         *,
         state: Missing[Literal["published", "unpublished"]] = UNSET,
         push_protection: Missing[Literal["enabled", "disabled"]] = UNSET,
+        dry_run_status: Missing[
+            Literal["pending", "in_progress", "completed", "failed", "cancelled"]
+        ] = UNSET,
         sort: Missing[Literal["created", "updated", "name"]] = UNSET,
         direction: Missing[Literal["asc", "desc"]] = UNSET,
         before: Missing[str] = UNSET,
@@ -4760,6 +5569,7 @@ class SecretScanningClient:
         params = {
             "state": state,
             "push_protection": push_protection,
+            "dry_run_status": dry_run_status,
             "sort": sort,
             "direction": direction,
             "before": before,
@@ -5124,6 +5934,396 @@ class SecretScanningClient:
                 "403": BasicError,
                 "404": BasicError,
                 "412": BasicError,
+            },
+        )
+
+    @overload
+    def bulk_dry_run_repo_custom_patterns(
+        self,
+        owner: str,
+        repo: str,
+        *,
+        headers: Mapping[str, str] | None = None,
+        stream: bool = False,
+        data: ReposOwnerRepoSecretScanningCustomPatternsDryRunsPostBodyType,
+    ) -> Response[
+        ReposOwnerRepoSecretScanningCustomPatternsDryRunsPostResponse202,
+        ReposOwnerRepoSecretScanningCustomPatternsDryRunsPostResponse202TypeForResponse,
+    ]: ...
+
+    @overload
+    def bulk_dry_run_repo_custom_patterns(
+        self,
+        owner: str,
+        repo: str,
+        *,
+        data: UnsetType = UNSET,
+        headers: Mapping[str, str] | None = None,
+        stream: bool = False,
+        patterns: list[SecretScanningCustomPatternToDryRunType],
+    ) -> Response[
+        ReposOwnerRepoSecretScanningCustomPatternsDryRunsPostResponse202,
+        ReposOwnerRepoSecretScanningCustomPatternsDryRunsPostResponse202TypeForResponse,
+    ]: ...
+
+    def bulk_dry_run_repo_custom_patterns(
+        self,
+        owner: str,
+        repo: str,
+        *,
+        headers: Mapping[str, str] | None = None,
+        stream: bool = False,
+        data: Missing[
+            ReposOwnerRepoSecretScanningCustomPatternsDryRunsPostBodyType
+        ] = UNSET,
+        **kwargs,
+    ) -> Response[
+        ReposOwnerRepoSecretScanningCustomPatternsDryRunsPostResponse202,
+        ReposOwnerRepoSecretScanningCustomPatternsDryRunsPostResponse202TypeForResponse,
+    ]:
+        """secret-scanning/bulk-dry-run-repo-custom-patterns
+
+        POST /repos/{owner}/{repo}/secret-scanning/custom-patterns/dry-runs
+
+        Starts a dry run for several unpublished secret scanning custom patterns in a repository.
+        The request is all-or-nothing: if any pattern cannot be dry run, no dry run is started.
+
+        OAuth app tokens and personal access tokens (classic) need the `repo` scope to use this endpoint. If this endpoint is only used with public repositories, the token can use the `public_repo` scope instead.
+
+        Fine-grained access tokens require the `administration:write` repository permission.
+
+        See also: https://docs.github.com/enterprise-cloud@latest/rest/secret-scanning/custom-patterns#bulk-dry-run-repository-custom-patterns
+        """
+
+        from ..models import (
+            BasicError,
+            ReposOwnerRepoSecretScanningCustomPatternsDryRunsPostBody,
+            ReposOwnerRepoSecretScanningCustomPatternsDryRunsPostResponse202,
+            ReposOwnerRepoSecretScanningCustomPatternsDryRunsPostResponse422,
+        )
+
+        url = f"/repos/{owner}/{repo}/secret-scanning/custom-patterns/dry-runs"
+
+        headers = {
+            "Content-Type": "application/json",
+            "X-GitHub-Api-Version": self._REST_API_VERSION,
+            **(headers or {}),
+        }
+
+        json = kwargs if data is UNSET else data
+        if self._github.config.rest_api_validate_body:
+            json = type_validate_python(
+                ReposOwnerRepoSecretScanningCustomPatternsDryRunsPostBody, json
+            )
+        json = model_dump(json) if isinstance(json, BaseModel) else json
+
+        return self._github.request(
+            "POST",
+            url,
+            json=exclude_unset(json),
+            headers=exclude_unset(headers),
+            stream=stream,
+            response_model=ReposOwnerRepoSecretScanningCustomPatternsDryRunsPostResponse202,
+            error_models={
+                "400": BasicError,
+                "403": BasicError,
+                "404": BasicError,
+                "422": ReposOwnerRepoSecretScanningCustomPatternsDryRunsPostResponse422,
+            },
+        )
+
+    @overload
+    async def async_bulk_dry_run_repo_custom_patterns(
+        self,
+        owner: str,
+        repo: str,
+        *,
+        headers: Mapping[str, str] | None = None,
+        stream: bool = False,
+        data: ReposOwnerRepoSecretScanningCustomPatternsDryRunsPostBodyType,
+    ) -> Response[
+        ReposOwnerRepoSecretScanningCustomPatternsDryRunsPostResponse202,
+        ReposOwnerRepoSecretScanningCustomPatternsDryRunsPostResponse202TypeForResponse,
+    ]: ...
+
+    @overload
+    async def async_bulk_dry_run_repo_custom_patterns(
+        self,
+        owner: str,
+        repo: str,
+        *,
+        data: UnsetType = UNSET,
+        headers: Mapping[str, str] | None = None,
+        stream: bool = False,
+        patterns: list[SecretScanningCustomPatternToDryRunType],
+    ) -> Response[
+        ReposOwnerRepoSecretScanningCustomPatternsDryRunsPostResponse202,
+        ReposOwnerRepoSecretScanningCustomPatternsDryRunsPostResponse202TypeForResponse,
+    ]: ...
+
+    async def async_bulk_dry_run_repo_custom_patterns(
+        self,
+        owner: str,
+        repo: str,
+        *,
+        headers: Mapping[str, str] | None = None,
+        stream: bool = False,
+        data: Missing[
+            ReposOwnerRepoSecretScanningCustomPatternsDryRunsPostBodyType
+        ] = UNSET,
+        **kwargs,
+    ) -> Response[
+        ReposOwnerRepoSecretScanningCustomPatternsDryRunsPostResponse202,
+        ReposOwnerRepoSecretScanningCustomPatternsDryRunsPostResponse202TypeForResponse,
+    ]:
+        """secret-scanning/bulk-dry-run-repo-custom-patterns
+
+        POST /repos/{owner}/{repo}/secret-scanning/custom-patterns/dry-runs
+
+        Starts a dry run for several unpublished secret scanning custom patterns in a repository.
+        The request is all-or-nothing: if any pattern cannot be dry run, no dry run is started.
+
+        OAuth app tokens and personal access tokens (classic) need the `repo` scope to use this endpoint. If this endpoint is only used with public repositories, the token can use the `public_repo` scope instead.
+
+        Fine-grained access tokens require the `administration:write` repository permission.
+
+        See also: https://docs.github.com/enterprise-cloud@latest/rest/secret-scanning/custom-patterns#bulk-dry-run-repository-custom-patterns
+        """
+
+        from ..models import (
+            BasicError,
+            ReposOwnerRepoSecretScanningCustomPatternsDryRunsPostBody,
+            ReposOwnerRepoSecretScanningCustomPatternsDryRunsPostResponse202,
+            ReposOwnerRepoSecretScanningCustomPatternsDryRunsPostResponse422,
+        )
+
+        url = f"/repos/{owner}/{repo}/secret-scanning/custom-patterns/dry-runs"
+
+        headers = {
+            "Content-Type": "application/json",
+            "X-GitHub-Api-Version": self._REST_API_VERSION,
+            **(headers or {}),
+        }
+
+        json = kwargs if data is UNSET else data
+        if self._github.config.rest_api_validate_body:
+            json = type_validate_python(
+                ReposOwnerRepoSecretScanningCustomPatternsDryRunsPostBody, json
+            )
+        json = model_dump(json) if isinstance(json, BaseModel) else json
+
+        return await self._github.arequest(
+            "POST",
+            url,
+            json=exclude_unset(json),
+            headers=exclude_unset(headers),
+            stream=stream,
+            response_model=ReposOwnerRepoSecretScanningCustomPatternsDryRunsPostResponse202,
+            error_models={
+                "400": BasicError,
+                "403": BasicError,
+                "404": BasicError,
+                "422": ReposOwnerRepoSecretScanningCustomPatternsDryRunsPostResponse422,
+            },
+        )
+
+    def get_bulk_dry_run_repo_custom_patterns(
+        self,
+        owner: str,
+        repo: str,
+        dry_run_id: int,
+        *,
+        headers: Mapping[str, str] | None = None,
+        stream: bool = False,
+    ) -> Response[
+        SecretScanningCustomPatternBulkDryRunStatus,
+        SecretScanningCustomPatternBulkDryRunStatusTypeForResponse,
+    ]:
+        """secret-scanning/get-bulk-dry-run-repo-custom-patterns
+
+        GET /repos/{owner}/{repo}/secret-scanning/custom-patterns/dry-runs/{dry_run_id}
+
+        Gets the status of a bulk dry run of secret scanning custom patterns in a repository, as well as the dry run result for each custom pattern in the run.
+
+        OAuth app tokens and personal access tokens (classic) need the `repo` scope to use this endpoint. If this endpoint is only used with public repositories, the token can use the `public_repo` scope instead.
+
+        Fine-grained access tokens require the `administration:write` repository permission.
+
+        See also: https://docs.github.com/enterprise-cloud@latest/rest/secret-scanning/custom-patterns#get-bulk-dry-run-status-for-repository-custom-patterns
+        """
+
+        from ..models import (
+            BasicError,
+            SecretScanningCustomPatternBulkDryRunStatus,
+            ValidationError,
+        )
+
+        url = f"/repos/{owner}/{repo}/secret-scanning/custom-patterns/dry-runs/{dry_run_id}"
+
+        headers = {"X-GitHub-Api-Version": self._REST_API_VERSION, **(headers or {})}
+
+        return self._github.request(
+            "GET",
+            url,
+            headers=exclude_unset(headers),
+            stream=stream,
+            response_model=SecretScanningCustomPatternBulkDryRunStatus,
+            error_models={
+                "403": BasicError,
+                "404": BasicError,
+                "422": ValidationError,
+            },
+        )
+
+    async def async_get_bulk_dry_run_repo_custom_patterns(
+        self,
+        owner: str,
+        repo: str,
+        dry_run_id: int,
+        *,
+        headers: Mapping[str, str] | None = None,
+        stream: bool = False,
+    ) -> Response[
+        SecretScanningCustomPatternBulkDryRunStatus,
+        SecretScanningCustomPatternBulkDryRunStatusTypeForResponse,
+    ]:
+        """secret-scanning/get-bulk-dry-run-repo-custom-patterns
+
+        GET /repos/{owner}/{repo}/secret-scanning/custom-patterns/dry-runs/{dry_run_id}
+
+        Gets the status of a bulk dry run of secret scanning custom patterns in a repository, as well as the dry run result for each custom pattern in the run.
+
+        OAuth app tokens and personal access tokens (classic) need the `repo` scope to use this endpoint. If this endpoint is only used with public repositories, the token can use the `public_repo` scope instead.
+
+        Fine-grained access tokens require the `administration:write` repository permission.
+
+        See also: https://docs.github.com/enterprise-cloud@latest/rest/secret-scanning/custom-patterns#get-bulk-dry-run-status-for-repository-custom-patterns
+        """
+
+        from ..models import (
+            BasicError,
+            SecretScanningCustomPatternBulkDryRunStatus,
+            ValidationError,
+        )
+
+        url = f"/repos/{owner}/{repo}/secret-scanning/custom-patterns/dry-runs/{dry_run_id}"
+
+        headers = {"X-GitHub-Api-Version": self._REST_API_VERSION, **(headers or {})}
+
+        return await self._github.arequest(
+            "GET",
+            url,
+            headers=exclude_unset(headers),
+            stream=stream,
+            response_model=SecretScanningCustomPatternBulkDryRunStatus,
+            error_models={
+                "403": BasicError,
+                "404": BasicError,
+                "422": ValidationError,
+            },
+        )
+
+    def cancel_bulk_dry_run_repo_custom_patterns(
+        self,
+        owner: str,
+        repo: str,
+        dry_run_id: int,
+        *,
+        headers: Mapping[str, str] | None = None,
+        stream: bool = False,
+    ) -> Response[
+        ReposOwnerRepoSecretScanningCustomPatternsDryRunsDryRunIdDeleteResponse202,
+        ReposOwnerRepoSecretScanningCustomPatternsDryRunsDryRunIdDeleteResponse202TypeForResponse,
+    ]:
+        """secret-scanning/cancel-bulk-dry-run-repo-custom-patterns
+
+        DELETE /repos/{owner}/{repo}/secret-scanning/custom-patterns/dry-runs/{dry_run_id}
+
+        Cancels a bulk dry run of secret scanning custom patterns in a repository.
+        Cancellation is asynchronous: the response has a `status` of `cancelling` while the dry run is being stopped.
+
+        A dry run that has already completed or been cancelled cannot be cancelled.
+
+        OAuth app tokens and personal access tokens (classic) need the `repo` scope to use this endpoint. If this endpoint is only used with public repositories, the token can use the `public_repo` scope instead.
+
+        Fine-grained access tokens require the `administration:write` repository permission.
+
+        See also: https://docs.github.com/enterprise-cloud@latest/rest/secret-scanning/custom-patterns#cancel-bulk-dry-run-for-repository-custom-patterns
+        """
+
+        from ..models import (
+            BasicError,
+            ReposOwnerRepoSecretScanningCustomPatternsDryRunsDryRunIdDeleteResponse202,
+            ValidationError,
+        )
+
+        url = f"/repos/{owner}/{repo}/secret-scanning/custom-patterns/dry-runs/{dry_run_id}"
+
+        headers = {"X-GitHub-Api-Version": self._REST_API_VERSION, **(headers or {})}
+
+        return self._github.request(
+            "DELETE",
+            url,
+            headers=exclude_unset(headers),
+            stream=stream,
+            response_model=ReposOwnerRepoSecretScanningCustomPatternsDryRunsDryRunIdDeleteResponse202,
+            error_models={
+                "403": BasicError,
+                "404": BasicError,
+                "409": BasicError,
+                "422": ValidationError,
+            },
+        )
+
+    async def async_cancel_bulk_dry_run_repo_custom_patterns(
+        self,
+        owner: str,
+        repo: str,
+        dry_run_id: int,
+        *,
+        headers: Mapping[str, str] | None = None,
+        stream: bool = False,
+    ) -> Response[
+        ReposOwnerRepoSecretScanningCustomPatternsDryRunsDryRunIdDeleteResponse202,
+        ReposOwnerRepoSecretScanningCustomPatternsDryRunsDryRunIdDeleteResponse202TypeForResponse,
+    ]:
+        """secret-scanning/cancel-bulk-dry-run-repo-custom-patterns
+
+        DELETE /repos/{owner}/{repo}/secret-scanning/custom-patterns/dry-runs/{dry_run_id}
+
+        Cancels a bulk dry run of secret scanning custom patterns in a repository.
+        Cancellation is asynchronous: the response has a `status` of `cancelling` while the dry run is being stopped.
+
+        A dry run that has already completed or been cancelled cannot be cancelled.
+
+        OAuth app tokens and personal access tokens (classic) need the `repo` scope to use this endpoint. If this endpoint is only used with public repositories, the token can use the `public_repo` scope instead.
+
+        Fine-grained access tokens require the `administration:write` repository permission.
+
+        See also: https://docs.github.com/enterprise-cloud@latest/rest/secret-scanning/custom-patterns#cancel-bulk-dry-run-for-repository-custom-patterns
+        """
+
+        from ..models import (
+            BasicError,
+            ReposOwnerRepoSecretScanningCustomPatternsDryRunsDryRunIdDeleteResponse202,
+            ValidationError,
+        )
+
+        url = f"/repos/{owner}/{repo}/secret-scanning/custom-patterns/dry-runs/{dry_run_id}"
+
+        headers = {"X-GitHub-Api-Version": self._REST_API_VERSION, **(headers or {})}
+
+        return await self._github.arequest(
+            "DELETE",
+            url,
+            headers=exclude_unset(headers),
+            stream=stream,
+            response_model=ReposOwnerRepoSecretScanningCustomPatternsDryRunsDryRunIdDeleteResponse202,
+            error_models={
+                "403": BasicError,
+                "404": BasicError,
+                "409": BasicError,
+                "422": ValidationError,
             },
         )
 

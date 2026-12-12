@@ -11,81 +11,46 @@ from __future__ import annotations
 
 import datetime as _dt
 from typing import Literal, Union
-from typing_extensions import NotRequired, TypedDict
+from typing_extensions import TypedDict
 
-from .group_0003 import SimpleUserType, SimpleUserTypeForResponse
-from .group_0095 import (
-    CodeScanningAlertRuleSummaryType,
-    CodeScanningAlertRuleSummaryTypeForResponse,
-)
-from .group_0096 import (
-    CodeScanningAnalysisToolType,
-    CodeScanningAnalysisToolTypeForResponse,
-)
-from .group_0098 import (
-    CodeScanningAlertInstanceType,
-    CodeScanningAlertInstanceTypeForResponse,
-)
-from .group_0438 import PullRequestsOnAlertsType, PullRequestsOnAlertsTypeForResponse
-from .group_0439 import (
-    CodeScanningAlertLinkedIssueType,
-    CodeScanningAlertLinkedIssueTypeForResponse,
-)
+from .group_0100 import SimpleRepositoryType, SimpleRepositoryTypeForResponse
 
 
-class CodeScanningAlertItemsType(TypedDict):
-    """CodeScanningAlertItems"""
+class PullRequestsOnAlertsType(TypedDict):
+    """Pull Requests on Alerts
+
+    A pull request linked to a code scanning alert.
+    """
 
     number: int
-    created_at: _dt.datetime
-    updated_at: NotRequired[_dt.datetime]
-    url: str
+    id: int
+    repository: SimpleRepositoryType
+    title: str
+    state: Literal["open", "closed", "merged"]
+    merged_at: Union[_dt.datetime, None]
     html_url: str
-    instances_url: str
-    state: Union[Literal["open", "dismissed", "fixed"], None]
-    fixed_at: NotRequired[Union[_dt.datetime, None]]
-    dismissed_by: Union[SimpleUserType, None]
-    dismissed_at: Union[_dt.datetime, None]
-    dismissed_reason: Union[
-        Literal["false positive", "won't fix", "used in tests", "mitigated"], None
-    ]
-    dismissed_comment: NotRequired[Union[str, None]]
-    rule: CodeScanningAlertRuleSummaryType
-    tool: CodeScanningAnalysisToolType
-    most_recent_instance: CodeScanningAlertInstanceType
-    dismissal_approved_by: NotRequired[Union[SimpleUserType, None]]
-    assignees: NotRequired[list[SimpleUserType]]
-    linked_pull_requests: NotRequired[list[PullRequestsOnAlertsType]]
-    linked_issues: NotRequired[list[CodeScanningAlertLinkedIssueType]]
+    url: str
+    draft: bool
 
 
-class CodeScanningAlertItemsTypeForResponse(TypedDict):
-    """CodeScanningAlertItems"""
+class PullRequestsOnAlertsTypeForResponse(TypedDict):
+    """Pull Requests on Alerts
+
+    A pull request linked to a code scanning alert.
+    """
 
     number: int
-    created_at: str
-    updated_at: NotRequired[str]
-    url: str
+    id: int
+    repository: SimpleRepositoryTypeForResponse
+    title: str
+    state: Literal["open", "closed", "merged"]
+    merged_at: Union[str, None]
     html_url: str
-    instances_url: str
-    state: Union[Literal["open", "dismissed", "fixed"], None]
-    fixed_at: NotRequired[Union[str, None]]
-    dismissed_by: Union[SimpleUserTypeForResponse, None]
-    dismissed_at: Union[str, None]
-    dismissed_reason: Union[
-        Literal["false positive", "won't fix", "used in tests", "mitigated"], None
-    ]
-    dismissed_comment: NotRequired[Union[str, None]]
-    rule: CodeScanningAlertRuleSummaryTypeForResponse
-    tool: CodeScanningAnalysisToolTypeForResponse
-    most_recent_instance: CodeScanningAlertInstanceTypeForResponse
-    dismissal_approved_by: NotRequired[Union[SimpleUserTypeForResponse, None]]
-    assignees: NotRequired[list[SimpleUserTypeForResponse]]
-    linked_pull_requests: NotRequired[list[PullRequestsOnAlertsTypeForResponse]]
-    linked_issues: NotRequired[list[CodeScanningAlertLinkedIssueTypeForResponse]]
+    url: str
+    draft: bool
 
 
 __all__ = (
-    "CodeScanningAlertItemsType",
-    "CodeScanningAlertItemsTypeForResponse",
+    "PullRequestsOnAlertsType",
+    "PullRequestsOnAlertsTypeForResponse",
 )

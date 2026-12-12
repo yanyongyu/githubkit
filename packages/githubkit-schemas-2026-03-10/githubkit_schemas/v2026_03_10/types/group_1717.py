@@ -9,22 +9,29 @@ See https://github.com/github/rest-api-description for more information.
 
 from __future__ import annotations
 
+from typing import Literal
 from typing_extensions import TypedDict
 
 
-class ReposOwnerRepoTopicsPutBodyType(TypedDict):
-    """ReposOwnerRepoTopicsPutBody"""
+class ReposOwnerRepoSecretScanningCustomPatternsDryRunsDryRunIdDeleteResponse202Type(
+    TypedDict
+):
+    """ReposOwnerRepoSecretScanningCustomPatternsDryRunsDryRunIdDeleteResponse202"""
 
-    names: list[str]
+    dry_run_id: int
+    status: Literal["cancelling"]
 
 
-class ReposOwnerRepoTopicsPutBodyTypeForResponse(TypedDict):
-    """ReposOwnerRepoTopicsPutBody"""
+class ReposOwnerRepoSecretScanningCustomPatternsDryRunsDryRunIdDeleteResponse202TypeForResponse(
+    TypedDict
+):
+    """ReposOwnerRepoSecretScanningCustomPatternsDryRunsDryRunIdDeleteResponse202"""
 
-    names: list[str]
+    dry_run_id: int
+    status: Literal["cancelling"]
 
 
 __all__ = (
-    "ReposOwnerRepoTopicsPutBodyType",
-    "ReposOwnerRepoTopicsPutBodyTypeForResponse",
+    "ReposOwnerRepoSecretScanningCustomPatternsDryRunsDryRunIdDeleteResponse202Type",
+    "ReposOwnerRepoSecretScanningCustomPatternsDryRunsDryRunIdDeleteResponse202TypeForResponse",
 )

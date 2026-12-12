@@ -9,67 +9,43 @@ See https://github.com/github/rest-api-description for more information.
 
 from __future__ import annotations
 
-import datetime as _dt
-from typing import Union
+from typing import Literal, Union
 from typing_extensions import NotRequired, TypedDict
 
-from .group_0003 import SimpleUserType, SimpleUserTypeForResponse
-from .group_0099 import SimpleRepositoryType, SimpleRepositoryTypeForResponse
+
+class IssueTypeRequestType(TypedDict):
+    """IssueTypeRequest"""
+
+    name: str
+    is_enabled: bool
+    description: NotRequired[Union[str, None]]
+    color: NotRequired[
+        Union[
+            Literal[
+                "gray", "blue", "green", "yellow", "orange", "red", "pink", "purple"
+            ],
+            None,
+        ]
+    ]
 
 
-class MigrationType(TypedDict):
-    """Migration
+class IssueTypeRequestTypeForResponse(TypedDict):
+    """IssueTypeRequest"""
 
-    A migration.
-    """
-
-    id: int
-    owner: Union[SimpleUserType, None]
-    guid: str
-    state: str
-    lock_repositories: bool
-    exclude_metadata: bool
-    exclude_git_data: bool
-    exclude_attachments: bool
-    exclude_releases: bool
-    exclude_owner_projects: bool
-    org_metadata_only: bool
-    url: str
-    created_at: _dt.datetime
-    updated_at: _dt.datetime
-    node_id: str
-    archive_url: NotRequired[str]
-    exclude: NotRequired[list[str]]
-    repositories: list[SimpleRepositoryType]
-
-
-class MigrationTypeForResponse(TypedDict):
-    """Migration
-
-    A migration.
-    """
-
-    id: int
-    owner: Union[SimpleUserTypeForResponse, None]
-    guid: str
-    state: str
-    lock_repositories: bool
-    exclude_metadata: bool
-    exclude_git_data: bool
-    exclude_attachments: bool
-    exclude_releases: bool
-    exclude_owner_projects: bool
-    org_metadata_only: bool
-    url: str
-    created_at: str
-    updated_at: str
-    node_id: str
-    archive_url: NotRequired[str]
-    exclude: NotRequired[list[str]]
-    repositories: list[SimpleRepositoryTypeForResponse]
+    name: str
+    is_enabled: bool
+    description: NotRequired[Union[str, None]]
+    color: NotRequired[
+        Union[
+            Literal[
+                "gray", "blue", "green", "yellow", "orange", "red", "pink", "purple"
+            ],
+            None,
+        ]
+    ]
 
 
 __all__ = (
-    "MigrationType",
-    "MigrationTypeForResponse",
+    "IssueTypeRequestType",
+    "IssueTypeRequestTypeForResponse",
 )

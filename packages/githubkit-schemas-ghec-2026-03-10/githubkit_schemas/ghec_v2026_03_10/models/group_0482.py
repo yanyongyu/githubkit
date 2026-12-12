@@ -13,33 +13,41 @@ from typing import Literal, Union
 
 from pydantic import Field
 
-from githubkit.compat import PYDANTIC_V2, GitHubModel, model_rebuild
+from githubkit.compat import GitHubModel, model_rebuild
 from githubkit.typing import Missing
 from githubkit.utils import UNSET
 
+from .group_0118 import DependabotAlertPackage
 
-class DependabotRunnerSettingsUpdate(GitHubModel):
-    """Dependabot runner settings update
 
-    The runner Dependabot uses for this repository. `standard` accepts only
-    `runner_type`.
+class DependabotAlertPropDependency(GitHubModel):
+    """DependabotAlertPropDependency
+
+    Details for the vulnerable dependency.
     """
 
-    runner_type: Literal["standard", "labeled"] = Field(
-        description="`labeled` for labeled runners, `standard` for standard GitHub-hosted runners."
+    package: Missing[DependabotAlertPackage] = Field(
+        default=UNSET, description="Details for the vulnerable package."
     )
-    runner_labels: Missing[list[str]] = Field(
-        max_length=1 if PYDANTIC_V2 else None,
-        min_length=1 if PYDANTIC_V2 else None,
+    manifest_path: Missing[str] = Field(
         default=UNSET,
-        description="Required for `labeled`. Exactly one non-blank runner label. Not allowed for `standard`.",
+        description="The full path to the dependency manifest file, relative to the root of the repository.",
     )
-    runner_group: Missing[Union[str, None]] = Field(
+    version_requirement: Missing[Union[str, None]] = Field(
         default=UNSET,
-        description="Optional for `labeled`. Omitted, `null` or blank means no group. Not allowed for `standard`.",
+        description="The dependency version or version constraint last recorded for the dependency associated with this alert.\nFor dependencies detected from a lockfile, this can be the resolved version.\nFor manifest-only dependencies, it can be the declared version constraint. Returns `null` when unavailable.\n\nAn empty string can indicate an unconstrained dependency. The stored value is limited to 64 bytes;\nlonger requirements may have been truncated and may no longer form a complete, valid version constraint.\n\nWhen multiple vulnerable versions of a dependency correspond to the same alert, this field contains one\nrecorded version or constraint and may not represent all vulnerable versions.\n",
+    )
+    scope: Missing[Union[Literal["development", "runtime"], None]] = Field(
+        default=UNSET, description="The execution scope of the vulnerable dependency."
+    )
+    relationship: Missing[
+        Union[Literal["unknown", "direct", "transitive", "inconclusive"], None]
+    ] = Field(
+        default=UNSET,
+        description='The vulnerable dependency\'s relationship to your project.\n\n> [!NOTE]\n> We are rolling out support for dependency relationship across ecosystems. This value will be "unknown" for all dependencies in unsupported ecosystems.\n',
     )
 
 
-model_rebuild(DependabotRunnerSettingsUpdate)
+model_rebuild(DependabotAlertPropDependency)
 
-__all__ = ("DependabotRunnerSettingsUpdate",)
+__all__ = ("DependabotAlertPropDependency",)

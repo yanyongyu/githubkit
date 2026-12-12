@@ -9,57 +9,25 @@ See https://github.com/github/rest-api-description for more information.
 
 from __future__ import annotations
 
-from typing import Literal, Union
+from typing import Literal
 from typing_extensions import NotRequired, TypedDict
 
 
-class OrgsOrgCopilotPoliciesCodeReviewPutResponse409Type(TypedDict):
-    """OrgsOrgCopilotPoliciesCodeReviewPutResponse409"""
+class OrgsOrgCopilotCodingAgentPermissionsGetResponse200Type(TypedDict):
+    """OrgsOrgCopilotCodingAgentPermissionsGetResponse200"""
 
-    message: str
-    documentation_url: NotRequired[str]
-    status: NotRequired[str]
-    code: Literal["POLICY_MANAGED_BY_ENTERPRISE"]
-    policy: OrganizationCopilotCodeReviewPolicyType
+    enabled_repositories: Literal["all", "selected", "none"]
+    selected_repositories_url: NotRequired[str]
 
 
-class OrgsOrgCopilotPoliciesCodeReviewPutResponse409TypeForResponse(TypedDict):
-    """OrgsOrgCopilotPoliciesCodeReviewPutResponse409"""
+class OrgsOrgCopilotCodingAgentPermissionsGetResponse200TypeForResponse(TypedDict):
+    """OrgsOrgCopilotCodingAgentPermissionsGetResponse200"""
 
-    message: str
-    documentation_url: NotRequired[str]
-    status: NotRequired[str]
-    code: Literal["POLICY_MANAGED_BY_ENTERPRISE"]
-    policy: OrganizationCopilotCodeReviewPolicyTypeForResponse
-
-
-class OrganizationCopilotCodeReviewPolicyType(TypedDict):
-    """Organization Copilot Code Review Policy
-
-    The organization's configured and effective Copilot code review policy.
-    """
-
-    configured_state: Union[Literal["enabled", "disabled"], None]
-    effective_state: Literal["enabled", "disabled"]
-    editable: bool
-    managed_by: Literal["enterprise", "organization"]
-
-
-class OrganizationCopilotCodeReviewPolicyTypeForResponse(TypedDict):
-    """Organization Copilot Code Review Policy
-
-    The organization's configured and effective Copilot code review policy.
-    """
-
-    configured_state: Union[Literal["enabled", "disabled"], None]
-    effective_state: Literal["enabled", "disabled"]
-    editable: bool
-    managed_by: Literal["enterprise", "organization"]
+    enabled_repositories: Literal["all", "selected", "none"]
+    selected_repositories_url: NotRequired[str]
 
 
 __all__ = (
-    "OrganizationCopilotCodeReviewPolicyType",
-    "OrganizationCopilotCodeReviewPolicyTypeForResponse",
-    "OrgsOrgCopilotPoliciesCodeReviewPutResponse409Type",
-    "OrgsOrgCopilotPoliciesCodeReviewPutResponse409TypeForResponse",
+    "OrgsOrgCopilotCodingAgentPermissionsGetResponse200Type",
+    "OrgsOrgCopilotCodingAgentPermissionsGetResponse200TypeForResponse",
 )

@@ -16,17 +16,16 @@ from pydantic import Field
 from githubkit.compat import GitHubModel, model_rebuild
 
 
-class EnterprisesEnterpriseCredentialAuthorizationsPostResponse201Oneof1(GitHubModel):
-    """EnterprisesEnterpriseCredentialAuthorizationsPostResponse201Oneof1"""
+class EnterprisesEnterpriseCopilotPoliciesCodeReviewPutBody(GitHubModel):
+    """EnterprisesEnterpriseCopilotPoliciesCodeReviewPutBody"""
 
-    credential_id: int = Field()
-    credential_type: Literal["ssh_key"] = Field()
-    fingerprint: str = Field(
-        description="The SHA-256 fingerprint of the authorized SSH key."
-    )
-    organizations: list[str] = Field()
+    policy_state: Literal[
+        "enabled_for_all_organizations",
+        "disabled_for_all_organizations",
+        "configured_by_organization_admins",
+    ] = Field(description="The enterprise's Copilot code review policy.")
 
 
-model_rebuild(EnterprisesEnterpriseCredentialAuthorizationsPostResponse201Oneof1)
+model_rebuild(EnterprisesEnterpriseCopilotPoliciesCodeReviewPutBody)
 
-__all__ = ("EnterprisesEnterpriseCredentialAuthorizationsPostResponse201Oneof1",)
+__all__ = ("EnterprisesEnterpriseCopilotPoliciesCodeReviewPutBody",)

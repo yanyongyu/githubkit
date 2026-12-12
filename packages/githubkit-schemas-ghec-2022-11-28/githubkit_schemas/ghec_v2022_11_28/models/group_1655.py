@@ -14,51 +14,22 @@ from typing import Literal
 from pydantic import Field
 
 from githubkit.compat import GitHubModel, model_rebuild
+from githubkit.typing import Missing
+from githubkit.utils import UNSET
 
 
-class OrgsOrgCopilotModelPoliciesPatchResponse200(GitHubModel):
-    """OrgsOrgCopilotModelPoliciesPatchResponse200"""
+class OrgsOrgCopilotCodingAgentPermissionsGetResponse200(GitHubModel):
+    """OrgsOrgCopilotCodingAgentPermissionsGetResponse200"""
 
-    default_availability: OrgsOrgCopilotModelPoliciesPatchResponse200PropDefaultAvailability = Field(
-        description="The effective default availability for models reported as `delegate_to_default`."
+    enabled_repositories: Literal["all", "selected", "none"] = Field(
+        description="The policy for which repositories can use Copilot cloud agent. Can be one of `all`, `selected`, or `none`."
     )
-    models: list[OrgsOrgCopilotModelPoliciesPatchResponse200PropModelsItems] = Field(
-        description="The effective policies for all models available to the organization."
-    )
-
-
-class OrgsOrgCopilotModelPoliciesPatchResponse200PropDefaultAvailability(GitHubModel):
-    """OrgsOrgCopilotModelPoliciesPatchResponse200PropDefaultAvailability
-
-    The effective default availability for models reported as `delegate_to_default`.
-    """
-
-    policy_state: Literal["enabled", "disabled"] = Field(
-        description="The effective default availability. The enterprise default is used when it\nis configured. Otherwise, the organization's default is used."
-    )
-    editable: bool = Field(
-        description="Whether the organization can update its default availability."
+    selected_repositories_url: Missing[str] = Field(
+        default=UNSET,
+        description="The URL for the selected repositories endpoint. Only present when `enabled_repositories` is `selected`.",
     )
 
 
-class OrgsOrgCopilotModelPoliciesPatchResponse200PropModelsItems(GitHubModel):
-    """OrgsOrgCopilotModelPoliciesPatchResponse200PropModelsItems"""
+model_rebuild(OrgsOrgCopilotCodingAgentPermissionsGetResponse200)
 
-    model_name: str = Field(description="The public identifier of the model.")
-    display_name: str = Field(description="The human-readable name of the model.")
-    policy_state: Literal[
-        "enabled", "disabled", "delegate_to_default", "unconfigured"
-    ] = Field(
-        description="The policy state after applying inheritance. `enabled` and `disabled` are\nexplicit policies configured for the organization or inherited from its\nenterprise. `delegate_to_default` means the model has no explicit policy and\nfollows `default_availability`. `unconfigured` means the model has no explicit\npolicy and is not eligible for default availability, so it is disabled."
-    )
-
-
-model_rebuild(OrgsOrgCopilotModelPoliciesPatchResponse200)
-model_rebuild(OrgsOrgCopilotModelPoliciesPatchResponse200PropDefaultAvailability)
-model_rebuild(OrgsOrgCopilotModelPoliciesPatchResponse200PropModelsItems)
-
-__all__ = (
-    "OrgsOrgCopilotModelPoliciesPatchResponse200",
-    "OrgsOrgCopilotModelPoliciesPatchResponse200PropDefaultAvailability",
-    "OrgsOrgCopilotModelPoliciesPatchResponse200PropModelsItems",
-)
+__all__ = ("OrgsOrgCopilotCodingAgentPermissionsGetResponse200",)

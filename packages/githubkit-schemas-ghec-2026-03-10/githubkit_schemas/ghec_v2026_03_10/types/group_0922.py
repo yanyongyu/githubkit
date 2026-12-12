@@ -9,171 +9,48 @@ See https://github.com/github/rest-api-description for more information.
 
 from __future__ import annotations
 
-from typing import Literal, Union
+from typing import Literal
 from typing_extensions import NotRequired, TypedDict
 
 from .group_0003 import SimpleUserType, SimpleUserTypeForResponse
-from .group_0673 import EnterpriseWebhooksType, EnterpriseWebhooksTypeForResponse
-from .group_0674 import SimpleInstallationType, SimpleInstallationTypeForResponse
-from .group_0675 import (
+from .group_0675 import EnterpriseWebhooksType, EnterpriseWebhooksTypeForResponse
+from .group_0676 import SimpleInstallationType, SimpleInstallationTypeForResponse
+from .group_0677 import (
     OrganizationSimpleWebhooksType,
     OrganizationSimpleWebhooksTypeForResponse,
 )
-from .group_0676 import RepositoryWebhooksType, RepositoryWebhooksTypeForResponse
-from .group_0697 import WebhooksIssueType, WebhooksIssueTypeForResponse
+from .group_0678 import RepositoryWebhooksType, RepositoryWebhooksTypeForResponse
+from .group_0923 import (
+    WebhookIssuesReopenedPropIssueType,
+    WebhookIssuesReopenedPropIssueTypeForResponse,
+)
 
 
-class WebhookIssuesStatusChangedType(TypedDict):
-    """issues status_changed event"""
+class WebhookIssuesReopenedType(TypedDict):
+    """issues reopened event"""
 
-    action: Literal["status_changed"]
-    changes: WebhookIssuesStatusChangedPropChangesType
+    action: Literal["reopened"]
     enterprise: NotRequired[EnterpriseWebhooksType]
     installation: NotRequired[SimpleInstallationType]
-    issue: WebhooksIssueType
+    issue: WebhookIssuesReopenedPropIssueType
     organization: NotRequired[OrganizationSimpleWebhooksType]
     repository: RepositoryWebhooksType
     sender: SimpleUserType
-    status: WebhookIssuesStatusChangedPropStatusType
 
 
-class WebhookIssuesStatusChangedTypeForResponse(TypedDict):
-    """issues status_changed event"""
+class WebhookIssuesReopenedTypeForResponse(TypedDict):
+    """issues reopened event"""
 
-    action: Literal["status_changed"]
-    changes: WebhookIssuesStatusChangedPropChangesTypeForResponse
+    action: Literal["reopened"]
     enterprise: NotRequired[EnterpriseWebhooksTypeForResponse]
     installation: NotRequired[SimpleInstallationTypeForResponse]
-    issue: WebhooksIssueTypeForResponse
+    issue: WebhookIssuesReopenedPropIssueTypeForResponse
     organization: NotRequired[OrganizationSimpleWebhooksTypeForResponse]
     repository: RepositoryWebhooksTypeForResponse
     sender: SimpleUserTypeForResponse
-    status: WebhookIssuesStatusChangedPropStatusTypeForResponse
-
-
-class WebhookIssuesStatusChangedPropStatusType(TypedDict):
-    """Planning status
-
-    The status the issue changed to.
-    """
-
-    id: int
-    name: str
-    category: str
-
-
-class WebhookIssuesStatusChangedPropStatusTypeForResponse(TypedDict):
-    """Planning status
-
-    The status the issue changed to.
-    """
-
-    id: int
-    name: str
-    category: str
-
-
-class WebhookIssuesStatusChangedPropChangesType(TypedDict):
-    """WebhookIssuesStatusChangedPropChanges
-
-    The changes to the issue. `state` and `state_reason` are only included when the
-    status change also closed or reopened the issue, or changed the reason it was
-    closed.
-    """
-
-    status: WebhookIssuesStatusChangedPropChangesPropStatusType
-    state: NotRequired[WebhookIssuesStatusChangedPropChangesPropStateType]
-    state_reason: NotRequired[WebhookIssuesStatusChangedPropChangesPropStateReasonType]
-
-
-class WebhookIssuesStatusChangedPropChangesTypeForResponse(TypedDict):
-    """WebhookIssuesStatusChangedPropChanges
-
-    The changes to the issue. `state` and `state_reason` are only included when the
-    status change also closed or reopened the issue, or changed the reason it was
-    closed.
-    """
-
-    status: WebhookIssuesStatusChangedPropChangesPropStatusTypeForResponse
-    state: NotRequired[WebhookIssuesStatusChangedPropChangesPropStateTypeForResponse]
-    state_reason: NotRequired[
-        WebhookIssuesStatusChangedPropChangesPropStateReasonTypeForResponse
-    ]
-
-
-class WebhookIssuesStatusChangedPropChangesPropStateType(TypedDict):
-    """WebhookIssuesStatusChangedPropChangesPropState"""
-
-    from_: Literal["open", "closed"]
-
-
-class WebhookIssuesStatusChangedPropChangesPropStateTypeForResponse(TypedDict):
-    """WebhookIssuesStatusChangedPropChangesPropState"""
-
-    from_: Literal["open", "closed"]
-
-
-class WebhookIssuesStatusChangedPropChangesPropStateReasonType(TypedDict):
-    """WebhookIssuesStatusChangedPropChangesPropStateReason"""
-
-    from_: Union[str, None]
-
-
-class WebhookIssuesStatusChangedPropChangesPropStateReasonTypeForResponse(TypedDict):
-    """WebhookIssuesStatusChangedPropChangesPropStateReason"""
-
-    from_: Union[str, None]
-
-
-class WebhookIssuesStatusChangedPropChangesPropStatusType(TypedDict):
-    """WebhookIssuesStatusChangedPropChangesPropStatus"""
-
-    from_: Union[WebhookIssuesStatusChangedPropChangesPropStatusPropFromType, None]
-
-
-class WebhookIssuesStatusChangedPropChangesPropStatusTypeForResponse(TypedDict):
-    """WebhookIssuesStatusChangedPropChangesPropStatus"""
-
-    from_: Union[
-        WebhookIssuesStatusChangedPropChangesPropStatusPropFromTypeForResponse, None
-    ]
-
-
-class WebhookIssuesStatusChangedPropChangesPropStatusPropFromType(TypedDict):
-    """Planning status
-
-    The status the issue had before the change, or `null` if it had none.
-    """
-
-    id: int
-    name: str
-    category: str
-
-
-class WebhookIssuesStatusChangedPropChangesPropStatusPropFromTypeForResponse(TypedDict):
-    """Planning status
-
-    The status the issue had before the change, or `null` if it had none.
-    """
-
-    id: int
-    name: str
-    category: str
 
 
 __all__ = (
-    "WebhookIssuesStatusChangedPropChangesPropStateReasonType",
-    "WebhookIssuesStatusChangedPropChangesPropStateReasonTypeForResponse",
-    "WebhookIssuesStatusChangedPropChangesPropStateType",
-    "WebhookIssuesStatusChangedPropChangesPropStateTypeForResponse",
-    "WebhookIssuesStatusChangedPropChangesPropStatusPropFromType",
-    "WebhookIssuesStatusChangedPropChangesPropStatusPropFromTypeForResponse",
-    "WebhookIssuesStatusChangedPropChangesPropStatusType",
-    "WebhookIssuesStatusChangedPropChangesPropStatusTypeForResponse",
-    "WebhookIssuesStatusChangedPropChangesType",
-    "WebhookIssuesStatusChangedPropChangesTypeForResponse",
-    "WebhookIssuesStatusChangedPropStatusType",
-    "WebhookIssuesStatusChangedPropStatusTypeForResponse",
-    "WebhookIssuesStatusChangedType",
-    "WebhookIssuesStatusChangedTypeForResponse",
+    "WebhookIssuesReopenedType",
+    "WebhookIssuesReopenedTypeForResponse",
 )

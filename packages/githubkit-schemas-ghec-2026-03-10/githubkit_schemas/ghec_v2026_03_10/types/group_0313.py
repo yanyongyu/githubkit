@@ -9,56 +9,39 @@ See https://github.com/github/rest-api-description for more information.
 
 from __future__ import annotations
 
-import datetime as _dt
 from typing import Literal, Union
-from typing_extensions import NotRequired, TypedDict
+from typing_extensions import TypedDict
 
 
-class CredentialAuthorizationType(TypedDict):
-    """Credential Authorization
+class OrganizationCopilotCodeReviewRunnerType(TypedDict):
+    """Organization Copilot Code Review Runner Configuration
 
-    Credential Authorization
+    The effective runner configuration that Copilot code review uses for the
+    organization.
     """
 
-    login: str
-    credential_id: int
-    credential_type: Literal[
-        "personal access token", "SSH key", "OAuth app token", "GitHub app token"
-    ]
-    token_last_eight: NotRequired[str]
-    credential_authorized_at: _dt.datetime
-    scopes: NotRequired[list[str]]
-    fingerprint: NotRequired[str]
-    credential_accessed_at: Union[_dt.datetime, None]
-    authorized_credential_id: Union[int, None]
-    authorized_credential_title: NotRequired[Union[str, None]]
-    authorized_credential_note: NotRequired[Union[str, None]]
-    authorized_credential_expires_at: NotRequired[Union[_dt.datetime, None]]
+    runner_type: Literal["standard", "labeled"]
+    runner_labels: list[str]
+    runner_group_name: Union[str, None]
+    allow_repository_customization: bool
+    configured_by: Literal["code_review", "coding_agent"]
 
 
-class CredentialAuthorizationTypeForResponse(TypedDict):
-    """Credential Authorization
+class OrganizationCopilotCodeReviewRunnerTypeForResponse(TypedDict):
+    """Organization Copilot Code Review Runner Configuration
 
-    Credential Authorization
+    The effective runner configuration that Copilot code review uses for the
+    organization.
     """
 
-    login: str
-    credential_id: int
-    credential_type: Literal[
-        "personal access token", "SSH key", "OAuth app token", "GitHub app token"
-    ]
-    token_last_eight: NotRequired[str]
-    credential_authorized_at: str
-    scopes: NotRequired[list[str]]
-    fingerprint: NotRequired[str]
-    credential_accessed_at: Union[str, None]
-    authorized_credential_id: Union[int, None]
-    authorized_credential_title: NotRequired[Union[str, None]]
-    authorized_credential_note: NotRequired[Union[str, None]]
-    authorized_credential_expires_at: NotRequired[Union[str, None]]
+    runner_type: Literal["standard", "labeled"]
+    runner_labels: list[str]
+    runner_group_name: Union[str, None]
+    allow_repository_customization: bool
+    configured_by: Literal["code_review", "coding_agent"]
 
 
 __all__ = (
-    "CredentialAuthorizationType",
-    "CredentialAuthorizationTypeForResponse",
+    "OrganizationCopilotCodeReviewRunnerType",
+    "OrganizationCopilotCodeReviewRunnerTypeForResponse",
 )

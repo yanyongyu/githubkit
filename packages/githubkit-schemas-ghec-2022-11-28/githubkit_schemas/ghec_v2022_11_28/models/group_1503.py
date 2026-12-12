@@ -11,27 +11,26 @@ from __future__ import annotations
 
 from pydantic import Field
 
-from githubkit.compat import GitHubModel, model_rebuild
-from githubkit.typing import Missing
-from githubkit.utils import UNSET
+from githubkit.compat import PYDANTIC_V2, GitHubModel, model_rebuild
+
+from .group_0218 import SecretScanningCustomPatternToDryRun
 
 
-class EnterprisesEnterpriseSettingsBillingCostCentersCostCenterIdPatchBodyAnyof0(
-    GitHubModel
-):
-    """EnterprisesEnterpriseSettingsBillingCostCentersCostCenterIdPatchBodyAnyof0"""
+class EnterprisesEnterpriseSecretScanningCustomPatternsDryRunsPostBody(GitHubModel):
+    """EnterprisesEnterpriseSecretScanningCustomPatternsDryRunsPostBody"""
 
-    name: str = Field(description="The new name for the cost center")
-    ai_credit_pool_enabled: Missing[bool] = Field(
-        default=UNSET,
-        description="Whether the cost center draws from the AI credit pool.\n\nThis can only be enabled for cost centers that contain only user or team resources.\n\nIt can't be enabled for enterprises on Copilot pay-as-you-go billing.\n\n- `false` — no cap; the cost center draws from the shared enterprise pool.\n- `true` — the cost center is capped at an amount derived from its members' license entitlements.",
+    patterns: list[SecretScanningCustomPatternToDryRun] = Field(
+        max_length=100 if PYDANTIC_V2 else None,
+        min_length=1 if PYDANTIC_V2 else None,
+        description="The list of custom patterns to dry run (maximum 100).",
+    )
+    selected_repository_ids: list[int] = Field(
+        max_length=10 if PYDANTIC_V2 else None,
+        min_length=1 if PYDANTIC_V2 else None,
+        description="The IDs of the repositories to dry run the patterns against (minimum 1, maximum 10).",
     )
 
 
-model_rebuild(
-    EnterprisesEnterpriseSettingsBillingCostCentersCostCenterIdPatchBodyAnyof0
-)
+model_rebuild(EnterprisesEnterpriseSecretScanningCustomPatternsDryRunsPostBody)
 
-__all__ = (
-    "EnterprisesEnterpriseSettingsBillingCostCentersCostCenterIdPatchBodyAnyof0",
-)
+__all__ = ("EnterprisesEnterpriseSecretScanningCustomPatternsDryRunsPostBody",)

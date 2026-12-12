@@ -9,22 +9,22 @@ See https://github.com/github/rest-api-description for more information.
 
 from __future__ import annotations
 
-from typing_extensions import NotRequired, TypedDict
+from typing_extensions import TypedDict
 
 
-class OrgsOrgCopilotCodeReviewSettingsPatchBodyType(TypedDict):
-    """OrgsOrgCopilotCodeReviewSettingsPatchBody"""
+class OrgsOrgCopilotBillingSelectedTeamsDeleteBodyType(TypedDict):
+    """OrgsOrgCopilotBillingSelectedTeamsDeleteBody"""
 
-    default_review_effort: NotRequired[str]
+    selected_teams: list[str]
 
 
-class OrgsOrgCopilotCodeReviewSettingsPatchBodyTypeForResponse(TypedDict):
-    """OrgsOrgCopilotCodeReviewSettingsPatchBody"""
+class OrgsOrgCopilotBillingSelectedTeamsDeleteBodyTypeForResponse(TypedDict):
+    """OrgsOrgCopilotBillingSelectedTeamsDeleteBody"""
 
-    default_review_effort: NotRequired[str]
+    selected_teams: list[str]
 
 
 __all__ = (
-    "OrgsOrgCopilotCodeReviewSettingsPatchBodyType",
-    "OrgsOrgCopilotCodeReviewSettingsPatchBodyTypeForResponse",
+    "OrgsOrgCopilotBillingSelectedTeamsDeleteBodyType",
+    "OrgsOrgCopilotBillingSelectedTeamsDeleteBodyTypeForResponse",
 )

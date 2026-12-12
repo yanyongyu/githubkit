@@ -16,14 +16,14 @@ from pydantic import Field
 from githubkit.compat import GitHubModel, model_rebuild
 
 
-class OrgsOrgCopilotPoliciesCodeReviewPutBody(GitHubModel):
-    """OrgsOrgCopilotPoliciesCodeReviewPutBody"""
+class OrgsOrgCopilotCodingAgentPermissionsPutBody(GitHubModel):
+    """OrgsOrgCopilotCodingAgentPermissionsPutBody"""
 
-    state: Literal["enabled", "disabled"] = Field(
-        description="The organization's Copilot code review policy."
+    enabled_repositories: Literal["all", "selected", "none"] = Field(
+        description="The policy for which repositories can use Copilot cloud agent. Can be one of `all`, `selected`, or `none`."
     )
 
 
-model_rebuild(OrgsOrgCopilotPoliciesCodeReviewPutBody)
+model_rebuild(OrgsOrgCopilotCodingAgentPermissionsPutBody)
 
-__all__ = ("OrgsOrgCopilotPoliciesCodeReviewPutBody",)
+__all__ = ("OrgsOrgCopilotCodingAgentPermissionsPutBody",)

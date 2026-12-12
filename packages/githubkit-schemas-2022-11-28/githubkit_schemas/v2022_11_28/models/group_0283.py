@@ -9,6 +9,8 @@ See https://github.com/github/rest-api-description for more information.
 
 from __future__ import annotations
 
+from typing import Union
+
 from pydantic import Field
 
 from githubkit.compat import GitHubModel, model_rebuild
@@ -16,14 +18,74 @@ from githubkit.typing import Missing
 from githubkit.utils import UNSET
 
 
-class SecretScanningLocationIssueTitle(GitHubModel):
-    """SecretScanningLocationIssueTitle
+class SecretScanningLocationCommit(GitHubModel):
+    """SecretScanningLocationCommit
 
-    Represents an 'issue_title' secret scanning location type. This location type
-    shows that a secret was detected in the title of an issue.
+    Represents a 'commit' secret scanning location type. This location type shows
+    that a secret was detected inside a commit to a repository.
     """
 
-    issue_title_url: str = Field(
+    path: str = Field(description="The file path in the repository")
+    start_line: float = Field(
+        description="Line number at which the secret starts in the file"
+    )
+    end_line: float = Field(
+        description="Line number at which the secret ends in the file"
+    )
+    start_column: float = Field(
+        description="The column at which the secret starts within the start line when the file is interpreted as 8BIT ASCII"
+    )
+    end_column: float = Field(
+        description="The column at which the secret ends within the end line when the file is interpreted as 8BIT ASCII"
+    )
+    blob_sha: str = Field(description="Object ID of the associated blob")
+    blob_url: str = Field(description="The API URL to get the associated blob resource")
+    commit_sha: str = Field(description="Object ID of the associated commit")
+    commit_url: str = Field(
+        description="The API URL to get the associated commit resource"
+    )
+    html_url: Missing[str] = Field(
+        default=UNSET,
+        description="The GitHub URL to get the associated commit resource.",
+    )
+
+
+class SecretScanningLocationWikiCommit(GitHubModel):
+    """SecretScanningLocationWikiCommit
+
+    Represents a 'wiki_commit' secret scanning location type. This location type
+    shows that a secret was detected inside a commit to a repository wiki.
+    """
+
+    path: str = Field(description="The file path of the wiki page")
+    start_line: float = Field(
+        description="Line number at which the secret starts in the file"
+    )
+    end_line: float = Field(
+        description="Line number at which the secret ends in the file"
+    )
+    start_column: float = Field(
+        description="The column at which the secret starts within the start line when the file is interpreted as 8-bit ASCII."
+    )
+    end_column: float = Field(
+        description="The column at which the secret ends within the end line when the file is interpreted as 8-bit ASCII."
+    )
+    blob_sha: str = Field(description="Object ID of the associated blob")
+    page_url: str = Field(description="The GitHub URL to get the associated wiki page")
+    commit_sha: str = Field(description="Object ID of the associated commit")
+    commit_url: str = Field(
+        description="The GitHub URL to get the associated wiki commit"
+    )
+
+
+class SecretScanningLocationIssueBody(GitHubModel):
+    """SecretScanningLocationIssueBody
+
+    Represents an 'issue_body' secret scanning location type. This location type
+    shows that a secret was detected in the body of an issue.
+    """
+
+    issue_body_url: str = Field(
         description="The API URL to get the issue where the secret was detected."
     )
     html_url: Missing[str] = Field(
@@ -32,30 +94,38 @@ class SecretScanningLocationIssueTitle(GitHubModel):
     )
 
 
-class SecretScanningLocationIssueComment(GitHubModel):
-    """SecretScanningLocationIssueComment
+class SecretScanningLocationDiscussionTitle(GitHubModel):
+    """SecretScanningLocationDiscussionTitle
 
-    Represents an 'issue_comment' secret scanning location type. This location type
-    shows that a secret was detected in a comment on an issue.
+    Represents a 'discussion_title' secret scanning location type. This location
+    type shows that a secret was detected in the title of a discussion.
     """
 
-    issue_comment_url: str = Field(
-        description="The API URL to get the issue comment where the secret was detected."
-    )
-    html_url: Missing[str] = Field(
-        default=UNSET,
-        description="The GitHub URL for the issue comment where the secret was detected.",
+    discussion_title_url: str = Field(
+        description="The URL to the discussion where the secret was detected."
     )
 
 
-class SecretScanningLocationPullRequestTitle(GitHubModel):
-    """SecretScanningLocationPullRequestTitle
+class SecretScanningLocationDiscussionComment(GitHubModel):
+    """SecretScanningLocationDiscussionComment
 
-    Represents a 'pull_request_title' secret scanning location type. This location
-    type shows that a secret was detected in the title of a pull request.
+    Represents a 'discussion_comment' secret scanning location type. This location
+    type shows that a secret was detected in a comment on a discussion.
     """
 
-    pull_request_title_url: str = Field(
+    discussion_comment_url: str = Field(
+        description="The API URL to get the discussion comment where the secret was detected."
+    )
+
+
+class SecretScanningLocationPullRequestBody(GitHubModel):
+    """SecretScanningLocationPullRequestBody
+
+    Represents a 'pull_request_body' secret scanning location type. This location
+    type shows that a secret was detected in the body of a pull request.
+    """
+
+    pull_request_body_url: str = Field(
         description="The API URL to get the pull request where the secret was detected."
     )
     html_url: Missing[str] = Field(
@@ -64,31 +134,78 @@ class SecretScanningLocationPullRequestTitle(GitHubModel):
     )
 
 
-class SecretScanningLocationPullRequestReviewComment(GitHubModel):
-    """SecretScanningLocationPullRequestReviewComment
+class SecretScanningLocationPullRequestReview(GitHubModel):
+    """SecretScanningLocationPullRequestReview
 
-    Represents a 'pull_request_review_comment' secret scanning location type. This
-    location type shows that a secret was detected in a review comment on a pull
-    request.
+    Represents a 'pull_request_review' secret scanning location type. This location
+    type shows that a secret was detected in a review on a pull request.
     """
 
-    pull_request_review_comment_url: str = Field(
-        description="The API URL to get the pull request review comment where the secret was detected."
+    pull_request_review_url: str = Field(
+        description="The API URL to get the pull request review where the secret was detected."
     )
     html_url: Missing[str] = Field(
         default=UNSET,
-        description="The GitHub URL for the pull request review comment where the secret was detected.",
+        description="The GitHub URL for the pull request review where the secret was detected.",
     )
 
 
-model_rebuild(SecretScanningLocationIssueTitle)
-model_rebuild(SecretScanningLocationIssueComment)
-model_rebuild(SecretScanningLocationPullRequestTitle)
-model_rebuild(SecretScanningLocationPullRequestReviewComment)
+class SecretScanningLocationActionsLog(GitHubModel):
+    """SecretScanningLocationActionsLog
+
+    Represents an 'actions_log' secret scanning location type. The path identifies
+    the workflow definition, while line and column positions identify the secret in
+    the raw job log, not in the workflow file.
+    """
+
+    path: str = Field(
+        description="The workflow definition path. Dynamically generated workflows can have a synthetic path."
+    )
+    start_line: float = Field(
+        description="Line number at which the secret starts in the raw job log."
+    )
+    end_line: float = Field(
+        description="Line number at which the secret ends in the raw job log."
+    )
+    start_column: float = Field(
+        description="The one-based column at which the secret starts within the start line of the raw job log."
+    )
+    end_column: float = Field(
+        description="The one-based column at which the secret ends within the end line of the raw job log."
+    )
+    commit_sha: Missing[Union[str, None]] = Field(
+        default=UNSET,
+        description="The head commit SHA captured for the workflow run, or null when unavailable.",
+    )
+    workflow_run_id: Missing[Union[int, None]] = Field(
+        default=UNSET,
+        description="The ID of the workflow run containing the log, or null when unavailable.",
+    )
+    job_id: Missing[int] = Field(
+        default=UNSET, description="The ID of the job containing the log."
+    )
+    html_url: Missing[Union[str, None]] = Field(
+        default=UNSET,
+        description="The GitHub URL for the job log, including the step and line fragment when available, or null when the workflow run ID is unavailable.",
+    )
+
+
+model_rebuild(SecretScanningLocationCommit)
+model_rebuild(SecretScanningLocationWikiCommit)
+model_rebuild(SecretScanningLocationIssueBody)
+model_rebuild(SecretScanningLocationDiscussionTitle)
+model_rebuild(SecretScanningLocationDiscussionComment)
+model_rebuild(SecretScanningLocationPullRequestBody)
+model_rebuild(SecretScanningLocationPullRequestReview)
+model_rebuild(SecretScanningLocationActionsLog)
 
 __all__ = (
-    "SecretScanningLocationIssueComment",
-    "SecretScanningLocationIssueTitle",
-    "SecretScanningLocationPullRequestReviewComment",
-    "SecretScanningLocationPullRequestTitle",
+    "SecretScanningLocationActionsLog",
+    "SecretScanningLocationCommit",
+    "SecretScanningLocationDiscussionComment",
+    "SecretScanningLocationDiscussionTitle",
+    "SecretScanningLocationIssueBody",
+    "SecretScanningLocationPullRequestBody",
+    "SecretScanningLocationPullRequestReview",
+    "SecretScanningLocationWikiCommit",
 )

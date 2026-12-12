@@ -9,39 +9,20 @@ See https://github.com/github/rest-api-description for more information.
 
 from __future__ import annotations
 
-from typing import Literal
-
 from pydantic import Field
 
 from githubkit.compat import GitHubModel, model_rebuild
-from githubkit.typing import Missing
-from githubkit.utils import UNSET
+
+from .group_0306 import Codespace
 
 
-class ReposOwnerRepoCopilotCodeReviewSettingsPatchBody(GitHubModel):
-    """ReposOwnerRepoCopilotCodeReviewSettingsPatchBody"""
+class ReposOwnerRepoCodespacesGetResponse200(GitHubModel):
+    """ReposOwnerRepoCodespacesGetResponse200"""
 
-    review_effort: Missing[str] = Field(
-        default=UNSET,
-        description="The review effort for the repository. Use `inherit` to clear the repository's value. Only efforts listed in the settings' `available_review_efforts` are accepted, and a rejected effort's error message lists them. For more information, see [Review effort level](https://docs.github.com/enterprise-cloud@latest/copilot/concepts/agent-capabilities/agent-powered-workflows-and-operations/code-review#review-effort-level).",
-    )
-    severity_filter: Missing[Literal["no_filter", "low", "low_and_medium"]] = Field(
-        default=UNSET,
-        description="Which review comment severities Copilot code review leaves out. Can only be set when the severity filter is available for the repository.",
-    )
-    custom_instructions_enabled: Missing[bool] = Field(
-        default=UNSET,
-        description="Whether reviews use the repository's custom instructions.",
-    )
-    mcp_enabled: Missing[bool] = Field(
-        default=UNSET, description="Whether reviews can use MCP servers."
-    )
-    cross_repo_context_enabled: Missing[bool] = Field(
-        default=UNSET,
-        description="Whether reviews can use public repository search. Can only be set when the public repository search setting is available for the repository.",
-    )
+    total_count: int = Field()
+    codespaces: list[Codespace] = Field()
 
 
-model_rebuild(ReposOwnerRepoCopilotCodeReviewSettingsPatchBody)
+model_rebuild(ReposOwnerRepoCodespacesGetResponse200)
 
-__all__ = ("ReposOwnerRepoCopilotCodeReviewSettingsPatchBody",)
+__all__ = ("ReposOwnerRepoCodespacesGetResponse200",)

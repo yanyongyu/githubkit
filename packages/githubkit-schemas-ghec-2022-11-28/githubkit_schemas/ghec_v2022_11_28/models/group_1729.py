@@ -14,18 +14,19 @@ from typing import Literal
 from pydantic import Field
 
 from githubkit.compat import GitHubModel, model_rebuild
-from githubkit.typing import Missing
-from githubkit.utils import UNSET
 
 
-class OrgsOrgTeamsTeamSlugMembershipsUsernamePutBody(GitHubModel):
-    """OrgsOrgTeamsTeamSlugMembershipsUsernamePutBody"""
+class OrgsOrgSecretScanningCustomPatternsDryRunsDryRunIdDeleteResponse202(GitHubModel):
+    """OrgsOrgSecretScanningCustomPatternsDryRunsDryRunIdDeleteResponse202"""
 
-    role: Missing[Literal["member", "maintainer"]] = Field(
-        default=UNSET, description="The role that this user should have in the team."
+    dry_run_id: int = Field(
+        description="The ID of the dry run that is being cancelled."
+    )
+    status: Literal["cancelling"] = Field(
+        description="The status of the dry run. Always `cancelling`."
     )
 
 
-model_rebuild(OrgsOrgTeamsTeamSlugMembershipsUsernamePutBody)
+model_rebuild(OrgsOrgSecretScanningCustomPatternsDryRunsDryRunIdDeleteResponse202)
 
-__all__ = ("OrgsOrgTeamsTeamSlugMembershipsUsernamePutBody",)
+__all__ = ("OrgsOrgSecretScanningCustomPatternsDryRunsDryRunIdDeleteResponse202",)

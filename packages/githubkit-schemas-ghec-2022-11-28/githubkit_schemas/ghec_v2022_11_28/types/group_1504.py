@@ -9,28 +9,26 @@ See https://github.com/github/rest-api-description for more information.
 
 from __future__ import annotations
 
-from typing_extensions import NotRequired, TypedDict
+from typing_extensions import TypedDict
 
 
-class EnterprisesEnterpriseSettingsBillingCostCentersCostCenterIdPatchBodyAnyof1Type(
+class EnterprisesEnterpriseSecretScanningCustomPatternsDryRunsPostResponse202Type(
     TypedDict
 ):
-    """EnterprisesEnterpriseSettingsBillingCostCentersCostCenterIdPatchBodyAnyof1"""
+    """EnterprisesEnterpriseSecretScanningCustomPatternsDryRunsPostResponse202"""
 
-    name: NotRequired[str]
-    ai_credit_pool_enabled: bool
+    dry_run_id: int
 
 
-class EnterprisesEnterpriseSettingsBillingCostCentersCostCenterIdPatchBodyAnyof1TypeForResponse(
+class EnterprisesEnterpriseSecretScanningCustomPatternsDryRunsPostResponse202TypeForResponse(
     TypedDict
 ):
-    """EnterprisesEnterpriseSettingsBillingCostCentersCostCenterIdPatchBodyAnyof1"""
+    """EnterprisesEnterpriseSecretScanningCustomPatternsDryRunsPostResponse202"""
 
-    name: NotRequired[str]
-    ai_credit_pool_enabled: bool
+    dry_run_id: int
 
 
 __all__ = (
-    "EnterprisesEnterpriseSettingsBillingCostCentersCostCenterIdPatchBodyAnyof1Type",
-    "EnterprisesEnterpriseSettingsBillingCostCentersCostCenterIdPatchBodyAnyof1TypeForResponse",
+    "EnterprisesEnterpriseSecretScanningCustomPatternsDryRunsPostResponse202Type",
+    "EnterprisesEnterpriseSecretScanningCustomPatternsDryRunsPostResponse202TypeForResponse",
 )

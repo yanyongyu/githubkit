@@ -9,31 +9,28 @@ See https://github.com/github/rest-api-description for more information.
 
 from __future__ import annotations
 
-from typing import Union
 from typing_extensions import TypedDict
 
 
-class CustomPropertyValueType(TypedDict):
-    """Custom Property Value
+class ExternalPropertyType(TypedDict):
+    """External Property
 
-    Custom property name and associated value
+    External custom property defined for a GitHub App installation
     """
 
     property_name: str
-    value: Union[str, list[str], None]
 
 
-class CustomPropertyValueTypeForResponse(TypedDict):
-    """Custom Property Value
+class ExternalPropertyTypeForResponse(TypedDict):
+    """External Property
 
-    Custom property name and associated value
+    External custom property defined for a GitHub App installation
     """
 
     property_name: str
-    value: Union[str, list[str], None]
 
 
 __all__ = (
-    "CustomPropertyValueType",
-    "CustomPropertyValueTypeForResponse",
+    "ExternalPropertyType",
+    "ExternalPropertyTypeForResponse",
 )

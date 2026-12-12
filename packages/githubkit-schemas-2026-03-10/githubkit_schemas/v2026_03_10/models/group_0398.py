@@ -9,58 +9,67 @@ See https://github.com/github/rest-api-description for more information.
 
 from __future__ import annotations
 
-from typing import Literal, Union
-
 from pydantic import Field
 
 from githubkit.compat import GitHubModel, model_rebuild
+from githubkit.typing import Missing
+from githubkit.utils import UNSET
 
 
-class RepositoryCopilotCodeReviewSettings(GitHubModel):
-    """Repository Copilot Code Review Settings
+class RepositoryRuleViolationError(GitHubModel):
+    """RepositoryRuleViolationError
 
-    The repository's Copilot code review settings. These settings tune reviews; they
-    do not enable Copilot code review.
+    Repository rule violation was detected
     """
 
-    review_effort: RepositoryCopilotCodeReviewSettingsPropReviewEffort = Field(
-        description="The review effort for the repository. For more information, see [Review effort level](https://docs.github.com/copilot/concepts/agent-capabilities/agent-powered-workflows-and-operations/code-review#review-effort-level)."
-    )
-    available_review_efforts: list[str] = Field(
-        description="The review efforts that can currently be set for this repository, in display order."
-    )
-    severity_filter: Literal["no_filter", "low", "low_and_medium"] = Field(
-        description="Which review comment severities Copilot code review leaves out. `no_filter` keeps every comment, `low` leaves out low-severity comments, and `low_and_medium` leaves out low- and medium-severity comments."
-    )
-    custom_instructions_enabled: bool = Field(
-        description="Whether reviews use the repository's custom instructions."
-    )
-    mcp_enabled: bool = Field(description="Whether reviews can use MCP servers.")
-    cross_repo_context_enabled: bool = Field(
-        description="Whether reviews can use public repository search."
-    )
+    message: Missing[str] = Field(default=UNSET)
+    documentation_url: Missing[str] = Field(default=UNSET)
+    status: Missing[str] = Field(default=UNSET)
+    metadata: Missing[RepositoryRuleViolationErrorPropMetadata] = Field(default=UNSET)
 
 
-class RepositoryCopilotCodeReviewSettingsPropReviewEffort(GitHubModel):
-    """RepositoryCopilotCodeReviewSettingsPropReviewEffort
+class RepositoryRuleViolationErrorPropMetadata(GitHubModel):
+    """RepositoryRuleViolationErrorPropMetadata"""
 
-    The review effort for the repository. For more information, see [Review effort
-    level](https://docs.github.com/copilot/concepts/agent-capabilities/agent-
-    powered-workflows-and-operations/code-review#review-effort-level).
+    secret_scanning: Missing[
+        RepositoryRuleViolationErrorPropMetadataPropSecretScanning
+    ] = Field(default=UNSET)
+
+
+class RepositoryRuleViolationErrorPropMetadataPropSecretScanning(GitHubModel):
+    """RepositoryRuleViolationErrorPropMetadataPropSecretScanning"""
+
+    bypass_placeholders: Missing[
+        list[
+            RepositoryRuleViolationErrorPropMetadataPropSecretScanningPropBypassPlaceholdersItems
+        ]
+    ] = Field(default=UNSET)
+
+
+class RepositoryRuleViolationErrorPropMetadataPropSecretScanningPropBypassPlaceholdersItems(
+    GitHubModel
+):
+    """RepositoryRuleViolationErrorPropMetadataPropSecretScanningPropBypassPlaceholders
+    Items
     """
 
-    configured: Union[str, None] = Field(
-        description="The review effort stored for the repository. Null means the repository inherits the default, or has stored a value that is not currently available."
+    placeholder_id: Missing[str] = Field(
+        default=UNSET,
+        description="The ID of the push protection bypass placeholder. This value is returned on any push protected routes.",
     )
-    effective: str = Field(
-        description="The review effort reviews use when the requester and the pull request do not choose one. When that effort is not currently available for the repository, this reports the effort reviews would use without it."
-    )
+    token_type: Missing[str] = Field(default=UNSET)
 
 
-model_rebuild(RepositoryCopilotCodeReviewSettings)
-model_rebuild(RepositoryCopilotCodeReviewSettingsPropReviewEffort)
+model_rebuild(RepositoryRuleViolationError)
+model_rebuild(RepositoryRuleViolationErrorPropMetadata)
+model_rebuild(RepositoryRuleViolationErrorPropMetadataPropSecretScanning)
+model_rebuild(
+    RepositoryRuleViolationErrorPropMetadataPropSecretScanningPropBypassPlaceholdersItems
+)
 
 __all__ = (
-    "RepositoryCopilotCodeReviewSettings",
-    "RepositoryCopilotCodeReviewSettingsPropReviewEffort",
+    "RepositoryRuleViolationError",
+    "RepositoryRuleViolationErrorPropMetadata",
+    "RepositoryRuleViolationErrorPropMetadataPropSecretScanning",
+    "RepositoryRuleViolationErrorPropMetadataPropSecretScanningPropBypassPlaceholdersItems",
 )

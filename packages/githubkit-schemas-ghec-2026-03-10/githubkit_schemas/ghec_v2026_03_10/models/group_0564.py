@@ -9,26 +9,36 @@ See https://github.com/github/rest-api-description for more information.
 
 from __future__ import annotations
 
+from typing import Literal
+
 from pydantic import Field
 
 from githubkit.compat import GitHubModel, model_rebuild
+from githubkit.typing import Missing
+from githubkit.utils import UNSET
 
 
-class PlanningStatus(GitHubModel):
-    """Planning status
+class PagesDeploymentStatus(GitHubModel):
+    """GitHub Pages deployment status"""
 
-    A planning status and its lifecycle category.
-    """
+    status: Missing[
+        Literal[
+            "deployment_in_progress",
+            "syncing_files",
+            "finished_file_sync",
+            "updating_pages",
+            "purging_cdn",
+            "deployment_cancelled",
+            "deployment_failed",
+            "deployment_content_failed",
+            "deployment_attempt_error",
+            "deployment_lost",
+            "succeed",
+            "deployment_queued",
+        ]
+    ] = Field(default=UNSET, description="The current status of the deployment.")
 
-    id: int = Field(description="The stable identifier of the planning status.")
-    name: str = Field(
-        description="The display name of the planning status, which may change in the future."
-    )
-    category: str = Field(
-        description="A stable identifier for the category, such as `backlog`, `planned`, `started`, `completed`, `not_planned` or `duplicate`. Clients should expect new keys to be added."
-    )
 
+model_rebuild(PagesDeploymentStatus)
 
-model_rebuild(PlanningStatus)
-
-__all__ = ("PlanningStatus",)
+__all__ = ("PagesDeploymentStatus",)

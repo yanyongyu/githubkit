@@ -152,8 +152,8 @@ if TYPE_CHECKING:
         EnterprisesEnterpriseCopilotAppsModelPoliciesPatchBodyType,
         EnterprisesEnterpriseCopilotAppsModelPoliciesPatchResponse200TypeForResponse,
         EnterprisesEnterpriseCopilotFeaturePoliciesGetResponse200TypeForResponse,
+        EnterprisesEnterpriseCopilotFeaturePoliciesPatchBodyAnyof0Type,
         EnterprisesEnterpriseCopilotFeaturePoliciesPatchBodyPropDefaultAvailabilityType,
-        EnterprisesEnterpriseCopilotFeaturePoliciesPatchBodyType,
         EnterprisesEnterpriseCopilotFeaturePoliciesPatchResponse200TypeForResponse,
         EnterprisesEnterpriseCopilotFusionModelPoliciesGetResponse200TypeForResponse,
         EnterprisesEnterpriseCopilotFusionModelPoliciesPatchBodyPropModelsItemsType,
@@ -6365,7 +6365,7 @@ class EnterpriseAdminClient:
         *,
         headers: Mapping[str, str] | None = None,
         stream: bool = False,
-        data: EnterprisesEnterpriseCopilotFeaturePoliciesPatchBodyType,
+        data: EnterprisesEnterpriseCopilotFeaturePoliciesPatchBodyAnyof0Type,
     ) -> Response[
         EnterprisesEnterpriseCopilotFeaturePoliciesPatchResponse200,
         EnterprisesEnterpriseCopilotFeaturePoliciesPatchResponse200TypeForResponse,
@@ -6391,7 +6391,9 @@ class EnterpriseAdminClient:
         *,
         headers: Mapping[str, str] | None = None,
         stream: bool = False,
-        data: Missing[EnterprisesEnterpriseCopilotFeaturePoliciesPatchBodyType] = UNSET,
+        data: Missing[
+            EnterprisesEnterpriseCopilotFeaturePoliciesPatchBodyAnyof0Type
+        ] = UNSET,
         **kwargs,
     ) -> Response[
         EnterprisesEnterpriseCopilotFeaturePoliciesPatchResponse200,
@@ -6419,7 +6421,7 @@ class EnterpriseAdminClient:
 
         from ..models import (
             BasicError,
-            EnterprisesEnterpriseCopilotFeaturePoliciesPatchBody,
+            EnterprisesEnterpriseCopilotFeaturePoliciesPatchBodyAnyof0,
             EnterprisesEnterpriseCopilotFeaturePoliciesPatchResponse200,
             ValidationError,
         )
@@ -6435,7 +6437,7 @@ class EnterpriseAdminClient:
         json = kwargs if data is UNSET else data
         if self._github.config.rest_api_validate_body:
             json = type_validate_python(
-                EnterprisesEnterpriseCopilotFeaturePoliciesPatchBody, json
+                EnterprisesEnterpriseCopilotFeaturePoliciesPatchBodyAnyof0, json
             )
         json = model_dump(json) if isinstance(json, BaseModel) else json
 
@@ -6461,7 +6463,7 @@ class EnterpriseAdminClient:
         *,
         headers: Mapping[str, str] | None = None,
         stream: bool = False,
-        data: EnterprisesEnterpriseCopilotFeaturePoliciesPatchBodyType,
+        data: EnterprisesEnterpriseCopilotFeaturePoliciesPatchBodyAnyof0Type,
     ) -> Response[
         EnterprisesEnterpriseCopilotFeaturePoliciesPatchResponse200,
         EnterprisesEnterpriseCopilotFeaturePoliciesPatchResponse200TypeForResponse,
@@ -6487,7 +6489,9 @@ class EnterpriseAdminClient:
         *,
         headers: Mapping[str, str] | None = None,
         stream: bool = False,
-        data: Missing[EnterprisesEnterpriseCopilotFeaturePoliciesPatchBodyType] = UNSET,
+        data: Missing[
+            EnterprisesEnterpriseCopilotFeaturePoliciesPatchBodyAnyof0Type
+        ] = UNSET,
         **kwargs,
     ) -> Response[
         EnterprisesEnterpriseCopilotFeaturePoliciesPatchResponse200,
@@ -6515,7 +6519,7 @@ class EnterpriseAdminClient:
 
         from ..models import (
             BasicError,
-            EnterprisesEnterpriseCopilotFeaturePoliciesPatchBody,
+            EnterprisesEnterpriseCopilotFeaturePoliciesPatchBodyAnyof0,
             EnterprisesEnterpriseCopilotFeaturePoliciesPatchResponse200,
             ValidationError,
         )
@@ -6531,7 +6535,7 @@ class EnterpriseAdminClient:
         json = kwargs if data is UNSET else data
         if self._github.config.rest_api_validate_body:
             json = type_validate_python(
-                EnterprisesEnterpriseCopilotFeaturePoliciesPatchBody, json
+                EnterprisesEnterpriseCopilotFeaturePoliciesPatchBodyAnyof0, json
             )
         json = model_dump(json) if isinstance(json, BaseModel) else json
 

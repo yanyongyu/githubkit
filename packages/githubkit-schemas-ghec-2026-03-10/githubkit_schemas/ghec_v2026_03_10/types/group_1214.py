@@ -9,89 +9,41 @@ See https://github.com/github/rest-api-description for more information.
 
 from __future__ import annotations
 
-from typing import Literal
-from typing_extensions import NotRequired, TypedDict
+import datetime as _dt
+from typing_extensions import TypedDict
 
 
-class AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse403Type(TypedDict):
-    """AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse403
+class AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse200Type(TypedDict):
+    """AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse200
 
-    Structured error response following GitHub REST API conventions.
-    For 422 Unprocessable Entity the errors array contains validation
-    details; for other error status codes only message and
-    documentation_url are returned.
+    An automation tag in a repository. Identity is stable; display names are not
+    durable references.
     """
 
-    message: str
-    errors: NotRequired[
-        list[AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse403PropErrorsItemsType]
-    ]
-    documentation_url: str
-    error_code: NotRequired[str]
-    limited_resource: NotRequired[str]
+    id: str
+    name: str
+    description: str
+    version: str
+    created_at: _dt.datetime
+    updated_at: _dt.datetime
 
 
-class AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse403TypeForResponse(TypedDict):
-    """AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse403
+class AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse200TypeForResponse(TypedDict):
+    """AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse200
 
-    Structured error response following GitHub REST API conventions.
-    For 422 Unprocessable Entity the errors array contains validation
-    details; for other error status codes only message and
-    documentation_url are returned.
+    An automation tag in a repository. Identity is stable; display names are not
+    durable references.
     """
 
-    message: str
-    errors: NotRequired[
-        list[
-            AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse403PropErrorsItemsTypeForResponse
-        ]
-    ]
-    documentation_url: str
-    error_code: NotRequired[str]
-    limited_resource: NotRequired[str]
-
-
-class AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse403PropErrorsItemsType(
-    TypedDict
-):
-    """AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse403PropErrorsItems
-
-    A single validation error
-    """
-
-    code: Literal[
-        "missing",
-        "missing_field",
-        "invalid",
-        "already_exists",
-        "unprocessable",
-        "custom",
-    ]
-    message: NotRequired[str]
-
-
-class AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse403PropErrorsItemsTypeForResponse(
-    TypedDict
-):
-    """AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse403PropErrorsItems
-
-    A single validation error
-    """
-
-    code: Literal[
-        "missing",
-        "missing_field",
-        "invalid",
-        "already_exists",
-        "unprocessable",
-        "custom",
-    ]
-    message: NotRequired[str]
+    id: str
+    name: str
+    description: str
+    version: str
+    created_at: str
+    updated_at: str
 
 
 __all__ = (
-    "AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse403PropErrorsItemsType",
-    "AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse403PropErrorsItemsTypeForResponse",
-    "AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse403Type",
-    "AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse403TypeForResponse",
+    "AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse200Type",
+    "AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse200TypeForResponse",
 )

@@ -10,45 +10,66 @@ See https://github.com/github/rest-api-description for more information.
 from __future__ import annotations
 
 from typing import Literal, Union
-from typing_extensions import NotRequired, TypedDict
-
-from .group_0037 import (
-    DependabotAlertPackageType,
-    DependabotAlertPackageTypeForResponse,
-)
+from typing_extensions import TypedDict
 
 
-class DependabotAlertPropDependencyType(TypedDict):
-    """DependabotAlertPropDependency
+class RepositoryCopilotCodeReviewSettingsType(TypedDict):
+    """Repository Copilot Code Review Settings
 
-    Details for the vulnerable dependency.
+    The repository's Copilot code review settings. These settings tune reviews; they
+    do not enable Copilot code review.
     """
 
-    package: NotRequired[DependabotAlertPackageType]
-    manifest_path: NotRequired[str]
-    version_requirement: NotRequired[Union[str, None]]
-    scope: NotRequired[Union[Literal["development", "runtime"], None]]
-    relationship: NotRequired[
-        Union[Literal["unknown", "direct", "transitive", "inconclusive"], None]
-    ]
+    review_effort: RepositoryCopilotCodeReviewSettingsPropReviewEffortType
+    available_review_efforts: list[str]
+    severity_filter: Literal["no_filter", "low", "low_and_medium"]
+    custom_instructions_enabled: bool
+    mcp_enabled: bool
+    cross_repo_context_enabled: bool
 
 
-class DependabotAlertPropDependencyTypeForResponse(TypedDict):
-    """DependabotAlertPropDependency
+class RepositoryCopilotCodeReviewSettingsTypeForResponse(TypedDict):
+    """Repository Copilot Code Review Settings
 
-    Details for the vulnerable dependency.
+    The repository's Copilot code review settings. These settings tune reviews; they
+    do not enable Copilot code review.
     """
 
-    package: NotRequired[DependabotAlertPackageTypeForResponse]
-    manifest_path: NotRequired[str]
-    version_requirement: NotRequired[Union[str, None]]
-    scope: NotRequired[Union[Literal["development", "runtime"], None]]
-    relationship: NotRequired[
-        Union[Literal["unknown", "direct", "transitive", "inconclusive"], None]
-    ]
+    review_effort: RepositoryCopilotCodeReviewSettingsPropReviewEffortTypeForResponse
+    available_review_efforts: list[str]
+    severity_filter: Literal["no_filter", "low", "low_and_medium"]
+    custom_instructions_enabled: bool
+    mcp_enabled: bool
+    cross_repo_context_enabled: bool
+
+
+class RepositoryCopilotCodeReviewSettingsPropReviewEffortType(TypedDict):
+    """RepositoryCopilotCodeReviewSettingsPropReviewEffort
+
+    The review effort for the repository. For more information, see [Review effort
+    level](https://docs.github.com/copilot/concepts/agent-capabilities/agent-
+    powered-workflows-and-operations/code-review#review-effort-level).
+    """
+
+    configured: Union[str, None]
+    effective: str
+
+
+class RepositoryCopilotCodeReviewSettingsPropReviewEffortTypeForResponse(TypedDict):
+    """RepositoryCopilotCodeReviewSettingsPropReviewEffort
+
+    The review effort for the repository. For more information, see [Review effort
+    level](https://docs.github.com/copilot/concepts/agent-capabilities/agent-
+    powered-workflows-and-operations/code-review#review-effort-level).
+    """
+
+    configured: Union[str, None]
+    effective: str
 
 
 __all__ = (
-    "DependabotAlertPropDependencyType",
-    "DependabotAlertPropDependencyTypeForResponse",
+    "RepositoryCopilotCodeReviewSettingsPropReviewEffortType",
+    "RepositoryCopilotCodeReviewSettingsPropReviewEffortTypeForResponse",
+    "RepositoryCopilotCodeReviewSettingsType",
+    "RepositoryCopilotCodeReviewSettingsTypeForResponse",
 )

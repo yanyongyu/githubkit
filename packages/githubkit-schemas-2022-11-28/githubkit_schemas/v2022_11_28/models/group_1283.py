@@ -9,23 +9,21 @@ See https://github.com/github/rest-api-description for more information.
 
 from __future__ import annotations
 
-from typing import Literal
-
 from pydantic import Field
 
-from githubkit.compat import GitHubModel, model_rebuild
+from githubkit.compat import PYDANTIC_V2, GitHubModel, model_rebuild
 
 
-class EnterprisesEnterpriseCopilotPoliciesCodeReviewPutBody(GitHubModel):
-    """EnterprisesEnterpriseCopilotPoliciesCodeReviewPutBody"""
+class CredentialsRevokePostBody(GitHubModel):
+    """CredentialsRevokePostBody"""
 
-    policy_state: Literal[
-        "enabled_for_all_organizations",
-        "disabled_for_all_organizations",
-        "configured_by_organization_admins",
-    ] = Field(description="The enterprise's Copilot code review policy.")
+    credentials: list[str] = Field(
+        max_length=1000 if PYDANTIC_V2 else None,
+        min_length=1 if PYDANTIC_V2 else None,
+        description="A list of credentials to be revoked, up to 1000 per request.",
+    )
 
 
-model_rebuild(EnterprisesEnterpriseCopilotPoliciesCodeReviewPutBody)
+model_rebuild(CredentialsRevokePostBody)
 
-__all__ = ("EnterprisesEnterpriseCopilotPoliciesCodeReviewPutBody",)
+__all__ = ("CredentialsRevokePostBody",)

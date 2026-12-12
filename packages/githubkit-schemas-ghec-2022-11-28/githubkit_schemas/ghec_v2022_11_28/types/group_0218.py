@@ -10,34 +10,30 @@ See https://github.com/github/rest-api-description for more information.
 from __future__ import annotations
 
 from typing import Union
-from typing_extensions import NotRequired, TypedDict
+from typing_extensions import TypedDict
 
 
-class PublicMonitoringRepositoryType(TypedDict):
-    """PublicMonitoringRepository
+class SecretScanningCustomPatternToDryRunType(TypedDict):
+    """Secret Scanning Custom Pattern To Dry Run
 
-    Delivered details for the public repository where the secret was found.
+    A custom pattern to dry run in a bulk operation.
     """
 
-    name: str
-    full_name: str
-    private: bool
-    html_url: NotRequired[Union[str, None]]
+    pattern_id: int
+    custom_pattern_version: Union[str, None]
 
 
-class PublicMonitoringRepositoryTypeForResponse(TypedDict):
-    """PublicMonitoringRepository
+class SecretScanningCustomPatternToDryRunTypeForResponse(TypedDict):
+    """Secret Scanning Custom Pattern To Dry Run
 
-    Delivered details for the public repository where the secret was found.
+    A custom pattern to dry run in a bulk operation.
     """
 
-    name: str
-    full_name: str
-    private: bool
-    html_url: NotRequired[Union[str, None]]
+    pattern_id: int
+    custom_pattern_version: Union[str, None]
 
 
 __all__ = (
-    "PublicMonitoringRepositoryType",
-    "PublicMonitoringRepositoryTypeForResponse",
+    "SecretScanningCustomPatternToDryRunType",
+    "SecretScanningCustomPatternToDryRunTypeForResponse",
 )

@@ -9,31 +9,26 @@ See https://github.com/github/rest-api-description for more information.
 
 from __future__ import annotations
 
-from typing import Literal
-from typing_extensions import NotRequired, TypedDict
+from typing_extensions import TypedDict
+
+from .group_0306 import CodespaceType, CodespaceTypeForResponse
 
 
-class ReposOwnerRepoCopilotCodeReviewSettingsPatchBodyType(TypedDict):
-    """ReposOwnerRepoCopilotCodeReviewSettingsPatchBody"""
+class ReposOwnerRepoCodespacesGetResponse200Type(TypedDict):
+    """ReposOwnerRepoCodespacesGetResponse200"""
 
-    review_effort: NotRequired[str]
-    severity_filter: NotRequired[Literal["no_filter", "low", "low_and_medium"]]
-    custom_instructions_enabled: NotRequired[bool]
-    mcp_enabled: NotRequired[bool]
-    cross_repo_context_enabled: NotRequired[bool]
+    total_count: int
+    codespaces: list[CodespaceType]
 
 
-class ReposOwnerRepoCopilotCodeReviewSettingsPatchBodyTypeForResponse(TypedDict):
-    """ReposOwnerRepoCopilotCodeReviewSettingsPatchBody"""
+class ReposOwnerRepoCodespacesGetResponse200TypeForResponse(TypedDict):
+    """ReposOwnerRepoCodespacesGetResponse200"""
 
-    review_effort: NotRequired[str]
-    severity_filter: NotRequired[Literal["no_filter", "low", "low_and_medium"]]
-    custom_instructions_enabled: NotRequired[bool]
-    mcp_enabled: NotRequired[bool]
-    cross_repo_context_enabled: NotRequired[bool]
+    total_count: int
+    codespaces: list[CodespaceTypeForResponse]
 
 
 __all__ = (
-    "ReposOwnerRepoCopilotCodeReviewSettingsPatchBodyType",
-    "ReposOwnerRepoCopilotCodeReviewSettingsPatchBodyTypeForResponse",
+    "ReposOwnerRepoCodespacesGetResponse200Type",
+    "ReposOwnerRepoCodespacesGetResponse200TypeForResponse",
 )

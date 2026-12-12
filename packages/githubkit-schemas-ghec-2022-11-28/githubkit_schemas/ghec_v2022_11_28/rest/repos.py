@@ -354,6 +354,7 @@ if TYPE_CHECKING:
         ReposOwnerRepoRulesetsRulesetIdPutBodyType,
         ReposOwnerRepoStatusesShaPostBodyType,
         ReposOwnerRepoTopicsPutBodyType,
+        ReposOwnerRepoTransferPostBodyPropCustomPropertiesType,
         ReposOwnerRepoTransferPostBodyType,
         ReposTemplateOwnerTemplateRepoGeneratePostBodyPropCustomPropertiesType,
         ReposTemplateOwnerTemplateRepoGeneratePostBodyType,
@@ -17397,7 +17398,7 @@ class ReposClient:
         See also: https://docs.github.com/enterprise-cloud@latest/rest/pages/pages#request-a-apiname-pages-build
         """
 
-        from ..models import PageBuildStatus
+        from ..models import PageBuildStatus, ValidationError
 
         url = f"/repos/{owner}/{repo}/pages/builds"
 
@@ -17409,6 +17410,9 @@ class ReposClient:
             headers=exclude_unset(headers),
             stream=stream,
             response_model=PageBuildStatus,
+            error_models={
+                "422": ValidationError,
+            },
         )
 
     async def async_request_pages_build(
@@ -17430,7 +17434,7 @@ class ReposClient:
         See also: https://docs.github.com/enterprise-cloud@latest/rest/pages/pages#request-a-apiname-pages-build
         """
 
-        from ..models import PageBuildStatus
+        from ..models import PageBuildStatus, ValidationError
 
         url = f"/repos/{owner}/{repo}/pages/builds"
 
@@ -17442,6 +17446,9 @@ class ReposClient:
             headers=exclude_unset(headers),
             stream=stream,
             response_model=PageBuildStatus,
+            error_models={
+                "422": ValidationError,
+            },
         )
 
     def get_latest_pages_build(
@@ -17982,7 +17989,7 @@ class ReposClient:
 
         Lists the selectable planning statuses available.
         Planning statuses are returned in deterministic display order:
-        Backlog, Todo, In progress, In review, Done, Not planned, and Duplicate.
+        Draft, Backlog, Todo, In progress, In review, Done, Not planned, and Duplicate.
         Clients should expect new keys to be added.
         Returns `404 Not Found` when issue statuses aren't available in the repository.
 
@@ -18030,7 +18037,7 @@ class ReposClient:
 
         Lists the selectable planning statuses available.
         Planning statuses are returned in deterministic display order:
-        Backlog, Todo, In progress, In review, Done, Not planned, and Duplicate.
+        Draft, Backlog, Todo, In progress, In review, Done, Not planned, and Duplicate.
         Clients should expect new keys to be added.
         Returns `404 Not Found` when issue statuses aren't available in the repository.
 
@@ -22728,6 +22735,9 @@ class ReposClient:
         stream: bool = False,
         new_owner: str,
         new_name: Missing[str] = UNSET,
+        custom_properties: Missing[
+            ReposOwnerRepoTransferPostBodyPropCustomPropertiesType
+        ] = UNSET,
         team_ids: Missing[list[int]] = UNSET,
     ) -> Response[MinimalRepository, MinimalRepositoryTypeForResponse]: ...
 
@@ -22796,6 +22806,9 @@ class ReposClient:
         stream: bool = False,
         new_owner: str,
         new_name: Missing[str] = UNSET,
+        custom_properties: Missing[
+            ReposOwnerRepoTransferPostBodyPropCustomPropertiesType
+        ] = UNSET,
         team_ids: Missing[list[int]] = UNSET,
     ) -> Response[MinimalRepository, MinimalRepositoryTypeForResponse]: ...
 

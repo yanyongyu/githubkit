@@ -9,93 +9,30 @@ See https://github.com/github/rest-api-description for more information.
 
 from __future__ import annotations
 
-from typing import Literal, Union
-from typing_extensions import NotRequired, TypedDict
+from typing_extensions import TypedDict
 
 
-class OrgsOrgCopilotCodeReviewSettingsPatchResponse409Type(TypedDict):
-    """OrgsOrgCopilotCodeReviewSettingsPatchResponse409"""
+class OrgsOrgCopilotBillingSelectedTeamsDeleteResponse200Type(TypedDict):
+    """OrgsOrgCopilotBillingSelectedTeamsDeleteResponse200
 
-    message: str
-    documentation_url: NotRequired[str]
-    status: NotRequired[str]
-    code: Literal["SETTING_NOT_EDITABLE"]
-    settings: OrganizationCopilotCodeReviewSettingsType
-
-
-class OrgsOrgCopilotCodeReviewSettingsPatchResponse409TypeForResponse(TypedDict):
-    """OrgsOrgCopilotCodeReviewSettingsPatchResponse409"""
-
-    message: str
-    documentation_url: NotRequired[str]
-    status: NotRequired[str]
-    code: Literal["SETTING_NOT_EDITABLE"]
-    settings: OrganizationCopilotCodeReviewSettingsTypeForResponse
-
-
-class OrganizationCopilotCodeReviewSettingsType(TypedDict):
-    """Organization Copilot Code Review Settings
-
-    The organization's Copilot code review settings.
+    The total number of seats set to "pending cancellation" for members of the
+    specified team(s).
     """
 
-    default_review_effort: (
-        OrganizationCopilotCodeReviewSettingsPropDefaultReviewEffortType
-    )
-    available_review_efforts: list[str]
+    seats_cancelled: int
 
 
-class OrganizationCopilotCodeReviewSettingsTypeForResponse(TypedDict):
-    """Organization Copilot Code Review Settings
+class OrgsOrgCopilotBillingSelectedTeamsDeleteResponse200TypeForResponse(TypedDict):
+    """OrgsOrgCopilotBillingSelectedTeamsDeleteResponse200
 
-    The organization's Copilot code review settings.
+    The total number of seats set to "pending cancellation" for members of the
+    specified team(s).
     """
 
-    default_review_effort: (
-        OrganizationCopilotCodeReviewSettingsPropDefaultReviewEffortTypeForResponse
-    )
-    available_review_efforts: list[str]
-
-
-class OrganizationCopilotCodeReviewSettingsPropDefaultReviewEffortType(TypedDict):
-    """OrganizationCopilotCodeReviewSettingsPropDefaultReviewEffort
-
-    The default review effort for repositories in the organization that do not
-    choose their own. For more information, see [Review effort
-    level](https://docs.github.com/copilot/concepts/agent-capabilities/agent-
-    powered-workflows-and-operations/code-review#review-effort-level).
-    """
-
-    configured: Union[str, None]
-    effective: str
-    github_default: str
-    editable: bool
-    managed_by: Literal["enterprise", "organization"]
-
-
-class OrganizationCopilotCodeReviewSettingsPropDefaultReviewEffortTypeForResponse(
-    TypedDict
-):
-    """OrganizationCopilotCodeReviewSettingsPropDefaultReviewEffort
-
-    The default review effort for repositories in the organization that do not
-    choose their own. For more information, see [Review effort
-    level](https://docs.github.com/copilot/concepts/agent-capabilities/agent-
-    powered-workflows-and-operations/code-review#review-effort-level).
-    """
-
-    configured: Union[str, None]
-    effective: str
-    github_default: str
-    editable: bool
-    managed_by: Literal["enterprise", "organization"]
+    seats_cancelled: int
 
 
 __all__ = (
-    "OrganizationCopilotCodeReviewSettingsPropDefaultReviewEffortType",
-    "OrganizationCopilotCodeReviewSettingsPropDefaultReviewEffortTypeForResponse",
-    "OrganizationCopilotCodeReviewSettingsType",
-    "OrganizationCopilotCodeReviewSettingsTypeForResponse",
-    "OrgsOrgCopilotCodeReviewSettingsPatchResponse409Type",
-    "OrgsOrgCopilotCodeReviewSettingsPatchResponse409TypeForResponse",
+    "OrgsOrgCopilotBillingSelectedTeamsDeleteResponse200Type",
+    "OrgsOrgCopilotBillingSelectedTeamsDeleteResponse200TypeForResponse",
 )

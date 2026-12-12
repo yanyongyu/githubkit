@@ -9,51 +9,90 @@ See https://github.com/github/rest-api-description for more information.
 
 from __future__ import annotations
 
+import datetime as _dt
 from typing import Literal, Union
 from typing_extensions import NotRequired, TypedDict
 
 
-class UserUpdateIssueFieldType(TypedDict):
-    """UserUpdateIssueField"""
+class UserIssueFieldType(TypedDict):
+    """User Issue Field
 
-    name: NotRequired[str]
-    description: NotRequired[Union[str, None]]
-    visibility: NotRequired[Literal["restricted", "all"]]
-    options: NotRequired[list[UserUpdateIssueFieldPropOptionsItemsType]]
+    A custom attribute defined by a personal account for attaching structured data
+    to issues.
+    """
 
-
-class UserUpdateIssueFieldTypeForResponse(TypedDict):
-    """UserUpdateIssueField"""
-
-    name: NotRequired[str]
-    description: NotRequired[Union[str, None]]
-    visibility: NotRequired[Literal["restricted", "all"]]
-    options: NotRequired[list[UserUpdateIssueFieldPropOptionsItemsTypeForResponse]]
-
-
-class UserUpdateIssueFieldPropOptionsItemsType(TypedDict):
-    """UserUpdateIssueFieldPropOptionsItems"""
-
-    id: NotRequired[int]
+    id: int
+    node_id: str
     name: str
     description: NotRequired[Union[str, None]]
-    color: Literal["gray", "blue", "green", "yellow", "orange", "red", "pink", "purple"]
-    priority: int
+    data_type: Literal["text", "date", "single_select", "multi_select", "number"]
+    visibility: NotRequired[Literal["restricted", "all"]]
+    options: NotRequired[Union[list[UserIssueFieldPropOptionsItemsType], None]]
+    created_at: NotRequired[_dt.datetime]
+    updated_at: NotRequired[_dt.datetime]
 
 
-class UserUpdateIssueFieldPropOptionsItemsTypeForResponse(TypedDict):
-    """UserUpdateIssueFieldPropOptionsItems"""
+class UserIssueFieldTypeForResponse(TypedDict):
+    """User Issue Field
 
-    id: NotRequired[int]
+    A custom attribute defined by a personal account for attaching structured data
+    to issues.
+    """
+
+    id: int
+    node_id: str
     name: str
     description: NotRequired[Union[str, None]]
-    color: Literal["gray", "blue", "green", "yellow", "orange", "red", "pink", "purple"]
-    priority: int
+    data_type: Literal["text", "date", "single_select", "multi_select", "number"]
+    visibility: NotRequired[Literal["restricted", "all"]]
+    options: NotRequired[
+        Union[list[UserIssueFieldPropOptionsItemsTypeForResponse], None]
+    ]
+    created_at: NotRequired[str]
+    updated_at: NotRequired[str]
+
+
+class UserIssueFieldPropOptionsItemsType(TypedDict):
+    """UserIssueFieldPropOptionsItems"""
+
+    id: int
+    name: str
+    description: NotRequired[Union[str, None]]
+    color: NotRequired[
+        Union[
+            Literal[
+                "gray", "blue", "green", "yellow", "orange", "red", "pink", "purple"
+            ],
+            None,
+        ]
+    ]
+    priority: NotRequired[Union[int, None]]
+    created_at: NotRequired[_dt.datetime]
+    updated_at: NotRequired[_dt.datetime]
+
+
+class UserIssueFieldPropOptionsItemsTypeForResponse(TypedDict):
+    """UserIssueFieldPropOptionsItems"""
+
+    id: int
+    name: str
+    description: NotRequired[Union[str, None]]
+    color: NotRequired[
+        Union[
+            Literal[
+                "gray", "blue", "green", "yellow", "orange", "red", "pink", "purple"
+            ],
+            None,
+        ]
+    ]
+    priority: NotRequired[Union[int, None]]
+    created_at: NotRequired[str]
+    updated_at: NotRequired[str]
 
 
 __all__ = (
-    "UserUpdateIssueFieldPropOptionsItemsType",
-    "UserUpdateIssueFieldPropOptionsItemsTypeForResponse",
-    "UserUpdateIssueFieldType",
-    "UserUpdateIssueFieldTypeForResponse",
+    "UserIssueFieldPropOptionsItemsType",
+    "UserIssueFieldPropOptionsItemsTypeForResponse",
+    "UserIssueFieldType",
+    "UserIssueFieldTypeForResponse",
 )

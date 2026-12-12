@@ -9,34 +9,25 @@ See https://github.com/github/rest-api-description for more information.
 
 from __future__ import annotations
 
-from typing import Literal
-
 from pydantic import Field
 
-from githubkit.compat import PYDANTIC_V2, GitHubModel, model_rebuild
+from githubkit.compat import GitHubModel, model_rebuild
+from githubkit.typing import Missing
+from githubkit.utils import UNSET
 
 
-class EnterprisesEnterpriseCopilotFusionModelPoliciesPatchBody(GitHubModel):
-    """EnterprisesEnterpriseCopilotFusionModelPoliciesPatchBody"""
+class EnterprisesEnterpriseCopilotCustomAgentsSourcePutBody(GitHubModel):
+    """EnterprisesEnterpriseCopilotCustomAgentsSourcePutBody"""
 
-    models: list[
-        EnterprisesEnterpriseCopilotFusionModelPoliciesPatchBodyPropModelsItems
-    ] = Field(min_length=1 if PYDANTIC_V2 else None)
-
-
-class EnterprisesEnterpriseCopilotFusionModelPoliciesPatchBodyPropModelsItems(
-    GitHubModel
-):
-    """EnterprisesEnterpriseCopilotFusionModelPoliciesPatchBodyPropModelsItems"""
-
-    model_name: str = Field(min_length=1)
-    policy_state: Literal["enabled", "disabled"] = Field()
+    organization_id: int = Field(
+        description="The ID of the organization to use as the custom agents source."
+    )
+    create_ruleset: Missing[bool] = Field(
+        default=UNSET,
+        description="Whether to create a ruleset to protect agent definition files. Defaults to true.",
+    )
 
 
-model_rebuild(EnterprisesEnterpriseCopilotFusionModelPoliciesPatchBody)
-model_rebuild(EnterprisesEnterpriseCopilotFusionModelPoliciesPatchBodyPropModelsItems)
+model_rebuild(EnterprisesEnterpriseCopilotCustomAgentsSourcePutBody)
 
-__all__ = (
-    "EnterprisesEnterpriseCopilotFusionModelPoliciesPatchBody",
-    "EnterprisesEnterpriseCopilotFusionModelPoliciesPatchBodyPropModelsItems",
-)
+__all__ = ("EnterprisesEnterpriseCopilotCustomAgentsSourcePutBody",)

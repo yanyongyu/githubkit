@@ -39,6 +39,7 @@ if TYPE_CHECKING:
         AgentsReposOwnerRepoAutomationsAutomationIdTasksPostResponse202,
         AgentsReposOwnerRepoAutomationsAvailableToolsGetResponse200,
         AgentsReposOwnerRepoAutomationsAvailableTriggersGetResponse200Items,
+        AgentsReposOwnerRepoAutomationsConfigurationGetResponse200,
         AgentsReposOwnerRepoAutomationsGetResponse200,
         AgentsReposOwnerRepoAutomationsPostResponse201,
         AgentsReposOwnerRepoAutomationTagsGetResponse200,
@@ -62,6 +63,7 @@ if TYPE_CHECKING:
         AgentsReposOwnerRepoAutomationsAutomationIdTasksPostResponse202TypeForResponse,
         AgentsReposOwnerRepoAutomationsAvailableToolsGetResponse200TypeForResponse,
         AgentsReposOwnerRepoAutomationsAvailableTriggersGetResponse200ItemsTypeForResponse,
+        AgentsReposOwnerRepoAutomationsConfigurationGetResponse200TypeForResponse,
         AgentsReposOwnerRepoAutomationsGetResponse200TypeForResponse,
         AgentsReposOwnerRepoAutomationsPostBodyPropTriggersType,
         AgentsReposOwnerRepoAutomationsPostBodyType,
@@ -2005,6 +2007,154 @@ class AgentAutomationsClient:
             error_models={
                 "401": AgentsReposOwnerRepoAutomationsAvailableTriggersGetResponse401,
                 "404": AgentsReposOwnerRepoAutomationsAvailableTriggersGetResponse404,
+            },
+        )
+
+    def get_repo_automation_configuration(
+        self,
+        owner: str,
+        repo: str,
+        *,
+        headers: Mapping[str, str] | None = None,
+        stream: bool = False,
+    ) -> Response[
+        AgentsReposOwnerRepoAutomationsConfigurationGetResponse200,
+        AgentsReposOwnerRepoAutomationsConfigurationGetResponse200TypeForResponse,
+    ]:
+        """agent-automations/get-repo-automation-configuration
+
+        GET /agents/repos/{owner}/{repo}/automations/configuration
+
+        > [!NOTE]
+        > This endpoint is in public preview and is subject to change.
+
+        Returns server-resolved automation enablement, management permission for the
+        authenticated caller's token, and effective repository policy constraints.
+        Requires repository automation read permission, but remains available when
+        the automation rollout, public repository restrictions, or admin policy
+        disables automations. This read does not authorize a subsequent mutation or
+        guarantee that any particular automation can execute.
+
+        To call this endpoint, OAuth app tokens and personal access tokens (classic)
+        need the `repo` scope, or the `public_repo` scope for public repositories.
+        Fine-grained user tokens need "Agent tasks" repository permissions (read)
+        when the repository uses Agent tasks permission mode, or "Contents"
+        repository permissions (read) in legacy mode. GitHub App installation access
+        tokens are not supported.
+
+        **Fine-grained access tokens for "Get repository automation configuration"**
+
+        This endpoint works with the following fine-grained token types:
+
+        * [GitHub App user access tokens](https://docs.github.com/enterprise-cloud@latest/en/apps/creating-github-apps/authenticating-with-a-github-app/generating-a-user-access-token-for-a-github-app)
+        * [Fine-grained personal access tokens](https://docs.github.com/enterprise-cloud@latest/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens#creating-a-fine-grained-personal-access-token)
+
+        The required fine-grained token permission depends on the repository permission mode:
+
+        * "Agent tasks" repository permissions (read) when Agent tasks permission mode is enabled
+        * "Contents" repository permissions (read) in legacy mode
+
+        GitHub App installation access tokens are not supported for this endpoint.
+
+
+        See also: https://docs.github.com/enterprise-cloud@latest/rest/agent-automations/agent-automations#get-repository-automation-configuration
+        """
+
+        from ..models import (
+            AgentsReposOwnerRepoAutomationsConfigurationGetResponse200,
+            AgentsReposOwnerRepoAutomationsConfigurationGetResponse401,
+            AgentsReposOwnerRepoAutomationsConfigurationGetResponse404,
+            AgentsReposOwnerRepoAutomationsConfigurationGetResponse503,
+        )
+
+        url = f"/agents/repos/{owner}/{repo}/automations/configuration"
+
+        headers = {"X-GitHub-Api-Version": self._REST_API_VERSION, **(headers or {})}
+
+        return self._github.request(
+            "GET",
+            url,
+            headers=exclude_unset(headers),
+            stream=stream,
+            response_model=AgentsReposOwnerRepoAutomationsConfigurationGetResponse200,
+            error_models={
+                "401": AgentsReposOwnerRepoAutomationsConfigurationGetResponse401,
+                "404": AgentsReposOwnerRepoAutomationsConfigurationGetResponse404,
+                "503": AgentsReposOwnerRepoAutomationsConfigurationGetResponse503,
+            },
+        )
+
+    async def async_get_repo_automation_configuration(
+        self,
+        owner: str,
+        repo: str,
+        *,
+        headers: Mapping[str, str] | None = None,
+        stream: bool = False,
+    ) -> Response[
+        AgentsReposOwnerRepoAutomationsConfigurationGetResponse200,
+        AgentsReposOwnerRepoAutomationsConfigurationGetResponse200TypeForResponse,
+    ]:
+        """agent-automations/get-repo-automation-configuration
+
+        GET /agents/repos/{owner}/{repo}/automations/configuration
+
+        > [!NOTE]
+        > This endpoint is in public preview and is subject to change.
+
+        Returns server-resolved automation enablement, management permission for the
+        authenticated caller's token, and effective repository policy constraints.
+        Requires repository automation read permission, but remains available when
+        the automation rollout, public repository restrictions, or admin policy
+        disables automations. This read does not authorize a subsequent mutation or
+        guarantee that any particular automation can execute.
+
+        To call this endpoint, OAuth app tokens and personal access tokens (classic)
+        need the `repo` scope, or the `public_repo` scope for public repositories.
+        Fine-grained user tokens need "Agent tasks" repository permissions (read)
+        when the repository uses Agent tasks permission mode, or "Contents"
+        repository permissions (read) in legacy mode. GitHub App installation access
+        tokens are not supported.
+
+        **Fine-grained access tokens for "Get repository automation configuration"**
+
+        This endpoint works with the following fine-grained token types:
+
+        * [GitHub App user access tokens](https://docs.github.com/enterprise-cloud@latest/en/apps/creating-github-apps/authenticating-with-a-github-app/generating-a-user-access-token-for-a-github-app)
+        * [Fine-grained personal access tokens](https://docs.github.com/enterprise-cloud@latest/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens#creating-a-fine-grained-personal-access-token)
+
+        The required fine-grained token permission depends on the repository permission mode:
+
+        * "Agent tasks" repository permissions (read) when Agent tasks permission mode is enabled
+        * "Contents" repository permissions (read) in legacy mode
+
+        GitHub App installation access tokens are not supported for this endpoint.
+
+
+        See also: https://docs.github.com/enterprise-cloud@latest/rest/agent-automations/agent-automations#get-repository-automation-configuration
+        """
+
+        from ..models import (
+            AgentsReposOwnerRepoAutomationsConfigurationGetResponse200,
+            AgentsReposOwnerRepoAutomationsConfigurationGetResponse401,
+            AgentsReposOwnerRepoAutomationsConfigurationGetResponse404,
+            AgentsReposOwnerRepoAutomationsConfigurationGetResponse503,
+        )
+
+        url = f"/agents/repos/{owner}/{repo}/automations/configuration"
+
+        headers = {"X-GitHub-Api-Version": self._REST_API_VERSION, **(headers or {})}
+
+        return await self._github.arequest(
+            "GET",
+            url,
+            headers=exclude_unset(headers),
+            stream=stream,
+            response_model=AgentsReposOwnerRepoAutomationsConfigurationGetResponse200,
+            error_models={
+                "401": AgentsReposOwnerRepoAutomationsConfigurationGetResponse401,
+                "404": AgentsReposOwnerRepoAutomationsConfigurationGetResponse404,
+                "503": AgentsReposOwnerRepoAutomationsConfigurationGetResponse503,
             },
         )
 

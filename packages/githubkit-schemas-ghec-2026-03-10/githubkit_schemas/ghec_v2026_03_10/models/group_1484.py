@@ -13,37 +13,37 @@ from typing import Literal
 
 from pydantic import Field
 
-from githubkit.compat import PYDANTIC_V2, GitHubModel, model_rebuild
+from githubkit.compat import GitHubModel, model_rebuild
 from githubkit.typing import Missing
 from githubkit.utils import UNSET
 
 
-class EnterprisesEnterpriseNetworkConfigurationsPostBody(GitHubModel):
-    """EnterprisesEnterpriseNetworkConfigurationsPostBody"""
+class EnterprisesEnterpriseCredentialsExportsPostBody(GitHubModel):
+    """EnterprisesEnterpriseCredentialsExportsPostBody
 
-    name: str = Field(
-        description="Name of the network configuration. Must be between 1 and 100 characters and may only contain upper and lowercase letters a-z, numbers 0-9, `.`, `-`, and `_`."
+    Optional filters that scope the export to a subset of the inventory.
+    """
+
+    token_types: Missing[list[str]] = Field(
+        default=UNSET, description="The credential types to include."
     )
-    compute_service: Missing[Literal["none", "actions"]] = Field(
+    authorization_state: Missing[
+        Literal["currently_authorized", "member_owned_only"]
+    ] = Field(default=UNSET, description="Filter by enterprise-access status.")
+    owner: Missing[str] = Field(
         default=UNSET,
-        description="The hosted compute service to use for the network configuration.",
+        description="Filter to credentials owned by this user, given as a login.",
     )
-    network_settings_ids: list[str] = Field(
-        max_length=1 if PYDANTIC_V2 else None,
-        min_length=1 if PYDANTIC_V2 else None,
-        description="A list of identifiers of the network settings resources to use for the network configuration. Exactly one resource identifier must be specified in the list.",
-    )
-    failover_network_settings_ids: Missing[list[str]] = Field(
-        max_length=1 if PYDANTIC_V2 else None,
+    organization: Missing[str] = Field(
         default=UNSET,
-        description="A list of identifiers of the failover network settings resources to use for the network configuration. Exactly one resource identifier must be specified in the list.",
+        description="Filter to credentials authorized to this organization in the enterprise, given as a login.",
     )
-    failover_network_enabled: Missing[bool] = Field(
+    application: Missing[str] = Field(
         default=UNSET,
-        description="Indicates whether the failover network resource is enabled.",
+        description="Filter to credentials for this application, given as a GitHub App slug or an OAuth App client id.",
     )
 
 
-model_rebuild(EnterprisesEnterpriseNetworkConfigurationsPostBody)
+model_rebuild(EnterprisesEnterpriseCredentialsExportsPostBody)
 
-__all__ = ("EnterprisesEnterpriseNetworkConfigurationsPostBody",)
+__all__ = ("EnterprisesEnterpriseCredentialsExportsPostBody",)

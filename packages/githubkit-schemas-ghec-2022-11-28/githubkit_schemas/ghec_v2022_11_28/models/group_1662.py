@@ -16,14 +16,24 @@ from pydantic import Field
 from githubkit.compat import GitHubModel, model_rebuild
 
 
-class OrgsOrgCredentialAuthorizationsUsernameRevokeCredentialTypePostBody(GitHubModel):
-    """OrgsOrgCredentialAuthorizationsUsernameRevokeCredentialTypePostBody"""
+class OrgsOrgCopilotFeaturePoliciesPatchBodyAnyof0(GitHubModel):
+    """OrgsOrgCopilotFeaturePoliciesPatchBodyAnyof0"""
 
-    credential_type: Literal[
-        "classic_pat", "fine_grained_pat", "ssh_key", "oauth_app_token"
-    ] = Field(description="The type of credential to revoke for the user.")
+    default_availability: OrgsOrgCopilotFeaturePoliciesPatchBodyPropDefaultAvailability = Field()
 
 
-model_rebuild(OrgsOrgCredentialAuthorizationsUsernameRevokeCredentialTypePostBody)
+class OrgsOrgCopilotFeaturePoliciesPatchBodyPropDefaultAvailability(GitHubModel):
+    """OrgsOrgCopilotFeaturePoliciesPatchBodyPropDefaultAvailability"""
 
-__all__ = ("OrgsOrgCredentialAuthorizationsUsernameRevokeCredentialTypePostBody",)
+    policy_state: Literal["enabled", "disabled"] = Field(
+        description="The organization default policy applied to newly released Copilot features and clients."
+    )
+
+
+model_rebuild(OrgsOrgCopilotFeaturePoliciesPatchBodyAnyof0)
+model_rebuild(OrgsOrgCopilotFeaturePoliciesPatchBodyPropDefaultAvailability)
+
+__all__ = (
+    "OrgsOrgCopilotFeaturePoliciesPatchBodyAnyof0",
+    "OrgsOrgCopilotFeaturePoliciesPatchBodyPropDefaultAvailability",
+)

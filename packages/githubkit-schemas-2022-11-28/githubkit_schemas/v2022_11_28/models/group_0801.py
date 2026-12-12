@@ -10,38 +10,45 @@ See https://github.com/github/rest-api-description for more information.
 from __future__ import annotations
 
 import datetime as _dt
-from typing import Literal, Union
+from typing import Union
 
 from pydantic import Field
 
 from githubkit.compat import GitHubModel, model_rebuild
+from githubkit.typing import Missing
+from githubkit.utils import UNSET
 
-from .group_0795 import WebhookIssuesClosedPropIssueAllof0PropMilestonePropCreator
+
+class WebhookIssuesClosedPropIssueAllof0PropPullRequest(GitHubModel):
+    """WebhookIssuesClosedPropIssueAllof0PropPullRequest"""
+
+    diff_url: Missing[str] = Field(default=UNSET)
+    html_url: Missing[str] = Field(default=UNSET)
+    merged_at: Missing[Union[_dt.datetime, None]] = Field(default=UNSET)
+    patch_url: Missing[str] = Field(default=UNSET)
+    url: Missing[str] = Field(default=UNSET)
 
 
-class WebhookIssuesClosedPropIssueMergedMilestone(GitHubModel):
-    """WebhookIssuesClosedPropIssueMergedMilestone"""
+class WebhookIssuesClosedPropIssueAllof0PropStatus(GitHubModel):
+    """Planning status
 
-    closed_at: Union[_dt.datetime, None] = Field()
-    closed_issues: int = Field()
-    created_at: _dt.datetime = Field()
-    creator: Union[WebhookIssuesClosedPropIssueAllof0PropMilestonePropCreator, None] = (
-        Field(title="User")
+    The status of the issue, or `null` if it has none. Issue statuses are in public
+    preview and subject to change.
+    """
+
+    id: int = Field(description="The stable identifier of the planning status.")
+    name: str = Field(
+        description="The display name of the planning status, which may change in the future."
     )
-    description: Union[str, None] = Field()
-    due_on: Union[_dt.datetime, None] = Field()
-    html_url: str = Field()
-    id: int = Field()
-    labels_url: str = Field()
-    node_id: str = Field()
-    number: int = Field(description="The number of the milestone.")
-    open_issues: int = Field()
-    state: Literal["open", "closed"] = Field(description="The state of the milestone.")
-    title: str = Field(description="The title of the milestone.")
-    updated_at: _dt.datetime = Field()
-    url: str = Field()
+    category: str = Field(
+        description="A stable identifier for the category, such as `backlog`, `planned`, `started`, `completed`, `not_planned` or `duplicate`. Clients should expect new keys to be added."
+    )
 
 
-model_rebuild(WebhookIssuesClosedPropIssueMergedMilestone)
+model_rebuild(WebhookIssuesClosedPropIssueAllof0PropPullRequest)
+model_rebuild(WebhookIssuesClosedPropIssueAllof0PropStatus)
 
-__all__ = ("WebhookIssuesClosedPropIssueMergedMilestone",)
+__all__ = (
+    "WebhookIssuesClosedPropIssueAllof0PropPullRequest",
+    "WebhookIssuesClosedPropIssueAllof0PropStatus",
+)

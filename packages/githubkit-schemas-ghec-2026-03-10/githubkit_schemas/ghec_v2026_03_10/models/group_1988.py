@@ -11,22 +11,45 @@ from __future__ import annotations
 
 from pydantic import Field
 
-from githubkit.compat import GitHubModel, model_rebuild
+from githubkit.compat import ExtraGitHubModel, GitHubModel, model_rebuild
 from githubkit.typing import Missing
 from githubkit.utils import UNSET
 
 
-class UserCodespacesCodespaceNamePublishPostBody(GitHubModel):
-    """UserCodespacesCodespaceNamePublishPostBody"""
+class ReposOwnerRepoTransferPostBody(GitHubModel):
+    """ReposOwnerRepoTransferPostBody"""
 
-    name: Missing[str] = Field(
-        default=UNSET, description="A name for the new repository."
+    new_owner: str = Field(
+        description="The username or organization name the repository will be transferred to."
     )
-    private: Missing[bool] = Field(
-        default=UNSET, description="Whether the new repository should be private."
+    new_name: Missing[str] = Field(
+        default=UNSET, description="The new name to be given to the repository."
+    )
+    custom_properties: Missing[ReposOwnerRepoTransferPostBodyPropCustomProperties] = (
+        Field(
+            default=UNSET,
+            description="Custom property values to set when the transfer does not require approval from the new owner. The keys are custom property names, and the values are the corresponding custom property values.",
+        )
+    )
+    team_ids: Missing[list[int]] = Field(
+        default=UNSET,
+        description="ID of the team or teams to add to the repository. Teams can only be added to organization-owned repositories.",
     )
 
 
-model_rebuild(UserCodespacesCodespaceNamePublishPostBody)
+class ReposOwnerRepoTransferPostBodyPropCustomProperties(ExtraGitHubModel):
+    """ReposOwnerRepoTransferPostBodyPropCustomProperties
 
-__all__ = ("UserCodespacesCodespaceNamePublishPostBody",)
+    Custom property values to set when the transfer does not require approval from
+    the new owner. The keys are custom property names, and the values are the
+    corresponding custom property values.
+    """
+
+
+model_rebuild(ReposOwnerRepoTransferPostBody)
+model_rebuild(ReposOwnerRepoTransferPostBodyPropCustomProperties)
+
+__all__ = (
+    "ReposOwnerRepoTransferPostBody",
+    "ReposOwnerRepoTransferPostBodyPropCustomProperties",
+)

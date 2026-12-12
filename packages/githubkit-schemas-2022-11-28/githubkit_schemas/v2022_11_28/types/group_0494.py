@@ -9,32 +9,77 @@ See https://github.com/github/rest-api-description for more information.
 
 from __future__ import annotations
 
-from typing_extensions import TypedDict
+from typing import Literal
+from typing_extensions import NotRequired, TypedDict
 
 
-class PullRequestMergeResultType(TypedDict):
-    """Pull Request Merge Result
+class CopilotCodeReviewRequestDeniedType(TypedDict):
+    """Copilot Code Review Request Denied
 
-    Pull Request Merge Result
+    A Copilot code review request was denied, conflicted with an existing request,
+    or could not be serviced. The `failure_reason` field is present for stable,
+    machine-readable denials -- overlapping with the reasons returned by the
+    `failureReason` field on the `requestCopilotCodeReview` GraphQL mutation, plus a
+    few additional reasons this REST endpoint reports explicitly rather than as an
+    opaque error -- and is absent for generic validation failures.
     """
 
-    sha: str
-    merged: bool
-    message: str
+    message: NotRequired[str]
+    documentation_url: NotRequired[str]
+    url: NotRequired[str]
+    status: NotRequired[str]
+    failure_reason: NotRequired[
+        Literal[
+            "ACTOR_INELIGIBLE",
+            "REPOSITORY_INELIGIBLE",
+            "APP_NOT_INSTALLED",
+            "NO_QUOTA_REMAINING",
+            "LICENSED_ORGANIZATION_UNAVAILABLE",
+            "INVALID_REVIEW_EFFORT",
+            "REQUEST_FAILED",
+            "REQUEST_CONFLICT",
+            "REVIEWER_UNAVAILABLE",
+            "REQUEST_UNAVAILABLE",
+            "ACTOR_FLAGGED",
+            "RATE_LIMITED",
+        ]
+    ]
 
 
-class PullRequestMergeResultTypeForResponse(TypedDict):
-    """Pull Request Merge Result
+class CopilotCodeReviewRequestDeniedTypeForResponse(TypedDict):
+    """Copilot Code Review Request Denied
 
-    Pull Request Merge Result
+    A Copilot code review request was denied, conflicted with an existing request,
+    or could not be serviced. The `failure_reason` field is present for stable,
+    machine-readable denials -- overlapping with the reasons returned by the
+    `failureReason` field on the `requestCopilotCodeReview` GraphQL mutation, plus a
+    few additional reasons this REST endpoint reports explicitly rather than as an
+    opaque error -- and is absent for generic validation failures.
     """
 
-    sha: str
-    merged: bool
-    message: str
+    message: NotRequired[str]
+    documentation_url: NotRequired[str]
+    url: NotRequired[str]
+    status: NotRequired[str]
+    failure_reason: NotRequired[
+        Literal[
+            "ACTOR_INELIGIBLE",
+            "REPOSITORY_INELIGIBLE",
+            "APP_NOT_INSTALLED",
+            "NO_QUOTA_REMAINING",
+            "LICENSED_ORGANIZATION_UNAVAILABLE",
+            "INVALID_REVIEW_EFFORT",
+            "REQUEST_FAILED",
+            "REQUEST_CONFLICT",
+            "REVIEWER_UNAVAILABLE",
+            "REQUEST_UNAVAILABLE",
+            "ACTOR_FLAGGED",
+            "RATE_LIMITED",
+        ]
+    ]
 
 
 __all__ = (
-    "PullRequestMergeResultType",
-    "PullRequestMergeResultTypeForResponse",
+    "CopilotCodeReviewRequestDeniedType",
+    "CopilotCodeReviewRequestDeniedTypeForResponse",
 )

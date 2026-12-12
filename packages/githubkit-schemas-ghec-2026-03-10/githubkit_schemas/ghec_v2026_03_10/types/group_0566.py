@@ -9,99 +9,32 @@ See https://github.com/github/rest-api-description for more information.
 
 from __future__ import annotations
 
-from typing import Union
-from typing_extensions import NotRequired, TypedDict
+from typing_extensions import TypedDict
 
 
-class PullRequestPropLabelsItemsType(TypedDict):
-    """PullRequestPropLabelsItems"""
+class PlanningStatusType(TypedDict):
+    """Planning status
 
-    id: int
-    node_id: str
-    url: str
-    name: str
-    description: Union[str, None]
-    color: str
-    default: bool
-    archived_by: Union[PullRequestPropLabelsItemsPropArchivedByType, None]
-
-
-class PullRequestPropLabelsItemsTypeForResponse(TypedDict):
-    """PullRequestPropLabelsItems"""
-
-    id: int
-    node_id: str
-    url: str
-    name: str
-    description: Union[str, None]
-    color: str
-    default: bool
-    archived_by: Union[PullRequestPropLabelsItemsPropArchivedByTypeForResponse, None]
-
-
-class PullRequestPropLabelsItemsPropArchivedByType(TypedDict):
-    """PullRequestPropLabelsItemsPropArchivedBy
-
-    The user who archived the label, or `null` if it has not been archived.
+    A planning status and its lifecycle category.
     """
 
-    name: NotRequired[Union[str, None]]
-    email: NotRequired[Union[str, None]]
-    login: str
     id: int
-    node_id: str
-    avatar_url: str
-    gravatar_id: Union[str, None]
-    url: str
-    html_url: str
-    followers_url: str
-    following_url: str
-    gists_url: str
-    starred_url: str
-    subscriptions_url: str
-    organizations_url: str
-    repos_url: str
-    events_url: str
-    received_events_url: str
-    type: str
-    site_admin: bool
-    starred_at: NotRequired[str]
-    user_view_type: NotRequired[str]
+    name: str
+    category: str
 
 
-class PullRequestPropLabelsItemsPropArchivedByTypeForResponse(TypedDict):
-    """PullRequestPropLabelsItemsPropArchivedBy
+class PlanningStatusTypeForResponse(TypedDict):
+    """Planning status
 
-    The user who archived the label, or `null` if it has not been archived.
+    A planning status and its lifecycle category.
     """
 
-    name: NotRequired[Union[str, None]]
-    email: NotRequired[Union[str, None]]
-    login: str
     id: int
-    node_id: str
-    avatar_url: str
-    gravatar_id: Union[str, None]
-    url: str
-    html_url: str
-    followers_url: str
-    following_url: str
-    gists_url: str
-    starred_url: str
-    subscriptions_url: str
-    organizations_url: str
-    repos_url: str
-    events_url: str
-    received_events_url: str
-    type: str
-    site_admin: bool
-    starred_at: NotRequired[str]
-    user_view_type: NotRequired[str]
+    name: str
+    category: str
 
 
 __all__ = (
-    "PullRequestPropLabelsItemsPropArchivedByType",
-    "PullRequestPropLabelsItemsPropArchivedByTypeForResponse",
-    "PullRequestPropLabelsItemsType",
-    "PullRequestPropLabelsItemsTypeForResponse",
+    "PlanningStatusType",
+    "PlanningStatusTypeForResponse",
 )

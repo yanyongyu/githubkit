@@ -14,13 +14,13 @@ from typing_extensions import TypedDict
 
 from .group_0003 import SimpleUserType, SimpleUserTypeForResponse
 from .group_0010 import IntegrationType, IntegrationTypeForResponse
-from .group_0515 import IssueReferenceType, IssueReferenceTypeForResponse
+from .group_0517 import IssueReferenceType, IssueReferenceTypeForResponse
 
 
-class ParentIssueRemovedIssueEventType(TypedDict):
-    """Parent-issue Removed Issue Event
+class SubIssueRemovedIssueEventType(TypedDict):
+    """Sub-issue Removed Issue Event
 
-    Parent-issue Removed Issue Event
+    Sub-issue Removed Issue Event
     """
 
     id: int
@@ -32,13 +32,13 @@ class ParentIssueRemovedIssueEventType(TypedDict):
     commit_url: Union[str, None]
     created_at: str
     performed_via_github_app: Union[IntegrationType, None]
-    parent_issue: Union[IssueReferenceType, None]
+    sub_issue: Union[IssueReferenceType, None]
 
 
-class ParentIssueRemovedIssueEventTypeForResponse(TypedDict):
-    """Parent-issue Removed Issue Event
+class SubIssueRemovedIssueEventTypeForResponse(TypedDict):
+    """Sub-issue Removed Issue Event
 
-    Parent-issue Removed Issue Event
+    Sub-issue Removed Issue Event
     """
 
     id: int
@@ -50,10 +50,10 @@ class ParentIssueRemovedIssueEventTypeForResponse(TypedDict):
     commit_url: Union[str, None]
     created_at: str
     performed_via_github_app: Union[IntegrationTypeForResponse, None]
-    parent_issue: Union[IssueReferenceTypeForResponse, None]
+    sub_issue: Union[IssueReferenceTypeForResponse, None]
 
 
 __all__ = (
-    "ParentIssueRemovedIssueEventType",
-    "ParentIssueRemovedIssueEventTypeForResponse",
+    "SubIssueRemovedIssueEventType",
+    "SubIssueRemovedIssueEventTypeForResponse",
 )

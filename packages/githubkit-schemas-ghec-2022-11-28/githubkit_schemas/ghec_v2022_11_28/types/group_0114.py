@@ -9,45 +9,35 @@ See https://github.com/github/rest-api-description for more information.
 
 from __future__ import annotations
 
-from typing import Literal, Union
+import datetime as _dt
 from typing_extensions import TypedDict
 
 
-class EnterpriseCopilotCodeReviewPolicyType(TypedDict):
-    """Enterprise Copilot Code Review Policy
+class CopilotUsageMetrics28DayReportType(TypedDict):
+    """Copilot Metrics 28 Day Report
 
-    The configured enterprise policy, rather than a user's effective Copilot code
-    review access.
+    Links to download the latest Copilot usage metrics report for an
+    enterprise/organization.
     """
 
-    policy_state: Union[
-        Literal[
-            "enabled_for_all_organizations",
-            "disabled_for_all_organizations",
-            "configured_by_organization_admins",
-        ],
-        None,
-    ]
+    download_links: list[str]
+    report_start_day: _dt.date
+    report_end_day: _dt.date
 
 
-class EnterpriseCopilotCodeReviewPolicyTypeForResponse(TypedDict):
-    """Enterprise Copilot Code Review Policy
+class CopilotUsageMetrics28DayReportTypeForResponse(TypedDict):
+    """Copilot Metrics 28 Day Report
 
-    The configured enterprise policy, rather than a user's effective Copilot code
-    review access.
+    Links to download the latest Copilot usage metrics report for an
+    enterprise/organization.
     """
 
-    policy_state: Union[
-        Literal[
-            "enabled_for_all_organizations",
-            "disabled_for_all_organizations",
-            "configured_by_organization_admins",
-        ],
-        None,
-    ]
+    download_links: list[str]
+    report_start_day: str
+    report_end_day: str
 
 
 __all__ = (
-    "EnterpriseCopilotCodeReviewPolicyType",
-    "EnterpriseCopilotCodeReviewPolicyTypeForResponse",
+    "CopilotUsageMetrics28DayReportType",
+    "CopilotUsageMetrics28DayReportTypeForResponse",
 )

@@ -9,25 +9,20 @@ See https://github.com/github/rest-api-description for more information.
 
 from __future__ import annotations
 
-from typing import Union
-
 from pydantic import Field
 
 from githubkit.compat import GitHubModel, model_rebuild
 
 
-class CustomPropertyValue(GitHubModel):
-    """Custom Property Value
+class ExternalProperty(GitHubModel):
+    """External Property
 
-    Custom property name and associated value
+    External custom property defined for a GitHub App installation
     """
 
-    property_name: str = Field(description="The name of the property")
-    value: Union[str, list[str], None] = Field(
-        description="The value assigned to the property"
-    )
+    property_name: str = Field(description="The name of the external property")
 
 
-model_rebuild(CustomPropertyValue)
+model_rebuild(ExternalProperty)
 
-__all__ = ("CustomPropertyValue",)
+__all__ = ("ExternalProperty",)

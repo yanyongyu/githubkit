@@ -19,8 +19,22 @@ from githubkit.typing import Missing
 from githubkit.utils import UNSET
 
 
-class AgentsReposOwnerRepoTasksPostResponse201(GitHubModel):
-    """AgentsReposOwnerRepoTasksPostResponse201"""
+class AgentsReposOwnerRepoTasksGetResponse200(GitHubModel):
+    """AgentsReposOwnerRepoTasksGetResponse200"""
+
+    tasks: list[AgentsReposOwnerRepoTasksGetResponse200PropTasksItems] = Field(
+        description="List of tasks"
+    )
+    total_active_count: Missing[int] = Field(
+        default=UNSET, description="Total count of active (non-archived) tasks"
+    )
+    total_archived_count: Missing[int] = Field(
+        default=UNSET, description="Total count of archived tasks"
+    )
+
+
+class AgentsReposOwnerRepoTasksGetResponse200PropTasksItems(GitHubModel):
+    """AgentsReposOwnerRepoTasksGetResponse200PropTasksItems"""
 
     id: str = Field(description="Unique task identifier")
     url: Missing[str] = Field(default=UNSET, description="API URL for this task")
@@ -28,21 +42,23 @@ class AgentsReposOwnerRepoTasksPostResponse201(GitHubModel):
     name: Missing[str] = Field(
         default=UNSET, description="Human-readable name derived from the task prompt"
     )
-    creator: Missing[AgentsReposOwnerRepoTasksPostResponse201PropCreatorOneof0] = Field(
-        default=UNSET, description="The entity who created this task"
-    )
+    creator: Missing[
+        AgentsReposOwnerRepoTasksGetResponse200PropTasksItemsPropCreatorOneof0
+    ] = Field(default=UNSET, description="The entity who created this task")
     creator_type: Missing[Literal["user", "organization"]] = Field(
         default=UNSET, description="Type of the task creator"
     )
     user_collaborators: Missing[
-        list[AgentsReposOwnerRepoTasksPostResponse201PropUserCollaboratorsItems]
+        list[
+            AgentsReposOwnerRepoTasksGetResponse200PropTasksItemsPropUserCollaboratorsItems
+        ]
     ] = Field(default=UNSET, description="User objects of collaborators on this task")
-    owner: Missing[AgentsReposOwnerRepoTasksPostResponse201PropOwner] = Field(
-        default=UNSET, description="The owner of the repository"
+    owner: Missing[AgentsReposOwnerRepoTasksGetResponse200PropTasksItemsPropOwner] = (
+        Field(default=UNSET, description="The owner of the repository")
     )
-    repository: Missing[AgentsReposOwnerRepoTasksPostResponse201PropRepository] = Field(
-        default=UNSET, description="The repository this task belongs to"
-    )
+    repository: Missing[
+        AgentsReposOwnerRepoTasksGetResponse200PropTasksItemsPropRepository
+    ] = Field(default=UNSET, description="The repository this task belongs to")
     state: Literal[
         "queued",
         "in_progress",
@@ -59,7 +75,7 @@ class AgentsReposOwnerRepoTasksPostResponse201(GitHubModel):
         default=UNSET, description="Number of sessions in this task"
     )
     artifacts: Missing[
-        list[AgentsReposOwnerRepoTasksPostResponse201PropArtifactsItems]
+        list[AgentsReposOwnerRepoTasksGetResponse200PropTasksItemsPropArtifactsItems]
     ] = Field(
         default=UNSET,
         description="Resources created by this task (PRs, branches, etc.)",
@@ -72,15 +88,17 @@ class AgentsReposOwnerRepoTasksPostResponse201(GitHubModel):
         default=UNSET, description="Timestamp of the most recent update"
     )
     created_at: _dt.datetime = Field(description="Timestamp when the task was created")
-    custom_agent: Missing[AgentsReposOwnerRepoTasksPostResponse201PropCustomAgent] = (
-        Field(
-            default=UNSET, description="Custom agent metadata associated with this task"
-        )
+    custom_agent: Missing[
+        AgentsReposOwnerRepoTasksGetResponse200PropTasksItemsPropCustomAgent
+    ] = Field(
+        default=UNSET, description="Custom agent metadata associated with this task"
     )
 
 
-class AgentsReposOwnerRepoTasksPostResponse201PropCreatorOneof0(GitHubModel):
-    """AgentsReposOwnerRepoTasksPostResponse201PropCreatorOneof0
+class AgentsReposOwnerRepoTasksGetResponse200PropTasksItemsPropCreatorOneof0(
+    GitHubModel
+):
+    """AgentsReposOwnerRepoTasksGetResponse200PropTasksItemsPropCreatorOneof0
 
     A GitHub user
     """
@@ -90,8 +108,10 @@ class AgentsReposOwnerRepoTasksPostResponse201PropCreatorOneof0(GitHubModel):
     )
 
 
-class AgentsReposOwnerRepoTasksPostResponse201PropUserCollaboratorsItems(GitHubModel):
-    """AgentsReposOwnerRepoTasksPostResponse201PropUserCollaboratorsItems
+class AgentsReposOwnerRepoTasksGetResponse200PropTasksItemsPropUserCollaboratorsItems(
+    GitHubModel
+):
+    """AgentsReposOwnerRepoTasksGetResponse200PropTasksItemsPropUserCollaboratorsItems
 
     A GitHub user
     """
@@ -101,8 +121,8 @@ class AgentsReposOwnerRepoTasksPostResponse201PropUserCollaboratorsItems(GitHubM
     )
 
 
-class AgentsReposOwnerRepoTasksPostResponse201PropOwner(GitHubModel):
-    """AgentsReposOwnerRepoTasksPostResponse201PropOwner
+class AgentsReposOwnerRepoTasksGetResponse200PropTasksItemsPropOwner(GitHubModel):
+    """AgentsReposOwnerRepoTasksGetResponse200PropTasksItemsPropOwner
 
     The owner of the repository
     """
@@ -112,8 +132,8 @@ class AgentsReposOwnerRepoTasksPostResponse201PropOwner(GitHubModel):
     )
 
 
-class AgentsReposOwnerRepoTasksPostResponse201PropRepository(GitHubModel):
-    """AgentsReposOwnerRepoTasksPostResponse201PropRepository
+class AgentsReposOwnerRepoTasksGetResponse200PropTasksItemsPropRepository(GitHubModel):
+    """AgentsReposOwnerRepoTasksGetResponse200PropTasksItemsPropRepository
 
     The repository this task belongs to
     """
@@ -123,8 +143,8 @@ class AgentsReposOwnerRepoTasksPostResponse201PropRepository(GitHubModel):
     )
 
 
-class AgentsReposOwnerRepoTasksPostResponse201PropCustomAgent(GitHubModel):
-    """AgentsReposOwnerRepoTasksPostResponse201PropCustomAgent
+class AgentsReposOwnerRepoTasksGetResponse200PropTasksItemsPropCustomAgent(GitHubModel):
+    """AgentsReposOwnerRepoTasksGetResponse200PropTasksItemsPropCustomAgent
 
     Custom agent metadata associated with this task
     """
@@ -135,8 +155,10 @@ class AgentsReposOwnerRepoTasksPostResponse201PropCustomAgent(GitHubModel):
     )
 
 
-class AgentsReposOwnerRepoTasksPostResponse201PropArtifactsItems(GitHubModel):
-    """AgentsReposOwnerRepoTasksPostResponse201PropArtifactsItems
+class AgentsReposOwnerRepoTasksGetResponse200PropTasksItemsPropArtifactsItems(
+    GitHubModel
+):
+    """AgentsReposOwnerRepoTasksGetResponse200PropTasksItemsPropArtifactsItems
 
     A resource generated by the task
     """
@@ -146,15 +168,16 @@ class AgentsReposOwnerRepoTasksPostResponse201PropArtifactsItems(GitHubModel):
         description="Type of artifact. Available Values: `pull`, `branch`.\n"
     )
     data: Union[
-        AgentsReposOwnerRepoTasksPostResponse201PropArtifactsItemsPropDataOneof0,
-        AgentsReposOwnerRepoTasksPostResponse201PropArtifactsItemsPropDataOneof1,
+        AgentsReposOwnerRepoTasksGetResponse200PropTasksItemsPropArtifactsItemsPropDataOneof0,
+        AgentsReposOwnerRepoTasksGetResponse200PropTasksItemsPropArtifactsItemsPropDataOneof1,
     ] = Field(description="Resource data (shape depends on type)")
 
 
-class AgentsReposOwnerRepoTasksPostResponse201PropArtifactsItemsPropDataOneof0(
+class AgentsReposOwnerRepoTasksGetResponse200PropTasksItemsPropArtifactsItemsPropDataOneof0(
     GitHubModel
 ):
-    """AgentsReposOwnerRepoTasksPostResponse201PropArtifactsItemsPropDataOneof0
+    """AgentsReposOwnerRepoTasksGetResponse200PropTasksItemsPropArtifactsItemsPropDataO
+    neof0
 
     A GitHub resource (pull request, issue, etc.)
     """
@@ -163,10 +186,11 @@ class AgentsReposOwnerRepoTasksPostResponse201PropArtifactsItemsPropDataOneof0(
     global_id: Missing[str] = Field(default=UNSET, description="GraphQL global ID")
 
 
-class AgentsReposOwnerRepoTasksPostResponse201PropArtifactsItemsPropDataOneof1(
+class AgentsReposOwnerRepoTasksGetResponse200PropTasksItemsPropArtifactsItemsPropDataOneof1(
     GitHubModel
 ):
-    """AgentsReposOwnerRepoTasksPostResponse201PropArtifactsItemsPropDataOneof1
+    """AgentsReposOwnerRepoTasksGetResponse200PropTasksItemsPropArtifactsItemsPropDataO
+    neof1
 
     A Git branch reference
     """
@@ -175,24 +199,32 @@ class AgentsReposOwnerRepoTasksPostResponse201PropArtifactsItemsPropDataOneof1(
     base_ref: str = Field(description="Base branch name")
 
 
-model_rebuild(AgentsReposOwnerRepoTasksPostResponse201)
-model_rebuild(AgentsReposOwnerRepoTasksPostResponse201PropCreatorOneof0)
-model_rebuild(AgentsReposOwnerRepoTasksPostResponse201PropUserCollaboratorsItems)
-model_rebuild(AgentsReposOwnerRepoTasksPostResponse201PropOwner)
-model_rebuild(AgentsReposOwnerRepoTasksPostResponse201PropRepository)
-model_rebuild(AgentsReposOwnerRepoTasksPostResponse201PropCustomAgent)
-model_rebuild(AgentsReposOwnerRepoTasksPostResponse201PropArtifactsItems)
-model_rebuild(AgentsReposOwnerRepoTasksPostResponse201PropArtifactsItemsPropDataOneof0)
-model_rebuild(AgentsReposOwnerRepoTasksPostResponse201PropArtifactsItemsPropDataOneof1)
+model_rebuild(AgentsReposOwnerRepoTasksGetResponse200)
+model_rebuild(AgentsReposOwnerRepoTasksGetResponse200PropTasksItems)
+model_rebuild(AgentsReposOwnerRepoTasksGetResponse200PropTasksItemsPropCreatorOneof0)
+model_rebuild(
+    AgentsReposOwnerRepoTasksGetResponse200PropTasksItemsPropUserCollaboratorsItems
+)
+model_rebuild(AgentsReposOwnerRepoTasksGetResponse200PropTasksItemsPropOwner)
+model_rebuild(AgentsReposOwnerRepoTasksGetResponse200PropTasksItemsPropRepository)
+model_rebuild(AgentsReposOwnerRepoTasksGetResponse200PropTasksItemsPropCustomAgent)
+model_rebuild(AgentsReposOwnerRepoTasksGetResponse200PropTasksItemsPropArtifactsItems)
+model_rebuild(
+    AgentsReposOwnerRepoTasksGetResponse200PropTasksItemsPropArtifactsItemsPropDataOneof0
+)
+model_rebuild(
+    AgentsReposOwnerRepoTasksGetResponse200PropTasksItemsPropArtifactsItemsPropDataOneof1
+)
 
 __all__ = (
-    "AgentsReposOwnerRepoTasksPostResponse201",
-    "AgentsReposOwnerRepoTasksPostResponse201PropArtifactsItems",
-    "AgentsReposOwnerRepoTasksPostResponse201PropArtifactsItemsPropDataOneof0",
-    "AgentsReposOwnerRepoTasksPostResponse201PropArtifactsItemsPropDataOneof1",
-    "AgentsReposOwnerRepoTasksPostResponse201PropCreatorOneof0",
-    "AgentsReposOwnerRepoTasksPostResponse201PropCustomAgent",
-    "AgentsReposOwnerRepoTasksPostResponse201PropOwner",
-    "AgentsReposOwnerRepoTasksPostResponse201PropRepository",
-    "AgentsReposOwnerRepoTasksPostResponse201PropUserCollaboratorsItems",
+    "AgentsReposOwnerRepoTasksGetResponse200",
+    "AgentsReposOwnerRepoTasksGetResponse200PropTasksItems",
+    "AgentsReposOwnerRepoTasksGetResponse200PropTasksItemsPropArtifactsItems",
+    "AgentsReposOwnerRepoTasksGetResponse200PropTasksItemsPropArtifactsItemsPropDataOneof0",
+    "AgentsReposOwnerRepoTasksGetResponse200PropTasksItemsPropArtifactsItemsPropDataOneof1",
+    "AgentsReposOwnerRepoTasksGetResponse200PropTasksItemsPropCreatorOneof0",
+    "AgentsReposOwnerRepoTasksGetResponse200PropTasksItemsPropCustomAgent",
+    "AgentsReposOwnerRepoTasksGetResponse200PropTasksItemsPropOwner",
+    "AgentsReposOwnerRepoTasksGetResponse200PropTasksItemsPropRepository",
+    "AgentsReposOwnerRepoTasksGetResponse200PropTasksItemsPropUserCollaboratorsItems",
 )

@@ -9,195 +9,169 @@ See https://github.com/github/rest-api-description for more information.
 
 from __future__ import annotations
 
-from typing import Literal, Union
+from typing import Literal
 from typing_extensions import NotRequired, TypedDict
 
 
-class AgentsReposOwnerRepoAutomationsAvailableTriggersGetResponse200ItemsType(
+class AgentsReposOwnerRepoAutomationsAvailableToolsGetResponse200Type(TypedDict):
+    """AgentsReposOwnerRepoAutomationsAvailableToolsGetResponse200
+
+    Tools available to the authenticated caller for configuring automations in a
+    repository.
+    """
+
+    tool_groups: list[
+        AgentsReposOwnerRepoAutomationsAvailableToolsGetResponse200PropToolGroupsItemsType
+    ]
+    mcp_servers: list[
+        AgentsReposOwnerRepoAutomationsAvailableToolsGetResponse200PropMcpServersItemsType
+    ]
+
+
+class AgentsReposOwnerRepoAutomationsAvailableToolsGetResponse200TypeForResponse(
     TypedDict
 ):
-    """AgentsReposOwnerRepoAutomationsAvailableTriggersGetResponse200Items
+    """AgentsReposOwnerRepoAutomationsAvailableToolsGetResponse200
 
-    An available trigger for automations
+    Tools available to the authenticated caller for configuring automations in a
+    repository.
+    """
+
+    tool_groups: list[
+        AgentsReposOwnerRepoAutomationsAvailableToolsGetResponse200PropToolGroupsItemsTypeForResponse
+    ]
+    mcp_servers: list[
+        AgentsReposOwnerRepoAutomationsAvailableToolsGetResponse200PropMcpServersItemsTypeForResponse
+    ]
+
+
+class AgentsReposOwnerRepoAutomationsAvailableToolsGetResponse200PropToolGroupsItemsType(
+    TypedDict
+):
+    """AgentsReposOwnerRepoAutomationsAvailableToolsGetResponse200PropToolGroupsItems
+
+    A group of tools available for use in automations
+    """
+
+    id: str
+    title: str
+    tools: list[
+        AgentsReposOwnerRepoAutomationsAvailableToolsGetResponse200PropToolGroupsItemsPropToolsItemsType
+    ]
+
+
+class AgentsReposOwnerRepoAutomationsAvailableToolsGetResponse200PropToolGroupsItemsTypeForResponse(
+    TypedDict
+):
+    """AgentsReposOwnerRepoAutomationsAvailableToolsGetResponse200PropToolGroupsItems
+
+    A group of tools available for use in automations
+    """
+
+    id: str
+    title: str
+    tools: list[
+        AgentsReposOwnerRepoAutomationsAvailableToolsGetResponse200PropToolGroupsItemsPropToolsItemsTypeForResponse
+    ]
+
+
+class AgentsReposOwnerRepoAutomationsAvailableToolsGetResponse200PropToolGroupsItemsPropToolsItemsType(
+    TypedDict
+):
+    """AgentsReposOwnerRepoAutomationsAvailableToolsGetResponse200PropToolGroupsItemsPr
+    opToolsItems
+
+    A tool that can be selected for use in an automation.
     """
 
     id: str
     title: str
     description: str
-    fields: list[
-        AgentsReposOwnerRepoAutomationsAvailableTriggersGetResponse200ItemsPropFieldsItemsType
-    ]
+    scope: NotRequired[Literal["read", "write"]]
 
 
-class AgentsReposOwnerRepoAutomationsAvailableTriggersGetResponse200ItemsTypeForResponse(
+class AgentsReposOwnerRepoAutomationsAvailableToolsGetResponse200PropToolGroupsItemsPropToolsItemsTypeForResponse(
     TypedDict
 ):
-    """AgentsReposOwnerRepoAutomationsAvailableTriggersGetResponse200Items
+    """AgentsReposOwnerRepoAutomationsAvailableToolsGetResponse200PropToolGroupsItemsPr
+    opToolsItems
 
-    An available trigger for automations
+    A tool that can be selected for use in an automation.
     """
 
     id: str
     title: str
     description: str
-    fields: list[
-        AgentsReposOwnerRepoAutomationsAvailableTriggersGetResponse200ItemsPropFieldsItemsTypeForResponse
-    ]
+    scope: NotRequired[Literal["read", "write"]]
 
 
-class AgentsReposOwnerRepoAutomationsAvailableTriggersGetResponse200ItemsPropFieldsItemsType(
+class AgentsReposOwnerRepoAutomationsAvailableToolsGetResponse200PropMcpServersItemsType(
     TypedDict
 ):
-    """AgentsReposOwnerRepoAutomationsAvailableTriggersGetResponse200ItemsPropFieldsIte
-    ms
+    """AgentsReposOwnerRepoAutomationsAvailableToolsGetResponse200PropMcpServersItems
 
-    A filter that can be configured when using a trigger in an automation.
+    A projection of a repository MCP server's configured tool allowlist, not live
+    tool discovery or a guarantee of runtime availability.
+    """
+
+    name: str
+    tools: list[
+        AgentsReposOwnerRepoAutomationsAvailableToolsGetResponse200PropMcpServersItemsPropToolsItemsType
+    ]
+    supports_wildcard: bool
+
+
+class AgentsReposOwnerRepoAutomationsAvailableToolsGetResponse200PropMcpServersItemsTypeForResponse(
+    TypedDict
+):
+    """AgentsReposOwnerRepoAutomationsAvailableToolsGetResponse200PropMcpServersItems
+
+    A projection of a repository MCP server's configured tool allowlist, not live
+    tool discovery or a guarantee of runtime availability.
+    """
+
+    name: str
+    tools: list[
+        AgentsReposOwnerRepoAutomationsAvailableToolsGetResponse200PropMcpServersItemsPropToolsItemsTypeForResponse
+    ]
+    supports_wildcard: bool
+
+
+class AgentsReposOwnerRepoAutomationsAvailableToolsGetResponse200PropMcpServersItemsPropToolsItemsType(
+    TypedDict
+):
+    """AgentsReposOwnerRepoAutomationsAvailableToolsGetResponse200PropMcpServersItemsPr
+    opToolsItems
+
+    An explicitly configured MCP tool with a server-qualified ID. Descriptions and
+    input schemas are not discovered.
     """
 
     id: str
-    label: str
-    required: bool
-    description: NotRequired[str]
-    schema: Union[
-        AgentsReposOwnerRepoAutomationsAvailableTriggersGetResponse200ItemsPropFieldsItemsPropSchemaOneof0Type,
-        AgentsReposOwnerRepoAutomationsAvailableTriggersGetResponse200ItemsPropFieldsItemsPropSchemaOneof1Type,
-        AgentsReposOwnerRepoAutomationsAvailableTriggersGetResponse200ItemsPropFieldsItemsPropSchemaOneof2Type,
-    ]
 
 
-class AgentsReposOwnerRepoAutomationsAvailableTriggersGetResponse200ItemsPropFieldsItemsTypeForResponse(
+class AgentsReposOwnerRepoAutomationsAvailableToolsGetResponse200PropMcpServersItemsPropToolsItemsTypeForResponse(
     TypedDict
 ):
-    """AgentsReposOwnerRepoAutomationsAvailableTriggersGetResponse200ItemsPropFieldsIte
-    ms
+    """AgentsReposOwnerRepoAutomationsAvailableToolsGetResponse200PropMcpServersItemsPr
+    opToolsItems
 
-    A filter that can be configured when using a trigger in an automation.
+    An explicitly configured MCP tool with a server-qualified ID. Descriptions and
+    input schemas are not discovered.
     """
 
     id: str
-    label: str
-    required: bool
-    description: NotRequired[str]
-    schema: Union[
-        AgentsReposOwnerRepoAutomationsAvailableTriggersGetResponse200ItemsPropFieldsItemsPropSchemaOneof0TypeForResponse,
-        AgentsReposOwnerRepoAutomationsAvailableTriggersGetResponse200ItemsPropFieldsItemsPropSchemaOneof1TypeForResponse,
-        AgentsReposOwnerRepoAutomationsAvailableTriggersGetResponse200ItemsPropFieldsItemsPropSchemaOneof2TypeForResponse,
-    ]
-
-
-class AgentsReposOwnerRepoAutomationsAvailableTriggersGetResponse200ItemsPropFieldsItemsPropSchemaOneof0Type(
-    TypedDict
-):
-    """AgentsReposOwnerRepoAutomationsAvailableTriggersGetResponse200ItemsPropFieldsIte
-    msPropSchemaOneof0
-    """
-
-    type: Literal["string"]
-    enum: NotRequired[list[str]]
-    min_length: NotRequired[int]
-
-
-class AgentsReposOwnerRepoAutomationsAvailableTriggersGetResponse200ItemsPropFieldsItemsPropSchemaOneof0TypeForResponse(
-    TypedDict
-):
-    """AgentsReposOwnerRepoAutomationsAvailableTriggersGetResponse200ItemsPropFieldsIte
-    msPropSchemaOneof0
-    """
-
-    type: Literal["string"]
-    enum: NotRequired[list[str]]
-    min_length: NotRequired[int]
-
-
-class AgentsReposOwnerRepoAutomationsAvailableTriggersGetResponse200ItemsPropFieldsItemsPropSchemaOneof2Type(
-    TypedDict
-):
-    """AgentsReposOwnerRepoAutomationsAvailableTriggersGetResponse200ItemsPropFieldsIte
-    msPropSchemaOneof2
-    """
-
-    type: Literal["integer"]
-    enum: NotRequired[list[int]]
-    minimum: NotRequired[int]
-    maximum: NotRequired[int]
-
-
-class AgentsReposOwnerRepoAutomationsAvailableTriggersGetResponse200ItemsPropFieldsItemsPropSchemaOneof2TypeForResponse(
-    TypedDict
-):
-    """AgentsReposOwnerRepoAutomationsAvailableTriggersGetResponse200ItemsPropFieldsIte
-    msPropSchemaOneof2
-    """
-
-    type: Literal["integer"]
-    enum: NotRequired[list[int]]
-    minimum: NotRequired[int]
-    maximum: NotRequired[int]
-
-
-class AgentsReposOwnerRepoAutomationsAvailableTriggersGetResponse200ItemsPropFieldsItemsPropSchemaOneof1Type(
-    TypedDict
-):
-    """AgentsReposOwnerRepoAutomationsAvailableTriggersGetResponse200ItemsPropFieldsIte
-    msPropSchemaOneof1
-    """
-
-    type: Literal["array"]
-    items: AgentsReposOwnerRepoAutomationsAvailableTriggersGetResponse200ItemsPropFieldsItemsPropSchemaOneof1PropItemsType
-    min_items: NotRequired[int]
-    max_items: NotRequired[int]
-    unique_items: NotRequired[bool]
-
-
-class AgentsReposOwnerRepoAutomationsAvailableTriggersGetResponse200ItemsPropFieldsItemsPropSchemaOneof1TypeForResponse(
-    TypedDict
-):
-    """AgentsReposOwnerRepoAutomationsAvailableTriggersGetResponse200ItemsPropFieldsIte
-    msPropSchemaOneof1
-    """
-
-    type: Literal["array"]
-    items: AgentsReposOwnerRepoAutomationsAvailableTriggersGetResponse200ItemsPropFieldsItemsPropSchemaOneof1PropItemsTypeForResponse
-    min_items: NotRequired[int]
-    max_items: NotRequired[int]
-    unique_items: NotRequired[bool]
-
-
-class AgentsReposOwnerRepoAutomationsAvailableTriggersGetResponse200ItemsPropFieldsItemsPropSchemaOneof1PropItemsType(
-    TypedDict
-):
-    """AgentsReposOwnerRepoAutomationsAvailableTriggersGetResponse200ItemsPropFieldsIte
-    msPropSchemaOneof1PropItems
-    """
-
-    type: Literal["string"]
-    enum: NotRequired[list[str]]
-    min_length: NotRequired[int]
-
-
-class AgentsReposOwnerRepoAutomationsAvailableTriggersGetResponse200ItemsPropFieldsItemsPropSchemaOneof1PropItemsTypeForResponse(
-    TypedDict
-):
-    """AgentsReposOwnerRepoAutomationsAvailableTriggersGetResponse200ItemsPropFieldsIte
-    msPropSchemaOneof1PropItems
-    """
-
-    type: Literal["string"]
-    enum: NotRequired[list[str]]
-    min_length: NotRequired[int]
 
 
 __all__ = (
-    "AgentsReposOwnerRepoAutomationsAvailableTriggersGetResponse200ItemsPropFieldsItemsPropSchemaOneof0Type",
-    "AgentsReposOwnerRepoAutomationsAvailableTriggersGetResponse200ItemsPropFieldsItemsPropSchemaOneof0TypeForResponse",
-    "AgentsReposOwnerRepoAutomationsAvailableTriggersGetResponse200ItemsPropFieldsItemsPropSchemaOneof1PropItemsType",
-    "AgentsReposOwnerRepoAutomationsAvailableTriggersGetResponse200ItemsPropFieldsItemsPropSchemaOneof1PropItemsTypeForResponse",
-    "AgentsReposOwnerRepoAutomationsAvailableTriggersGetResponse200ItemsPropFieldsItemsPropSchemaOneof1Type",
-    "AgentsReposOwnerRepoAutomationsAvailableTriggersGetResponse200ItemsPropFieldsItemsPropSchemaOneof1TypeForResponse",
-    "AgentsReposOwnerRepoAutomationsAvailableTriggersGetResponse200ItemsPropFieldsItemsPropSchemaOneof2Type",
-    "AgentsReposOwnerRepoAutomationsAvailableTriggersGetResponse200ItemsPropFieldsItemsPropSchemaOneof2TypeForResponse",
-    "AgentsReposOwnerRepoAutomationsAvailableTriggersGetResponse200ItemsPropFieldsItemsType",
-    "AgentsReposOwnerRepoAutomationsAvailableTriggersGetResponse200ItemsPropFieldsItemsTypeForResponse",
-    "AgentsReposOwnerRepoAutomationsAvailableTriggersGetResponse200ItemsType",
-    "AgentsReposOwnerRepoAutomationsAvailableTriggersGetResponse200ItemsTypeForResponse",
+    "AgentsReposOwnerRepoAutomationsAvailableToolsGetResponse200PropMcpServersItemsPropToolsItemsType",
+    "AgentsReposOwnerRepoAutomationsAvailableToolsGetResponse200PropMcpServersItemsPropToolsItemsTypeForResponse",
+    "AgentsReposOwnerRepoAutomationsAvailableToolsGetResponse200PropMcpServersItemsType",
+    "AgentsReposOwnerRepoAutomationsAvailableToolsGetResponse200PropMcpServersItemsTypeForResponse",
+    "AgentsReposOwnerRepoAutomationsAvailableToolsGetResponse200PropToolGroupsItemsPropToolsItemsType",
+    "AgentsReposOwnerRepoAutomationsAvailableToolsGetResponse200PropToolGroupsItemsPropToolsItemsTypeForResponse",
+    "AgentsReposOwnerRepoAutomationsAvailableToolsGetResponse200PropToolGroupsItemsType",
+    "AgentsReposOwnerRepoAutomationsAvailableToolsGetResponse200PropToolGroupsItemsTypeForResponse",
+    "AgentsReposOwnerRepoAutomationsAvailableToolsGetResponse200Type",
+    "AgentsReposOwnerRepoAutomationsAvailableToolsGetResponse200TypeForResponse",
 )

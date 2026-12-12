@@ -9,39 +9,25 @@ See https://github.com/github/rest-api-description for more information.
 
 from __future__ import annotations
 
-from typing import Union
-
 from pydantic import Field
 
-from githubkit.compat import PYDANTIC_V2, GitHubModel, model_rebuild
+from githubkit.compat import GitHubModel, model_rebuild
+from githubkit.typing import Missing
+from githubkit.utils import UNSET
 
 
-class OrgsOrgPropertiesInstallationsValuesPropertyNamePatchBody(GitHubModel):
-    """OrgsOrgPropertiesInstallationsValuesPropertyNamePatchBody"""
+class OrgsOrgProjectsV2ProjectNumberDraftsPostBody(GitHubModel):
+    """OrgsOrgProjectsV2ProjectNumberDraftsPostBody"""
 
-    repository_values: list[RepositoryExternalPropertyPayload] = Field(
-        max_length=100 if PYDANTIC_V2 else None,
-        min_length=1 if PYDANTIC_V2 else None,
-        description="The names of repositories and the values that the named external custom property will be set to.",
+    title: str = Field(
+        description="The title of the draft issue item to create in the project."
+    )
+    body: Missing[str] = Field(
+        default=UNSET,
+        description="The body content of the draft issue item to create in the project.",
     )
 
 
-class RepositoryExternalPropertyPayload(GitHubModel):
-    """Repository External Custom Property Value Payload
+model_rebuild(OrgsOrgProjectsV2ProjectNumberDraftsPostBody)
 
-    Repository name and associated external custom property value
-    """
-
-    repository_name: str = Field(description="The name of the repository")
-    value: Union[str, None] = Field(
-        description="The value assigned to the repository. Set to `null` to unset the value for this repository."
-    )
-
-
-model_rebuild(OrgsOrgPropertiesInstallationsValuesPropertyNamePatchBody)
-model_rebuild(RepositoryExternalPropertyPayload)
-
-__all__ = (
-    "OrgsOrgPropertiesInstallationsValuesPropertyNamePatchBody",
-    "RepositoryExternalPropertyPayload",
-)
+__all__ = ("OrgsOrgProjectsV2ProjectNumberDraftsPostBody",)

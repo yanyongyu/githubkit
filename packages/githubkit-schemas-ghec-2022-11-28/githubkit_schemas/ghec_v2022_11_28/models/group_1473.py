@@ -9,31 +9,28 @@ See https://github.com/github/rest-api-description for more information.
 
 from __future__ import annotations
 
+from typing import Literal, Union
+
 from pydantic import Field
 
-from githubkit.compat import GitHubModel, model_rebuild
-from githubkit.typing import Missing
-from githubkit.utils import UNSET
+from githubkit.compat import PYDANTIC_V2, GitHubModel, model_rebuild
+from githubkit.typing import UniqueList
 
 
-class EnterprisesEnterpriseCredentialAuthorizationsRevokeCredentialTypePostResponse202(
-    GitHubModel
-):
-    """EnterprisesEnterpriseCredentialAuthorizationsRevokeCredentialTypePostResponse202"""
+class EnterprisesEnterpriseCredentialAuthorizationsPostBody(GitHubModel):
+    """EnterprisesEnterpriseCredentialAuthorizationsPostBody"""
 
-    message: Missing[str] = Field(
-        default=UNSET, description="A message indicating the revocation has been queued"
+    credential_id: Union[int, str] = Field()
+    credential_type: Literal["classic_pat", "ssh_key"] = Field(
+        description="The type of credential to authorize."
     )
-    warning: Missing[str] = Field(
-        default=UNSET,
-        description="A warning message if the token used for this request may be revoked",
+    organizations: UniqueList[str] = Field(
+        max_length=50 if PYDANTIC_V2 else None,
+        min_length=1 if PYDANTIC_V2 else None,
+        description="Organization slugs within the enterprise. A maximum of 50 organizations can be specified.",
     )
 
 
-model_rebuild(
-    EnterprisesEnterpriseCredentialAuthorizationsRevokeCredentialTypePostResponse202
-)
+model_rebuild(EnterprisesEnterpriseCredentialAuthorizationsPostBody)
 
-__all__ = (
-    "EnterprisesEnterpriseCredentialAuthorizationsRevokeCredentialTypePostResponse202",
-)
+__all__ = ("EnterprisesEnterpriseCredentialAuthorizationsPostBody",)

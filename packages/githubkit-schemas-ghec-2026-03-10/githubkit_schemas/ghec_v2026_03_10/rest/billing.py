@@ -129,7 +129,10 @@ class BillingClient:
         See also: https://docs.github.com/enterprise-cloud@latest/rest/enterprise-admin/licensing#get-github-advanced-security-active-committers-for-an-enterprise
         """
 
-        from ..models import AdvancedSecurityActiveCommitters
+        from ..models import (
+            AdvancedSecurityActiveCommitters,
+            EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
+        )
 
         url = f"/enterprises/{enterprise}/settings/billing/advanced-security"
 
@@ -148,6 +151,9 @@ class BillingClient:
             headers=exclude_unset(headers),
             stream=stream,
             response_model=AdvancedSecurityActiveCommitters,
+            error_models={
+                "503": EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
+            },
         )
 
     async def async_get_github_advanced_security_billing_ghe(
@@ -178,7 +184,10 @@ class BillingClient:
         See also: https://docs.github.com/enterprise-cloud@latest/rest/enterprise-admin/licensing#get-github-advanced-security-active-committers-for-an-enterprise
         """
 
-        from ..models import AdvancedSecurityActiveCommitters
+        from ..models import (
+            AdvancedSecurityActiveCommitters,
+            EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
+        )
 
         url = f"/enterprises/{enterprise}/settings/billing/advanced-security"
 
@@ -197,6 +206,9 @@ class BillingClient:
             headers=exclude_unset(headers),
             stream=stream,
             response_model=AdvancedSecurityActiveCommitters,
+            error_models={
+                "503": EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
+            },
         )
 
     def get_github_billing_ai_credit_usage_report_ghe(
@@ -2432,6 +2444,7 @@ class BillingClient:
             stream=stream,
             response_model=UsageReportExportList,
             error_models={
+                "400": BasicError,
                 "401": BasicError,
                 "403": BasicError,
                 "404": BasicError,
@@ -2473,6 +2486,7 @@ class BillingClient:
             stream=stream,
             response_model=UsageReportExportList,
             error_models={
+                "400": BasicError,
                 "401": BasicError,
                 "403": BasicError,
                 "404": BasicError,
@@ -2675,6 +2689,7 @@ class BillingClient:
             stream=stream,
             response_model=UsageReportExport,
             error_models={
+                "400": BasicError,
                 "401": BasicError,
                 "403": BasicError,
                 "404": BasicError,
@@ -2717,6 +2732,7 @@ class BillingClient:
             stream=stream,
             response_model=UsageReportExport,
             error_models={
+                "400": BasicError,
                 "401": BasicError,
                 "403": BasicError,
                 "404": BasicError,
@@ -2991,7 +3007,10 @@ class BillingClient:
         See also: https://docs.github.com/enterprise-cloud@latest/rest/billing/billing#get-github-advanced-security-active-committers-for-an-organization
         """
 
-        from ..models import AdvancedSecurityActiveCommitters
+        from ..models import (
+            AdvancedSecurityActiveCommitters,
+            EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
+        )
 
         url = f"/orgs/{org}/settings/billing/advanced-security"
 
@@ -3010,6 +3029,9 @@ class BillingClient:
             headers=exclude_unset(headers),
             stream=stream,
             response_model=AdvancedSecurityActiveCommitters,
+            error_models={
+                "503": EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
+            },
         )
 
     async def async_get_github_advanced_security_billing_org(
@@ -3042,7 +3064,10 @@ class BillingClient:
         See also: https://docs.github.com/enterprise-cloud@latest/rest/billing/billing#get-github-advanced-security-active-committers-for-an-organization
         """
 
-        from ..models import AdvancedSecurityActiveCommitters
+        from ..models import (
+            AdvancedSecurityActiveCommitters,
+            EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
+        )
 
         url = f"/orgs/{org}/settings/billing/advanced-security"
 
@@ -3061,4 +3086,7 @@ class BillingClient:
             headers=exclude_unset(headers),
             stream=stream,
             response_model=AdvancedSecurityActiveCommitters,
+            error_models={
+                "503": EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
+            },
         )

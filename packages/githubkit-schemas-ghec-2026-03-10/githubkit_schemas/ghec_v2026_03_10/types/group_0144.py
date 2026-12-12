@@ -13,14 +13,15 @@ from typing import Literal, Union
 from typing_extensions import NotRequired, TypedDict
 
 
-class CustomPropertyBatchItemPayloadType(TypedDict):
-    """Custom Property Batch Item Payload
+class CustomPropertyType(TypedDict):
+    """Organization Custom Property
 
-    Payload for a single custom property definition when creating or updating custom
-    properties in a batch
+    Custom property defined on an organization
     """
 
     property_name: str
+    url: NotRequired[str]
+    source_type: NotRequired[Literal["organization", "enterprise"]]
     value_type: Literal["string", "single_select", "multi_select", "true_false", "url"]
     required: NotRequired[bool]
     default_value: NotRequired[Union[str, list[str], None]]
@@ -33,14 +34,15 @@ class CustomPropertyBatchItemPayloadType(TypedDict):
     require_explicit_values: NotRequired[bool]
 
 
-class CustomPropertyBatchItemPayloadTypeForResponse(TypedDict):
-    """Custom Property Batch Item Payload
+class CustomPropertyTypeForResponse(TypedDict):
+    """Organization Custom Property
 
-    Payload for a single custom property definition when creating or updating custom
-    properties in a batch
+    Custom property defined on an organization
     """
 
     property_name: str
+    url: NotRequired[str]
+    source_type: NotRequired[Literal["organization", "enterprise"]]
     value_type: Literal["string", "single_select", "multi_select", "true_false", "url"]
     required: NotRequired[bool]
     default_value: NotRequired[Union[str, list[str], None]]
@@ -54,6 +56,6 @@ class CustomPropertyBatchItemPayloadTypeForResponse(TypedDict):
 
 
 __all__ = (
-    "CustomPropertyBatchItemPayloadType",
-    "CustomPropertyBatchItemPayloadTypeForResponse",
+    "CustomPropertyType",
+    "CustomPropertyTypeForResponse",
 )

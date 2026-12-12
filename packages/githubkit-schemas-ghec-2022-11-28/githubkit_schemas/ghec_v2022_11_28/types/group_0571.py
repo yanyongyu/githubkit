@@ -9,31 +9,56 @@ See https://github.com/github/rest-api-description for more information.
 
 from __future__ import annotations
 
-from typing import Literal
+from typing import Union
 from typing_extensions import TypedDict
 
-
-class CopilotCodeReviewRequestType(TypedDict):
-    """Copilot Code Review Request
-
-    A request for Copilot to review a pull request.
-    """
-
-    node_id: str
-    state: Literal["PENDING"]
+from .group_0003 import SimpleUserType, SimpleUserTypeForResponse
+from .group_0020 import RepositoryType, RepositoryTypeForResponse
 
 
-class CopilotCodeReviewRequestTypeForResponse(TypedDict):
-    """Copilot Code Review Request
+class PullRequestPropHeadType(TypedDict):
+    """PullRequestPropHead"""
 
-    A request for Copilot to review a pull request.
-    """
+    label: Union[str, None]
+    ref: str
+    repo: Union[RepositoryType, None]
+    sha: str
+    user: Union[SimpleUserType, None]
 
-    node_id: str
-    state: Literal["PENDING"]
+
+class PullRequestPropHeadTypeForResponse(TypedDict):
+    """PullRequestPropHead"""
+
+    label: Union[str, None]
+    ref: str
+    repo: Union[RepositoryTypeForResponse, None]
+    sha: str
+    user: Union[SimpleUserTypeForResponse, None]
+
+
+class PullRequestPropBaseType(TypedDict):
+    """PullRequestPropBase"""
+
+    label: str
+    ref: str
+    repo: RepositoryType
+    sha: str
+    user: SimpleUserType
+
+
+class PullRequestPropBaseTypeForResponse(TypedDict):
+    """PullRequestPropBase"""
+
+    label: str
+    ref: str
+    repo: RepositoryTypeForResponse
+    sha: str
+    user: SimpleUserTypeForResponse
 
 
 __all__ = (
-    "CopilotCodeReviewRequestType",
-    "CopilotCodeReviewRequestTypeForResponse",
+    "PullRequestPropBaseType",
+    "PullRequestPropBaseTypeForResponse",
+    "PullRequestPropHeadType",
+    "PullRequestPropHeadTypeForResponse",
 )

@@ -13,8 +13,8 @@ from typing import Literal
 from typing_extensions import NotRequired, TypedDict
 
 
-class AgentsReposOwnerRepoAutomationsAutomationIdGetResponse422Type(TypedDict):
-    """AgentsReposOwnerRepoAutomationsAutomationIdGetResponse422
+class AgentsReposOwnerRepoAutomationsConfigurationGetResponse503Type(TypedDict):
+    """AgentsReposOwnerRepoAutomationsConfigurationGetResponse503
 
     Structured error response following GitHub REST API conventions.
     For 422 Unprocessable Entity the errors array contains validation
@@ -25,7 +25,7 @@ class AgentsReposOwnerRepoAutomationsAutomationIdGetResponse422Type(TypedDict):
     message: str
     errors: NotRequired[
         list[
-            AgentsReposOwnerRepoAutomationsAutomationIdGetResponse422PropErrorsItemsType
+            AgentsReposOwnerRepoAutomationsConfigurationGetResponse503PropErrorsItemsType
         ]
     ]
     documentation_url: str
@@ -33,10 +33,10 @@ class AgentsReposOwnerRepoAutomationsAutomationIdGetResponse422Type(TypedDict):
     limited_resource: NotRequired[str]
 
 
-class AgentsReposOwnerRepoAutomationsAutomationIdGetResponse422TypeForResponse(
+class AgentsReposOwnerRepoAutomationsConfigurationGetResponse503TypeForResponse(
     TypedDict
 ):
-    """AgentsReposOwnerRepoAutomationsAutomationIdGetResponse422
+    """AgentsReposOwnerRepoAutomationsConfigurationGetResponse503
 
     Structured error response following GitHub REST API conventions.
     For 422 Unprocessable Entity the errors array contains validation
@@ -47,7 +47,7 @@ class AgentsReposOwnerRepoAutomationsAutomationIdGetResponse422TypeForResponse(
     message: str
     errors: NotRequired[
         list[
-            AgentsReposOwnerRepoAutomationsAutomationIdGetResponse422PropErrorsItemsTypeForResponse
+            AgentsReposOwnerRepoAutomationsConfigurationGetResponse503PropErrorsItemsTypeForResponse
         ]
     ]
     documentation_url: str
@@ -55,10 +55,10 @@ class AgentsReposOwnerRepoAutomationsAutomationIdGetResponse422TypeForResponse(
     limited_resource: NotRequired[str]
 
 
-class AgentsReposOwnerRepoAutomationsAutomationIdGetResponse422PropErrorsItemsType(
+class AgentsReposOwnerRepoAutomationsConfigurationGetResponse503PropErrorsItemsType(
     TypedDict
 ):
-    """AgentsReposOwnerRepoAutomationsAutomationIdGetResponse422PropErrorsItems
+    """AgentsReposOwnerRepoAutomationsConfigurationGetResponse503PropErrorsItems
 
     A single validation error
     """
@@ -74,10 +74,10 @@ class AgentsReposOwnerRepoAutomationsAutomationIdGetResponse422PropErrorsItemsTy
     message: NotRequired[str]
 
 
-class AgentsReposOwnerRepoAutomationsAutomationIdGetResponse422PropErrorsItemsTypeForResponse(
+class AgentsReposOwnerRepoAutomationsConfigurationGetResponse503PropErrorsItemsTypeForResponse(
     TypedDict
 ):
-    """AgentsReposOwnerRepoAutomationsAutomationIdGetResponse422PropErrorsItems
+    """AgentsReposOwnerRepoAutomationsConfigurationGetResponse503PropErrorsItems
 
     A single validation error
     """
@@ -94,8 +94,8 @@ class AgentsReposOwnerRepoAutomationsAutomationIdGetResponse422PropErrorsItemsTy
 
 
 __all__ = (
-    "AgentsReposOwnerRepoAutomationsAutomationIdGetResponse422PropErrorsItemsType",
-    "AgentsReposOwnerRepoAutomationsAutomationIdGetResponse422PropErrorsItemsTypeForResponse",
-    "AgentsReposOwnerRepoAutomationsAutomationIdGetResponse422Type",
-    "AgentsReposOwnerRepoAutomationsAutomationIdGetResponse422TypeForResponse",
+    "AgentsReposOwnerRepoAutomationsConfigurationGetResponse503PropErrorsItemsType",
+    "AgentsReposOwnerRepoAutomationsConfigurationGetResponse503PropErrorsItemsTypeForResponse",
+    "AgentsReposOwnerRepoAutomationsConfigurationGetResponse503Type",
+    "AgentsReposOwnerRepoAutomationsConfigurationGetResponse503TypeForResponse",
 )

@@ -9,90 +9,35 @@ See https://github.com/github/rest-api-description for more information.
 
 from __future__ import annotations
 
-import datetime as _dt
-from typing import Literal, Union
-from typing_extensions import NotRequired, TypedDict
+from typing import Union
+from typing_extensions import TypedDict
 
 
-class UserIssueFieldType(TypedDict):
-    """User Issue Field
+class EmailType(TypedDict):
+    """Email
 
-    A custom attribute defined by a personal account for attaching structured data
-    to issues.
+    Email
     """
 
-    id: int
-    node_id: str
-    name: str
-    description: NotRequired[Union[str, None]]
-    data_type: Literal["text", "date", "single_select", "multi_select", "number"]
-    visibility: NotRequired[Literal["restricted", "all"]]
-    options: NotRequired[Union[list[UserIssueFieldPropOptionsItemsType], None]]
-    created_at: NotRequired[_dt.datetime]
-    updated_at: NotRequired[_dt.datetime]
+    email: str
+    primary: bool
+    verified: bool
+    visibility: Union[str, None]
 
 
-class UserIssueFieldTypeForResponse(TypedDict):
-    """User Issue Field
+class EmailTypeForResponse(TypedDict):
+    """Email
 
-    A custom attribute defined by a personal account for attaching structured data
-    to issues.
+    Email
     """
 
-    id: int
-    node_id: str
-    name: str
-    description: NotRequired[Union[str, None]]
-    data_type: Literal["text", "date", "single_select", "multi_select", "number"]
-    visibility: NotRequired[Literal["restricted", "all"]]
-    options: NotRequired[
-        Union[list[UserIssueFieldPropOptionsItemsTypeForResponse], None]
-    ]
-    created_at: NotRequired[str]
-    updated_at: NotRequired[str]
-
-
-class UserIssueFieldPropOptionsItemsType(TypedDict):
-    """UserIssueFieldPropOptionsItems"""
-
-    id: int
-    name: str
-    description: NotRequired[Union[str, None]]
-    color: NotRequired[
-        Union[
-            Literal[
-                "gray", "blue", "green", "yellow", "orange", "red", "pink", "purple"
-            ],
-            None,
-        ]
-    ]
-    priority: NotRequired[Union[int, None]]
-    created_at: NotRequired[_dt.datetime]
-    updated_at: NotRequired[_dt.datetime]
-
-
-class UserIssueFieldPropOptionsItemsTypeForResponse(TypedDict):
-    """UserIssueFieldPropOptionsItems"""
-
-    id: int
-    name: str
-    description: NotRequired[Union[str, None]]
-    color: NotRequired[
-        Union[
-            Literal[
-                "gray", "blue", "green", "yellow", "orange", "red", "pink", "purple"
-            ],
-            None,
-        ]
-    ]
-    priority: NotRequired[Union[int, None]]
-    created_at: NotRequired[str]
-    updated_at: NotRequired[str]
+    email: str
+    primary: bool
+    verified: bool
+    visibility: Union[str, None]
 
 
 __all__ = (
-    "UserIssueFieldPropOptionsItemsType",
-    "UserIssueFieldPropOptionsItemsTypeForResponse",
-    "UserIssueFieldType",
-    "UserIssueFieldTypeForResponse",
+    "EmailType",
+    "EmailTypeForResponse",
 )

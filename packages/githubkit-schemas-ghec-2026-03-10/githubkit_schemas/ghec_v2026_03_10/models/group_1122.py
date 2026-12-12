@@ -17,17 +17,17 @@ from githubkit.compat import GitHubModel, model_rebuild
 from githubkit.typing import Missing
 from githubkit.utils import UNSET
 
-from .group_0673 import EnterpriseWebhooks
-from .group_0674 import SimpleInstallation
-from .group_0675 import OrganizationSimpleWebhooks
-from .group_0676 import RepositoryWebhooks
-from .group_0727 import PublicMonitoringAlertWebhook
+from .group_0675 import EnterpriseWebhooks
+from .group_0676 import SimpleInstallation
+from .group_0677 import OrganizationSimpleWebhooks
+from .group_0678 import RepositoryWebhooks
+from .group_0729 import PublicMonitoringAlertWebhook
 
 
-class WebhookSecretScanningPublicMonitoringAlertValidated(GitHubModel):
-    """secret_scanning_public_monitoring_alert validated event"""
+class WebhookSecretScanningPublicMonitoringAlertCreated(GitHubModel):
+    """secret_scanning_public_monitoring_alert created event"""
 
-    action: Literal["validated"] = Field()
+    action: Literal["created"] = Field()
     alert: PublicMonitoringAlertWebhook = Field(
         title="Public Monitoring Alert Webhook",
         description="A public monitoring alert as delivered via webhook.",
@@ -53,6 +53,6 @@ class WebhookSecretScanningPublicMonitoringAlertValidated(GitHubModel):
     )
 
 
-model_rebuild(WebhookSecretScanningPublicMonitoringAlertValidated)
+model_rebuild(WebhookSecretScanningPublicMonitoringAlertCreated)
 
-__all__ = ("WebhookSecretScanningPublicMonitoringAlertValidated",)
+__all__ = ("WebhookSecretScanningPublicMonitoringAlertCreated",)
