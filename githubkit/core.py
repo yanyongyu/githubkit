@@ -583,7 +583,9 @@ class GitHubCore(Generic[A]):
                 if not do_retry:
                     raise
 
-                time.sleep(retry_after.total_seconds() if retry_after else 60)
+                time.sleep(
+                    retry_after.total_seconds() if retry_after is not None else 60
+                )
                 retry_count += 1
 
     # async request and check
@@ -673,5 +675,7 @@ class GitHubCore(Generic[A]):
                 if not do_retry:
                     raise
 
-                await anyio.sleep(retry_after.total_seconds() if retry_after else 60)
+                await anyio.sleep(
+                    retry_after.total_seconds() if retry_after is not None else 60
+                )
                 retry_count += 1
