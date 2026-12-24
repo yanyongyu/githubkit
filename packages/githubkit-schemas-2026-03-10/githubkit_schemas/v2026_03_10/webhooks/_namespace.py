@@ -28,6 +28,7 @@ if TYPE_CHECKING:
     from .check_run import CheckRunEvent
     from .check_suite import CheckSuiteEvent
     from .code_scanning_alert import CodeScanningAlertEvent
+    from .code_scanning_analysis import CodeScanningAnalysisEvent
     from .commit_comment import CommitCommentEvent
     from .create import CreateEvent
     from .custom_property import CustomPropertyEvent
@@ -108,6 +109,7 @@ EventNameType: TypeAlias = Literal[
     "check_run",
     "check_suite",
     "code_scanning_alert",
+    "code_scanning_analysis",
     "commit_comment",
     "create",
     "custom_property",
@@ -187,6 +189,7 @@ VALID_EVENT_NAMES: set[EventNameType] = {
     "check_run",
     "check_suite",
     "code_scanning_alert",
+    "code_scanning_analysis",
     "commit_comment",
     "create",
     "custom_property",
@@ -303,6 +306,11 @@ class WebhookNamespace:
     def parse(
         name: Literal["code_scanning_alert"], payload: str | bytes
     ) -> "CodeScanningAlertEvent": ...
+    @overload
+    @staticmethod
+    def parse(
+        name: Literal["code_scanning_analysis"], payload: str | bytes
+    ) -> "CodeScanningAnalysisEvent": ...
     @overload
     @staticmethod
     def parse(
@@ -687,6 +695,11 @@ class WebhookNamespace:
     def parse_obj(
         name: Literal["code_scanning_alert"], payload: Mapping[str, Any]
     ) -> "CodeScanningAlertEvent": ...
+    @overload
+    @staticmethod
+    def parse_obj(
+        name: Literal["code_scanning_analysis"], payload: Mapping[str, Any]
+    ) -> "CodeScanningAnalysisEvent": ...
     @overload
     @staticmethod
     def parse_obj(

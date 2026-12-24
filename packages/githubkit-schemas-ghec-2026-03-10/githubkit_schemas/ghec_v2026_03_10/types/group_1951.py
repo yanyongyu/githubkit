@@ -9,27 +9,26 @@ See https://github.com/github/rest-api-description for more information.
 
 from __future__ import annotations
 
-from typing import Literal
 from typing_extensions import NotRequired, TypedDict
 
 
-class ReposOwnerRepoPullsPullNumberReviewsReviewIdDismissalsPutBodyType(TypedDict):
-    """ReposOwnerRepoPullsPullNumberReviewsReviewIdDismissalsPutBody"""
+class ReposOwnerRepoPullsPullNumberArtifactsIdentifierPatchBodyAnyof1Type(TypedDict):
+    """ReposOwnerRepoPullsPullNumberArtifactsIdentifierPatchBodyAnyof1"""
 
-    message: str
-    event: NotRequired[Literal["DISMISS"]]
+    body: NotRequired[str]
+    commit_oid: str
 
 
-class ReposOwnerRepoPullsPullNumberReviewsReviewIdDismissalsPutBodyTypeForResponse(
+class ReposOwnerRepoPullsPullNumberArtifactsIdentifierPatchBodyAnyof1TypeForResponse(
     TypedDict
 ):
-    """ReposOwnerRepoPullsPullNumberReviewsReviewIdDismissalsPutBody"""
+    """ReposOwnerRepoPullsPullNumberArtifactsIdentifierPatchBodyAnyof1"""
 
-    message: str
-    event: NotRequired[Literal["DISMISS"]]
+    body: NotRequired[str]
+    commit_oid: str
 
 
 __all__ = (
-    "ReposOwnerRepoPullsPullNumberReviewsReviewIdDismissalsPutBodyType",
-    "ReposOwnerRepoPullsPullNumberReviewsReviewIdDismissalsPutBodyTypeForResponse",
+    "ReposOwnerRepoPullsPullNumberArtifactsIdentifierPatchBodyAnyof1Type",
+    "ReposOwnerRepoPullsPullNumberArtifactsIdentifierPatchBodyAnyof1TypeForResponse",
 )

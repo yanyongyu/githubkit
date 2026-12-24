@@ -20,7 +20,7 @@ class RepositoryRuleCodeQualityPropParameters(GitHubModel):
     """RepositoryRuleCodeQualityPropParameters"""
 
     severity: Literal["errors", "warnings", "notes", "all"] = Field(
-        description="The lowest severity level at which code quality reviews need to be resolved before commits can be merged."
+        description='The lowest severity of code quality findings that must be fixed or dismissed before merging. "All" also includes findings without a severity.'
     )
 
 

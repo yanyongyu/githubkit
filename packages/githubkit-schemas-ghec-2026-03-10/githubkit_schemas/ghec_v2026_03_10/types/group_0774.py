@@ -9,42 +9,59 @@ See https://github.com/github/rest-api-description for more information.
 
 from __future__ import annotations
 
-from typing import Literal
-from typing_extensions import NotRequired, TypedDict
-
-from .group_0003 import SimpleUserType, SimpleUserTypeForResponse
-from .group_0144 import CustomPropertyType, CustomPropertyTypeForResponse
-from .group_0675 import EnterpriseWebhooksType, EnterpriseWebhooksTypeForResponse
-from .group_0676 import SimpleInstallationType, SimpleInstallationTypeForResponse
-from .group_0677 import (
-    OrganizationSimpleWebhooksType,
-    OrganizationSimpleWebhooksTypeForResponse,
-)
+from typing import Union
+from typing_extensions import TypedDict
 
 
-class WebhookCustomPropertyPromotedToEnterpriseType(TypedDict):
-    """custom property promoted to business event"""
+class WebhookCodeScanningAnalysisCompletedPropCodeScanningAnalysisAllof0PropToolsItemsType(
+    TypedDict
+):
+    """WebhookCodeScanningAnalysisCompletedPropCodeScanningAnalysisAllof0PropToolsItems"""
 
-    action: Literal["promote_to_enterprise"]
-    definition: CustomPropertyType
-    enterprise: NotRequired[EnterpriseWebhooksType]
-    installation: NotRequired[SimpleInstallationType]
-    organization: NotRequired[OrganizationSimpleWebhooksType]
-    sender: NotRequired[SimpleUserType]
+    name: str
 
 
-class WebhookCustomPropertyPromotedToEnterpriseTypeForResponse(TypedDict):
-    """custom property promoted to business event"""
+class WebhookCodeScanningAnalysisCompletedPropCodeScanningAnalysisAllof0PropToolsItemsTypeForResponse(
+    TypedDict
+):
+    """WebhookCodeScanningAnalysisCompletedPropCodeScanningAnalysisAllof0PropToolsItems"""
 
-    action: Literal["promote_to_enterprise"]
-    definition: CustomPropertyTypeForResponse
-    enterprise: NotRequired[EnterpriseWebhooksTypeForResponse]
-    installation: NotRequired[SimpleInstallationTypeForResponse]
-    organization: NotRequired[OrganizationSimpleWebhooksTypeForResponse]
-    sender: NotRequired[SimpleUserTypeForResponse]
+    name: str
+
+
+class WebhookCodeScanningAnalysisCompletedPropCodeScanningAnalysisAllof0PropWorkflowRunType(
+    TypedDict
+):
+    """WebhookCodeScanningAnalysisCompletedPropCodeScanningAnalysisAllof0PropWorkflowRu
+    n
+
+    Information about the workflow run that uploaded the SARIF file. This property
+    is omitted for uploads that did not originate from GitHub Actions.
+    """
+
+    id: int
+    run_attempt: int
+    workflow_id: Union[int, None]
+
+
+class WebhookCodeScanningAnalysisCompletedPropCodeScanningAnalysisAllof0PropWorkflowRunTypeForResponse(
+    TypedDict
+):
+    """WebhookCodeScanningAnalysisCompletedPropCodeScanningAnalysisAllof0PropWorkflowRu
+    n
+
+    Information about the workflow run that uploaded the SARIF file. This property
+    is omitted for uploads that did not originate from GitHub Actions.
+    """
+
+    id: int
+    run_attempt: int
+    workflow_id: Union[int, None]
 
 
 __all__ = (
-    "WebhookCustomPropertyPromotedToEnterpriseType",
-    "WebhookCustomPropertyPromotedToEnterpriseTypeForResponse",
+    "WebhookCodeScanningAnalysisCompletedPropCodeScanningAnalysisAllof0PropToolsItemsType",
+    "WebhookCodeScanningAnalysisCompletedPropCodeScanningAnalysisAllof0PropToolsItemsTypeForResponse",
+    "WebhookCodeScanningAnalysisCompletedPropCodeScanningAnalysisAllof0PropWorkflowRunType",
+    "WebhookCodeScanningAnalysisCompletedPropCodeScanningAnalysisAllof0PropWorkflowRunTypeForResponse",
 )

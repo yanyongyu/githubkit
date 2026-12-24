@@ -9,63 +9,104 @@ See https://github.com/github/rest-api-description for more information.
 
 from __future__ import annotations
 
+import datetime as _dt
 from typing import Literal, Union
 from typing_extensions import TypedDict
 
 
-class DependencyGraphDiffItemsType(TypedDict):
-    """DependencyGraphDiffItems"""
+class DependabotMultiEcosystemGroupUpdateType(TypedDict):
+    """Dependabot multi-ecosystem group update
 
-    change_type: Literal["added", "removed"]
-    manifest: str
-    ecosystem: str
-    name: str
-    version: str
-    package_url: Union[str, None]
-    license_: Union[str, None]
-    source_repository_url: Union[str, None]
-    vulnerabilities: list[DependencyGraphDiffItemsPropVulnerabilitiesItemsType]
-    scope: Literal["unknown", "runtime", "development"]
+    The Dependabot version update jobs for a multi-ecosystem group, one per member.
+    """
+
+    multi_ecosystem_group: str
+    jobs: list[DependabotUpdateJobType]
 
 
-class DependencyGraphDiffItemsTypeForResponse(TypedDict):
-    """DependencyGraphDiffItems"""
+class DependabotMultiEcosystemGroupUpdateTypeForResponse(TypedDict):
+    """Dependabot multi-ecosystem group update
 
-    change_type: Literal["added", "removed"]
-    manifest: str
-    ecosystem: str
-    name: str
-    version: str
-    package_url: Union[str, None]
-    license_: Union[str, None]
-    source_repository_url: Union[str, None]
-    vulnerabilities: list[
-        DependencyGraphDiffItemsPropVulnerabilitiesItemsTypeForResponse
+    The Dependabot version update jobs for a multi-ecosystem group, one per member.
+    """
+
+    multi_ecosystem_group: str
+    jobs: list[DependabotUpdateJobTypeForResponse]
+
+
+class DependabotUpdateJobType(TypedDict):
+    """Dependabot update job
+
+    A Dependabot version update job.
+    """
+
+    job_id: int
+    update_config_id: int
+    status: Literal[
+        "queued",
+        "in_progress",
+        "completed",
+        "completed_with_errors",
+        "failed",
+        "cancelled",
     ]
-    scope: Literal["unknown", "runtime", "development"]
+    finished_at: Union[_dt.datetime, None]
+    trigger: Literal["api", "schedule", "button", "config_change", "unknown"]
+    package_ecosystem: Union[str, None]
+    directories: list[str]
+    target_branch: str
+    multi_ecosystem_group: Union[str, None]
+    pull_requests: list[int]
+    errors: list[DependabotUpdateJobPropErrorsItemsType]
+    html_url: str
 
 
-class DependencyGraphDiffItemsPropVulnerabilitiesItemsType(TypedDict):
-    """DependencyGraphDiffItemsPropVulnerabilitiesItems"""
+class DependabotUpdateJobTypeForResponse(TypedDict):
+    """Dependabot update job
 
-    severity: str
-    advisory_ghsa_id: str
-    advisory_summary: str
-    advisory_url: str
+    A Dependabot version update job.
+    """
+
+    job_id: int
+    update_config_id: int
+    status: Literal[
+        "queued",
+        "in_progress",
+        "completed",
+        "completed_with_errors",
+        "failed",
+        "cancelled",
+    ]
+    finished_at: Union[str, None]
+    trigger: Literal["api", "schedule", "button", "config_change", "unknown"]
+    package_ecosystem: Union[str, None]
+    directories: list[str]
+    target_branch: str
+    multi_ecosystem_group: Union[str, None]
+    pull_requests: list[int]
+    errors: list[DependabotUpdateJobPropErrorsItemsTypeForResponse]
+    html_url: str
 
 
-class DependencyGraphDiffItemsPropVulnerabilitiesItemsTypeForResponse(TypedDict):
-    """DependencyGraphDiffItemsPropVulnerabilitiesItems"""
+class DependabotUpdateJobPropErrorsItemsType(TypedDict):
+    """DependabotUpdateJobPropErrorsItems"""
 
-    severity: str
-    advisory_ghsa_id: str
-    advisory_summary: str
-    advisory_url: str
+    type: str
+    message: str
+
+
+class DependabotUpdateJobPropErrorsItemsTypeForResponse(TypedDict):
+    """DependabotUpdateJobPropErrorsItems"""
+
+    type: str
+    message: str
 
 
 __all__ = (
-    "DependencyGraphDiffItemsPropVulnerabilitiesItemsType",
-    "DependencyGraphDiffItemsPropVulnerabilitiesItemsTypeForResponse",
-    "DependencyGraphDiffItemsType",
-    "DependencyGraphDiffItemsTypeForResponse",
+    "DependabotMultiEcosystemGroupUpdateType",
+    "DependabotMultiEcosystemGroupUpdateTypeForResponse",
+    "DependabotUpdateJobPropErrorsItemsType",
+    "DependabotUpdateJobPropErrorsItemsTypeForResponse",
+    "DependabotUpdateJobType",
+    "DependabotUpdateJobTypeForResponse",
 )

@@ -9,29 +9,22 @@ See https://github.com/github/rest-api-description for more information.
 
 from __future__ import annotations
 
-from typing_extensions import TypedDict
-
-from .group_0218 import (
-    SecretScanningCustomPatternToDryRunType,
-    SecretScanningCustomPatternToDryRunTypeForResponse,
-)
+from typing_extensions import NotRequired, TypedDict
 
 
-class ReposOwnerRepoSecretScanningCustomPatternsDryRunsPostBodyType(TypedDict):
-    """ReposOwnerRepoSecretScanningCustomPatternsDryRunsPostBody"""
+class ReposOwnerRepoPullsPullNumberUpdateBranchPutBodyType(TypedDict):
+    """ReposOwnerRepoPullsPullNumberUpdateBranchPutBody"""
 
-    patterns: list[SecretScanningCustomPatternToDryRunType]
+    expected_head_sha: NotRequired[str]
 
 
-class ReposOwnerRepoSecretScanningCustomPatternsDryRunsPostBodyTypeForResponse(
-    TypedDict
-):
-    """ReposOwnerRepoSecretScanningCustomPatternsDryRunsPostBody"""
+class ReposOwnerRepoPullsPullNumberUpdateBranchPutBodyTypeForResponse(TypedDict):
+    """ReposOwnerRepoPullsPullNumberUpdateBranchPutBody"""
 
-    patterns: list[SecretScanningCustomPatternToDryRunTypeForResponse]
+    expected_head_sha: NotRequired[str]
 
 
 __all__ = (
-    "ReposOwnerRepoSecretScanningCustomPatternsDryRunsPostBodyType",
-    "ReposOwnerRepoSecretScanningCustomPatternsDryRunsPostBodyTypeForResponse",
+    "ReposOwnerRepoPullsPullNumberUpdateBranchPutBodyType",
+    "ReposOwnerRepoPullsPullNumberUpdateBranchPutBodyTypeForResponse",
 )

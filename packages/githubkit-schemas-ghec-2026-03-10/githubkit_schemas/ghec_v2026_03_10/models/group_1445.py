@@ -9,25 +9,36 @@ See https://github.com/github/rest-api-description for more information.
 
 from __future__ import annotations
 
+from typing import Literal
+
 from pydantic import Field
 
-from githubkit.compat import GitHubModel, model_rebuild
-from githubkit.typing import Missing
-from githubkit.utils import UNSET
+from githubkit.compat import PYDANTIC_V2, GitHubModel, model_rebuild
 
 
-class EnterprisesEnterpriseCopilotBillingSelectedEnterpriseTeamsDeleteResponse202(
+class EnterprisesEnterpriseCopilotAppsModelPoliciesPatchBody(GitHubModel):
+    """EnterprisesEnterpriseCopilotAppsModelPoliciesPatchBody"""
+
+    models: list[
+        EnterprisesEnterpriseCopilotAppsModelPoliciesPatchBodyPropModelsItems
+    ] = Field(min_length=1 if PYDANTIC_V2 else None)
+
+
+class EnterprisesEnterpriseCopilotAppsModelPoliciesPatchBodyPropModelsItems(
     GitHubModel
 ):
-    """EnterprisesEnterpriseCopilotBillingSelectedEnterpriseTeamsDeleteResponse202"""
+    """EnterprisesEnterpriseCopilotAppsModelPoliciesPatchBodyPropModelsItems"""
 
-    message: Missing[str] = Field(default=UNSET)
+    model_name: str = Field(min_length=1)
+    policy_state: Literal["enabled", "disabled", "optional"] = Field(
+        description="Use `optional` to remove the apps policy."
+    )
 
 
-model_rebuild(
-    EnterprisesEnterpriseCopilotBillingSelectedEnterpriseTeamsDeleteResponse202
-)
+model_rebuild(EnterprisesEnterpriseCopilotAppsModelPoliciesPatchBody)
+model_rebuild(EnterprisesEnterpriseCopilotAppsModelPoliciesPatchBodyPropModelsItems)
 
 __all__ = (
-    "EnterprisesEnterpriseCopilotBillingSelectedEnterpriseTeamsDeleteResponse202",
+    "EnterprisesEnterpriseCopilotAppsModelPoliciesPatchBody",
+    "EnterprisesEnterpriseCopilotAppsModelPoliciesPatchBodyPropModelsItems",
 )

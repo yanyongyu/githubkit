@@ -13,8 +13,26 @@ from typing import Literal
 from typing_extensions import NotRequired, TypedDict
 
 
-class AgentsReposOwnerRepoAutomationTagsTagIdDeleteResponse401Type(TypedDict):
-    """AgentsReposOwnerRepoAutomationTagsTagIdDeleteResponse401
+class AgentsReposOwnerRepoAutomationTagsTagIdGetResponse403Type(TypedDict):
+    """AgentsReposOwnerRepoAutomationTagsTagIdGetResponse403
+
+    Structured error response following GitHub REST API conventions.
+    For 422 Unprocessable Entity the errors array contains validation
+    details; for other error status codes only message and
+    documentation_url are returned.
+    """
+
+    message: str
+    errors: NotRequired[
+        list[AgentsReposOwnerRepoAutomationTagsTagIdGetResponse403PropErrorsItemsType]
+    ]
+    documentation_url: str
+    error_code: NotRequired[str]
+    limited_resource: NotRequired[str]
+
+
+class AgentsReposOwnerRepoAutomationTagsTagIdGetResponse403TypeForResponse(TypedDict):
+    """AgentsReposOwnerRepoAutomationTagsTagIdGetResponse403
 
     Structured error response following GitHub REST API conventions.
     For 422 Unprocessable Entity the errors array contains validation
@@ -25,7 +43,7 @@ class AgentsReposOwnerRepoAutomationTagsTagIdDeleteResponse401Type(TypedDict):
     message: str
     errors: NotRequired[
         list[
-            AgentsReposOwnerRepoAutomationTagsTagIdDeleteResponse401PropErrorsItemsType
+            AgentsReposOwnerRepoAutomationTagsTagIdGetResponse403PropErrorsItemsTypeForResponse
         ]
     ]
     documentation_url: str
@@ -33,32 +51,10 @@ class AgentsReposOwnerRepoAutomationTagsTagIdDeleteResponse401Type(TypedDict):
     limited_resource: NotRequired[str]
 
 
-class AgentsReposOwnerRepoAutomationTagsTagIdDeleteResponse401TypeForResponse(
+class AgentsReposOwnerRepoAutomationTagsTagIdGetResponse403PropErrorsItemsType(
     TypedDict
 ):
-    """AgentsReposOwnerRepoAutomationTagsTagIdDeleteResponse401
-
-    Structured error response following GitHub REST API conventions.
-    For 422 Unprocessable Entity the errors array contains validation
-    details; for other error status codes only message and
-    documentation_url are returned.
-    """
-
-    message: str
-    errors: NotRequired[
-        list[
-            AgentsReposOwnerRepoAutomationTagsTagIdDeleteResponse401PropErrorsItemsTypeForResponse
-        ]
-    ]
-    documentation_url: str
-    error_code: NotRequired[str]
-    limited_resource: NotRequired[str]
-
-
-class AgentsReposOwnerRepoAutomationTagsTagIdDeleteResponse401PropErrorsItemsType(
-    TypedDict
-):
-    """AgentsReposOwnerRepoAutomationTagsTagIdDeleteResponse401PropErrorsItems
+    """AgentsReposOwnerRepoAutomationTagsTagIdGetResponse403PropErrorsItems
 
     A single validation error
     """
@@ -74,10 +70,10 @@ class AgentsReposOwnerRepoAutomationTagsTagIdDeleteResponse401PropErrorsItemsTyp
     message: NotRequired[str]
 
 
-class AgentsReposOwnerRepoAutomationTagsTagIdDeleteResponse401PropErrorsItemsTypeForResponse(
+class AgentsReposOwnerRepoAutomationTagsTagIdGetResponse403PropErrorsItemsTypeForResponse(
     TypedDict
 ):
-    """AgentsReposOwnerRepoAutomationTagsTagIdDeleteResponse401PropErrorsItems
+    """AgentsReposOwnerRepoAutomationTagsTagIdGetResponse403PropErrorsItems
 
     A single validation error
     """
@@ -94,8 +90,8 @@ class AgentsReposOwnerRepoAutomationTagsTagIdDeleteResponse401PropErrorsItemsTyp
 
 
 __all__ = (
-    "AgentsReposOwnerRepoAutomationTagsTagIdDeleteResponse401PropErrorsItemsType",
-    "AgentsReposOwnerRepoAutomationTagsTagIdDeleteResponse401PropErrorsItemsTypeForResponse",
-    "AgentsReposOwnerRepoAutomationTagsTagIdDeleteResponse401Type",
-    "AgentsReposOwnerRepoAutomationTagsTagIdDeleteResponse401TypeForResponse",
+    "AgentsReposOwnerRepoAutomationTagsTagIdGetResponse403PropErrorsItemsType",
+    "AgentsReposOwnerRepoAutomationTagsTagIdGetResponse403PropErrorsItemsTypeForResponse",
+    "AgentsReposOwnerRepoAutomationTagsTagIdGetResponse403Type",
+    "AgentsReposOwnerRepoAutomationTagsTagIdGetResponse403TypeForResponse",
 )

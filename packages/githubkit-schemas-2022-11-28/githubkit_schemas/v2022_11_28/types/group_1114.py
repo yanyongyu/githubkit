@@ -9,32 +9,34 @@ See https://github.com/github/rest-api-description for more information.
 
 from __future__ import annotations
 
-from typing_extensions import TypedDict
+from typing_extensions import NotRequired, TypedDict
 
 
-class AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse409Type(TypedDict):
-    """AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse409
+class AgentsReposOwnerRepoAutomationTagsTagIdPatchBodyType(TypedDict):
+    """AgentsReposOwnerRepoAutomationTagsTagIdPatchBody
 
-    Structured error response with a stable machine-readable code.
+    Display fields to change and the expected catalog version. Omitted fields remain
+    unchanged.
     """
 
-    message: str
-    code: str
-    documentation_url: str
+    name: NotRequired[str]
+    description: NotRequired[str]
+    expected_tag_version: str
 
 
-class AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse409TypeForResponse(TypedDict):
-    """AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse409
+class AgentsReposOwnerRepoAutomationTagsTagIdPatchBodyTypeForResponse(TypedDict):
+    """AgentsReposOwnerRepoAutomationTagsTagIdPatchBody
 
-    Structured error response with a stable machine-readable code.
+    Display fields to change and the expected catalog version. Omitted fields remain
+    unchanged.
     """
 
-    message: str
-    code: str
-    documentation_url: str
+    name: NotRequired[str]
+    description: NotRequired[str]
+    expected_tag_version: str
 
 
 __all__ = (
-    "AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse409Type",
-    "AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse409TypeForResponse",
+    "AgentsReposOwnerRepoAutomationTagsTagIdPatchBodyType",
+    "AgentsReposOwnerRepoAutomationTagsTagIdPatchBodyTypeForResponse",
 )

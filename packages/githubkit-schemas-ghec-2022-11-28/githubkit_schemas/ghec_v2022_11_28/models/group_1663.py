@@ -9,39 +9,22 @@ See https://github.com/github/rest-api-description for more information.
 
 from __future__ import annotations
 
-from typing import Literal
-
 from pydantic import Field
 
 from githubkit.compat import GitHubModel, model_rebuild
+from githubkit.typing import Missing
+from githubkit.utils import UNSET
 
 
-class OrgsOrgCopilotFeaturePoliciesPatchResponse200(GitHubModel):
-    """OrgsOrgCopilotFeaturePoliciesPatchResponse200"""
+class OrgsOrgCopilotCodeReviewSettingsPatchBody(GitHubModel):
+    """OrgsOrgCopilotCodeReviewSettingsPatchBody"""
 
-    default_availability: OrgsOrgCopilotFeaturePoliciesPatchResponse200PropDefaultAvailability = Field(
-        description="The default policy applied to newly released Copilot features and clients."
+    default_review_effort: Missing[str] = Field(
+        default=UNSET,
+        description="The default review effort for repositories that do not choose their own. Use `inherit` to clear the organization's value. Only efforts listed in the settings' `available_review_efforts` are accepted, and a rejected effort's error message lists them. For more information, see [Review effort level](https://docs.github.com/enterprise-cloud@latest/copilot/concepts/agent-capabilities/agent-powered-workflows-and-operations/code-review#review-effort-level).",
     )
 
 
-class OrgsOrgCopilotFeaturePoliciesPatchResponse200PropDefaultAvailability(GitHubModel):
-    """OrgsOrgCopilotFeaturePoliciesPatchResponse200PropDefaultAvailability
+model_rebuild(OrgsOrgCopilotCodeReviewSettingsPatchBody)
 
-    The default policy applied to newly released Copilot features and clients.
-    """
-
-    policy_state: Literal["enabled", "disabled"] = Field(
-        description="The effective default availability. The enterprise default is used when the\nenterprise has set one. Otherwise, the organization's own default is used."
-    )
-    editable: bool = Field(
-        description="Whether the organization can update its default availability."
-    )
-
-
-model_rebuild(OrgsOrgCopilotFeaturePoliciesPatchResponse200)
-model_rebuild(OrgsOrgCopilotFeaturePoliciesPatchResponse200PropDefaultAvailability)
-
-__all__ = (
-    "OrgsOrgCopilotFeaturePoliciesPatchResponse200",
-    "OrgsOrgCopilotFeaturePoliciesPatchResponse200PropDefaultAvailability",
-)
+__all__ = ("OrgsOrgCopilotCodeReviewSettingsPatchBody",)

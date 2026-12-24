@@ -841,8 +841,8 @@ class IssuesClient:
         """
 
         from ..models import (
+            AppGetResponse503,
             BasicError,
-            EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
             Issue,
             ReposOwnerRepoIssuesPostBody,
             ValidationError,
@@ -872,7 +872,7 @@ class IssuesClient:
                 "400": BasicError,
                 "403": BasicError,
                 "422": ValidationError,
-                "503": EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
+                "503": AppGetResponse503,
                 "404": BasicError,
                 "410": BasicError,
             },
@@ -943,8 +943,8 @@ class IssuesClient:
         """
 
         from ..models import (
+            AppGetResponse503,
             BasicError,
-            EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
             Issue,
             ReposOwnerRepoIssuesPostBody,
             ValidationError,
@@ -974,7 +974,7 @@ class IssuesClient:
                 "400": BasicError,
                 "403": BasicError,
                 "422": ValidationError,
-                "503": EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
+                "503": AppGetResponse503,
                 "404": BasicError,
                 "410": BasicError,
             },
@@ -1518,10 +1518,7 @@ class IssuesClient:
         See also: https://docs.github.com/enterprise-cloud@latest/rest/issues/comments#unpin-an-issue-comment
         """
 
-        from ..models import (
-            BasicError,
-            EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
-        )
+        from ..models import AppGetResponse503, BasicError
 
         url = f"/repos/{owner}/{repo}/issues/comments/{comment_id}/pin"
 
@@ -1537,7 +1534,7 @@ class IssuesClient:
                 "403": BasicError,
                 "404": BasicError,
                 "410": BasicError,
-                "503": EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
+                "503": AppGetResponse503,
             },
         )
 
@@ -1559,10 +1556,7 @@ class IssuesClient:
         See also: https://docs.github.com/enterprise-cloud@latest/rest/issues/comments#unpin-an-issue-comment
         """
 
-        from ..models import (
-            BasicError,
-            EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
-        )
+        from ..models import AppGetResponse503, BasicError
 
         url = f"/repos/{owner}/{repo}/issues/comments/{comment_id}/pin"
 
@@ -1578,7 +1572,7 @@ class IssuesClient:
                 "403": BasicError,
                 "404": BasicError,
                 "410": BasicError,
-                "503": EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
+                "503": AppGetResponse503,
             },
         )
 
@@ -1934,8 +1928,8 @@ class IssuesClient:
         """
 
         from ..models import (
+            AppGetResponse503,
             BasicError,
-            EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
             ReposOwnerRepoIssuesIssueNumberPatchBody,
             ReposOwnerRepoIssuesIssueNumberPatchResponse200,
             ValidationError,
@@ -1963,7 +1957,7 @@ class IssuesClient:
             response_model=ReposOwnerRepoIssuesIssueNumberPatchResponse200,
             error_models={
                 "422": ValidationError,
-                "503": EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
+                "503": AppGetResponse503,
                 "403": BasicError,
                 "404": BasicError,
                 "410": BasicError,
@@ -2062,8 +2056,8 @@ class IssuesClient:
         """
 
         from ..models import (
+            AppGetResponse503,
             BasicError,
-            EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
             ReposOwnerRepoIssuesIssueNumberPatchBody,
             ReposOwnerRepoIssuesIssueNumberPatchResponse200,
             ValidationError,
@@ -2091,7 +2085,7 @@ class IssuesClient:
             response_model=ReposOwnerRepoIssuesIssueNumberPatchResponse200,
             error_models={
                 "422": ValidationError,
-                "503": EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
+                "503": AppGetResponse503,
                 "403": BasicError,
                 "404": BasicError,
                 "410": BasicError,
@@ -2129,11 +2123,7 @@ class IssuesClient:
         See also: https://docs.github.com/enterprise-cloud@latest/rest/issues/artifacts#list-issue-artifacts
         """
 
-        from ..models import (
-            BasicError,
-            EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
-            IssueArtifact,
-        )
+        from ..models import AppGetResponse503, BasicError, IssueArtifact
 
         url = f"/repos/{owner}/{repo}/issues/{issue_number}/artifacts"
 
@@ -2155,7 +2145,7 @@ class IssuesClient:
             error_models={
                 "404": BasicError,
                 "410": BasicError,
-                "503": EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
+                "503": AppGetResponse503,
             },
         )
 
@@ -2190,11 +2180,7 @@ class IssuesClient:
         See also: https://docs.github.com/enterprise-cloud@latest/rest/issues/artifacts#list-issue-artifacts
         """
 
-        from ..models import (
-            BasicError,
-            EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
-            IssueArtifact,
-        )
+        from ..models import AppGetResponse503, BasicError, IssueArtifact
 
         url = f"/repos/{owner}/{repo}/issues/{issue_number}/artifacts"
 
@@ -2216,7 +2202,7 @@ class IssuesClient:
             error_models={
                 "404": BasicError,
                 "410": BasicError,
-                "503": EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
+                "503": AppGetResponse503,
             },
         )
 
@@ -2279,8 +2265,8 @@ class IssuesClient:
         """
 
         from ..models import (
+            AppGetResponse503,
             BasicError,
-            EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
             IssueArtifact,
             ReposOwnerRepoIssuesIssueNumberArtifactsPostBody,
             ValidationError,
@@ -2315,7 +2301,7 @@ class IssuesClient:
                 "422": ValidationError,
                 "429": BasicError,
                 "500": BasicError,
-                "503": EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
+                "503": AppGetResponse503,
             },
         )
 
@@ -2378,8 +2364,8 @@ class IssuesClient:
         """
 
         from ..models import (
+            AppGetResponse503,
             BasicError,
-            EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
             IssueArtifact,
             ReposOwnerRepoIssuesIssueNumberArtifactsPostBody,
             ValidationError,
@@ -2414,7 +2400,7 @@ class IssuesClient:
                 "422": ValidationError,
                 "429": BasicError,
                 "500": BasicError,
-                "503": EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
+                "503": AppGetResponse503,
             },
         )
 
@@ -2455,8 +2441,8 @@ class IssuesClient:
         from typing import Union
 
         from ..models import (
+            AppGetResponse503,
             BasicError,
-            EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
             IssueArtifact,
             ReposOwnerRepoIssuesIssueNumberArtifactsArtifactNumberGetResponse200Oneof1,
         )
@@ -2483,7 +2469,7 @@ class IssuesClient:
             error_models={
                 "404": BasicError,
                 "410": BasicError,
-                "503": EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
+                "503": AppGetResponse503,
             },
         )
 
@@ -2524,8 +2510,8 @@ class IssuesClient:
         from typing import Union
 
         from ..models import (
+            AppGetResponse503,
             BasicError,
-            EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
             IssueArtifact,
             ReposOwnerRepoIssuesIssueNumberArtifactsArtifactNumberGetResponse200Oneof1,
         )
@@ -2552,7 +2538,7 @@ class IssuesClient:
             error_models={
                 "404": BasicError,
                 "410": BasicError,
-                "503": EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
+                "503": AppGetResponse503,
             },
         )
 
@@ -2580,10 +2566,7 @@ class IssuesClient:
         See also: https://docs.github.com/enterprise-cloud@latest/rest/issues/artifacts#delete-an-issue-artifact
         """
 
-        from ..models import (
-            BasicError,
-            EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
-        )
+        from ..models import AppGetResponse503, BasicError
 
         url = f"/repos/{owner}/{repo}/issues/{issue_number}/artifacts/{artifact_number}"
 
@@ -2599,7 +2582,7 @@ class IssuesClient:
                 "404": BasicError,
                 "410": BasicError,
                 "429": BasicError,
-                "503": EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
+                "503": AppGetResponse503,
             },
         )
 
@@ -2627,10 +2610,7 @@ class IssuesClient:
         See also: https://docs.github.com/enterprise-cloud@latest/rest/issues/artifacts#delete-an-issue-artifact
         """
 
-        from ..models import (
-            BasicError,
-            EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
-        )
+        from ..models import AppGetResponse503, BasicError
 
         url = f"/repos/{owner}/{repo}/issues/{issue_number}/artifacts/{artifact_number}"
 
@@ -2646,7 +2626,7 @@ class IssuesClient:
                 "404": BasicError,
                 "410": BasicError,
                 "429": BasicError,
-                "503": EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
+                "503": AppGetResponse503,
             },
         )
 
@@ -2730,8 +2710,8 @@ class IssuesClient:
         from typing import Union
 
         from ..models import (
+            AppGetResponse503,
             BasicError,
-            EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
             IssueArtifact,
             ReposOwnerRepoIssuesIssueNumberArtifactsArtifactNumberPatchBodyAnyof0,
             ReposOwnerRepoIssuesIssueNumberArtifactsArtifactNumberPatchBodyAnyof1,
@@ -2770,7 +2750,7 @@ class IssuesClient:
                 "410": BasicError,
                 "422": ValidationError,
                 "429": BasicError,
-                "503": EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
+                "503": AppGetResponse503,
             },
         )
 
@@ -2854,8 +2834,8 @@ class IssuesClient:
         from typing import Union
 
         from ..models import (
+            AppGetResponse503,
             BasicError,
-            EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
             IssueArtifact,
             ReposOwnerRepoIssuesIssueNumberArtifactsArtifactNumberPatchBodyAnyof0,
             ReposOwnerRepoIssuesIssueNumberArtifactsArtifactNumberPatchBodyAnyof1,
@@ -2894,7 +2874,7 @@ class IssuesClient:
                 "410": BasicError,
                 "422": ValidationError,
                 "429": BasicError,
-                "503": EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
+                "503": AppGetResponse503,
             },
         )
 
@@ -4545,8 +4525,8 @@ class IssuesClient:
         """
 
         from ..models import (
+            AppGetResponse503,
             BasicError,
-            EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
             IssueFieldValue,
             ReposOwnerRepoIssuesIssueNumberIssueFieldValuesPutBody,
             ValidationError,
@@ -4579,7 +4559,7 @@ class IssuesClient:
                 "403": BasicError,
                 "404": BasicError,
                 "422": ValidationError,
-                "503": EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
+                "503": AppGetResponse503,
             },
         )
 
@@ -4648,8 +4628,8 @@ class IssuesClient:
         """
 
         from ..models import (
+            AppGetResponse503,
             BasicError,
-            EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
             IssueFieldValue,
             ReposOwnerRepoIssuesIssueNumberIssueFieldValuesPutBody,
             ValidationError,
@@ -4682,7 +4662,7 @@ class IssuesClient:
                 "403": BasicError,
                 "404": BasicError,
                 "422": ValidationError,
-                "503": EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
+                "503": AppGetResponse503,
             },
         )
 
@@ -4750,8 +4730,8 @@ class IssuesClient:
         """
 
         from ..models import (
+            AppGetResponse503,
             BasicError,
-            EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
             IssueFieldValue,
             ReposOwnerRepoIssuesIssueNumberIssueFieldValuesPostBody,
             ValidationError,
@@ -4784,7 +4764,7 @@ class IssuesClient:
                 "403": BasicError,
                 "404": BasicError,
                 "422": ValidationError,
-                "503": EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
+                "503": AppGetResponse503,
             },
         )
 
@@ -4852,8 +4832,8 @@ class IssuesClient:
         """
 
         from ..models import (
+            AppGetResponse503,
             BasicError,
-            EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
             IssueFieldValue,
             ReposOwnerRepoIssuesIssueNumberIssueFieldValuesPostBody,
             ValidationError,
@@ -4886,7 +4866,7 @@ class IssuesClient:
                 "403": BasicError,
                 "404": BasicError,
                 "422": ValidationError,
-                "503": EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
+                "503": AppGetResponse503,
             },
         )
 
@@ -4916,11 +4896,7 @@ class IssuesClient:
         See also: https://docs.github.com/enterprise-cloud@latest/rest/issues/issue-field-values#delete-an-issue-field-value-from-an-issue
         """
 
-        from ..models import (
-            BasicError,
-            EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
-            ValidationError,
-        )
+        from ..models import AppGetResponse503, BasicError, ValidationError
 
         url = f"/repos/{owner}/{repo}/issues/{issue_number}/issue-field-values/{issue_field_id}"
 
@@ -4935,7 +4911,7 @@ class IssuesClient:
                 "403": BasicError,
                 "404": BasicError,
                 "422": ValidationError,
-                "503": EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
+                "503": AppGetResponse503,
             },
         )
 
@@ -4965,11 +4941,7 @@ class IssuesClient:
         See also: https://docs.github.com/enterprise-cloud@latest/rest/issues/issue-field-values#delete-an-issue-field-value-from-an-issue
         """
 
-        from ..models import (
-            BasicError,
-            EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
-            ValidationError,
-        )
+        from ..models import AppGetResponse503, BasicError, ValidationError
 
         url = f"/repos/{owner}/{repo}/issues/{issue_number}/issue-field-values/{issue_field_id}"
 
@@ -4984,7 +4956,7 @@ class IssuesClient:
                 "403": BasicError,
                 "404": BasicError,
                 "422": ValidationError,
-                "503": EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
+                "503": AppGetResponse503,
             },
         )
 
@@ -6932,8 +6904,8 @@ class IssuesClient:
         """
 
         from ..models import (
+            AppGetResponse503,
             BasicError,
-            EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
             Issue,
             ReposOwnerRepoIssuesIssueNumberSubIssuesPriorityPatchBody,
             ValidationErrorSimple,
@@ -6965,7 +6937,7 @@ class IssuesClient:
                 "403": BasicError,
                 "404": BasicError,
                 "422": ValidationErrorSimple,
-                "503": EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
+                "503": AppGetResponse503,
             },
         )
 
@@ -7019,8 +6991,8 @@ class IssuesClient:
         """
 
         from ..models import (
+            AppGetResponse503,
             BasicError,
-            EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
             Issue,
             ReposOwnerRepoIssuesIssueNumberSubIssuesPriorityPatchBody,
             ValidationErrorSimple,
@@ -7052,7 +7024,7 @@ class IssuesClient:
                 "403": BasicError,
                 "404": BasicError,
                 "422": ValidationErrorSimple,
-                "503": EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
+                "503": AppGetResponse503,
             },
         )
 

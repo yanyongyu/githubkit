@@ -12,18 +12,31 @@ from __future__ import annotations
 from pydantic import Field
 
 from githubkit.compat import GitHubModel, model_rebuild
+from githubkit.typing import Missing
+from githubkit.utils import UNSET
 
 
-class ReposOwnerRepoEnvironmentsEnvironmentNameSecretsSecretNamePutBody(GitHubModel):
-    """ReposOwnerRepoEnvironmentsEnvironmentNameSecretsSecretNamePutBody"""
+class ReposOwnerRepoDependabotUpdatesPostBody(GitHubModel):
+    """ReposOwnerRepoDependabotUpdatesPostBody"""
 
-    encrypted_value: str = Field(
-        pattern="^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=|[A-Za-z0-9+/]{4})$",
-        description="Value for your secret, encrypted with [LibSodium](https://libsodium.gitbook.io/doc/bindings_for_other_languages) using the public key retrieved from the [Get an environment public key](https://docs.github.com/rest/actions/secrets#get-an-environment-public-key) endpoint.",
+    package_ecosystem: str = Field(
+        min_length=1,
+        max_length=100,
+        description="The entry's `package-ecosystem` in `dependabot.yml`, for example `npm` or `github-actions`.",
     )
-    key_id: str = Field(description="ID of the key you used to encrypt the secret.")
+    directory: str = Field(
+        min_length=1,
+        max_length=1024,
+        description="A directory the entry covers, through its `directory` or `directories`. Use `/` for the repository root.",
+    )
+    target_branch: Missing[str] = Field(
+        min_length=1,
+        max_length=255,
+        default=UNSET,
+        description="The entry's `target-branch`. Defaults to the repository's default branch.",
+    )
 
 
-model_rebuild(ReposOwnerRepoEnvironmentsEnvironmentNameSecretsSecretNamePutBody)
+model_rebuild(ReposOwnerRepoDependabotUpdatesPostBody)
 
-__all__ = ("ReposOwnerRepoEnvironmentsEnvironmentNameSecretsSecretNamePutBody",)
+__all__ = ("ReposOwnerRepoDependabotUpdatesPostBody",)

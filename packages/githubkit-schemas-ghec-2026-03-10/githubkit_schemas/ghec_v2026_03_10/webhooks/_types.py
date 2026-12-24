@@ -26,6 +26,10 @@ from .code_scanning_alert import (
     Event as CodeScanningAlertEvent,
     action_types as code_scanning_alert_action_types,
 )
+from .code_scanning_analysis import (
+    Event as CodeScanningAnalysisEvent,
+    action_types as code_scanning_analysis_action_types,
+)
 from .commit_comment import (
     Event as CommitCommentEvent,
     action_types as commit_comment_action_types,
@@ -286,6 +290,7 @@ WebhookEvent = Union[
     CheckRunEvent,
     CheckSuiteEvent,
     CodeScanningAlertEvent,
+    CodeScanningAnalysisEvent,
     CommitCommentEvent,
     CreateEvent,
     CustomPropertyEvent,
@@ -375,6 +380,7 @@ webhook_action_types = {
     "check_run": check_run_action_types,
     "check_suite": check_suite_action_types,
     "code_scanning_alert": code_scanning_alert_action_types,
+    "code_scanning_analysis": code_scanning_analysis_action_types,
     "commit_comment": commit_comment_action_types,
     "create": create_action_types,
     "custom_property": custom_property_action_types,
@@ -464,6 +470,7 @@ webhook_event_types = {
     "check_run": CheckRunEvent,
     "check_suite": CheckSuiteEvent,
     "code_scanning_alert": CodeScanningAlertEvent,
+    "code_scanning_analysis": CodeScanningAnalysisEvent,
     "commit_comment": CommitCommentEvent,
     "create": CreateEvent,
     "custom_property": CustomPropertyEvent,

@@ -17,20 +17,22 @@ from githubkit.compat import GitHubModel, model_rebuild
 from githubkit.typing import Missing
 from githubkit.utils import UNSET
 
-from .group_0003 import SimpleUser
-from .group_0676 import EnterpriseWebhooks
-from .group_0677 import SimpleInstallation
-from .group_0678 import OrganizationSimpleWebhooks
-from .group_0679 import RepositoryWebhooks
-from .group_1131 import WebhookSecurityAdvisoryWithdrawnPropSecurityAdvisory
+from .group_0677 import EnterpriseWebhooks
+from .group_0678 import SimpleInstallation
+from .group_0679 import OrganizationSimpleWebhooks
+from .group_0680 import RepositoryWebhooks
+from .group_0731 import PublicMonitoringAlertWebhook
 
 
-class WebhookSecurityAdvisoryWithdrawn(GitHubModel):
-    """security_advisory withdrawn event"""
+class WebhookSecretScanningPublicMonitoringAlertCreated(GitHubModel):
+    """secret_scanning_public_monitoring_alert created event"""
 
-    action: Literal["withdrawn"] = Field()
-    enterprise: Missing[EnterpriseWebhooks] = Field(
-        default=UNSET,
+    action: Literal["created"] = Field()
+    alert: PublicMonitoringAlertWebhook = Field(
+        title="Public Monitoring Alert Webhook",
+        description="A public monitoring alert as delivered via webhook.",
+    )
+    enterprise: EnterpriseWebhooks = Field(
         title="Enterprise",
         description='An enterprise on GitHub. Webhook payloads contain the `enterprise` property when the webhook is configured\non an enterprise account or an organization that\'s part of an enterprise account. For more information,\nsee "[About enterprise accounts](https://docs.github.com/enterprise-cloud@latest/admin/overview/about-enterprise-accounts)."',
     )
@@ -49,14 +51,8 @@ class WebhookSecurityAdvisoryWithdrawn(GitHubModel):
         title="Repository",
         description="The repository on GitHub where the event occurred. Webhook payloads contain the `repository` property\nwhen the event occurs from activity in a repository.",
     )
-    security_advisory: WebhookSecurityAdvisoryWithdrawnPropSecurityAdvisory = Field(
-        description="The details of the security advisory, including summary, description, and severity."
-    )
-    sender: Missing[SimpleUser] = Field(
-        default=UNSET, title="Simple User", description="A GitHub user."
-    )
 
 
-model_rebuild(WebhookSecurityAdvisoryWithdrawn)
+model_rebuild(WebhookSecretScanningPublicMonitoringAlertCreated)
 
-__all__ = ("WebhookSecurityAdvisoryWithdrawn",)
+__all__ = ("WebhookSecretScanningPublicMonitoringAlertCreated",)

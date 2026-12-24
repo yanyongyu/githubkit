@@ -12,19 +12,19 @@ from __future__ import annotations
 from typing_extensions import TypedDict
 
 
-class ReposOwnerRepoLicenseCompliancePackageChecksPostBodyType(TypedDict):
-    """ReposOwnerRepoLicenseCompliancePackageChecksPostBody"""
+class ReposOwnerRepoIssuesIssueNumberLabelsPutBodyOneof3ItemsType(TypedDict):
+    """ReposOwnerRepoIssuesIssueNumberLabelsPutBodyOneof3Items"""
 
-    purls: list[str]
+    name: str
 
 
-class ReposOwnerRepoLicenseCompliancePackageChecksPostBodyTypeForResponse(TypedDict):
-    """ReposOwnerRepoLicenseCompliancePackageChecksPostBody"""
+class ReposOwnerRepoIssuesIssueNumberLabelsPutBodyOneof3ItemsTypeForResponse(TypedDict):
+    """ReposOwnerRepoIssuesIssueNumberLabelsPutBodyOneof3Items"""
 
-    purls: list[str]
+    name: str
 
 
 __all__ = (
-    "ReposOwnerRepoLicenseCompliancePackageChecksPostBodyType",
-    "ReposOwnerRepoLicenseCompliancePackageChecksPostBodyTypeForResponse",
+    "ReposOwnerRepoIssuesIssueNumberLabelsPutBodyOneof3ItemsType",
+    "ReposOwnerRepoIssuesIssueNumberLabelsPutBodyOneof3ItemsTypeForResponse",
 )

@@ -13,27 +13,27 @@ from typing import Literal
 from typing_extensions import TypedDict
 
 
-class EnterprisesEnterpriseCredentialAuthorizationsPostResponse201Oneof1Type(TypedDict):
-    """EnterprisesEnterpriseCredentialAuthorizationsPostResponse201Oneof1"""
+class EnterprisesEnterpriseCopilotPoliciesCodeReviewPutBodyType(TypedDict):
+    """EnterprisesEnterpriseCopilotPoliciesCodeReviewPutBody"""
 
-    credential_id: int
-    credential_type: Literal["ssh_key"]
-    fingerprint: str
-    organizations: list[str]
+    policy_state: Literal[
+        "enabled_for_all_organizations",
+        "disabled_for_all_organizations",
+        "configured_by_organization_admins",
+    ]
 
 
-class EnterprisesEnterpriseCredentialAuthorizationsPostResponse201Oneof1TypeForResponse(
-    TypedDict
-):
-    """EnterprisesEnterpriseCredentialAuthorizationsPostResponse201Oneof1"""
+class EnterprisesEnterpriseCopilotPoliciesCodeReviewPutBodyTypeForResponse(TypedDict):
+    """EnterprisesEnterpriseCopilotPoliciesCodeReviewPutBody"""
 
-    credential_id: int
-    credential_type: Literal["ssh_key"]
-    fingerprint: str
-    organizations: list[str]
+    policy_state: Literal[
+        "enabled_for_all_organizations",
+        "disabled_for_all_organizations",
+        "configured_by_organization_admins",
+    ]
 
 
 __all__ = (
-    "EnterprisesEnterpriseCredentialAuthorizationsPostResponse201Oneof1Type",
-    "EnterprisesEnterpriseCredentialAuthorizationsPostResponse201Oneof1TypeForResponse",
+    "EnterprisesEnterpriseCopilotPoliciesCodeReviewPutBodyType",
+    "EnterprisesEnterpriseCopilotPoliciesCodeReviewPutBodyTypeForResponse",
 )

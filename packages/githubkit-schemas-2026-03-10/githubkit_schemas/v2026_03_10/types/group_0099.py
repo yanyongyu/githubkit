@@ -9,7 +9,7 @@ See https://github.com/github/rest-api-description for more information.
 
 from __future__ import annotations
 
-from typing import Literal
+from typing import Any, Literal, TypeAlias
 from typing_extensions import NotRequired, TypedDict
 
 
@@ -27,6 +27,7 @@ class GetBudgetType(TypedDict):
         "user",
     ]
     budget_entity_name: str
+    budget_entity_id: NotRequired[str]
     user: NotRequired[str]
     budget_amount: int
     prevent_further_usage: bool
@@ -34,6 +35,8 @@ class GetBudgetType(TypedDict):
     budget_type: Literal["ProductPricing", "SkuPricing", "BundlePricing"]
     budget_alerting: GetBudgetPropBudgetAlertingType
     consumed_amount: NotRequired[float]
+    budget_thresholds: NotRequired[GetBudgetPropBudgetThresholdsType]
+    has_next_page: NotRequired[bool]
 
 
 class GetBudgetTypeForResponse(TypedDict):
@@ -50,6 +53,7 @@ class GetBudgetTypeForResponse(TypedDict):
         "user",
     ]
     budget_entity_name: str
+    budget_entity_id: NotRequired[str]
     user: NotRequired[str]
     budget_amount: int
     prevent_further_usage: bool
@@ -57,6 +61,8 @@ class GetBudgetTypeForResponse(TypedDict):
     budget_type: Literal["ProductPricing", "SkuPricing", "BundlePricing"]
     budget_alerting: GetBudgetPropBudgetAlertingTypeForResponse
     consumed_amount: NotRequired[float]
+    budget_thresholds: NotRequired[GetBudgetPropBudgetThresholdsTypeForResponse]
+    has_next_page: NotRequired[bool]
 
 
 class GetBudgetPropBudgetAlertingType(TypedDict):
@@ -73,9 +79,27 @@ class GetBudgetPropBudgetAlertingTypeForResponse(TypedDict):
     alert_recipients: NotRequired[list[str]]
 
 
+GetBudgetPropBudgetThresholdsType: TypeAlias = dict[str, Any]
+"""GetBudgetPropBudgetThresholds
+
+The logins of users who reached each consumption threshold, keyed by threshold
+percentage.
+"""
+
+
+GetBudgetPropBudgetThresholdsTypeForResponse: TypeAlias = dict[str, Any]
+"""GetBudgetPropBudgetThresholds
+
+The logins of users who reached each consumption threshold, keyed by threshold
+percentage.
+"""
+
+
 __all__ = (
     "GetBudgetPropBudgetAlertingType",
     "GetBudgetPropBudgetAlertingTypeForResponse",
+    "GetBudgetPropBudgetThresholdsType",
+    "GetBudgetPropBudgetThresholdsTypeForResponse",
     "GetBudgetType",
     "GetBudgetTypeForResponse",
 )

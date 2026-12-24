@@ -9,31 +9,60 @@ See https://github.com/github/rest-api-description for more information.
 
 from __future__ import annotations
 
+from typing import Annotated
+
 from pydantic import Field
 
-from githubkit.compat import GitHubModel, model_rebuild
+from githubkit.compat import PYDANTIC_V2, GitHubModel, model_rebuild
 from githubkit.typing import Missing
 from githubkit.utils import UNSET
 
 
-class EnterprisesEnterpriseCredentialAuthorizationsRevokeCredentialTypePostResponse202(
+class EnterprisesEnterpriseCopilotPoliciesCopilotInTheCloudOrganizationsPostBody(
     GitHubModel
 ):
-    """EnterprisesEnterpriseCredentialAuthorizationsRevokeCredentialTypePostResponse202"""
+    """EnterprisesEnterpriseCopilotPoliciesCopilotInTheCloudOrganizationsPostBody"""
 
-    message: Missing[str] = Field(
-        default=UNSET, description="A message indicating the revocation has been queued"
-    )
-    warning: Missing[str] = Field(
+    organizations: Missing[list[Annotated[str, Field(min_length=1)]]] = Field(
+        min_length=1 if PYDANTIC_V2 else None,
         default=UNSET,
-        description="A warning message if the token used for this request may be revoked",
+        description="Organization logins within this enterprise that have Copilot enabled.",
+    )
+    custom_properties: Missing[
+        list[
+            EnterprisesEnterpriseCopilotPoliciesCopilotInTheCloudOrganizationsPostBodyPropCustomPropertiesItems
+        ]
+    ] = Field(
+        max_length=100 if PYDANTIC_V2 else None,
+        min_length=1 if PYDANTIC_V2 else None,
+        default=UNSET,
+        description="One-time filters; organizations matching any filter or login are selected.",
+    )
+
+
+class EnterprisesEnterpriseCopilotPoliciesCopilotInTheCloudOrganizationsPostBodyPropCustomPropertiesItems(
+    GitHubModel
+):
+    """EnterprisesEnterpriseCopilotPoliciesCopilotInTheCloudOrganizationsPostBodyPropCu
+    stomPropertiesItems
+    """
+
+    property_name: str = Field(min_length=1, description="The custom property name.")
+    values: list[Annotated[str, Field(min_length=1)]] = Field(
+        max_length=200 if PYDANTIC_V2 else None,
+        min_length=1 if PYDANTIC_V2 else None,
+        description="Match any of these custom property values.",
     )
 
 
 model_rebuild(
-    EnterprisesEnterpriseCredentialAuthorizationsRevokeCredentialTypePostResponse202
+    EnterprisesEnterpriseCopilotPoliciesCopilotInTheCloudOrganizationsPostBody
+)
+model_rebuild(
+    EnterprisesEnterpriseCopilotPoliciesCopilotInTheCloudOrganizationsPostBodyPropCustomPropertiesItems
 )
 
 __all__ = (
-    "EnterprisesEnterpriseCredentialAuthorizationsRevokeCredentialTypePostResponse202",
+    "EnterprisesEnterpriseCopilotPoliciesCopilotInTheCloudOrganizationsPostBody",
+    "EnterprisesEnterpriseCopilotPoliciesCopilotInTheCloudOrganizationsPostBodyPropCustomPropertiesItems",
 )

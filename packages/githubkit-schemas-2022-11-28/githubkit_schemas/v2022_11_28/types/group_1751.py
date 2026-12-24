@@ -9,30 +9,63 @@ See https://github.com/github/rest-api-description for more information.
 
 from __future__ import annotations
 
-from typing_extensions import TypedDict
+from typing import Any, TypeAlias
+from typing_extensions import NotRequired, TypedDict
 
 
-class UserEmailsPostBodyOneof0Type(TypedDict):
-    """UserEmailsPostBodyOneof0
+class ReposTemplateOwnerTemplateRepoGeneratePostBodyType(TypedDict):
+    """ReposTemplateOwnerTemplateRepoGeneratePostBody"""
 
-    Examples:
-        {'emails': ['octocat@github.com', 'mona@github.com']}
-    """
+    owner: NotRequired[str]
+    name: str
+    description: NotRequired[str]
+    include_all_branches: NotRequired[bool]
+    private: NotRequired[bool]
+    custom_properties: NotRequired[
+        ReposTemplateOwnerTemplateRepoGeneratePostBodyPropCustomPropertiesType
+    ]
 
-    emails: list[str]
+
+class ReposTemplateOwnerTemplateRepoGeneratePostBodyTypeForResponse(TypedDict):
+    """ReposTemplateOwnerTemplateRepoGeneratePostBody"""
+
+    owner: NotRequired[str]
+    name: str
+    description: NotRequired[str]
+    include_all_branches: NotRequired[bool]
+    private: NotRequired[bool]
+    custom_properties: NotRequired[
+        ReposTemplateOwnerTemplateRepoGeneratePostBodyPropCustomPropertiesTypeForResponse
+    ]
 
 
-class UserEmailsPostBodyOneof0TypeForResponse(TypedDict):
-    """UserEmailsPostBodyOneof0
+ReposTemplateOwnerTemplateRepoGeneratePostBodyPropCustomPropertiesType: TypeAlias = (
+    dict[str, Any]
+)
+"""ReposTemplateOwnerTemplateRepoGeneratePostBodyPropCustomProperties
 
-    Examples:
-        {'emails': ['octocat@github.com', 'mona@github.com']}
-    """
+The custom properties for the new repository. The keys are the custom property
+names, and the values are the corresponding custom property values.
+This parameter is only supported for organization-owned repositories. Providing
+it when the owner is a user returns HTTP 422.
+"""
 
-    emails: list[str]
+
+ReposTemplateOwnerTemplateRepoGeneratePostBodyPropCustomPropertiesTypeForResponse: TypeAlias = dict[
+    str, Any
+]
+"""ReposTemplateOwnerTemplateRepoGeneratePostBodyPropCustomProperties
+
+The custom properties for the new repository. The keys are the custom property
+names, and the values are the corresponding custom property values.
+This parameter is only supported for organization-owned repositories. Providing
+it when the owner is a user returns HTTP 422.
+"""
 
 
 __all__ = (
-    "UserEmailsPostBodyOneof0Type",
-    "UserEmailsPostBodyOneof0TypeForResponse",
+    "ReposTemplateOwnerTemplateRepoGeneratePostBodyPropCustomPropertiesType",
+    "ReposTemplateOwnerTemplateRepoGeneratePostBodyPropCustomPropertiesTypeForResponse",
+    "ReposTemplateOwnerTemplateRepoGeneratePostBodyType",
+    "ReposTemplateOwnerTemplateRepoGeneratePostBodyTypeForResponse",
 )

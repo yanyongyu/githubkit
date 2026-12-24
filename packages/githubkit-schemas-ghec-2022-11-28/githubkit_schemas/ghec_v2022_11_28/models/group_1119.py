@@ -18,17 +18,17 @@ from githubkit.typing import Missing
 from githubkit.utils import UNSET
 
 from .group_0003 import SimpleUser
-from .group_0676 import EnterpriseWebhooks
-from .group_0677 import SimpleInstallation
-from .group_0678 import OrganizationSimpleWebhooks
-from .group_0679 import RepositoryWebhooks
-from .group_0729 import SecretScanningAlertWebhook
+from .group_0677 import EnterpriseWebhooks
+from .group_0678 import SimpleInstallation
+from .group_0679 import OrganizationSimpleWebhooks
+from .group_0680 import RepositoryWebhooks
+from .group_0730 import SecretScanningAlertWebhook
 
 
-class WebhookSecretScanningAlertResolved(GitHubModel):
-    """secret_scanning_alert resolved event"""
+class WebhookSecretScanningAlertCreated(GitHubModel):
+    """secret_scanning_alert created event"""
 
-    action: Literal["resolved"] = Field()
+    action: Literal["created"] = Field()
     alert: SecretScanningAlertWebhook = Field()
     enterprise: Missing[EnterpriseWebhooks] = Field(
         default=UNSET,
@@ -54,6 +54,6 @@ class WebhookSecretScanningAlertResolved(GitHubModel):
     )
 
 
-model_rebuild(WebhookSecretScanningAlertResolved)
+model_rebuild(WebhookSecretScanningAlertCreated)
 
-__all__ = ("WebhookSecretScanningAlertResolved",)
+__all__ = ("WebhookSecretScanningAlertCreated",)

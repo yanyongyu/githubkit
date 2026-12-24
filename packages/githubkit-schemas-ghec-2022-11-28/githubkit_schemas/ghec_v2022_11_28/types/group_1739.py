@@ -9,39 +9,29 @@ See https://github.com/github/rest-api-description for more information.
 
 from __future__ import annotations
 
-from typing import Literal, Union
-from typing_extensions import NotRequired, TypedDict
+from typing import Literal
+from typing_extensions import TypedDict
 
 
-class OrgsOrgTeamsTeamSlugPatchBodyType(TypedDict):
-    """OrgsOrgTeamsTeamSlugPatchBody"""
+class OrgsOrgSecretScanningCustomPatternsDryRunsDryRunIdDeleteResponse202Type(
+    TypedDict
+):
+    """OrgsOrgSecretScanningCustomPatternsDryRunsDryRunIdDeleteResponse202"""
 
-    name: NotRequired[str]
-    description: NotRequired[str]
-    privacy: NotRequired[Literal["secret", "closed"]]
-    notification_setting: NotRequired[
-        Literal["notifications_enabled", "notifications_disabled"]
-    ]
-    permission: NotRequired[Literal["pull", "push", "admin"]]
-    parent_team_id: NotRequired[Union[int, None]]
-    parent_team_slug: NotRequired[Union[str, None]]
+    dry_run_id: int
+    status: Literal["cancelling"]
 
 
-class OrgsOrgTeamsTeamSlugPatchBodyTypeForResponse(TypedDict):
-    """OrgsOrgTeamsTeamSlugPatchBody"""
+class OrgsOrgSecretScanningCustomPatternsDryRunsDryRunIdDeleteResponse202TypeForResponse(
+    TypedDict
+):
+    """OrgsOrgSecretScanningCustomPatternsDryRunsDryRunIdDeleteResponse202"""
 
-    name: NotRequired[str]
-    description: NotRequired[str]
-    privacy: NotRequired[Literal["secret", "closed"]]
-    notification_setting: NotRequired[
-        Literal["notifications_enabled", "notifications_disabled"]
-    ]
-    permission: NotRequired[Literal["pull", "push", "admin"]]
-    parent_team_id: NotRequired[Union[int, None]]
-    parent_team_slug: NotRequired[Union[str, None]]
+    dry_run_id: int
+    status: Literal["cancelling"]
 
 
 __all__ = (
-    "OrgsOrgTeamsTeamSlugPatchBodyType",
-    "OrgsOrgTeamsTeamSlugPatchBodyTypeForResponse",
+    "OrgsOrgSecretScanningCustomPatternsDryRunsDryRunIdDeleteResponse202Type",
+    "OrgsOrgSecretScanningCustomPatternsDryRunsDryRunIdDeleteResponse202TypeForResponse",
 )

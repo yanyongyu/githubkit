@@ -9,28 +9,60 @@ See https://github.com/github/rest-api-description for more information.
 
 from __future__ import annotations
 
+from typing import Annotated
+
 from pydantic import Field
 
-from githubkit.compat import GitHubModel, model_rebuild
+from githubkit.compat import PYDANTIC_V2, GitHubModel, model_rebuild
 from githubkit.typing import Missing
 from githubkit.utils import UNSET
 
-from .group_1305 import (
-    InstallationRepositoriesGetResponse200PropRepositoriesItemsAllof1PropCustomProperties,
-)
 
+class EnterprisesEnterpriseCopilotPoliciesCopilotInTheCloudOrganizationsDeleteBody(
+    GitHubModel
+):
+    """EnterprisesEnterpriseCopilotPoliciesCopilotInTheCloudOrganizationsDeleteBody"""
 
-class InstallationRepositoriesGetResponse200PropRepositoriesItemsAllof1(GitHubModel):
-    """InstallationRepositoriesGetResponse200PropRepositoriesItemsAllof1"""
-
-    custom_properties: Missing[
-        InstallationRepositoriesGetResponse200PropRepositoriesItemsAllof1PropCustomProperties
-    ] = Field(
+    organizations: Missing[list[Annotated[str, Field(min_length=1)]]] = Field(
+        min_length=1 if PYDANTIC_V2 else None,
         default=UNSET,
-        description="The custom properties that were defined for the repository. The keys are the custom property names, and the values are the corresponding custom property values. Present for org repos only.",
+        description="Organization logins within this enterprise that have Copilot enabled.",
+    )
+    custom_properties: Missing[
+        list[
+            EnterprisesEnterpriseCopilotPoliciesCopilotInTheCloudOrganizationsDeleteBodyPropCustomPropertiesItems
+        ]
+    ] = Field(
+        max_length=100 if PYDANTIC_V2 else None,
+        min_length=1 if PYDANTIC_V2 else None,
+        default=UNSET,
+        description="One-time filters; organizations matching any filter or login are selected.",
     )
 
 
-model_rebuild(InstallationRepositoriesGetResponse200PropRepositoriesItemsAllof1)
+class EnterprisesEnterpriseCopilotPoliciesCopilotInTheCloudOrganizationsDeleteBodyPropCustomPropertiesItems(
+    GitHubModel
+):
+    """EnterprisesEnterpriseCopilotPoliciesCopilotInTheCloudOrganizationsDeleteBodyProp
+    CustomPropertiesItems
+    """
 
-__all__ = ("InstallationRepositoriesGetResponse200PropRepositoriesItemsAllof1",)
+    property_name: str = Field(min_length=1, description="The custom property name.")
+    values: list[Annotated[str, Field(min_length=1)]] = Field(
+        max_length=200 if PYDANTIC_V2 else None,
+        min_length=1 if PYDANTIC_V2 else None,
+        description="Match any of these custom property values.",
+    )
+
+
+model_rebuild(
+    EnterprisesEnterpriseCopilotPoliciesCopilotInTheCloudOrganizationsDeleteBody
+)
+model_rebuild(
+    EnterprisesEnterpriseCopilotPoliciesCopilotInTheCloudOrganizationsDeleteBodyPropCustomPropertiesItems
+)
+
+__all__ = (
+    "EnterprisesEnterpriseCopilotPoliciesCopilotInTheCloudOrganizationsDeleteBody",
+    "EnterprisesEnterpriseCopilotPoliciesCopilotInTheCloudOrganizationsDeleteBodyPropCustomPropertiesItems",
+)

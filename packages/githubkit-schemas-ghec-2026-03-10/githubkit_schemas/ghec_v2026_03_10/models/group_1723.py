@@ -9,31 +9,39 @@ See https://github.com/github/rest-api-description for more information.
 
 from __future__ import annotations
 
+from typing import Union
+
 from pydantic import Field
 
 from githubkit.compat import PYDANTIC_V2, GitHubModel, model_rebuild
-from githubkit.typing import Missing
-from githubkit.utils import UNSET
-
-from .group_0218 import SecretScanningCustomPatternToDryRun
 
 
-class OrgsOrgSecretScanningCustomPatternsDryRunsPostBody(GitHubModel):
-    """OrgsOrgSecretScanningCustomPatternsDryRunsPostBody"""
+class OrgsOrgPropertiesInstallationsValuesPropertyNamePatchBody(GitHubModel):
+    """OrgsOrgPropertiesInstallationsValuesPropertyNamePatchBody"""
 
-    patterns: list[SecretScanningCustomPatternToDryRun] = Field(
+    repository_values: list[RepositoryExternalPropertyPayload] = Field(
         max_length=100 if PYDANTIC_V2 else None,
         min_length=1 if PYDANTIC_V2 else None,
-        description="The list of custom patterns to dry run (maximum 100).",
-    )
-    selected_repository_ids: Missing[list[int]] = Field(
-        max_length=10 if PYDANTIC_V2 else None,
-        min_length=1 if PYDANTIC_V2 else None,
-        default=UNSET,
-        description="The IDs of the repositories to dry run the patterns against (minimum 1, maximum 10).\nIf omitted, the dry run covers all repositories in the organization.",
+        description="The names of repositories and the values that the named external custom property will be set to.",
     )
 
 
-model_rebuild(OrgsOrgSecretScanningCustomPatternsDryRunsPostBody)
+class RepositoryExternalPropertyPayload(GitHubModel):
+    """Repository External Custom Property Value Payload
 
-__all__ = ("OrgsOrgSecretScanningCustomPatternsDryRunsPostBody",)
+    Repository name and associated external custom property value
+    """
+
+    repository_name: str = Field(description="The name of the repository")
+    value: Union[str, None] = Field(
+        description="The value assigned to the repository. Set to `null` to unset the value for this repository."
+    )
+
+
+model_rebuild(OrgsOrgPropertiesInstallationsValuesPropertyNamePatchBody)
+model_rebuild(RepositoryExternalPropertyPayload)
+
+__all__ = (
+    "OrgsOrgPropertiesInstallationsValuesPropertyNamePatchBody",
+    "RepositoryExternalPropertyPayload",
+)

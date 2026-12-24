@@ -1983,9 +1983,9 @@ class CodespacesClient:
         from typing import Union
 
         from ..models import (
+            AppGetResponse503,
             BasicError,
             Codespace,
-            EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
             ReposOwnerRepoCodespacesPostBody,
         )
 
@@ -2016,7 +2016,7 @@ class CodespacesClient:
                 "401": BasicError,
                 "403": BasicError,
                 "404": BasicError,
-                "503": EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
+                "503": AppGetResponse503,
             },
         )
 
@@ -2079,9 +2079,9 @@ class CodespacesClient:
         from typing import Union
 
         from ..models import (
+            AppGetResponse503,
             BasicError,
             Codespace,
-            EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
             ReposOwnerRepoCodespacesPostBody,
         )
 
@@ -2112,7 +2112,7 @@ class CodespacesClient:
                 "401": BasicError,
                 "403": BasicError,
                 "404": BasicError,
-                "503": EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
+                "503": AppGetResponse503,
             },
         )
 
@@ -2453,9 +2453,9 @@ class CodespacesClient:
         """
 
         from ..models import (
+            AppGetResponse503,
             BasicError,
             CodespacesPermissionsCheckForDevcontainer,
-            EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
             ValidationError,
         )
 
@@ -2480,7 +2480,7 @@ class CodespacesClient:
                 "403": BasicError,
                 "404": BasicError,
                 "422": ValidationError,
-                "503": EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
+                "503": AppGetResponse503,
             },
         )
 
@@ -2509,9 +2509,9 @@ class CodespacesClient:
         """
 
         from ..models import (
+            AppGetResponse503,
             BasicError,
             CodespacesPermissionsCheckForDevcontainer,
-            EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
             ValidationError,
         )
 
@@ -2536,7 +2536,7 @@ class CodespacesClient:
                 "403": BasicError,
                 "404": BasicError,
                 "422": ValidationError,
-                "503": EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
+                "503": AppGetResponse503,
             },
         )
 
@@ -3047,9 +3047,9 @@ class CodespacesClient:
         from typing import Union
 
         from ..models import (
+            AppGetResponse503,
             BasicError,
             Codespace,
-            EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
             ReposOwnerRepoPullsPullNumberCodespacesPostBody,
         )
 
@@ -3079,7 +3079,7 @@ class CodespacesClient:
                 "401": BasicError,
                 "403": BasicError,
                 "404": BasicError,
-                "503": EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
+                "503": AppGetResponse503,
             },
         )
 
@@ -3146,9 +3146,9 @@ class CodespacesClient:
         from typing import Union
 
         from ..models import (
+            AppGetResponse503,
             BasicError,
             Codespace,
-            EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
             ReposOwnerRepoPullsPullNumberCodespacesPostBody,
         )
 
@@ -3178,7 +3178,7 @@ class CodespacesClient:
                 "401": BasicError,
                 "403": BasicError,
                 "404": BasicError,
-                "503": EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
+                "503": AppGetResponse503,
             },
         )
 
@@ -3356,9 +3356,9 @@ class CodespacesClient:
         from typing import Union
 
         from ..models import (
+            AppGetResponse503,
             BasicError,
             Codespace,
-            EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
             UserCodespacesPostBodyOneof0,
             UserCodespacesPostBodyOneof1,
         )
@@ -3389,7 +3389,7 @@ class CodespacesClient:
                 "401": BasicError,
                 "403": BasicError,
                 "404": BasicError,
-                "503": EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
+                "503": AppGetResponse503,
             },
         )
 
@@ -3469,9 +3469,9 @@ class CodespacesClient:
         from typing import Union
 
         from ..models import (
+            AppGetResponse503,
             BasicError,
             Codespace,
-            EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
             UserCodespacesPostBodyOneof0,
             UserCodespacesPostBodyOneof1,
         )
@@ -3502,7 +3502,7 @@ class CodespacesClient:
                 "401": BasicError,
                 "403": BasicError,
                 "404": BasicError,
-                "503": EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
+                "503": AppGetResponse503,
             },
         )
 

@@ -69,6 +69,7 @@ if TYPE_CHECKING:
         CodeScanningVariantAnalysisRepoTaskTypeForResponse,
         CodeScanningVariantAnalysisTypeForResponse,
         EmptyObjectTypeForResponse,
+        ReposOwnerRepoCodeScanningAgenticAutofixesPostBodyType,
         ReposOwnerRepoCodeScanningAlertsAlertNumberPatchBodyAnyof0Type,
         ReposOwnerRepoCodeScanningAlertsAlertNumberPatchBodyAnyof1Type,
         ReposOwnerRepoCodeScanningCodeqlVariantAnalysesPostBodyOneof0Type,
@@ -382,9 +383,9 @@ class CodeScanningClient:
         """
 
         from ..models import (
+            AppGetResponse503,
             BasicError,
             CodeScanningOrganizationAlertItems,
-            EventsGetResponse503,
         )
 
         url = f"/orgs/{org}/code-scanning/alerts"
@@ -414,7 +415,7 @@ class CodeScanningClient:
             response_model=list[CodeScanningOrganizationAlertItems],
             error_models={
                 "404": BasicError,
-                "503": EventsGetResponse503,
+                "503": AppGetResponse503,
             },
         )
 
@@ -455,9 +456,9 @@ class CodeScanningClient:
         """
 
         from ..models import (
+            AppGetResponse503,
             BasicError,
             CodeScanningOrganizationAlertItems,
-            EventsGetResponse503,
         )
 
         url = f"/orgs/{org}/code-scanning/alerts"
@@ -487,7 +488,177 @@ class CodeScanningClient:
             response_model=list[CodeScanningOrganizationAlertItems],
             error_models={
                 "404": BasicError,
-                "503": EventsGetResponse503,
+                "503": AppGetResponse503,
+            },
+        )
+
+    @overload
+    def create_agentic_autofix(
+        self,
+        owner: str,
+        repo: str,
+        *,
+        headers: Mapping[str, str] | None = None,
+        stream: bool = False,
+        data: ReposOwnerRepoCodeScanningAgenticAutofixesPostBodyType,
+    ) -> Response: ...
+
+    @overload
+    def create_agentic_autofix(
+        self,
+        owner: str,
+        repo: str,
+        *,
+        data: UnsetType = UNSET,
+        headers: Mapping[str, str] | None = None,
+        stream: bool = False,
+        alert_numbers: list[int],
+    ) -> Response: ...
+
+    def create_agentic_autofix(
+        self,
+        owner: str,
+        repo: str,
+        *,
+        headers: Mapping[str, str] | None = None,
+        stream: bool = False,
+        data: Missing[ReposOwnerRepoCodeScanningAgenticAutofixesPostBodyType] = UNSET,
+        **kwargs,
+    ) -> Response:
+        """code-scanning/create-agentic-autofix
+
+        POST /repos/{owner}/{repo}/code-scanning/agentic-autofixes
+
+        Starts a single agentic autofix session that attempts to fix all of the given code scanning alerts together, in the same way as selecting multiple alerts and assigning them to Copilot from the alert list. You can send up to 25 alerts in a single request.
+
+        The session runs asynchronously. A successful response means that the session was queued, not that the alerts have been fixed.
+
+        Users must have write access to the repository and permission to manage code scanning alerts. GitHub App tokens and fine-grained personal access tokens require write access to both the "Contents" and "Code scanning alerts" repository permissions.
+
+        OAuth app tokens and personal access tokens (classic) need the `repo` scope to use this endpoint with private or public repositories, or the `public_repo` scope to use this endpoint with only public repositories.
+
+        See also: https://docs.github.com/rest/code-scanning/code-scanning#send-code-scanning-alerts-to-agentic-autofix
+        """
+
+        from ..models import (
+            AppGetResponse503,
+            BasicError,
+            ReposOwnerRepoCodeScanningAgenticAutofixesPostBody,
+            ValidationError,
+        )
+
+        url = f"/repos/{owner}/{repo}/code-scanning/agentic-autofixes"
+
+        headers = {
+            "Content-Type": "application/json",
+            "X-GitHub-Api-Version": self._REST_API_VERSION,
+            **(headers or {}),
+        }
+
+        json = kwargs if data is UNSET else data
+        if self._github.config.rest_api_validate_body:
+            json = type_validate_python(
+                ReposOwnerRepoCodeScanningAgenticAutofixesPostBody, json
+            )
+        json = model_dump(json) if isinstance(json, BaseModel) else json
+
+        return self._github.request(
+            "POST",
+            url,
+            json=exclude_unset(json),
+            headers=exclude_unset(headers),
+            stream=stream,
+            error_models={
+                "400": BasicError,
+                "403": BasicError,
+                "404": BasicError,
+                "422": ValidationError,
+                "503": AppGetResponse503,
+            },
+        )
+
+    @overload
+    async def async_create_agentic_autofix(
+        self,
+        owner: str,
+        repo: str,
+        *,
+        headers: Mapping[str, str] | None = None,
+        stream: bool = False,
+        data: ReposOwnerRepoCodeScanningAgenticAutofixesPostBodyType,
+    ) -> Response: ...
+
+    @overload
+    async def async_create_agentic_autofix(
+        self,
+        owner: str,
+        repo: str,
+        *,
+        data: UnsetType = UNSET,
+        headers: Mapping[str, str] | None = None,
+        stream: bool = False,
+        alert_numbers: list[int],
+    ) -> Response: ...
+
+    async def async_create_agentic_autofix(
+        self,
+        owner: str,
+        repo: str,
+        *,
+        headers: Mapping[str, str] | None = None,
+        stream: bool = False,
+        data: Missing[ReposOwnerRepoCodeScanningAgenticAutofixesPostBodyType] = UNSET,
+        **kwargs,
+    ) -> Response:
+        """code-scanning/create-agentic-autofix
+
+        POST /repos/{owner}/{repo}/code-scanning/agentic-autofixes
+
+        Starts a single agentic autofix session that attempts to fix all of the given code scanning alerts together, in the same way as selecting multiple alerts and assigning them to Copilot from the alert list. You can send up to 25 alerts in a single request.
+
+        The session runs asynchronously. A successful response means that the session was queued, not that the alerts have been fixed.
+
+        Users must have write access to the repository and permission to manage code scanning alerts. GitHub App tokens and fine-grained personal access tokens require write access to both the "Contents" and "Code scanning alerts" repository permissions.
+
+        OAuth app tokens and personal access tokens (classic) need the `repo` scope to use this endpoint with private or public repositories, or the `public_repo` scope to use this endpoint with only public repositories.
+
+        See also: https://docs.github.com/rest/code-scanning/code-scanning#send-code-scanning-alerts-to-agentic-autofix
+        """
+
+        from ..models import (
+            AppGetResponse503,
+            BasicError,
+            ReposOwnerRepoCodeScanningAgenticAutofixesPostBody,
+            ValidationError,
+        )
+
+        url = f"/repos/{owner}/{repo}/code-scanning/agentic-autofixes"
+
+        headers = {
+            "Content-Type": "application/json",
+            "X-GitHub-Api-Version": self._REST_API_VERSION,
+            **(headers or {}),
+        }
+
+        json = kwargs if data is UNSET else data
+        if self._github.config.rest_api_validate_body:
+            json = type_validate_python(
+                ReposOwnerRepoCodeScanningAgenticAutofixesPostBody, json
+            )
+        json = model_dump(json) if isinstance(json, BaseModel) else json
+
+        return await self._github.arequest(
+            "POST",
+            url,
+            json=exclude_unset(json),
+            headers=exclude_unset(headers),
+            stream=stream,
+            error_models={
+                "400": BasicError,
+                "403": BasicError,
+                "404": BasicError,
+                "422": ValidationError,
+                "503": AppGetResponse503,
             },
         )
 
@@ -593,6 +764,7 @@ class CodeScanningClient:
         stream: bool = False,
         pr_scan: Missing[Literal["enabled", "disabled"]] = UNSET,
         repository_scan: Missing[Literal["enabled", "disabled"]] = UNSET,
+        scheduled_repository_scan: Missing[Literal["enabled", "disabled"]] = UNSET,
     ) -> Response[
         CodeScanningAiScanEnablement, CodeScanningAiScanEnablementTypeForResponse
     ]: ...
@@ -678,6 +850,7 @@ class CodeScanningClient:
         stream: bool = False,
         pr_scan: Missing[Literal["enabled", "disabled"]] = UNSET,
         repository_scan: Missing[Literal["enabled", "disabled"]] = UNSET,
+        scheduled_repository_scan: Missing[Literal["enabled", "disabled"]] = UNSET,
     ) -> Response[
         CodeScanningAiScanEnablement, CodeScanningAiScanEnablementTypeForResponse
     ]: ...
@@ -779,7 +952,7 @@ class CodeScanningClient:
         See also: https://docs.github.com/rest/code-scanning/code-scanning#list-code-scanning-alerts-for-a-repository
         """
 
-        from ..models import BasicError, CodeScanningAlertItems, EventsGetResponse503
+        from ..models import AppGetResponse503, BasicError, CodeScanningAlertItems
 
         url = f"/repos/{owner}/{repo}/code-scanning/alerts"
 
@@ -811,7 +984,7 @@ class CodeScanningClient:
             error_models={
                 "403": BasicError,
                 "404": BasicError,
-                "503": EventsGetResponse503,
+                "503": AppGetResponse503,
             },
         )
 
@@ -855,7 +1028,7 @@ class CodeScanningClient:
         See also: https://docs.github.com/rest/code-scanning/code-scanning#list-code-scanning-alerts-for-a-repository
         """
 
-        from ..models import BasicError, CodeScanningAlertItems, EventsGetResponse503
+        from ..models import AppGetResponse503, BasicError, CodeScanningAlertItems
 
         url = f"/repos/{owner}/{repo}/code-scanning/alerts"
 
@@ -887,7 +1060,7 @@ class CodeScanningClient:
             error_models={
                 "403": BasicError,
                 "404": BasicError,
-                "503": EventsGetResponse503,
+                "503": AppGetResponse503,
             },
         )
 
@@ -911,7 +1084,7 @@ class CodeScanningClient:
         See also: https://docs.github.com/rest/code-scanning/code-scanning#get-a-code-scanning-alert
         """
 
-        from ..models import BasicError, CodeScanningAlert, EventsGetResponse503
+        from ..models import AppGetResponse503, BasicError, CodeScanningAlert
 
         url = f"/repos/{owner}/{repo}/code-scanning/alerts/{alert_number}"
 
@@ -926,7 +1099,7 @@ class CodeScanningClient:
             error_models={
                 "403": BasicError,
                 "404": BasicError,
-                "503": EventsGetResponse503,
+                "503": AppGetResponse503,
             },
         )
 
@@ -950,7 +1123,7 @@ class CodeScanningClient:
         See also: https://docs.github.com/rest/code-scanning/code-scanning#get-a-code-scanning-alert
         """
 
-        from ..models import BasicError, CodeScanningAlert, EventsGetResponse503
+        from ..models import AppGetResponse503, BasicError, CodeScanningAlert
 
         url = f"/repos/{owner}/{repo}/code-scanning/alerts/{alert_number}"
 
@@ -965,7 +1138,7 @@ class CodeScanningClient:
             error_models={
                 "403": BasicError,
                 "404": BasicError,
-                "503": EventsGetResponse503,
+                "503": AppGetResponse503,
             },
         )
 
@@ -1057,9 +1230,9 @@ class CodeScanningClient:
         from typing import Union
 
         from ..models import (
+            AppGetResponse503,
             BasicError,
             CodeScanningAlert,
-            EventsGetResponse503,
             ReposOwnerRepoCodeScanningAlertsAlertNumberPatchBodyAnyof0,
             ReposOwnerRepoCodeScanningAlertsAlertNumberPatchBodyAnyof1,
         )
@@ -1094,7 +1267,7 @@ class CodeScanningClient:
                 "400": BasicError,
                 "403": BasicError,
                 "404": BasicError,
-                "503": EventsGetResponse503,
+                "503": AppGetResponse503,
             },
         )
 
@@ -1186,9 +1359,9 @@ class CodeScanningClient:
         from typing import Union
 
         from ..models import (
+            AppGetResponse503,
             BasicError,
             CodeScanningAlert,
-            EventsGetResponse503,
             ReposOwnerRepoCodeScanningAlertsAlertNumberPatchBodyAnyof0,
             ReposOwnerRepoCodeScanningAlertsAlertNumberPatchBodyAnyof1,
         )
@@ -1223,7 +1396,7 @@ class CodeScanningClient:
                 "400": BasicError,
                 "403": BasicError,
                 "404": BasicError,
-                "503": EventsGetResponse503,
+                "503": AppGetResponse503,
             },
         )
 
@@ -1457,10 +1630,10 @@ class CodeScanningClient:
         from typing import Union
 
         from ..models import (
+            AppGetResponse503,
             BasicError,
             CodeScanningAutofixCommits,
             CodeScanningAutofixCommitsResponse,
-            EventsGetResponse503,
         )
 
         url = (
@@ -1489,7 +1662,7 @@ class CodeScanningClient:
                 "400": BasicError,
                 "403": BasicError,
                 "404": BasicError,
-                "503": EventsGetResponse503,
+                "503": AppGetResponse503,
             },
         )
 
@@ -1555,10 +1728,10 @@ class CodeScanningClient:
         from typing import Union
 
         from ..models import (
+            AppGetResponse503,
             BasicError,
             CodeScanningAutofixCommits,
             CodeScanningAutofixCommitsResponse,
-            EventsGetResponse503,
         )
 
         url = (
@@ -1587,7 +1760,7 @@ class CodeScanningClient:
                 "400": BasicError,
                 "403": BasicError,
                 "404": BasicError,
-                "503": EventsGetResponse503,
+                "503": AppGetResponse503,
             },
         )
 
@@ -1619,9 +1792,9 @@ class CodeScanningClient:
         """
 
         from ..models import (
+            AppGetResponse503,
             BasicError,
             CodeScanningAlertInstanceList,
-            EventsGetResponse503,
         )
 
         url = f"/repos/{owner}/{repo}/code-scanning/alerts/{alert_number}/instances"
@@ -1645,7 +1818,7 @@ class CodeScanningClient:
             error_models={
                 "403": BasicError,
                 "404": BasicError,
-                "503": EventsGetResponse503,
+                "503": AppGetResponse503,
             },
         )
 
@@ -1677,9 +1850,9 @@ class CodeScanningClient:
         """
 
         from ..models import (
+            AppGetResponse503,
             BasicError,
             CodeScanningAlertInstanceList,
-            EventsGetResponse503,
         )
 
         url = f"/repos/{owner}/{repo}/code-scanning/alerts/{alert_number}/instances"
@@ -1703,7 +1876,7 @@ class CodeScanningClient:
             error_models={
                 "403": BasicError,
                 "404": BasicError,
-                "503": EventsGetResponse503,
+                "503": AppGetResponse503,
             },
         )
 
@@ -1749,7 +1922,7 @@ class CodeScanningClient:
         See also: https://docs.github.com/rest/code-scanning/code-scanning#list-code-scanning-analyses-for-a-repository
         """
 
-        from ..models import BasicError, CodeScanningAnalysis, EventsGetResponse503
+        from ..models import AppGetResponse503, BasicError, CodeScanningAnalysis
 
         url = f"/repos/{owner}/{repo}/code-scanning/analyses"
 
@@ -1777,7 +1950,7 @@ class CodeScanningClient:
             error_models={
                 "403": BasicError,
                 "404": BasicError,
-                "503": EventsGetResponse503,
+                "503": AppGetResponse503,
             },
         )
 
@@ -1823,7 +1996,7 @@ class CodeScanningClient:
         See also: https://docs.github.com/rest/code-scanning/code-scanning#list-code-scanning-analyses-for-a-repository
         """
 
-        from ..models import BasicError, CodeScanningAnalysis, EventsGetResponse503
+        from ..models import AppGetResponse503, BasicError, CodeScanningAnalysis
 
         url = f"/repos/{owner}/{repo}/code-scanning/analyses"
 
@@ -1851,7 +2024,7 @@ class CodeScanningClient:
             error_models={
                 "403": BasicError,
                 "404": BasicError,
-                "503": EventsGetResponse503,
+                "503": AppGetResponse503,
             },
         )
 
@@ -1889,7 +2062,7 @@ class CodeScanningClient:
         See also: https://docs.github.com/rest/code-scanning/code-scanning#get-a-code-scanning-analysis-for-a-repository
         """
 
-        from ..models import BasicError, CodeScanningAnalysis, EventsGetResponse503
+        from ..models import AppGetResponse503, BasicError, CodeScanningAnalysis
 
         url = f"/repos/{owner}/{repo}/code-scanning/analyses/{analysis_id}"
 
@@ -1905,7 +2078,7 @@ class CodeScanningClient:
                 "403": BasicError,
                 "404": BasicError,
                 "422": BasicError,
-                "503": EventsGetResponse503,
+                "503": AppGetResponse503,
             },
         )
 
@@ -1943,7 +2116,7 @@ class CodeScanningClient:
         See also: https://docs.github.com/rest/code-scanning/code-scanning#get-a-code-scanning-analysis-for-a-repository
         """
 
-        from ..models import BasicError, CodeScanningAnalysis, EventsGetResponse503
+        from ..models import AppGetResponse503, BasicError, CodeScanningAnalysis
 
         url = f"/repos/{owner}/{repo}/code-scanning/analyses/{analysis_id}"
 
@@ -1959,7 +2132,7 @@ class CodeScanningClient:
                 "403": BasicError,
                 "404": BasicError,
                 "422": BasicError,
-                "503": EventsGetResponse503,
+                "503": AppGetResponse503,
             },
         )
 
@@ -2047,11 +2220,7 @@ class CodeScanningClient:
         See also: https://docs.github.com/rest/code-scanning/code-scanning#delete-a-code-scanning-analysis-from-a-repository
         """
 
-        from ..models import (
-            BasicError,
-            CodeScanningAnalysisDeletion,
-            EventsGetResponse503,
-        )
+        from ..models import AppGetResponse503, BasicError, CodeScanningAnalysisDeletion
 
         url = f"/repos/{owner}/{repo}/code-scanning/analyses/{analysis_id}"
 
@@ -2072,7 +2241,7 @@ class CodeScanningClient:
                 "400": BasicError,
                 "403": BasicError,
                 "404": BasicError,
-                "503": EventsGetResponse503,
+                "503": AppGetResponse503,
             },
         )
 
@@ -2160,11 +2329,7 @@ class CodeScanningClient:
         See also: https://docs.github.com/rest/code-scanning/code-scanning#delete-a-code-scanning-analysis-from-a-repository
         """
 
-        from ..models import (
-            BasicError,
-            CodeScanningAnalysisDeletion,
-            EventsGetResponse503,
-        )
+        from ..models import AppGetResponse503, BasicError, CodeScanningAnalysisDeletion
 
         url = f"/repos/{owner}/{repo}/code-scanning/analyses/{analysis_id}"
 
@@ -2185,7 +2350,7 @@ class CodeScanningClient:
                 "400": BasicError,
                 "403": BasicError,
                 "404": BasicError,
-                "503": EventsGetResponse503,
+                "503": AppGetResponse503,
             },
         )
 
@@ -2211,11 +2376,7 @@ class CodeScanningClient:
         See also: https://docs.github.com/rest/code-scanning/code-scanning#list-codeql-databases-for-a-repository
         """
 
-        from ..models import (
-            BasicError,
-            CodeScanningCodeqlDatabase,
-            EventsGetResponse503,
-        )
+        from ..models import AppGetResponse503, BasicError, CodeScanningCodeqlDatabase
 
         url = f"/repos/{owner}/{repo}/code-scanning/codeql/databases"
 
@@ -2230,7 +2391,7 @@ class CodeScanningClient:
             error_models={
                 "403": BasicError,
                 "404": BasicError,
-                "503": EventsGetResponse503,
+                "503": AppGetResponse503,
             },
         )
 
@@ -2256,11 +2417,7 @@ class CodeScanningClient:
         See also: https://docs.github.com/rest/code-scanning/code-scanning#list-codeql-databases-for-a-repository
         """
 
-        from ..models import (
-            BasicError,
-            CodeScanningCodeqlDatabase,
-            EventsGetResponse503,
-        )
+        from ..models import AppGetResponse503, BasicError, CodeScanningCodeqlDatabase
 
         url = f"/repos/{owner}/{repo}/code-scanning/codeql/databases"
 
@@ -2275,7 +2432,7 @@ class CodeScanningClient:
             error_models={
                 "403": BasicError,
                 "404": BasicError,
-                "503": EventsGetResponse503,
+                "503": AppGetResponse503,
             },
         )
 
@@ -2307,11 +2464,7 @@ class CodeScanningClient:
         See also: https://docs.github.com/rest/code-scanning/code-scanning#get-a-codeql-database-for-a-repository
         """
 
-        from ..models import (
-            BasicError,
-            CodeScanningCodeqlDatabase,
-            EventsGetResponse503,
-        )
+        from ..models import AppGetResponse503, BasicError, CodeScanningCodeqlDatabase
 
         url = f"/repos/{owner}/{repo}/code-scanning/codeql/databases/{language}"
 
@@ -2326,7 +2479,7 @@ class CodeScanningClient:
             error_models={
                 "403": BasicError,
                 "404": BasicError,
-                "503": EventsGetResponse503,
+                "503": AppGetResponse503,
             },
         )
 
@@ -2358,11 +2511,7 @@ class CodeScanningClient:
         See also: https://docs.github.com/rest/code-scanning/code-scanning#get-a-codeql-database-for-a-repository
         """
 
-        from ..models import (
-            BasicError,
-            CodeScanningCodeqlDatabase,
-            EventsGetResponse503,
-        )
+        from ..models import AppGetResponse503, BasicError, CodeScanningCodeqlDatabase
 
         url = f"/repos/{owner}/{repo}/code-scanning/codeql/databases/{language}"
 
@@ -2377,7 +2526,7 @@ class CodeScanningClient:
             error_models={
                 "403": BasicError,
                 "404": BasicError,
-                "503": EventsGetResponse503,
+                "503": AppGetResponse503,
             },
         )
 
@@ -2401,7 +2550,7 @@ class CodeScanningClient:
         See also: https://docs.github.com/rest/code-scanning/code-scanning#delete-a-codeql-database
         """
 
-        from ..models import BasicError, EventsGetResponse503
+        from ..models import AppGetResponse503, BasicError
 
         url = f"/repos/{owner}/{repo}/code-scanning/codeql/databases/{language}"
 
@@ -2415,7 +2564,7 @@ class CodeScanningClient:
             error_models={
                 "403": BasicError,
                 "404": BasicError,
-                "503": EventsGetResponse503,
+                "503": AppGetResponse503,
             },
         )
 
@@ -2439,7 +2588,7 @@ class CodeScanningClient:
         See also: https://docs.github.com/rest/code-scanning/code-scanning#delete-a-codeql-database
         """
 
-        from ..models import BasicError, EventsGetResponse503
+        from ..models import AppGetResponse503, BasicError
 
         url = f"/repos/{owner}/{repo}/code-scanning/codeql/databases/{language}"
 
@@ -2453,7 +2602,7 @@ class CodeScanningClient:
             error_models={
                 "403": BasicError,
                 "404": BasicError,
-                "503": EventsGetResponse503,
+                "503": AppGetResponse503,
             },
         )
 
@@ -2598,9 +2747,9 @@ class CodeScanningClient:
         from typing import Union
 
         from ..models import (
+            AppGetResponse503,
             BasicError,
             CodeScanningVariantAnalysis,
-            EventsGetResponse503,
             ReposOwnerRepoCodeScanningCodeqlVariantAnalysesPostBodyOneof0,
             ReposOwnerRepoCodeScanningCodeqlVariantAnalysesPostBodyOneof1,
             ReposOwnerRepoCodeScanningCodeqlVariantAnalysesPostBodyOneof2,
@@ -2636,7 +2785,7 @@ class CodeScanningClient:
             error_models={
                 "404": BasicError,
                 "422": BasicError,
-                "503": EventsGetResponse503,
+                "503": AppGetResponse503,
             },
         )
 
@@ -2781,9 +2930,9 @@ class CodeScanningClient:
         from typing import Union
 
         from ..models import (
+            AppGetResponse503,
             BasicError,
             CodeScanningVariantAnalysis,
-            EventsGetResponse503,
             ReposOwnerRepoCodeScanningCodeqlVariantAnalysesPostBodyOneof0,
             ReposOwnerRepoCodeScanningCodeqlVariantAnalysesPostBodyOneof1,
             ReposOwnerRepoCodeScanningCodeqlVariantAnalysesPostBodyOneof2,
@@ -2819,7 +2968,7 @@ class CodeScanningClient:
             error_models={
                 "404": BasicError,
                 "422": BasicError,
-                "503": EventsGetResponse503,
+                "503": AppGetResponse503,
             },
         )
 
@@ -2845,11 +2994,7 @@ class CodeScanningClient:
         See also: https://docs.github.com/rest/code-scanning/code-scanning#get-the-summary-of-a-codeql-variant-analysis
         """
 
-        from ..models import (
-            BasicError,
-            CodeScanningVariantAnalysis,
-            EventsGetResponse503,
-        )
+        from ..models import AppGetResponse503, BasicError, CodeScanningVariantAnalysis
 
         url = f"/repos/{owner}/{repo}/code-scanning/codeql/variant-analyses/{codeql_variant_analysis_id}"
 
@@ -2863,7 +3008,7 @@ class CodeScanningClient:
             response_model=CodeScanningVariantAnalysis,
             error_models={
                 "404": BasicError,
-                "503": EventsGetResponse503,
+                "503": AppGetResponse503,
             },
         )
 
@@ -2889,11 +3034,7 @@ class CodeScanningClient:
         See also: https://docs.github.com/rest/code-scanning/code-scanning#get-the-summary-of-a-codeql-variant-analysis
         """
 
-        from ..models import (
-            BasicError,
-            CodeScanningVariantAnalysis,
-            EventsGetResponse503,
-        )
+        from ..models import AppGetResponse503, BasicError, CodeScanningVariantAnalysis
 
         url = f"/repos/{owner}/{repo}/code-scanning/codeql/variant-analyses/{codeql_variant_analysis_id}"
 
@@ -2907,7 +3048,7 @@ class CodeScanningClient:
             response_model=CodeScanningVariantAnalysis,
             error_models={
                 "404": BasicError,
-                "503": EventsGetResponse503,
+                "503": AppGetResponse503,
             },
         )
 
@@ -2937,9 +3078,9 @@ class CodeScanningClient:
         """
 
         from ..models import (
+            AppGetResponse503,
             BasicError,
             CodeScanningVariantAnalysisRepoTask,
-            EventsGetResponse503,
         )
 
         url = f"/repos/{owner}/{repo}/code-scanning/codeql/variant-analyses/{codeql_variant_analysis_id}/repos/{repo_owner}/{repo_name}"
@@ -2954,7 +3095,7 @@ class CodeScanningClient:
             response_model=CodeScanningVariantAnalysisRepoTask,
             error_models={
                 "404": BasicError,
-                "503": EventsGetResponse503,
+                "503": AppGetResponse503,
             },
         )
 
@@ -2984,9 +3125,9 @@ class CodeScanningClient:
         """
 
         from ..models import (
+            AppGetResponse503,
             BasicError,
             CodeScanningVariantAnalysisRepoTask,
-            EventsGetResponse503,
         )
 
         url = f"/repos/{owner}/{repo}/code-scanning/codeql/variant-analyses/{codeql_variant_analysis_id}/repos/{repo_owner}/{repo_name}"
@@ -3001,7 +3142,7 @@ class CodeScanningClient:
             response_model=CodeScanningVariantAnalysisRepoTask,
             error_models={
                 "404": BasicError,
-                "503": EventsGetResponse503,
+                "503": AppGetResponse503,
             },
         )
 
@@ -3024,7 +3165,7 @@ class CodeScanningClient:
         See also: https://docs.github.com/rest/code-scanning/code-scanning#get-a-code-scanning-default-setup-configuration
         """
 
-        from ..models import BasicError, CodeScanningDefaultSetup, EventsGetResponse503
+        from ..models import AppGetResponse503, BasicError, CodeScanningDefaultSetup
 
         url = f"/repos/{owner}/{repo}/code-scanning/default-setup"
 
@@ -3039,7 +3180,7 @@ class CodeScanningClient:
             error_models={
                 "403": BasicError,
                 "404": BasicError,
-                "503": EventsGetResponse503,
+                "503": AppGetResponse503,
             },
         )
 
@@ -3062,7 +3203,7 @@ class CodeScanningClient:
         See also: https://docs.github.com/rest/code-scanning/code-scanning#get-a-code-scanning-default-setup-configuration
         """
 
-        from ..models import BasicError, CodeScanningDefaultSetup, EventsGetResponse503
+        from ..models import AppGetResponse503, BasicError, CodeScanningDefaultSetup
 
         url = f"/repos/{owner}/{repo}/code-scanning/default-setup"
 
@@ -3077,7 +3218,7 @@ class CodeScanningClient:
             error_models={
                 "403": BasicError,
                 "404": BasicError,
-                "503": EventsGetResponse503,
+                "503": AppGetResponse503,
             },
         )
 
@@ -3145,10 +3286,10 @@ class CodeScanningClient:
         """
 
         from ..models import (
+            AppGetResponse503,
             BasicError,
             CodeScanningDefaultSetupUpdate,
             EmptyObject,
-            EventsGetResponse503,
         )
 
         url = f"/repos/{owner}/{repo}/code-scanning/default-setup"
@@ -3176,7 +3317,7 @@ class CodeScanningClient:
                 "404": BasicError,
                 "409": BasicError,
                 "422": BasicError,
-                "503": EventsGetResponse503,
+                "503": AppGetResponse503,
             },
         )
 
@@ -3244,10 +3385,10 @@ class CodeScanningClient:
         """
 
         from ..models import (
+            AppGetResponse503,
             BasicError,
             CodeScanningDefaultSetupUpdate,
             EmptyObject,
-            EventsGetResponse503,
         )
 
         url = f"/repos/{owner}/{repo}/code-scanning/default-setup"
@@ -3275,7 +3416,7 @@ class CodeScanningClient:
                 "404": BasicError,
                 "409": BasicError,
                 "422": BasicError,
-                "503": EventsGetResponse503,
+                "503": AppGetResponse503,
             },
         )
 
@@ -3365,9 +3506,9 @@ class CodeScanningClient:
         """
 
         from ..models import (
+            AppGetResponse503,
             BasicError,
             CodeScanningSarifsReceipt,
-            EventsGetResponse503,
             ReposOwnerRepoCodeScanningSarifsPostBody,
         )
 
@@ -3394,7 +3535,7 @@ class CodeScanningClient:
             error_models={
                 "403": BasicError,
                 "404": BasicError,
-                "503": EventsGetResponse503,
+                "503": AppGetResponse503,
             },
         )
 
@@ -3484,9 +3625,9 @@ class CodeScanningClient:
         """
 
         from ..models import (
+            AppGetResponse503,
             BasicError,
             CodeScanningSarifsReceipt,
-            EventsGetResponse503,
             ReposOwnerRepoCodeScanningSarifsPostBody,
         )
 
@@ -3513,7 +3654,7 @@ class CodeScanningClient:
             error_models={
                 "403": BasicError,
                 "404": BasicError,
-                "503": EventsGetResponse503,
+                "503": AppGetResponse503,
             },
         )
 
@@ -3536,7 +3677,7 @@ class CodeScanningClient:
         See also: https://docs.github.com/rest/code-scanning/code-scanning#get-information-about-a-sarif-upload
         """
 
-        from ..models import BasicError, CodeScanningSarifsStatus, EventsGetResponse503
+        from ..models import AppGetResponse503, BasicError, CodeScanningSarifsStatus
 
         url = f"/repos/{owner}/{repo}/code-scanning/sarifs/{sarif_id}"
 
@@ -3550,7 +3691,7 @@ class CodeScanningClient:
             response_model=CodeScanningSarifsStatus,
             error_models={
                 "403": BasicError,
-                "503": EventsGetResponse503,
+                "503": AppGetResponse503,
             },
         )
 
@@ -3573,7 +3714,7 @@ class CodeScanningClient:
         See also: https://docs.github.com/rest/code-scanning/code-scanning#get-information-about-a-sarif-upload
         """
 
-        from ..models import BasicError, CodeScanningSarifsStatus, EventsGetResponse503
+        from ..models import AppGetResponse503, BasicError, CodeScanningSarifsStatus
 
         url = f"/repos/{owner}/{repo}/code-scanning/sarifs/{sarif_id}"
 
@@ -3587,6 +3728,6 @@ class CodeScanningClient:
             response_model=CodeScanningSarifsStatus,
             error_models={
                 "403": BasicError,
-                "503": EventsGetResponse503,
+                "503": AppGetResponse503,
             },
         )

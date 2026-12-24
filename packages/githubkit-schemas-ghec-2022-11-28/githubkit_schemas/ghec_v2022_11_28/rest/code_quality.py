@@ -79,11 +79,7 @@ class CodeQualityClient:
         See also: https://docs.github.com/enterprise-cloud@latest/rest/code-quality/code-quality#list-code-quality-findings-for-a-repository
         """
 
-        from ..models import (
-            BasicError,
-            CodeQualityFinding,
-            EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
-        )
+        from ..models import AppGetResponse503, BasicError, CodeQualityFinding
 
         url = f"/repos/{owner}/{repo}/code-quality/findings"
 
@@ -107,7 +103,7 @@ class CodeQualityClient:
             error_models={
                 "403": BasicError,
                 "404": BasicError,
-                "503": EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
+                "503": AppGetResponse503,
             },
         )
 
@@ -135,11 +131,7 @@ class CodeQualityClient:
         See also: https://docs.github.com/enterprise-cloud@latest/rest/code-quality/code-quality#list-code-quality-findings-for-a-repository
         """
 
-        from ..models import (
-            BasicError,
-            CodeQualityFinding,
-            EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
-        )
+        from ..models import AppGetResponse503, BasicError, CodeQualityFinding
 
         url = f"/repos/{owner}/{repo}/code-quality/findings"
 
@@ -163,7 +155,7 @@ class CodeQualityClient:
             error_models={
                 "403": BasicError,
                 "404": BasicError,
-                "503": EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
+                "503": AppGetResponse503,
             },
         )
 
@@ -187,11 +179,7 @@ class CodeQualityClient:
         See also: https://docs.github.com/enterprise-cloud@latest/rest/code-quality/code-quality#get-a-code-quality-finding
         """
 
-        from ..models import (
-            BasicError,
-            CodeQualityFinding,
-            EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
-        )
+        from ..models import AppGetResponse503, BasicError, CodeQualityFinding
 
         url = f"/repos/{owner}/{repo}/code-quality/findings/{finding_number}"
 
@@ -206,7 +194,7 @@ class CodeQualityClient:
             error_models={
                 "403": BasicError,
                 "404": BasicError,
-                "503": EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
+                "503": AppGetResponse503,
             },
         )
 
@@ -230,11 +218,7 @@ class CodeQualityClient:
         See also: https://docs.github.com/enterprise-cloud@latest/rest/code-quality/code-quality#get-a-code-quality-finding
         """
 
-        from ..models import (
-            BasicError,
-            CodeQualityFinding,
-            EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
-        )
+        from ..models import AppGetResponse503, BasicError, CodeQualityFinding
 
         url = f"/repos/{owner}/{repo}/code-quality/findings/{finding_number}"
 
@@ -249,7 +233,7 @@ class CodeQualityClient:
             error_models={
                 "403": BasicError,
                 "404": BasicError,
-                "503": EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
+                "503": AppGetResponse503,
             },
         )
 
@@ -272,11 +256,7 @@ class CodeQualityClient:
         See also: https://docs.github.com/enterprise-cloud@latest/rest/code-quality/code-quality#get-a-code-quality-setup-configuration
         """
 
-        from ..models import (
-            BasicError,
-            CodeQualitySetup,
-            EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
-        )
+        from ..models import AppGetResponse503, BasicError, CodeQualitySetup
 
         url = f"/repos/{owner}/{repo}/code-quality/setup"
 
@@ -291,7 +271,7 @@ class CodeQualityClient:
             error_models={
                 "403": BasicError,
                 "404": BasicError,
-                "503": EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
+                "503": AppGetResponse503,
             },
         )
 
@@ -314,11 +294,7 @@ class CodeQualityClient:
         See also: https://docs.github.com/enterprise-cloud@latest/rest/code-quality/code-quality#get-a-code-quality-setup-configuration
         """
 
-        from ..models import (
-            BasicError,
-            CodeQualitySetup,
-            EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
-        )
+        from ..models import AppGetResponse503, BasicError, CodeQualitySetup
 
         url = f"/repos/{owner}/{repo}/code-quality/setup"
 
@@ -333,7 +309,7 @@ class CodeQualityClient:
             error_models={
                 "403": BasicError,
                 "404": BasicError,
-                "503": EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
+                "503": AppGetResponse503,
             },
         )
 
@@ -514,6 +490,7 @@ class CodeQualityClient:
         from typing import Union
 
         from ..models import (
+            AppGetResponse503,
             BasicError,
             CodeQualitySetupUpdateAnyof0,
             CodeQualitySetupUpdateAnyof1,
@@ -521,7 +498,6 @@ class CodeQualityClient:
             CodeQualitySetupUpdateAnyof3,
             CodeQualitySetupUpdateAnyof4,
             EmptyObject,
-            EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
         )
 
         url = f"/repos/{owner}/{repo}/code-quality/setup"
@@ -558,7 +534,7 @@ class CodeQualityClient:
                 "404": BasicError,
                 "409": BasicError,
                 "422": BasicError,
-                "503": EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
+                "503": AppGetResponse503,
             },
         )
 
@@ -739,6 +715,7 @@ class CodeQualityClient:
         from typing import Union
 
         from ..models import (
+            AppGetResponse503,
             BasicError,
             CodeQualitySetupUpdateAnyof0,
             CodeQualitySetupUpdateAnyof1,
@@ -746,7 +723,6 @@ class CodeQualityClient:
             CodeQualitySetupUpdateAnyof3,
             CodeQualitySetupUpdateAnyof4,
             EmptyObject,
-            EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
         )
 
         url = f"/repos/{owner}/{repo}/code-quality/setup"
@@ -783,6 +759,6 @@ class CodeQualityClient:
                 "404": BasicError,
                 "409": BasicError,
                 "422": BasicError,
-                "503": EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
+                "503": AppGetResponse503,
             },
         )

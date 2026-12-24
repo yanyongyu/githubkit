@@ -64,7 +64,18 @@ class OrganizationSecretScanningAlertType(TypedDict):
     locations_url: NotRequired[str]
     state: NotRequired[Literal["open", "resolved"]]
     resolution: NotRequired[
-        Union[Literal["false_positive", "wont_fix", "revoked", "used_in_tests"], None]
+        Union[
+            Literal[
+                "false_positive",
+                "wont_fix",
+                "revoked",
+                "used_in_tests",
+                "pattern_edited",
+                "pattern_deleted",
+                "hidden_by_config",
+            ],
+            None,
+        ]
     ]
     resolved_at: NotRequired[Union[_dt.datetime, None]]
     resolved_by: NotRequired[Union[SimpleUserType, None]]
@@ -123,7 +134,18 @@ class OrganizationSecretScanningAlertTypeForResponse(TypedDict):
     locations_url: NotRequired[str]
     state: NotRequired[Literal["open", "resolved"]]
     resolution: NotRequired[
-        Union[Literal["false_positive", "wont_fix", "revoked", "used_in_tests"], None]
+        Union[
+            Literal[
+                "false_positive",
+                "wont_fix",
+                "revoked",
+                "used_in_tests",
+                "pattern_edited",
+                "pattern_deleted",
+                "hidden_by_config",
+            ],
+            None,
+        ]
     ]
     resolved_at: NotRequired[Union[str, None]]
     resolved_by: NotRequired[Union[SimpleUserTypeForResponse, None]]

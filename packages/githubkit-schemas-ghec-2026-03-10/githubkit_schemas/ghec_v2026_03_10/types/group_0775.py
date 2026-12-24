@@ -12,39 +12,26 @@ from __future__ import annotations
 from typing import Literal
 from typing_extensions import NotRequired, TypedDict
 
-from .group_0003 import SimpleUserType, SimpleUserTypeForResponse
-from .group_0144 import CustomPropertyType, CustomPropertyTypeForResponse
-from .group_0675 import EnterpriseWebhooksType, EnterpriseWebhooksTypeForResponse
-from .group_0676 import SimpleInstallationType, SimpleInstallationTypeForResponse
-from .group_0677 import (
-    OrganizationSimpleWebhooksType,
-    OrganizationSimpleWebhooksTypeForResponse,
-)
+
+class WebhookCodeScanningAnalysisCompletedPropCodeScanningAnalysisAllof1Oneof0Type(
+    TypedDict
+):
+    """Successful SARIF processing"""
+
+    conclusion: NotRequired[Literal["success"]]
+    analyses_url: str
 
 
-class WebhookCustomPropertyUpdatedType(TypedDict):
-    """custom property updated event"""
+class WebhookCodeScanningAnalysisCompletedPropCodeScanningAnalysisAllof1Oneof0TypeForResponse(
+    TypedDict
+):
+    """Successful SARIF processing"""
 
-    action: Literal["updated"]
-    definition: CustomPropertyType
-    enterprise: NotRequired[EnterpriseWebhooksType]
-    installation: NotRequired[SimpleInstallationType]
-    organization: NotRequired[OrganizationSimpleWebhooksType]
-    sender: NotRequired[SimpleUserType]
-
-
-class WebhookCustomPropertyUpdatedTypeForResponse(TypedDict):
-    """custom property updated event"""
-
-    action: Literal["updated"]
-    definition: CustomPropertyTypeForResponse
-    enterprise: NotRequired[EnterpriseWebhooksTypeForResponse]
-    installation: NotRequired[SimpleInstallationTypeForResponse]
-    organization: NotRequired[OrganizationSimpleWebhooksTypeForResponse]
-    sender: NotRequired[SimpleUserTypeForResponse]
+    conclusion: NotRequired[Literal["success"]]
+    analyses_url: str
 
 
 __all__ = (
-    "WebhookCustomPropertyUpdatedType",
-    "WebhookCustomPropertyUpdatedTypeForResponse",
+    "WebhookCodeScanningAnalysisCompletedPropCodeScanningAnalysisAllof1Oneof0Type",
+    "WebhookCodeScanningAnalysisCompletedPropCodeScanningAnalysisAllof1Oneof0TypeForResponse",
 )

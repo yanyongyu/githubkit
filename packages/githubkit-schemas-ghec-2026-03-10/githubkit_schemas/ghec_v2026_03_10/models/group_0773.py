@@ -14,50 +14,46 @@ from typing import Literal
 from pydantic import Field
 
 from githubkit.compat import GitHubModel, model_rebuild
-from githubkit.typing import Missing
+from githubkit.typing import Missing, UniqueList
 from githubkit.utils import UNSET
 
-from .group_0003 import SimpleUser
-from .group_0675 import EnterpriseWebhooks
-from .group_0676 import SimpleInstallation
-from .group_0677 import OrganizationSimpleWebhooks
-
-
-class WebhookCustomPropertyDeleted(GitHubModel):
-    """custom property deleted event"""
-
-    action: Literal["deleted"] = Field()
-    definition: WebhookCustomPropertyDeletedPropDefinition = Field()
-    enterprise: Missing[EnterpriseWebhooks] = Field(
-        default=UNSET,
-        title="Enterprise",
-        description='An enterprise on GitHub. Webhook payloads contain the `enterprise` property when the webhook is configured\non an enterprise account or an organization that\'s part of an enterprise account. For more information,\nsee "[About enterprise accounts](https://docs.github.com/enterprise-cloud@latest/admin/overview/about-enterprise-accounts)."',
-    )
-    installation: Missing[SimpleInstallation] = Field(
-        default=UNSET,
-        title="Simple Installation",
-        description='The GitHub App installation. Webhook payloads contain the `installation` property when the event is configured\nfor and sent to a GitHub App. For more information,\nsee "[Using webhooks with GitHub Apps](https://docs.github.com/enterprise-cloud@latest/apps/creating-github-apps/registering-a-github-app/using-webhooks-with-github-apps)."',
-    )
-    organization: Missing[OrganizationSimpleWebhooks] = Field(
-        default=UNSET,
-        title="Organization Simple",
-        description="A GitHub organization. Webhook payloads contain the `organization` property when the webhook is configured for an\norganization, or when the event occurs from activity in a repository owned by an organization.",
-    )
-    sender: Missing[SimpleUser] = Field(
-        default=UNSET, title="Simple User", description="A GitHub user."
-    )
-
-
-class WebhookCustomPropertyDeletedPropDefinition(GitHubModel):
-    """WebhookCustomPropertyDeletedPropDefinition"""
-
-    property_name: str = Field(description="The name of the property that was deleted.")
-
-
-model_rebuild(WebhookCustomPropertyDeleted)
-model_rebuild(WebhookCustomPropertyDeletedPropDefinition)
-
-__all__ = (
-    "WebhookCustomPropertyDeleted",
-    "WebhookCustomPropertyDeletedPropDefinition",
+from .group_0774 import (
+    WebhookCodeScanningAnalysisCompletedPropCodeScanningAnalysisAllof0PropToolsItems,
+    WebhookCodeScanningAnalysisCompletedPropCodeScanningAnalysisAllof0PropWorkflowRun,
 )
+
+
+class WebhookCodeScanningAnalysisCompletedPropCodeScanningAnalysisAllof0(GitHubModel):
+    """WebhookCodeScanningAnalysisCompletedPropCodeScanningAnalysisAllof0"""
+
+    conclusion: Literal["success", "failure"] = Field(
+        description="The result of processing the uploaded SARIF file."
+    )
+    sarif_id: str = Field(
+        description="The identifier of the uploaded SARIF file. Together with `repository.id`, this value identifies the upload."
+    )
+    ref: str = Field(
+        description="The full Git reference of the code analyzed by the uploaded SARIF file."
+    )
+    commit_sha: str = Field(
+        description="The SHA of the commit analyzed by the uploaded SARIF file."
+    )
+    tools: Missing[
+        UniqueList[
+            WebhookCodeScanningAnalysisCompletedPropCodeScanningAnalysisAllof0PropToolsItems
+        ]
+    ] = Field(
+        default=UNSET,
+        description="The unordered set of distinct tool names in the uploaded SARIF file. If this property is omitted, the tools are unknown. An empty array indicates that the upload authoritatively contained no tools.",
+    )
+    workflow_run: Missing[
+        WebhookCodeScanningAnalysisCompletedPropCodeScanningAnalysisAllof0PropWorkflowRun
+    ] = Field(
+        default=UNSET,
+        description="Information about the workflow run that uploaded the SARIF file. This property is omitted for uploads that did not originate from GitHub Actions.",
+    )
+
+
+model_rebuild(WebhookCodeScanningAnalysisCompletedPropCodeScanningAnalysisAllof0)
+
+__all__ = ("WebhookCodeScanningAnalysisCompletedPropCodeScanningAnalysisAllof0",)

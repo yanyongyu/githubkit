@@ -11,44 +11,24 @@ from __future__ import annotations
 
 from pydantic import Field
 
-from githubkit.compat import ExtraGitHubModel, GitHubModel, model_rebuild
-from githubkit.typing import Missing
-from githubkit.utils import UNSET
+from githubkit.compat import PYDANTIC_V2, GitHubModel, model_rebuild
+
+from .group_0142 import CustomPropertyValue
 
 
-class EnterprisesEnterpriseSecretScanningCustomPatternsDryRunsPostResponse422(
-    GitHubModel
-):
-    """EnterprisesEnterpriseSecretScanningCustomPatternsDryRunsPostResponse422"""
+class EnterprisesEnterpriseOrgPropertiesValuesPatchBody(GitHubModel):
+    """EnterprisesEnterpriseOrgPropertiesValuesPatchBody"""
 
-    message: Missing[str] = Field(
-        default=UNSET, description="A summary message describing the error."
+    organization_logins: list[str] = Field(
+        max_length=30 if PYDANTIC_V2 else None,
+        min_length=1 if PYDANTIC_V2 else None,
+        description="The names of organizations that the custom property values will be applied to.",
     )
-    validation_errors: Missing[
-        EnterprisesEnterpriseSecretScanningCustomPatternsDryRunsPostResponse422PropValidationErrors
-    ] = Field(
-        default=UNSET,
-        description="A map of validation errors keyed by the zero-based index of the pattern that failed.",
+    properties: list[CustomPropertyValue] = Field(
+        description="List of custom property names and associated values to apply to the organizations."
     )
 
 
-class EnterprisesEnterpriseSecretScanningCustomPatternsDryRunsPostResponse422PropValidationErrors(
-    ExtraGitHubModel
-):
-    """EnterprisesEnterpriseSecretScanningCustomPatternsDryRunsPostResponse422PropValid
-    ationErrors
+model_rebuild(EnterprisesEnterpriseOrgPropertiesValuesPatchBody)
 
-    A map of validation errors keyed by the zero-based index of the pattern that
-    failed.
-    """
-
-
-model_rebuild(EnterprisesEnterpriseSecretScanningCustomPatternsDryRunsPostResponse422)
-model_rebuild(
-    EnterprisesEnterpriseSecretScanningCustomPatternsDryRunsPostResponse422PropValidationErrors
-)
-
-__all__ = (
-    "EnterprisesEnterpriseSecretScanningCustomPatternsDryRunsPostResponse422",
-    "EnterprisesEnterpriseSecretScanningCustomPatternsDryRunsPostResponse422PropValidationErrors",
-)
+__all__ = ("EnterprisesEnterpriseOrgPropertiesValuesPatchBody",)

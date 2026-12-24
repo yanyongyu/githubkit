@@ -13,19 +13,19 @@ from typing import Literal
 from typing_extensions import TypedDict
 
 
-class OrgsOrgDependabotRepositoryAccessDefaultLevelPutBodyType(TypedDict):
-    """OrgsOrgDependabotRepositoryAccessDefaultLevelPutBody"""
+class OrgsOrgCopilotPoliciesCodeReviewPutBodyType(TypedDict):
+    """OrgsOrgCopilotPoliciesCodeReviewPutBody"""
 
-    default_level: Literal["public", "internal"]
+    state: Literal["enabled", "disabled"]
 
 
-class OrgsOrgDependabotRepositoryAccessDefaultLevelPutBodyTypeForResponse(TypedDict):
-    """OrgsOrgDependabotRepositoryAccessDefaultLevelPutBody"""
+class OrgsOrgCopilotPoliciesCodeReviewPutBodyTypeForResponse(TypedDict):
+    """OrgsOrgCopilotPoliciesCodeReviewPutBody"""
 
-    default_level: Literal["public", "internal"]
+    state: Literal["enabled", "disabled"]
 
 
 __all__ = (
-    "OrgsOrgDependabotRepositoryAccessDefaultLevelPutBodyType",
-    "OrgsOrgDependabotRepositoryAccessDefaultLevelPutBodyTypeForResponse",
+    "OrgsOrgCopilotPoliciesCodeReviewPutBodyType",
+    "OrgsOrgCopilotPoliciesCodeReviewPutBodyTypeForResponse",
 )

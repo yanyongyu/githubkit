@@ -17,41 +17,18 @@ from githubkit.compat import GitHubModel, model_rebuild
 from githubkit.typing import Missing
 from githubkit.utils import UNSET
 
-from .group_0003 import SimpleUser
-from .group_0144 import CustomProperty
-from .group_0675 import EnterpriseWebhooks
-from .group_0676 import SimpleInstallation
-from .group_0677 import OrganizationSimpleWebhooks
 
+class WebhookCodeScanningAnalysisCompletedPropCodeScanningAnalysisAllof1Oneof0(
+    GitHubModel
+):
+    """Successful SARIF processing"""
 
-class WebhookCustomPropertyUpdated(GitHubModel):
-    """custom property updated event"""
-
-    action: Literal["updated"] = Field()
-    definition: CustomProperty = Field(
-        title="Organization Custom Property",
-        description="Custom property defined on an organization",
-    )
-    enterprise: Missing[EnterpriseWebhooks] = Field(
-        default=UNSET,
-        title="Enterprise",
-        description='An enterprise on GitHub. Webhook payloads contain the `enterprise` property when the webhook is configured\non an enterprise account or an organization that\'s part of an enterprise account. For more information,\nsee "[About enterprise accounts](https://docs.github.com/enterprise-cloud@latest/admin/overview/about-enterprise-accounts)."',
-    )
-    installation: Missing[SimpleInstallation] = Field(
-        default=UNSET,
-        title="Simple Installation",
-        description='The GitHub App installation. Webhook payloads contain the `installation` property when the event is configured\nfor and sent to a GitHub App. For more information,\nsee "[Using webhooks with GitHub Apps](https://docs.github.com/enterprise-cloud@latest/apps/creating-github-apps/registering-a-github-app/using-webhooks-with-github-apps)."',
-    )
-    organization: Missing[OrganizationSimpleWebhooks] = Field(
-        default=UNSET,
-        title="Organization Simple",
-        description="A GitHub organization. Webhook payloads contain the `organization` property when the webhook is configured for an\norganization, or when the event occurs from activity in a repository owned by an organization.",
-    )
-    sender: Missing[SimpleUser] = Field(
-        default=UNSET, title="Simple User", description="A GitHub user."
+    conclusion: Missing[Literal["success"]] = Field(default=UNSET)
+    analyses_url: str = Field(
+        description="The URL for retrieving code scanning analyses associated with the SARIF upload."
     )
 
 
-model_rebuild(WebhookCustomPropertyUpdated)
+model_rebuild(WebhookCodeScanningAnalysisCompletedPropCodeScanningAnalysisAllof1Oneof0)
 
-__all__ = ("WebhookCustomPropertyUpdated",)
+__all__ = ("WebhookCodeScanningAnalysisCompletedPropCodeScanningAnalysisAllof1Oneof0",)

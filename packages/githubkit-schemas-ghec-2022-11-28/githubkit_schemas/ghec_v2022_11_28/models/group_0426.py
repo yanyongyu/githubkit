@@ -50,6 +50,7 @@ class CheckRun(GitHubModel):
             "skipped",
             "timed_out",
             "action_required",
+            "stale",
         ],
         None,
     ] = Field()

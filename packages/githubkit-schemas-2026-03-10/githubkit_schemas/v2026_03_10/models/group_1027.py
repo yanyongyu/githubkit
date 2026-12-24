@@ -18,17 +18,17 @@ from githubkit.typing import Missing
 from githubkit.utils import UNSET
 
 from .group_0003 import SimpleUser
-from .group_0585 import EnterpriseWebhooks
-from .group_0586 import SimpleInstallation
-from .group_0587 import OrganizationSimpleWebhooks
-from .group_0588 import RepositoryWebhooks
-from .group_0638 import WebhooksSponsorship
+from .group_0586 import EnterpriseWebhooks
+from .group_0587 import SimpleInstallation
+from .group_0588 import OrganizationSimpleWebhooks
+from .group_0589 import RepositoryWebhooks
+from .group_0638 import WebhooksSecurityAdvisory
 
 
-class WebhookSponsorshipCancelled(GitHubModel):
-    """sponsorship cancelled event"""
+class WebhookSecurityAdvisoryPublished(GitHubModel):
+    """security_advisory published event"""
 
-    action: Literal["cancelled"] = Field()
+    action: Literal["published"] = Field()
     enterprise: Missing[EnterpriseWebhooks] = Field(
         default=UNSET,
         title="Enterprise",
@@ -49,10 +49,14 @@ class WebhookSponsorshipCancelled(GitHubModel):
         title="Repository",
         description="The repository on GitHub where the event occurred. Webhook payloads contain the `repository` property\nwhen the event occurs from activity in a repository.",
     )
-    sender: SimpleUser = Field(title="Simple User", description="A GitHub user.")
-    sponsorship: WebhooksSponsorship = Field()
+    security_advisory: WebhooksSecurityAdvisory = Field(
+        description="The details of the security advisory, including summary, description, and severity."
+    )
+    sender: Missing[SimpleUser] = Field(
+        default=UNSET, title="Simple User", description="A GitHub user."
+    )
 
 
-model_rebuild(WebhookSponsorshipCancelled)
+model_rebuild(WebhookSecurityAdvisoryPublished)
 
-__all__ = ("WebhookSponsorshipCancelled",)
+__all__ = ("WebhookSecurityAdvisoryPublished",)

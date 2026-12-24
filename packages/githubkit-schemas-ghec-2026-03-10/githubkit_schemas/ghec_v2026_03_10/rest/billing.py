@@ -129,10 +129,7 @@ class BillingClient:
         See also: https://docs.github.com/enterprise-cloud@latest/rest/enterprise-admin/licensing#get-github-advanced-security-active-committers-for-an-enterprise
         """
 
-        from ..models import (
-            AdvancedSecurityActiveCommitters,
-            EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
-        )
+        from ..models import AdvancedSecurityActiveCommitters, AppGetResponse503
 
         url = f"/enterprises/{enterprise}/settings/billing/advanced-security"
 
@@ -152,7 +149,7 @@ class BillingClient:
             stream=stream,
             response_model=AdvancedSecurityActiveCommitters,
             error_models={
-                "503": EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
+                "503": AppGetResponse503,
             },
         )
 
@@ -184,10 +181,7 @@ class BillingClient:
         See also: https://docs.github.com/enterprise-cloud@latest/rest/enterprise-admin/licensing#get-github-advanced-security-active-committers-for-an-enterprise
         """
 
-        from ..models import (
-            AdvancedSecurityActiveCommitters,
-            EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
-        )
+        from ..models import AdvancedSecurityActiveCommitters, AppGetResponse503
 
         url = f"/enterprises/{enterprise}/settings/billing/advanced-security"
 
@@ -207,7 +201,7 @@ class BillingClient:
             stream=stream,
             response_model=AdvancedSecurityActiveCommitters,
             error_models={
-                "503": EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
+                "503": AppGetResponse503,
             },
         )
 
@@ -240,9 +234,9 @@ class BillingClient:
         """
 
         from ..models import (
+            AppGetResponse503,
             BasicError,
             BillingAiCreditUsageReportGhe,
-            EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
         )
 
         url = f"/enterprises/{enterprise}/settings/billing/ai_credit/usage"
@@ -272,7 +266,7 @@ class BillingClient:
                 "403": BasicError,
                 "404": BasicError,
                 "500": BasicError,
-                "503": EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
+                "503": AppGetResponse503,
             },
         )
 
@@ -305,9 +299,9 @@ class BillingClient:
         """
 
         from ..models import (
+            AppGetResponse503,
             BasicError,
             BillingAiCreditUsageReportGhe,
-            EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
         )
 
         url = f"/enterprises/{enterprise}/settings/billing/ai_credit/usage"
@@ -337,7 +331,7 @@ class BillingClient:
                 "403": BasicError,
                 "404": BasicError,
                 "500": BasicError,
-                "503": EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
+                "503": AppGetResponse503,
             },
         )
 
@@ -660,11 +654,7 @@ class BillingClient:
         See also: https://docs.github.com/enterprise-cloud@latest/rest/billing/budgets#get-a-budget-by-id
         """
 
-        from ..models import (
-            BasicError,
-            EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
-            GetBudget,
-        )
+        from ..models import AppGetResponse503, BasicError, GetBudget
 
         url = f"/enterprises/{enterprise}/settings/billing/budgets/{budget_id}"
 
@@ -681,7 +671,7 @@ class BillingClient:
                 "404": BasicError,
                 "403": BasicError,
                 "500": BasicError,
-                "503": EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
+                "503": AppGetResponse503,
             },
         )
 
@@ -702,11 +692,7 @@ class BillingClient:
         See also: https://docs.github.com/enterprise-cloud@latest/rest/billing/budgets#get-a-budget-by-id
         """
 
-        from ..models import (
-            BasicError,
-            EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
-            GetBudget,
-        )
+        from ..models import AppGetResponse503, BasicError, GetBudget
 
         url = f"/enterprises/{enterprise}/settings/billing/budgets/{budget_id}"
 
@@ -723,7 +709,7 @@ class BillingClient:
                 "404": BasicError,
                 "403": BasicError,
                 "500": BasicError,
-                "503": EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
+                "503": AppGetResponse503,
             },
         )
 
@@ -744,11 +730,7 @@ class BillingClient:
         See also: https://docs.github.com/enterprise-cloud@latest/rest/billing/budgets#delete-a-budget
         """
 
-        from ..models import (
-            BasicError,
-            DeleteBudget,
-            EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
-        )
+        from ..models import AppGetResponse503, BasicError, DeleteBudget
 
         url = f"/enterprises/{enterprise}/settings/billing/budgets/{budget_id}"
 
@@ -765,7 +747,7 @@ class BillingClient:
                 "404": BasicError,
                 "403": BasicError,
                 "500": BasicError,
-                "503": EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
+                "503": AppGetResponse503,
             },
         )
 
@@ -786,11 +768,7 @@ class BillingClient:
         See also: https://docs.github.com/enterprise-cloud@latest/rest/billing/budgets#delete-a-budget
         """
 
-        from ..models import (
-            BasicError,
-            DeleteBudget,
-            EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
-        )
+        from ..models import AppGetResponse503, BasicError, DeleteBudget
 
         url = f"/enterprises/{enterprise}/settings/billing/budgets/{budget_id}"
 
@@ -807,7 +785,7 @@ class BillingClient:
                 "404": BasicError,
                 "403": BasicError,
                 "500": BasicError,
-                "503": EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
+                "503": AppGetResponse503,
             },
         )
 
@@ -1012,11 +990,7 @@ class BillingClient:
         See also: https://docs.github.com/enterprise-cloud@latest/rest/billing/budgets#get-user-states-for-a-multi-user-budget
         """
 
-        from ..models import (
-            BasicError,
-            EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
-            GetBudgetUserStates,
-        )
+        from ..models import AppGetResponse503, BasicError, GetBudgetUserStates
 
         url = f"/enterprises/{enterprise}/settings/billing/budgets/{budget_id}/user-states"
 
@@ -1043,7 +1017,7 @@ class BillingClient:
                 "404": BasicError,
                 "403": BasicError,
                 "500": BasicError,
-                "503": EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
+                "503": AppGetResponse503,
             },
         )
 
@@ -1070,11 +1044,7 @@ class BillingClient:
         See also: https://docs.github.com/enterprise-cloud@latest/rest/billing/budgets#get-user-states-for-a-multi-user-budget
         """
 
-        from ..models import (
-            BasicError,
-            EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
-            GetBudgetUserStates,
-        )
+        from ..models import AppGetResponse503, BasicError, GetBudgetUserStates
 
         url = f"/enterprises/{enterprise}/settings/billing/budgets/{budget_id}/user-states"
 
@@ -1101,7 +1071,7 @@ class BillingClient:
                 "404": BasicError,
                 "403": BasicError,
                 "500": BasicError,
-                "503": EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
+                "503": AppGetResponse503,
             },
         )
 
@@ -1122,11 +1092,7 @@ class BillingClient:
         See also: https://docs.github.com/enterprise-cloud@latest/rest/billing/cost-centers#get-all-cost-centers-for-an-enterprise
         """
 
-        from ..models import (
-            BasicError,
-            EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
-            GetAllCostCenters,
-        )
+        from ..models import AppGetResponse503, BasicError, GetAllCostCenters
 
         url = f"/enterprises/{enterprise}/settings/billing/cost-centers"
 
@@ -1147,7 +1113,7 @@ class BillingClient:
                 "400": BasicError,
                 "403": BasicError,
                 "500": BasicError,
-                "503": EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
+                "503": AppGetResponse503,
             },
         )
 
@@ -1168,11 +1134,7 @@ class BillingClient:
         See also: https://docs.github.com/enterprise-cloud@latest/rest/billing/cost-centers#get-all-cost-centers-for-an-enterprise
         """
 
-        from ..models import (
-            BasicError,
-            EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
-            GetAllCostCenters,
-        )
+        from ..models import AppGetResponse503, BasicError, GetAllCostCenters
 
         url = f"/enterprises/{enterprise}/settings/billing/cost-centers"
 
@@ -1193,7 +1155,7 @@ class BillingClient:
                 "400": BasicError,
                 "403": BasicError,
                 "500": BasicError,
-                "503": EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
+                "503": AppGetResponse503,
             },
         )
 
@@ -1391,11 +1353,7 @@ class BillingClient:
         See also: https://docs.github.com/enterprise-cloud@latest/rest/billing/cost-centers#get-cost-center-membership-for-a-resource
         """
 
-        from ..models import (
-            BasicError,
-            BillingCostCenterMembership,
-            EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
-        )
+        from ..models import AppGetResponse503, BasicError, BillingCostCenterMembership
 
         url = f"/enterprises/{enterprise}/settings/billing/cost-centers/memberships"
 
@@ -1418,7 +1376,7 @@ class BillingClient:
                 "403": BasicError,
                 "404": BasicError,
                 "500": BasicError,
-                "503": EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
+                "503": AppGetResponse503,
             },
         )
 
@@ -1444,11 +1402,7 @@ class BillingClient:
         See also: https://docs.github.com/enterprise-cloud@latest/rest/billing/cost-centers#get-cost-center-membership-for-a-resource
         """
 
-        from ..models import (
-            BasicError,
-            BillingCostCenterMembership,
-            EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
-        )
+        from ..models import AppGetResponse503, BasicError, BillingCostCenterMembership
 
         url = f"/enterprises/{enterprise}/settings/billing/cost-centers/memberships"
 
@@ -1471,7 +1425,7 @@ class BillingClient:
                 "403": BasicError,
                 "404": BasicError,
                 "500": BasicError,
-                "503": EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
+                "503": AppGetResponse503,
             },
         )
 
@@ -1494,11 +1448,7 @@ class BillingClient:
         See also: https://docs.github.com/enterprise-cloud@latest/rest/billing/cost-centers#get-a-cost-center-by-id
         """
 
-        from ..models import (
-            BasicError,
-            EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
-            GetCostCenter,
-        )
+        from ..models import AppGetResponse503, BasicError, GetCostCenter
 
         url = (
             f"/enterprises/{enterprise}/settings/billing/cost-centers/{cost_center_id}"
@@ -1522,7 +1472,7 @@ class BillingClient:
                 "400": BasicError,
                 "403": BasicError,
                 "500": BasicError,
-                "503": EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
+                "503": AppGetResponse503,
             },
         )
 
@@ -1545,11 +1495,7 @@ class BillingClient:
         See also: https://docs.github.com/enterprise-cloud@latest/rest/billing/cost-centers#get-a-cost-center-by-id
         """
 
-        from ..models import (
-            BasicError,
-            EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
-            GetCostCenter,
-        )
+        from ..models import AppGetResponse503, BasicError, GetCostCenter
 
         url = (
             f"/enterprises/{enterprise}/settings/billing/cost-centers/{cost_center_id}"
@@ -1573,7 +1519,7 @@ class BillingClient:
                 "400": BasicError,
                 "403": BasicError,
                 "500": BasicError,
-                "503": EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
+                "503": AppGetResponse503,
             },
         )
 
@@ -1594,11 +1540,7 @@ class BillingClient:
         See also: https://docs.github.com/enterprise-cloud@latest/rest/billing/cost-centers#delete-a-cost-center
         """
 
-        from ..models import (
-            BasicError,
-            DeleteCostCenter,
-            EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
-        )
+        from ..models import AppGetResponse503, BasicError, DeleteCostCenter
 
         url = (
             f"/enterprises/{enterprise}/settings/billing/cost-centers/{cost_center_id}"
@@ -1617,7 +1559,7 @@ class BillingClient:
                 "404": BasicError,
                 "403": BasicError,
                 "500": BasicError,
-                "503": EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
+                "503": AppGetResponse503,
             },
         )
 
@@ -1638,11 +1580,7 @@ class BillingClient:
         See also: https://docs.github.com/enterprise-cloud@latest/rest/billing/cost-centers#delete-a-cost-center
         """
 
-        from ..models import (
-            BasicError,
-            DeleteCostCenter,
-            EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
-        )
+        from ..models import AppGetResponse503, BasicError, DeleteCostCenter
 
         url = (
             f"/enterprises/{enterprise}/settings/billing/cost-centers/{cost_center_id}"
@@ -1661,7 +1599,7 @@ class BillingClient:
                 "404": BasicError,
                 "403": BasicError,
                 "500": BasicError,
-                "503": EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
+                "503": AppGetResponse503,
             },
         )
 
@@ -1732,8 +1670,8 @@ class BillingClient:
         from typing import Union
 
         from ..models import (
+            AppGetResponse503,
             BasicError,
-            EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
             EnterprisesEnterpriseSettingsBillingCostCentersCostCenterIdPatchBodyAnyof0,
             EnterprisesEnterpriseSettingsBillingCostCentersCostCenterIdPatchBodyAnyof1,
             UpdateCostCenter,
@@ -1775,7 +1713,7 @@ class BillingClient:
                 "409": BasicError,
                 "422": ValidationError,
                 "500": BasicError,
-                "503": EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
+                "503": AppGetResponse503,
             },
         )
 
@@ -1846,8 +1784,8 @@ class BillingClient:
         from typing import Union
 
         from ..models import (
+            AppGetResponse503,
             BasicError,
-            EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
             EnterprisesEnterpriseSettingsBillingCostCentersCostCenterIdPatchBodyAnyof0,
             EnterprisesEnterpriseSettingsBillingCostCentersCostCenterIdPatchBodyAnyof1,
             UpdateCostCenter,
@@ -1889,7 +1827,7 @@ class BillingClient:
                 "409": BasicError,
                 "422": ValidationError,
                 "500": BasicError,
-                "503": EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
+                "503": AppGetResponse503,
             },
         )
 
@@ -1952,8 +1890,8 @@ class BillingClient:
         """
 
         from ..models import (
+            AppGetResponse503,
             BasicError,
-            EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
             EnterprisesEnterpriseSettingsBillingCostCentersCostCenterIdResourcePostBody,
             EnterprisesEnterpriseSettingsBillingCostCentersCostCenterIdResourcePostResponse200,
         )
@@ -1986,7 +1924,7 @@ class BillingClient:
                 "403": BasicError,
                 "409": BasicError,
                 "500": BasicError,
-                "503": EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
+                "503": AppGetResponse503,
             },
         )
 
@@ -2049,8 +1987,8 @@ class BillingClient:
         """
 
         from ..models import (
+            AppGetResponse503,
             BasicError,
-            EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
             EnterprisesEnterpriseSettingsBillingCostCentersCostCenterIdResourcePostBody,
             EnterprisesEnterpriseSettingsBillingCostCentersCostCenterIdResourcePostResponse200,
         )
@@ -2083,7 +2021,7 @@ class BillingClient:
                 "403": BasicError,
                 "409": BasicError,
                 "500": BasicError,
-                "503": EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
+                "503": AppGetResponse503,
             },
         )
 
@@ -2146,8 +2084,8 @@ class BillingClient:
         """
 
         from ..models import (
+            AppGetResponse503,
             BasicError,
-            EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
             EnterprisesEnterpriseSettingsBillingCostCentersCostCenterIdResourceDeleteBody,
             EnterprisesEnterpriseSettingsBillingCostCentersCostCenterIdResourceDeleteResponse200,
         )
@@ -2179,7 +2117,7 @@ class BillingClient:
                 "400": BasicError,
                 "403": BasicError,
                 "500": BasicError,
-                "503": EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
+                "503": AppGetResponse503,
             },
         )
 
@@ -2242,8 +2180,8 @@ class BillingClient:
         """
 
         from ..models import (
+            AppGetResponse503,
             BasicError,
-            EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
             EnterprisesEnterpriseSettingsBillingCostCentersCostCenterIdResourceDeleteBody,
             EnterprisesEnterpriseSettingsBillingCostCentersCostCenterIdResourceDeleteResponse200,
         )
@@ -2275,7 +2213,7 @@ class BillingClient:
                 "400": BasicError,
                 "403": BasicError,
                 "500": BasicError,
-                "503": EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
+                "503": AppGetResponse503,
             },
         )
 
@@ -2309,9 +2247,9 @@ class BillingClient:
         """
 
         from ..models import (
+            AppGetResponse503,
             BasicError,
             BillingPremiumRequestUsageReportGhe,
-            EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
         )
 
         url = f"/enterprises/{enterprise}/settings/billing/premium_request/usage"
@@ -2341,7 +2279,7 @@ class BillingClient:
                 "403": BasicError,
                 "404": BasicError,
                 "500": BasicError,
-                "503": EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
+                "503": AppGetResponse503,
             },
         )
 
@@ -2375,9 +2313,9 @@ class BillingClient:
         """
 
         from ..models import (
+            AppGetResponse503,
             BasicError,
             BillingPremiumRequestUsageReportGhe,
-            EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
         )
 
         url = f"/enterprises/{enterprise}/settings/billing/premium_request/usage"
@@ -2407,7 +2345,7 @@ class BillingClient:
                 "403": BasicError,
                 "404": BasicError,
                 "500": BasicError,
-                "503": EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
+                "503": AppGetResponse503,
             },
         )
 
@@ -2427,11 +2365,7 @@ class BillingClient:
         See also: https://docs.github.com/enterprise-cloud@latest/rest/billing/usage-reports#list-usage-report-exports
         """
 
-        from ..models import (
-            BasicError,
-            EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
-            UsageReportExportList,
-        )
+        from ..models import AppGetResponse503, BasicError, UsageReportExportList
 
         url = f"/enterprises/{enterprise}/settings/billing/reports"
 
@@ -2449,7 +2383,7 @@ class BillingClient:
                 "403": BasicError,
                 "404": BasicError,
                 "500": BasicError,
-                "503": EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
+                "503": AppGetResponse503,
             },
         )
 
@@ -2469,11 +2403,7 @@ class BillingClient:
         See also: https://docs.github.com/enterprise-cloud@latest/rest/billing/usage-reports#list-usage-report-exports
         """
 
-        from ..models import (
-            BasicError,
-            EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
-            UsageReportExportList,
-        )
+        from ..models import AppGetResponse503, BasicError, UsageReportExportList
 
         url = f"/enterprises/{enterprise}/settings/billing/reports"
 
@@ -2491,7 +2421,7 @@ class BillingClient:
                 "403": BasicError,
                 "404": BasicError,
                 "500": BasicError,
-                "503": EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
+                "503": AppGetResponse503,
             },
         )
 
@@ -2539,8 +2469,8 @@ class BillingClient:
         """
 
         from ..models import (
+            AppGetResponse503,
             BasicError,
-            EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
             UsageReportExport,
             UsageReportExportRequest,
         )
@@ -2571,7 +2501,7 @@ class BillingClient:
                 "403": BasicError,
                 "404": BasicError,
                 "500": BasicError,
-                "503": EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
+                "503": AppGetResponse503,
             },
         )
 
@@ -2619,8 +2549,8 @@ class BillingClient:
         """
 
         from ..models import (
+            AppGetResponse503,
             BasicError,
-            EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
             UsageReportExport,
             UsageReportExportRequest,
         )
@@ -2651,7 +2581,7 @@ class BillingClient:
                 "403": BasicError,
                 "404": BasicError,
                 "500": BasicError,
-                "503": EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
+                "503": AppGetResponse503,
             },
         )
 
@@ -2672,11 +2602,7 @@ class BillingClient:
         See also: https://docs.github.com/enterprise-cloud@latest/rest/billing/usage-reports#get-a-usage-report-export
         """
 
-        from ..models import (
-            BasicError,
-            EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
-            UsageReportExport,
-        )
+        from ..models import AppGetResponse503, BasicError, UsageReportExport
 
         url = f"/enterprises/{enterprise}/settings/billing/reports/{report_id}"
 
@@ -2694,7 +2620,7 @@ class BillingClient:
                 "403": BasicError,
                 "404": BasicError,
                 "500": BasicError,
-                "503": EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
+                "503": AppGetResponse503,
             },
         )
 
@@ -2715,11 +2641,7 @@ class BillingClient:
         See also: https://docs.github.com/enterprise-cloud@latest/rest/billing/usage-reports#get-a-usage-report-export
         """
 
-        from ..models import (
-            BasicError,
-            EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
-            UsageReportExport,
-        )
+        from ..models import AppGetResponse503, BasicError, UsageReportExport
 
         url = f"/enterprises/{enterprise}/settings/billing/reports/{report_id}"
 
@@ -2737,7 +2659,7 @@ class BillingClient:
                 "403": BasicError,
                 "404": BasicError,
                 "500": BasicError,
-                "503": EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
+                "503": AppGetResponse503,
             },
         )
 
@@ -2763,11 +2685,7 @@ class BillingClient:
         See also: https://docs.github.com/enterprise-cloud@latest/rest/billing/usage#get-billing-usage-report-for-an-enterprise
         """
 
-        from ..models import (
-            BasicError,
-            BillingUsageReport,
-            EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
-        )
+        from ..models import AppGetResponse503, BasicError, BillingUsageReport
 
         url = f"/enterprises/{enterprise}/settings/billing/usage"
 
@@ -2791,7 +2709,7 @@ class BillingClient:
                 "400": BasicError,
                 "403": BasicError,
                 "500": BasicError,
-                "503": EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
+                "503": AppGetResponse503,
             },
         )
 
@@ -2817,11 +2735,7 @@ class BillingClient:
         See also: https://docs.github.com/enterprise-cloud@latest/rest/billing/usage#get-billing-usage-report-for-an-enterprise
         """
 
-        from ..models import (
-            BasicError,
-            BillingUsageReport,
-            EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
-        )
+        from ..models import AppGetResponse503, BasicError, BillingUsageReport
 
         url = f"/enterprises/{enterprise}/settings/billing/usage"
 
@@ -2845,7 +2759,7 @@ class BillingClient:
                 "400": BasicError,
                 "403": BasicError,
                 "500": BasicError,
-                "503": EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
+                "503": AppGetResponse503,
             },
         )
 
@@ -2877,11 +2791,7 @@ class BillingClient:
         See also: https://docs.github.com/enterprise-cloud@latest/rest/billing/usage#get-billing-usage-summary-for-an-enterprise
         """
 
-        from ..models import (
-            BasicError,
-            BillingUsageSummaryReportGhe,
-            EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
-        )
+        from ..models import AppGetResponse503, BasicError, BillingUsageSummaryReportGhe
 
         url = f"/enterprises/{enterprise}/settings/billing/usage/summary"
 
@@ -2909,7 +2819,7 @@ class BillingClient:
                 "400": BasicError,
                 "403": BasicError,
                 "500": BasicError,
-                "503": EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
+                "503": AppGetResponse503,
             },
         )
 
@@ -2941,11 +2851,7 @@ class BillingClient:
         See also: https://docs.github.com/enterprise-cloud@latest/rest/billing/usage#get-billing-usage-summary-for-an-enterprise
         """
 
-        from ..models import (
-            BasicError,
-            BillingUsageSummaryReportGhe,
-            EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
-        )
+        from ..models import AppGetResponse503, BasicError, BillingUsageSummaryReportGhe
 
         url = f"/enterprises/{enterprise}/settings/billing/usage/summary"
 
@@ -2973,7 +2879,7 @@ class BillingClient:
                 "400": BasicError,
                 "403": BasicError,
                 "500": BasicError,
-                "503": EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
+                "503": AppGetResponse503,
             },
         )
 
@@ -3007,10 +2913,7 @@ class BillingClient:
         See also: https://docs.github.com/enterprise-cloud@latest/rest/billing/billing#get-github-advanced-security-active-committers-for-an-organization
         """
 
-        from ..models import (
-            AdvancedSecurityActiveCommitters,
-            EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
-        )
+        from ..models import AdvancedSecurityActiveCommitters, AppGetResponse503
 
         url = f"/orgs/{org}/settings/billing/advanced-security"
 
@@ -3030,7 +2933,7 @@ class BillingClient:
             stream=stream,
             response_model=AdvancedSecurityActiveCommitters,
             error_models={
-                "503": EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
+                "503": AppGetResponse503,
             },
         )
 
@@ -3064,10 +2967,7 @@ class BillingClient:
         See also: https://docs.github.com/enterprise-cloud@latest/rest/billing/billing#get-github-advanced-security-active-committers-for-an-organization
         """
 
-        from ..models import (
-            AdvancedSecurityActiveCommitters,
-            EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
-        )
+        from ..models import AdvancedSecurityActiveCommitters, AppGetResponse503
 
         url = f"/orgs/{org}/settings/billing/advanced-security"
 
@@ -3087,6 +2987,6 @@ class BillingClient:
             stream=stream,
             response_model=AdvancedSecurityActiveCommitters,
             error_models={
-                "503": EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
+                "503": AppGetResponse503,
             },
         )

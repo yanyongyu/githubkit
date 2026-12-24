@@ -64,6 +64,11 @@ if TYPE_CHECKING:
         EnterprisesEnterpriseCopilotPoliciesCodingAgentOrganizationsPostBodyPropCustomPropertiesItemsType,
         EnterprisesEnterpriseCopilotPoliciesCodingAgentOrganizationsPostBodyType,
         EnterprisesEnterpriseCopilotPoliciesCodingAgentPutBodyType,
+        EnterprisesEnterpriseCopilotPoliciesCopilotInTheCloudOrganizationsDeleteBodyPropCustomPropertiesItemsType,
+        EnterprisesEnterpriseCopilotPoliciesCopilotInTheCloudOrganizationsDeleteBodyType,
+        EnterprisesEnterpriseCopilotPoliciesCopilotInTheCloudOrganizationsPostBodyPropCustomPropertiesItemsType,
+        EnterprisesEnterpriseCopilotPoliciesCopilotInTheCloudOrganizationsPostBodyType,
+        EnterprisesEnterpriseCopilotPoliciesCopilotInTheCloudPutBodyType,
         OrganizationCopilotCodeReviewPolicyTypeForResponse,
         OrganizationCopilotCodeReviewRunnerTypeForResponse,
         OrganizationCopilotCodeReviewSettingsTypeForResponse,
@@ -1459,6 +1464,572 @@ class CopilotClient:
             },
         )
 
+    @overload
+    def set_enterprise_copilot_in_the_cloud_policy(
+        self,
+        enterprise: str,
+        *,
+        headers: Mapping[str, str] | None = None,
+        stream: bool = False,
+        data: EnterprisesEnterpriseCopilotPoliciesCopilotInTheCloudPutBodyType,
+    ) -> Response: ...
+
+    @overload
+    def set_enterprise_copilot_in_the_cloud_policy(
+        self,
+        enterprise: str,
+        *,
+        data: UnsetType = UNSET,
+        headers: Mapping[str, str] | None = None,
+        stream: bool = False,
+        policy_state: Literal[
+            "enabled_for_all_orgs",
+            "disabled_for_all_orgs",
+            "configured_by_org_admins",
+            "enabled_for_selected_orgs",
+        ],
+    ) -> Response: ...
+
+    def set_enterprise_copilot_in_the_cloud_policy(
+        self,
+        enterprise: str,
+        *,
+        headers: Mapping[str, str] | None = None,
+        stream: bool = False,
+        data: Missing[
+            EnterprisesEnterpriseCopilotPoliciesCopilotInTheCloudPutBodyType
+        ] = UNSET,
+        **kwargs,
+    ) -> Response:
+        """copilot/set-enterprise-copilot-in-the-cloud-policy
+
+        PUT /enterprises/{enterprise}/copilot/policies/copilot_in_the_cloud
+
+        Sets the Copilot in the cloud policy for an enterprise.
+
+        Enterprise owners and users with `write_enterprise_ai_controls` can set the policy.
+
+        OAuth app tokens and personal access tokens (classic) need either the `admin:enterprise` or `copilot`
+        scopes to use this endpoint.
+        `manage_billing:copilot` alone is insufficient. Fine-grained personal access tokens are not
+        supported. Policy changes propagate asynchronously.
+
+        See also: https://docs.github.com/rest/copilot/copilot-coding-agent-management#set-the-copilot-in-the-cloud-policy-for-an-enterprise
+        """
+
+        from ..models import (
+            BasicError,
+            EnterprisesEnterpriseCopilotPoliciesCopilotInTheCloudPutBody,
+            ValidationErrorSimple,
+        )
+
+        url = f"/enterprises/{enterprise}/copilot/policies/copilot_in_the_cloud"
+
+        headers = {
+            "Content-Type": "application/json",
+            "X-GitHub-Api-Version": self._REST_API_VERSION,
+            **(headers or {}),
+        }
+
+        json = kwargs if data is UNSET else data
+        if self._github.config.rest_api_validate_body:
+            json = type_validate_python(
+                EnterprisesEnterpriseCopilotPoliciesCopilotInTheCloudPutBody, json
+            )
+        json = model_dump(json) if isinstance(json, BaseModel) else json
+
+        return self._github.request(
+            "PUT",
+            url,
+            json=exclude_unset(json),
+            headers=exclude_unset(headers),
+            stream=stream,
+            error_models={
+                "400": BasicError,
+                "401": BasicError,
+                "403": BasicError,
+                "404": BasicError,
+                "422": ValidationErrorSimple,
+            },
+        )
+
+    @overload
+    async def async_set_enterprise_copilot_in_the_cloud_policy(
+        self,
+        enterprise: str,
+        *,
+        headers: Mapping[str, str] | None = None,
+        stream: bool = False,
+        data: EnterprisesEnterpriseCopilotPoliciesCopilotInTheCloudPutBodyType,
+    ) -> Response: ...
+
+    @overload
+    async def async_set_enterprise_copilot_in_the_cloud_policy(
+        self,
+        enterprise: str,
+        *,
+        data: UnsetType = UNSET,
+        headers: Mapping[str, str] | None = None,
+        stream: bool = False,
+        policy_state: Literal[
+            "enabled_for_all_orgs",
+            "disabled_for_all_orgs",
+            "configured_by_org_admins",
+            "enabled_for_selected_orgs",
+        ],
+    ) -> Response: ...
+
+    async def async_set_enterprise_copilot_in_the_cloud_policy(
+        self,
+        enterprise: str,
+        *,
+        headers: Mapping[str, str] | None = None,
+        stream: bool = False,
+        data: Missing[
+            EnterprisesEnterpriseCopilotPoliciesCopilotInTheCloudPutBodyType
+        ] = UNSET,
+        **kwargs,
+    ) -> Response:
+        """copilot/set-enterprise-copilot-in-the-cloud-policy
+
+        PUT /enterprises/{enterprise}/copilot/policies/copilot_in_the_cloud
+
+        Sets the Copilot in the cloud policy for an enterprise.
+
+        Enterprise owners and users with `write_enterprise_ai_controls` can set the policy.
+
+        OAuth app tokens and personal access tokens (classic) need either the `admin:enterprise` or `copilot`
+        scopes to use this endpoint.
+        `manage_billing:copilot` alone is insufficient. Fine-grained personal access tokens are not
+        supported. Policy changes propagate asynchronously.
+
+        See also: https://docs.github.com/rest/copilot/copilot-coding-agent-management#set-the-copilot-in-the-cloud-policy-for-an-enterprise
+        """
+
+        from ..models import (
+            BasicError,
+            EnterprisesEnterpriseCopilotPoliciesCopilotInTheCloudPutBody,
+            ValidationErrorSimple,
+        )
+
+        url = f"/enterprises/{enterprise}/copilot/policies/copilot_in_the_cloud"
+
+        headers = {
+            "Content-Type": "application/json",
+            "X-GitHub-Api-Version": self._REST_API_VERSION,
+            **(headers or {}),
+        }
+
+        json = kwargs if data is UNSET else data
+        if self._github.config.rest_api_validate_body:
+            json = type_validate_python(
+                EnterprisesEnterpriseCopilotPoliciesCopilotInTheCloudPutBody, json
+            )
+        json = model_dump(json) if isinstance(json, BaseModel) else json
+
+        return await self._github.arequest(
+            "PUT",
+            url,
+            json=exclude_unset(json),
+            headers=exclude_unset(headers),
+            stream=stream,
+            error_models={
+                "400": BasicError,
+                "401": BasicError,
+                "403": BasicError,
+                "404": BasicError,
+                "422": ValidationErrorSimple,
+            },
+        )
+
+    @overload
+    def add_organizations_to_enterprise_copilot_in_the_cloud_policy(
+        self,
+        enterprise: str,
+        *,
+        headers: Mapping[str, str] | None = None,
+        stream: bool = False,
+        data: EnterprisesEnterpriseCopilotPoliciesCopilotInTheCloudOrganizationsPostBodyType,
+    ) -> Response: ...
+
+    @overload
+    def add_organizations_to_enterprise_copilot_in_the_cloud_policy(
+        self,
+        enterprise: str,
+        *,
+        data: UnsetType = UNSET,
+        headers: Mapping[str, str] | None = None,
+        stream: bool = False,
+        organizations: Missing[list[str]] = UNSET,
+        custom_properties: Missing[
+            list[
+                EnterprisesEnterpriseCopilotPoliciesCopilotInTheCloudOrganizationsPostBodyPropCustomPropertiesItemsType
+            ]
+        ] = UNSET,
+    ) -> Response: ...
+
+    def add_organizations_to_enterprise_copilot_in_the_cloud_policy(
+        self,
+        enterprise: str,
+        *,
+        headers: Mapping[str, str] | None = None,
+        stream: bool = False,
+        data: Missing[
+            EnterprisesEnterpriseCopilotPoliciesCopilotInTheCloudOrganizationsPostBodyType
+        ] = UNSET,
+        **kwargs,
+    ) -> Response:
+        """copilot/add-organizations-to-enterprise-copilot-in-the-cloud-policy
+
+        POST /enterprises/{enterprise}/copilot/policies/copilot_in_the_cloud/organizations
+
+        Enables Copilot in the cloud for the specified organizations within the enterprise.
+
+        The policy must be set to `enabled_for_selected_orgs`. Specify organization logins, custom-property
+        filters, or both. Filters match explicitly stored values, not inherited defaults, and select
+        organizations once without synchronizing future changes.
+
+        Filters select only matching organizations that have Copilot enabled. Every listed organization
+        login must belong to the enterprise and have Copilot enabled. If any listed organization is
+        ineligible, the request returns `422` and changes no organizations.
+        Enterprise owners and users with `write_enterprise_ai_controls` can use this endpoint.
+
+        OAuth app tokens and personal access tokens (classic) need either the `admin:enterprise` or `copilot`
+        scopes to use this endpoint.
+        `manage_billing:copilot` alone is insufficient. Fine-grained personal access tokens are not
+        supported. Audit log events and user settings cache updates are asynchronous.
+
+        See also: https://docs.github.com/rest/copilot/copilot-coding-agent-management#add-organizations-to-the-enterprise-copilot-in-the-cloud-policy
+        """
+
+        from ..models import (
+            BasicError,
+            EnterprisesEnterpriseCopilotPoliciesCopilotInTheCloudOrganizationsPostBody,
+            ValidationErrorSimple,
+        )
+
+        url = f"/enterprises/{enterprise}/copilot/policies/copilot_in_the_cloud/organizations"
+
+        headers = {
+            "Content-Type": "application/json",
+            "X-GitHub-Api-Version": self._REST_API_VERSION,
+            **(headers or {}),
+        }
+
+        json = kwargs if data is UNSET else data
+        if self._github.config.rest_api_validate_body:
+            json = type_validate_python(
+                EnterprisesEnterpriseCopilotPoliciesCopilotInTheCloudOrganizationsPostBody,
+                json,
+            )
+        json = model_dump(json) if isinstance(json, BaseModel) else json
+
+        return self._github.request(
+            "POST",
+            url,
+            json=exclude_unset(json),
+            headers=exclude_unset(headers),
+            stream=stream,
+            error_models={
+                "400": BasicError,
+                "401": BasicError,
+                "403": BasicError,
+                "404": BasicError,
+                "422": ValidationErrorSimple,
+            },
+        )
+
+    @overload
+    async def async_add_organizations_to_enterprise_copilot_in_the_cloud_policy(
+        self,
+        enterprise: str,
+        *,
+        headers: Mapping[str, str] | None = None,
+        stream: bool = False,
+        data: EnterprisesEnterpriseCopilotPoliciesCopilotInTheCloudOrganizationsPostBodyType,
+    ) -> Response: ...
+
+    @overload
+    async def async_add_organizations_to_enterprise_copilot_in_the_cloud_policy(
+        self,
+        enterprise: str,
+        *,
+        data: UnsetType = UNSET,
+        headers: Mapping[str, str] | None = None,
+        stream: bool = False,
+        organizations: Missing[list[str]] = UNSET,
+        custom_properties: Missing[
+            list[
+                EnterprisesEnterpriseCopilotPoliciesCopilotInTheCloudOrganizationsPostBodyPropCustomPropertiesItemsType
+            ]
+        ] = UNSET,
+    ) -> Response: ...
+
+    async def async_add_organizations_to_enterprise_copilot_in_the_cloud_policy(
+        self,
+        enterprise: str,
+        *,
+        headers: Mapping[str, str] | None = None,
+        stream: bool = False,
+        data: Missing[
+            EnterprisesEnterpriseCopilotPoliciesCopilotInTheCloudOrganizationsPostBodyType
+        ] = UNSET,
+        **kwargs,
+    ) -> Response:
+        """copilot/add-organizations-to-enterprise-copilot-in-the-cloud-policy
+
+        POST /enterprises/{enterprise}/copilot/policies/copilot_in_the_cloud/organizations
+
+        Enables Copilot in the cloud for the specified organizations within the enterprise.
+
+        The policy must be set to `enabled_for_selected_orgs`. Specify organization logins, custom-property
+        filters, or both. Filters match explicitly stored values, not inherited defaults, and select
+        organizations once without synchronizing future changes.
+
+        Filters select only matching organizations that have Copilot enabled. Every listed organization
+        login must belong to the enterprise and have Copilot enabled. If any listed organization is
+        ineligible, the request returns `422` and changes no organizations.
+        Enterprise owners and users with `write_enterprise_ai_controls` can use this endpoint.
+
+        OAuth app tokens and personal access tokens (classic) need either the `admin:enterprise` or `copilot`
+        scopes to use this endpoint.
+        `manage_billing:copilot` alone is insufficient. Fine-grained personal access tokens are not
+        supported. Audit log events and user settings cache updates are asynchronous.
+
+        See also: https://docs.github.com/rest/copilot/copilot-coding-agent-management#add-organizations-to-the-enterprise-copilot-in-the-cloud-policy
+        """
+
+        from ..models import (
+            BasicError,
+            EnterprisesEnterpriseCopilotPoliciesCopilotInTheCloudOrganizationsPostBody,
+            ValidationErrorSimple,
+        )
+
+        url = f"/enterprises/{enterprise}/copilot/policies/copilot_in_the_cloud/organizations"
+
+        headers = {
+            "Content-Type": "application/json",
+            "X-GitHub-Api-Version": self._REST_API_VERSION,
+            **(headers or {}),
+        }
+
+        json = kwargs if data is UNSET else data
+        if self._github.config.rest_api_validate_body:
+            json = type_validate_python(
+                EnterprisesEnterpriseCopilotPoliciesCopilotInTheCloudOrganizationsPostBody,
+                json,
+            )
+        json = model_dump(json) if isinstance(json, BaseModel) else json
+
+        return await self._github.arequest(
+            "POST",
+            url,
+            json=exclude_unset(json),
+            headers=exclude_unset(headers),
+            stream=stream,
+            error_models={
+                "400": BasicError,
+                "401": BasicError,
+                "403": BasicError,
+                "404": BasicError,
+                "422": ValidationErrorSimple,
+            },
+        )
+
+    @overload
+    def remove_organizations_from_enterprise_copilot_in_the_cloud_policy(
+        self,
+        enterprise: str,
+        *,
+        headers: Mapping[str, str] | None = None,
+        stream: bool = False,
+        data: EnterprisesEnterpriseCopilotPoliciesCopilotInTheCloudOrganizationsDeleteBodyType,
+    ) -> Response: ...
+
+    @overload
+    def remove_organizations_from_enterprise_copilot_in_the_cloud_policy(
+        self,
+        enterprise: str,
+        *,
+        data: UnsetType = UNSET,
+        headers: Mapping[str, str] | None = None,
+        stream: bool = False,
+        organizations: Missing[list[str]] = UNSET,
+        custom_properties: Missing[
+            list[
+                EnterprisesEnterpriseCopilotPoliciesCopilotInTheCloudOrganizationsDeleteBodyPropCustomPropertiesItemsType
+            ]
+        ] = UNSET,
+    ) -> Response: ...
+
+    def remove_organizations_from_enterprise_copilot_in_the_cloud_policy(
+        self,
+        enterprise: str,
+        *,
+        headers: Mapping[str, str] | None = None,
+        stream: bool = False,
+        data: Missing[
+            EnterprisesEnterpriseCopilotPoliciesCopilotInTheCloudOrganizationsDeleteBodyType
+        ] = UNSET,
+        **kwargs,
+    ) -> Response:
+        """copilot/remove-organizations-from-enterprise-copilot-in-the-cloud-policy
+
+        DELETE /enterprises/{enterprise}/copilot/policies/copilot_in_the_cloud/organizations
+
+        Disables Copilot in the cloud for the specified organizations within the enterprise.
+
+        The policy must be set to `enabled_for_selected_orgs`. Specify organization logins, custom-property
+        filters, or both. Filters match explicitly stored values, not inherited defaults, and select
+        organizations once without synchronizing future changes.
+
+        Filters select only matching organizations that have Copilot enabled. Every listed organization
+        login must belong to the enterprise and have Copilot enabled. If any listed organization is
+        ineligible, the request returns `422` and changes no organizations.
+        Enterprise owners and users with `write_enterprise_ai_controls` can use this endpoint.
+
+        OAuth app tokens and personal access tokens (classic) need either the `admin:enterprise` or `copilot`
+        scopes to use this endpoint.
+        `manage_billing:copilot` alone is insufficient. Fine-grained personal access tokens are not
+        supported. Audit log events and user settings cache updates are asynchronous.
+
+        See also: https://docs.github.com/rest/copilot/copilot-coding-agent-management#remove-organizations-from-the-enterprise-copilot-in-the-cloud-policy
+        """
+
+        from ..models import (
+            BasicError,
+            EnterprisesEnterpriseCopilotPoliciesCopilotInTheCloudOrganizationsDeleteBody,
+            ValidationErrorSimple,
+        )
+
+        url = f"/enterprises/{enterprise}/copilot/policies/copilot_in_the_cloud/organizations"
+
+        headers = {
+            "Content-Type": "application/json",
+            "X-GitHub-Api-Version": self._REST_API_VERSION,
+            **(headers or {}),
+        }
+
+        json = kwargs if data is UNSET else data
+        if self._github.config.rest_api_validate_body:
+            json = type_validate_python(
+                EnterprisesEnterpriseCopilotPoliciesCopilotInTheCloudOrganizationsDeleteBody,
+                json,
+            )
+        json = model_dump(json) if isinstance(json, BaseModel) else json
+
+        return self._github.request(
+            "DELETE",
+            url,
+            json=exclude_unset(json),
+            headers=exclude_unset(headers),
+            stream=stream,
+            error_models={
+                "400": BasicError,
+                "401": BasicError,
+                "403": BasicError,
+                "404": BasicError,
+                "422": ValidationErrorSimple,
+            },
+        )
+
+    @overload
+    async def async_remove_organizations_from_enterprise_copilot_in_the_cloud_policy(
+        self,
+        enterprise: str,
+        *,
+        headers: Mapping[str, str] | None = None,
+        stream: bool = False,
+        data: EnterprisesEnterpriseCopilotPoliciesCopilotInTheCloudOrganizationsDeleteBodyType,
+    ) -> Response: ...
+
+    @overload
+    async def async_remove_organizations_from_enterprise_copilot_in_the_cloud_policy(
+        self,
+        enterprise: str,
+        *,
+        data: UnsetType = UNSET,
+        headers: Mapping[str, str] | None = None,
+        stream: bool = False,
+        organizations: Missing[list[str]] = UNSET,
+        custom_properties: Missing[
+            list[
+                EnterprisesEnterpriseCopilotPoliciesCopilotInTheCloudOrganizationsDeleteBodyPropCustomPropertiesItemsType
+            ]
+        ] = UNSET,
+    ) -> Response: ...
+
+    async def async_remove_organizations_from_enterprise_copilot_in_the_cloud_policy(
+        self,
+        enterprise: str,
+        *,
+        headers: Mapping[str, str] | None = None,
+        stream: bool = False,
+        data: Missing[
+            EnterprisesEnterpriseCopilotPoliciesCopilotInTheCloudOrganizationsDeleteBodyType
+        ] = UNSET,
+        **kwargs,
+    ) -> Response:
+        """copilot/remove-organizations-from-enterprise-copilot-in-the-cloud-policy
+
+        DELETE /enterprises/{enterprise}/copilot/policies/copilot_in_the_cloud/organizations
+
+        Disables Copilot in the cloud for the specified organizations within the enterprise.
+
+        The policy must be set to `enabled_for_selected_orgs`. Specify organization logins, custom-property
+        filters, or both. Filters match explicitly stored values, not inherited defaults, and select
+        organizations once without synchronizing future changes.
+
+        Filters select only matching organizations that have Copilot enabled. Every listed organization
+        login must belong to the enterprise and have Copilot enabled. If any listed organization is
+        ineligible, the request returns `422` and changes no organizations.
+        Enterprise owners and users with `write_enterprise_ai_controls` can use this endpoint.
+
+        OAuth app tokens and personal access tokens (classic) need either the `admin:enterprise` or `copilot`
+        scopes to use this endpoint.
+        `manage_billing:copilot` alone is insufficient. Fine-grained personal access tokens are not
+        supported. Audit log events and user settings cache updates are asynchronous.
+
+        See also: https://docs.github.com/rest/copilot/copilot-coding-agent-management#remove-organizations-from-the-enterprise-copilot-in-the-cloud-policy
+        """
+
+        from ..models import (
+            BasicError,
+            EnterprisesEnterpriseCopilotPoliciesCopilotInTheCloudOrganizationsDeleteBody,
+            ValidationErrorSimple,
+        )
+
+        url = f"/enterprises/{enterprise}/copilot/policies/copilot_in_the_cloud/organizations"
+
+        headers = {
+            "Content-Type": "application/json",
+            "X-GitHub-Api-Version": self._REST_API_VERSION,
+            **(headers or {}),
+        }
+
+        json = kwargs if data is UNSET else data
+        if self._github.config.rest_api_validate_body:
+            json = type_validate_python(
+                EnterprisesEnterpriseCopilotPoliciesCopilotInTheCloudOrganizationsDeleteBody,
+                json,
+            )
+        json = model_dump(json) if isinstance(json, BaseModel) else json
+
+        return await self._github.arequest(
+            "DELETE",
+            url,
+            json=exclude_unset(json),
+            headers=exclude_unset(headers),
+            stream=stream,
+            error_models={
+                "400": BasicError,
+                "401": BasicError,
+                "403": BasicError,
+                "404": BasicError,
+                "422": ValidationErrorSimple,
+            },
+        )
+
     def get_copilot_organization_details(
         self,
         org: str,
@@ -2456,8 +3027,8 @@ class CopilotClient:
         """
 
         from ..models import (
+            AppGetResponse503,
             BasicError,
-            EventsGetResponse503,
             OrganizationCopilotCodeReviewRunner,
         )
 
@@ -2475,7 +3046,7 @@ class CopilotClient:
                 "401": BasicError,
                 "403": BasicError,
                 "404": BasicError,
-                "503": EventsGetResponse503,
+                "503": AppGetResponse503,
             },
         )
 
@@ -2506,8 +3077,8 @@ class CopilotClient:
         """
 
         from ..models import (
+            AppGetResponse503,
             BasicError,
-            EventsGetResponse503,
             OrganizationCopilotCodeReviewRunner,
         )
 
@@ -2525,7 +3096,7 @@ class CopilotClient:
                 "401": BasicError,
                 "403": BasicError,
                 "404": BasicError,
-                "503": EventsGetResponse503,
+                "503": AppGetResponse503,
             },
         )
 
@@ -2592,8 +3163,8 @@ class CopilotClient:
         """
 
         from ..models import (
+            AppGetResponse503,
             BasicError,
-            EventsGetResponse503,
             OrganizationCopilotCodeReviewRunner,
             OrgsOrgCopilotCodeReviewRunnerPutBody,
             ValidationErrorSimple,
@@ -2625,7 +3196,7 @@ class CopilotClient:
                 "403": BasicError,
                 "404": BasicError,
                 "422": ValidationErrorSimple,
-                "503": EventsGetResponse503,
+                "503": AppGetResponse503,
             },
         )
 
@@ -2692,8 +3263,8 @@ class CopilotClient:
         """
 
         from ..models import (
+            AppGetResponse503,
             BasicError,
-            EventsGetResponse503,
             OrganizationCopilotCodeReviewRunner,
             OrgsOrgCopilotCodeReviewRunnerPutBody,
             ValidationErrorSimple,
@@ -2725,7 +3296,7 @@ class CopilotClient:
                 "403": BasicError,
                 "404": BasicError,
                 "422": ValidationErrorSimple,
-                "503": EventsGetResponse503,
+                "503": AppGetResponse503,
             },
         )
 
@@ -2758,8 +3329,8 @@ class CopilotClient:
         """
 
         from ..models import (
+            AppGetResponse503,
             BasicError,
-            EventsGetResponse503,
             OrganizationCopilotCodeReviewSettings,
         )
 
@@ -2777,7 +3348,7 @@ class CopilotClient:
                 "401": BasicError,
                 "403": BasicError,
                 "404": BasicError,
-                "503": EventsGetResponse503,
+                "503": AppGetResponse503,
             },
         )
 
@@ -2810,8 +3381,8 @@ class CopilotClient:
         """
 
         from ..models import (
+            AppGetResponse503,
             BasicError,
-            EventsGetResponse503,
             OrganizationCopilotCodeReviewSettings,
         )
 
@@ -2829,7 +3400,7 @@ class CopilotClient:
                 "401": BasicError,
                 "403": BasicError,
                 "404": BasicError,
-                "503": EventsGetResponse503,
+                "503": AppGetResponse503,
             },
         )
 
@@ -2893,8 +3464,8 @@ class CopilotClient:
         """
 
         from ..models import (
+            AppGetResponse503,
             BasicError,
-            EventsGetResponse503,
             OrganizationCopilotCodeReviewSettings,
             OrgsOrgCopilotCodeReviewSettingsPatchBody,
             OrgsOrgCopilotCodeReviewSettingsPatchResponse409,
@@ -2928,7 +3499,7 @@ class CopilotClient:
                 "404": BasicError,
                 "409": OrgsOrgCopilotCodeReviewSettingsPatchResponse409,
                 "422": ValidationErrorSimple,
-                "503": EventsGetResponse503,
+                "503": AppGetResponse503,
             },
         )
 
@@ -2992,8 +3563,8 @@ class CopilotClient:
         """
 
         from ..models import (
+            AppGetResponse503,
             BasicError,
-            EventsGetResponse503,
             OrganizationCopilotCodeReviewSettings,
             OrgsOrgCopilotCodeReviewSettingsPatchBody,
             OrgsOrgCopilotCodeReviewSettingsPatchResponse409,
@@ -3027,7 +3598,7 @@ class CopilotClient:
                 "404": BasicError,
                 "409": OrgsOrgCopilotCodeReviewSettingsPatchResponse409,
                 "422": ValidationErrorSimple,
-                "503": EventsGetResponse503,
+                "503": AppGetResponse503,
             },
         )
 
@@ -5057,8 +5628,8 @@ class CopilotClient:
         """
 
         from ..models import (
+            AppGetResponse503,
             BasicError,
-            EventsGetResponse503,
             OrgsOrgTeamsTeamSlugCopilotCustomizationsGetResponse200,
             ValidationErrorSimple,
         )
@@ -5080,7 +5651,7 @@ class CopilotClient:
                 "404": BasicError,
                 "409": BasicError,
                 "422": ValidationErrorSimple,
-                "503": EventsGetResponse503,
+                "503": AppGetResponse503,
             },
         )
 
@@ -5116,8 +5687,8 @@ class CopilotClient:
         """
 
         from ..models import (
+            AppGetResponse503,
             BasicError,
-            EventsGetResponse503,
             OrgsOrgTeamsTeamSlugCopilotCustomizationsGetResponse200,
             ValidationErrorSimple,
         )
@@ -5139,7 +5710,7 @@ class CopilotClient:
                 "404": BasicError,
                 "409": BasicError,
                 "422": ValidationErrorSimple,
-                "503": EventsGetResponse503,
+                "503": AppGetResponse503,
             },
         )
 
@@ -5217,8 +5788,8 @@ class CopilotClient:
         """
 
         from ..models import (
+            AppGetResponse503,
             BasicError,
-            EventsGetResponse503,
             OrgsOrgTeamsTeamSlugCopilotCustomizationsPutBody,
             OrgsOrgTeamsTeamSlugCopilotCustomizationsPutResponse200,
             ValidationErrorSimple,
@@ -5253,7 +5824,7 @@ class CopilotClient:
                 "404": BasicError,
                 "409": BasicError,
                 "422": ValidationErrorSimple,
-                "503": EventsGetResponse503,
+                "503": AppGetResponse503,
             },
         )
 
@@ -5331,8 +5902,8 @@ class CopilotClient:
         """
 
         from ..models import (
+            AppGetResponse503,
             BasicError,
-            EventsGetResponse503,
             OrgsOrgTeamsTeamSlugCopilotCustomizationsPutBody,
             OrgsOrgTeamsTeamSlugCopilotCustomizationsPutResponse200,
             ValidationErrorSimple,
@@ -5367,7 +5938,7 @@ class CopilotClient:
                 "404": BasicError,
                 "409": BasicError,
                 "422": ValidationErrorSimple,
-                "503": EventsGetResponse503,
+                "503": AppGetResponse503,
             },
         )
 
@@ -5399,7 +5970,7 @@ class CopilotClient:
         See also: https://docs.github.com/rest/copilot/copilot-team-customizations#delete-copilot-customizations-for-a-team
         """
 
-        from ..models import BasicError, EventsGetResponse503, ValidationErrorSimple
+        from ..models import AppGetResponse503, BasicError, ValidationErrorSimple
 
         url = f"/orgs/{org}/teams/{team_slug}/copilot/customizations"
 
@@ -5417,7 +5988,7 @@ class CopilotClient:
                 "404": BasicError,
                 "409": BasicError,
                 "422": ValidationErrorSimple,
-                "503": EventsGetResponse503,
+                "503": AppGetResponse503,
             },
         )
 
@@ -5449,7 +6020,7 @@ class CopilotClient:
         See also: https://docs.github.com/rest/copilot/copilot-team-customizations#delete-copilot-customizations-for-a-team
         """
 
-        from ..models import BasicError, EventsGetResponse503, ValidationErrorSimple
+        from ..models import AppGetResponse503, BasicError, ValidationErrorSimple
 
         url = f"/orgs/{org}/teams/{team_slug}/copilot/customizations"
 
@@ -5467,7 +6038,7 @@ class CopilotClient:
                 "404": BasicError,
                 "409": BasicError,
                 "422": ValidationErrorSimple,
-                "503": EventsGetResponse503,
+                "503": AppGetResponse503,
             },
         )
 

@@ -12,19 +12,27 @@ from __future__ import annotations
 from pydantic import Field
 
 from githubkit.compat import GitHubModel, model_rebuild
+from githubkit.typing import Missing
+from githubkit.utils import UNSET
 
 
-class AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse409(GitHubModel):
-    """AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse409
+class AgentsReposOwnerRepoAutomationTagsTagIdPatchBody(GitHubModel):
+    """AgentsReposOwnerRepoAutomationTagsTagIdPatchBody
 
-    Structured error response with a stable machine-readable code.
+    Display fields to change and the expected catalog version. Omitted fields remain
+    unchanged.
     """
 
-    message: str = Field(description="Human-readable summary of the error.")
-    code: str = Field(description="Stable machine-readable error code.")
-    documentation_url: str = Field(description="URL to relevant API documentation.")
+    name: Missing[str] = Field(default=UNSET, description="Replacement display name.")
+    description: Missing[str] = Field(
+        default=UNSET,
+        description="Replacement description. An empty string clears the description.",
+    )
+    expected_tag_version: str = Field(
+        description="The version from the caller's tag read, copied unchanged. Missing versions return 422; empty or stale versions return 409 without a write."
+    )
 
 
-model_rebuild(AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse409)
+model_rebuild(AgentsReposOwnerRepoAutomationTagsTagIdPatchBody)
 
-__all__ = ("AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse409",)
+__all__ = ("AgentsReposOwnerRepoAutomationTagsTagIdPatchBody",)

@@ -9,26 +9,26 @@ See https://github.com/github/rest-api-description for more information.
 
 from __future__ import annotations
 
-from typing_extensions import TypedDict
+from typing_extensions import NotRequired, TypedDict
 
 
-class ReposOwnerRepoEnvironmentsEnvironmentNameSecretsSecretNamePutBodyType(TypedDict):
-    """ReposOwnerRepoEnvironmentsEnvironmentNameSecretsSecretNamePutBody"""
+class ReposOwnerRepoDependabotUpdatesPostBodyType(TypedDict):
+    """ReposOwnerRepoDependabotUpdatesPostBody"""
 
-    encrypted_value: str
-    key_id: str
+    package_ecosystem: str
+    directory: str
+    target_branch: NotRequired[str]
 
 
-class ReposOwnerRepoEnvironmentsEnvironmentNameSecretsSecretNamePutBodyTypeForResponse(
-    TypedDict
-):
-    """ReposOwnerRepoEnvironmentsEnvironmentNameSecretsSecretNamePutBody"""
+class ReposOwnerRepoDependabotUpdatesPostBodyTypeForResponse(TypedDict):
+    """ReposOwnerRepoDependabotUpdatesPostBody"""
 
-    encrypted_value: str
-    key_id: str
+    package_ecosystem: str
+    directory: str
+    target_branch: NotRequired[str]
 
 
 __all__ = (
-    "ReposOwnerRepoEnvironmentsEnvironmentNameSecretsSecretNamePutBodyType",
-    "ReposOwnerRepoEnvironmentsEnvironmentNameSecretsSecretNamePutBodyTypeForResponse",
+    "ReposOwnerRepoDependabotUpdatesPostBodyType",
+    "ReposOwnerRepoDependabotUpdatesPostBodyTypeForResponse",
 )

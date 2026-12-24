@@ -9,18 +9,35 @@ See https://github.com/github/rest-api-description for more information.
 
 from __future__ import annotations
 
+from typing import Literal
 from typing_extensions import TypedDict
 
 
-class GistsGistIdStarGetResponse404Type(TypedDict):
-    """GistsGistIdStarGetResponse404"""
+class EnterprisesEnterpriseCopilotPoliciesCopilotInTheCloudPutBodyType(TypedDict):
+    """EnterprisesEnterpriseCopilotPoliciesCopilotInTheCloudPutBody"""
+
+    policy_state: Literal[
+        "enabled_for_all_orgs",
+        "disabled_for_all_orgs",
+        "configured_by_org_admins",
+        "enabled_for_selected_orgs",
+    ]
 
 
-class GistsGistIdStarGetResponse404TypeForResponse(TypedDict):
-    """GistsGistIdStarGetResponse404"""
+class EnterprisesEnterpriseCopilotPoliciesCopilotInTheCloudPutBodyTypeForResponse(
+    TypedDict
+):
+    """EnterprisesEnterpriseCopilotPoliciesCopilotInTheCloudPutBody"""
+
+    policy_state: Literal[
+        "enabled_for_all_orgs",
+        "disabled_for_all_orgs",
+        "configured_by_org_admins",
+        "enabled_for_selected_orgs",
+    ]
 
 
 __all__ = (
-    "GistsGistIdStarGetResponse404Type",
-    "GistsGistIdStarGetResponse404TypeForResponse",
+    "EnterprisesEnterpriseCopilotPoliciesCopilotInTheCloudPutBodyType",
+    "EnterprisesEnterpriseCopilotPoliciesCopilotInTheCloudPutBodyTypeForResponse",
 )

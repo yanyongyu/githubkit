@@ -58,7 +58,7 @@ class SecretScanningPatternOverride(GitHubModel):
     )
     alert_total_percentage: Missing[int] = Field(
         default=UNSET,
-        description="The percentage of all alerts that this pattern represents, rounded to the nearest integer.",
+        description="The percentage of all alerts that this pattern represents, rounded down to an integer.",
     )
     false_positives: Missing[int] = Field(
         default=UNSET,
@@ -66,15 +66,15 @@ class SecretScanningPatternOverride(GitHubModel):
     )
     false_positive_rate: Missing[int] = Field(
         default=UNSET,
-        description="The percentage of alerts from this pattern that are false positives, rounded to the nearest integer.",
+        description="The percentage of alerts from this pattern that are false positives, rounded down to an integer.",
     )
     bypass_rate: Missing[int] = Field(
         default=UNSET,
-        description="The percentage of blocks for this pattern that were bypassed, rounded to the nearest integer.",
+        description="The percentage of blocks for this pattern that were bypassed, rounded down to an integer.",
     )
-    default_setting: Missing[Literal["disabled", "enabled"]] = Field(
+    default_setting: Missing[Literal["not-set", "disabled", "enabled"]] = Field(
         default=UNSET,
-        description="The default push protection setting for this pattern.",
+        description="The default push protection setting for this pattern. Always `not-set` for custom patterns.",
     )
     enterprise_setting: Missing[
         Union[Literal["not-set", "disabled", "enabled"], None]

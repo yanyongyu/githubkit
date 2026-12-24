@@ -142,8 +142,8 @@ class SecretScanningClient:
         """
 
         from ..models import (
+            AppGetResponse503,
             BasicError,
-            EventsGetResponse503,
             OrganizationSecretScanningAlert,
         )
 
@@ -183,7 +183,7 @@ class SecretScanningClient:
             response_model=list[OrganizationSecretScanningAlert],
             error_models={
                 "404": BasicError,
-                "503": EventsGetResponse503,
+                "503": AppGetResponse503,
             },
         )
 
@@ -231,8 +231,8 @@ class SecretScanningClient:
         """
 
         from ..models import (
+            AppGetResponse503,
             BasicError,
-            EventsGetResponse503,
             OrganizationSecretScanningAlert,
         )
 
@@ -272,7 +272,7 @@ class SecretScanningClient:
             response_model=list[OrganizationSecretScanningAlert],
             error_models={
                 "404": BasicError,
-                "503": EventsGetResponse503,
+                "503": AppGetResponse503,
             },
         )
 
@@ -1333,6 +1333,10 @@ class SecretScanningClient:
 
         Updates the secret scanning pattern configurations for an organization.
 
+        At least one of `provider_pattern_settings` or `custom_pattern_settings` must be a non-empty array.
+
+        Omit `pattern_config_version` when creating a configuration. When updating an existing configuration, provide its current `pattern_config_version`.
+
         Personal access tokens (classic) need the `write:org` scope to use this endpoint.
 
         See also: https://docs.github.com/rest/secret-scanning/push-protection#update-organization-pattern-configurations
@@ -1431,6 +1435,10 @@ class SecretScanningClient:
 
         Updates the secret scanning pattern configurations for an organization.
 
+        At least one of `provider_pattern_settings` or `custom_pattern_settings` must be a non-empty array.
+
+        Omit `pattern_config_version` when creating a configuration. When updating an existing configuration, provide its current `pattern_config_version`.
+
         Personal access tokens (classic) need the `write:org` scope to use this endpoint.
 
         See also: https://docs.github.com/rest/secret-scanning/push-protection#update-organization-pattern-configurations
@@ -1508,14 +1516,14 @@ class SecretScanningClient:
 
         Lists secret scanning alerts for an eligible repository, from newest to oldest.
 
-        The authenticated user must be an administrator for the repository or for the organization that owns the repository to use this endpoint.
+        The authenticated user must be a repository administrator, an organization owner or security manager, or have a custom role with permission to view secret scanning alerts.
 
         OAuth app tokens and personal access tokens (classic) need the `repo` or `security_events` scope to use this endpoint. If this endpoint is only used with public repositories, the token can use the `public_repo` scope instead.
 
         See also: https://docs.github.com/rest/secret-scanning/secret-scanning#list-secret-scanning-alerts-for-a-repository
         """
 
-        from ..models import EventsGetResponse503, SecretScanningAlert
+        from ..models import AppGetResponse503, SecretScanningAlert
 
         url = f"/repos/{owner}/{repo}/secret-scanning/alerts"
 
@@ -1552,7 +1560,7 @@ class SecretScanningClient:
             stream=stream,
             response_model=list[SecretScanningAlert],
             error_models={
-                "503": EventsGetResponse503,
+                "503": AppGetResponse503,
             },
         )
 
@@ -1590,14 +1598,14 @@ class SecretScanningClient:
 
         Lists secret scanning alerts for an eligible repository, from newest to oldest.
 
-        The authenticated user must be an administrator for the repository or for the organization that owns the repository to use this endpoint.
+        The authenticated user must be a repository administrator, an organization owner or security manager, or have a custom role with permission to view secret scanning alerts.
 
         OAuth app tokens and personal access tokens (classic) need the `repo` or `security_events` scope to use this endpoint. If this endpoint is only used with public repositories, the token can use the `public_repo` scope instead.
 
         See also: https://docs.github.com/rest/secret-scanning/secret-scanning#list-secret-scanning-alerts-for-a-repository
         """
 
-        from ..models import EventsGetResponse503, SecretScanningAlert
+        from ..models import AppGetResponse503, SecretScanningAlert
 
         url = f"/repos/{owner}/{repo}/secret-scanning/alerts"
 
@@ -1634,7 +1642,7 @@ class SecretScanningClient:
             stream=stream,
             response_model=list[SecretScanningAlert],
             error_models={
-                "503": EventsGetResponse503,
+                "503": AppGetResponse503,
             },
         )
 
@@ -1656,14 +1664,14 @@ class SecretScanningClient:
 
         Gets a single secret scanning alert detected in an eligible repository.
 
-        The authenticated user must be an administrator for the repository or for the organization that owns the repository to use this endpoint.
+        The authenticated user must be a repository administrator, an organization owner or security manager, or have a custom role with permission to view secret scanning alerts.
 
         OAuth app tokens and personal access tokens (classic) need the `repo` or `security_events` scope to use this endpoint. If this endpoint is only used with public repositories, the token can use the `public_repo` scope instead.
 
         See also: https://docs.github.com/rest/secret-scanning/secret-scanning#get-a-secret-scanning-alert
         """
 
-        from ..models import EventsGetResponse503, SecretScanningAlertWithMetadata
+        from ..models import AppGetResponse503, SecretScanningAlertWithMetadata
 
         url = f"/repos/{owner}/{repo}/secret-scanning/alerts/{alert_number}"
 
@@ -1681,7 +1689,7 @@ class SecretScanningClient:
             stream=stream,
             response_model=SecretScanningAlertWithMetadata,
             error_models={
-                "503": EventsGetResponse503,
+                "503": AppGetResponse503,
             },
         )
 
@@ -1703,14 +1711,14 @@ class SecretScanningClient:
 
         Gets a single secret scanning alert detected in an eligible repository.
 
-        The authenticated user must be an administrator for the repository or for the organization that owns the repository to use this endpoint.
+        The authenticated user must be a repository administrator, an organization owner or security manager, or have a custom role with permission to view secret scanning alerts.
 
         OAuth app tokens and personal access tokens (classic) need the `repo` or `security_events` scope to use this endpoint. If this endpoint is only used with public repositories, the token can use the `public_repo` scope instead.
 
         See also: https://docs.github.com/rest/secret-scanning/secret-scanning#get-a-secret-scanning-alert
         """
 
-        from ..models import EventsGetResponse503, SecretScanningAlertWithMetadata
+        from ..models import AppGetResponse503, SecretScanningAlertWithMetadata
 
         url = f"/repos/{owner}/{repo}/secret-scanning/alerts/{alert_number}"
 
@@ -1728,7 +1736,7 @@ class SecretScanningClient:
             stream=stream,
             response_model=SecretScanningAlertWithMetadata,
             error_models={
-                "503": EventsGetResponse503,
+                "503": AppGetResponse503,
             },
         )
 
@@ -1846,7 +1854,9 @@ class SecretScanningClient:
 
         You can also use this endpoint to assign or unassign an alert to a user who has write access to the repository.
 
-        The authenticated user must be an administrator for the repository or for the organization that owns the repository to use this endpoint.
+        The response omits `metadata`. To retrieve available metadata, use [Get a secret scanning alert](https://docs.github.com/rest/secret-scanning/secret-scanning#get-a-secret-scanning-alert).
+
+        The authenticated user must be a repository administrator, an organization owner or security manager, or have a custom role with permission to view and resolve secret scanning alerts.
 
         OAuth app tokens and personal access tokens (classic) need the `repo` or `security_events` scope to use this endpoint. If this endpoint is only used with public repositories, the token can use the `public_repo` scope instead.
 
@@ -1859,7 +1869,7 @@ class SecretScanningClient:
         from typing import Union
 
         from ..models import (
-            EventsGetResponse503,
+            AppGetResponse503,
             ReposOwnerRepoSecretScanningAlertsAlertNumberPatchBodyAnyof0,
             ReposOwnerRepoSecretScanningAlertsAlertNumberPatchBodyAnyof1,
             ReposOwnerRepoSecretScanningAlertsAlertNumberPatchBodyAnyof2,
@@ -1894,7 +1904,7 @@ class SecretScanningClient:
             stream=stream,
             response_model=SecretScanningAlertWithMetadata,
             error_models={
-                "503": EventsGetResponse503,
+                "503": AppGetResponse503,
             },
         )
 
@@ -2012,7 +2022,9 @@ class SecretScanningClient:
 
         You can also use this endpoint to assign or unassign an alert to a user who has write access to the repository.
 
-        The authenticated user must be an administrator for the repository or for the organization that owns the repository to use this endpoint.
+        The response omits `metadata`. To retrieve available metadata, use [Get a secret scanning alert](https://docs.github.com/rest/secret-scanning/secret-scanning#get-a-secret-scanning-alert).
+
+        The authenticated user must be a repository administrator, an organization owner or security manager, or have a custom role with permission to view and resolve secret scanning alerts.
 
         OAuth app tokens and personal access tokens (classic) need the `repo` or `security_events` scope to use this endpoint. If this endpoint is only used with public repositories, the token can use the `public_repo` scope instead.
 
@@ -2025,7 +2037,7 @@ class SecretScanningClient:
         from typing import Union
 
         from ..models import (
-            EventsGetResponse503,
+            AppGetResponse503,
             ReposOwnerRepoSecretScanningAlertsAlertNumberPatchBodyAnyof0,
             ReposOwnerRepoSecretScanningAlertsAlertNumberPatchBodyAnyof1,
             ReposOwnerRepoSecretScanningAlertsAlertNumberPatchBodyAnyof2,
@@ -2060,7 +2072,7 @@ class SecretScanningClient:
             stream=stream,
             response_model=SecretScanningAlertWithMetadata,
             error_models={
-                "503": EventsGetResponse503,
+                "503": AppGetResponse503,
             },
         )
 
@@ -2083,14 +2095,14 @@ class SecretScanningClient:
 
         Lists all locations for a given secret scanning alert for an eligible repository.
 
-        The authenticated user must be an administrator for the repository or for the organization that owns the repository to use this endpoint.
+        The authenticated user must be a repository administrator, an organization owner or security manager, or have a custom role with permission to view secret scanning alerts.
 
         OAuth app tokens and personal access tokens (classic) need the `repo` or `security_events` scope to use this endpoint. If this endpoint is only used with public repositories, the token can use the `public_repo` scope instead.
 
         See also: https://docs.github.com/rest/secret-scanning/secret-scanning#list-locations-for-a-secret-scanning-alert
         """
 
-        from ..models import EventsGetResponse503, SecretScanningLocation
+        from ..models import AppGetResponse503, SecretScanningLocation
 
         url = f"/repos/{owner}/{repo}/secret-scanning/alerts/{alert_number}/locations"
 
@@ -2109,7 +2121,7 @@ class SecretScanningClient:
             stream=stream,
             response_model=list[SecretScanningLocation],
             error_models={
-                "503": EventsGetResponse503,
+                "503": AppGetResponse503,
             },
         )
 
@@ -2132,14 +2144,14 @@ class SecretScanningClient:
 
         Lists all locations for a given secret scanning alert for an eligible repository.
 
-        The authenticated user must be an administrator for the repository or for the organization that owns the repository to use this endpoint.
+        The authenticated user must be a repository administrator, an organization owner or security manager, or have a custom role with permission to view secret scanning alerts.
 
         OAuth app tokens and personal access tokens (classic) need the `repo` or `security_events` scope to use this endpoint. If this endpoint is only used with public repositories, the token can use the `public_repo` scope instead.
 
         See also: https://docs.github.com/rest/secret-scanning/secret-scanning#list-locations-for-a-secret-scanning-alert
         """
 
-        from ..models import EventsGetResponse503, SecretScanningLocation
+        from ..models import AppGetResponse503, SecretScanningLocation
 
         url = f"/repos/{owner}/{repo}/secret-scanning/alerts/{alert_number}/locations"
 
@@ -2158,7 +2170,7 @@ class SecretScanningClient:
             stream=stream,
             response_model=list[SecretScanningLocation],
             error_models={
-                "503": EventsGetResponse503,
+                "503": AppGetResponse503,
             },
         )
 
@@ -3197,7 +3209,7 @@ class SecretScanningClient:
         """
 
         from ..models import (
-            EventsGetResponse503,
+            AppGetResponse503,
             ReposOwnerRepoSecretScanningPushProtectionBypassesPostBody,
             SecretScanningPushProtectionBypass,
         )
@@ -3225,7 +3237,7 @@ class SecretScanningClient:
             stream=stream,
             response_model=SecretScanningPushProtectionBypass,
             error_models={
-                "503": EventsGetResponse503,
+                "503": AppGetResponse503,
             },
         )
 
@@ -3288,7 +3300,7 @@ class SecretScanningClient:
         """
 
         from ..models import (
-            EventsGetResponse503,
+            AppGetResponse503,
             ReposOwnerRepoSecretScanningPushProtectionBypassesPostBody,
             SecretScanningPushProtectionBypass,
         )
@@ -3316,7 +3328,7 @@ class SecretScanningClient:
             stream=stream,
             response_model=SecretScanningPushProtectionBypass,
             error_models={
-                "503": EventsGetResponse503,
+                "503": AppGetResponse503,
             },
         )
 
@@ -3334,6 +3346,8 @@ class SecretScanningClient:
 
         Lists the latest default incremental and backfill scans by type for a repository.
 
+        Each custom pattern backfill appears as a single entry in `custom_pattern_backfill_scans` with `type` set to `mixed`. Its status covers all scanned content types.
+
         > [!NOTE]
         > This endpoint requires [GitHub Advanced Security](https://docs.github.com/get-started/learning-about-github/about-github-advanced-security).
 
@@ -3342,7 +3356,7 @@ class SecretScanningClient:
         See also: https://docs.github.com/rest/secret-scanning/secret-scanning#get-secret-scanning-scan-history-for-a-repository
         """
 
-        from ..models import EventsGetResponse503, SecretScanningScanHistory
+        from ..models import AppGetResponse503, SecretScanningScanHistory
 
         url = f"/repos/{owner}/{repo}/secret-scanning/scan-history"
 
@@ -3355,7 +3369,7 @@ class SecretScanningClient:
             stream=stream,
             response_model=SecretScanningScanHistory,
             error_models={
-                "503": EventsGetResponse503,
+                "503": AppGetResponse503,
             },
         )
 
@@ -3373,6 +3387,8 @@ class SecretScanningClient:
 
         Lists the latest default incremental and backfill scans by type for a repository.
 
+        Each custom pattern backfill appears as a single entry in `custom_pattern_backfill_scans` with `type` set to `mixed`. Its status covers all scanned content types.
+
         > [!NOTE]
         > This endpoint requires [GitHub Advanced Security](https://docs.github.com/get-started/learning-about-github/about-github-advanced-security).
 
@@ -3381,7 +3397,7 @@ class SecretScanningClient:
         See also: https://docs.github.com/rest/secret-scanning/secret-scanning#get-secret-scanning-scan-history-for-a-repository
         """
 
-        from ..models import EventsGetResponse503, SecretScanningScanHistory
+        from ..models import AppGetResponse503, SecretScanningScanHistory
 
         url = f"/repos/{owner}/{repo}/secret-scanning/scan-history"
 
@@ -3394,6 +3410,6 @@ class SecretScanningClient:
             stream=stream,
             response_model=SecretScanningScanHistory,
             error_models={
-                "503": EventsGetResponse503,
+                "503": AppGetResponse503,
             },
         )

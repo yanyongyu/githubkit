@@ -26,7 +26,7 @@ if TYPE_CHECKING:
 
     from githubkit import GitHubCore
     from githubkit.response import Response
-    from githubkit.typing import Missing, UniqueList
+    from githubkit.typing import FileTypes, Missing, UniqueList
     from githubkit.utils import UNSET
 
     from ..models import (
@@ -5980,8 +5980,8 @@ class EnterpriseAdminClient:
         """
 
         from ..models import (
+            AppGetResponse503,
             BasicError,
-            EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
             EnterprisesEnterpriseCopilotAppsModelPoliciesGetResponse200,
         )
 
@@ -5999,7 +5999,7 @@ class EnterpriseAdminClient:
                 "401": BasicError,
                 "403": BasicError,
                 "404": BasicError,
-                "503": EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
+                "503": AppGetResponse503,
             },
         )
 
@@ -6035,8 +6035,8 @@ class EnterpriseAdminClient:
         """
 
         from ..models import (
+            AppGetResponse503,
             BasicError,
-            EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
             EnterprisesEnterpriseCopilotAppsModelPoliciesGetResponse200,
         )
 
@@ -6054,7 +6054,7 @@ class EnterpriseAdminClient:
                 "401": BasicError,
                 "403": BasicError,
                 "404": BasicError,
-                "503": EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
+                "503": AppGetResponse503,
             },
         )
 
@@ -6120,8 +6120,8 @@ class EnterpriseAdminClient:
         """
 
         from ..models import (
+            AppGetResponse503,
             BasicError,
-            EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
             EnterprisesEnterpriseCopilotAppsModelPoliciesPatchBody,
             EnterprisesEnterpriseCopilotAppsModelPoliciesPatchResponse200,
             ValidationError,
@@ -6154,7 +6154,7 @@ class EnterpriseAdminClient:
                 "403": BasicError,
                 "404": BasicError,
                 "422": ValidationError,
-                "503": EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
+                "503": AppGetResponse503,
             },
         )
 
@@ -6220,8 +6220,8 @@ class EnterpriseAdminClient:
         """
 
         from ..models import (
+            AppGetResponse503,
             BasicError,
-            EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
             EnterprisesEnterpriseCopilotAppsModelPoliciesPatchBody,
             EnterprisesEnterpriseCopilotAppsModelPoliciesPatchResponse200,
             ValidationError,
@@ -6254,7 +6254,7 @@ class EnterpriseAdminClient:
                 "403": BasicError,
                 "404": BasicError,
                 "422": ValidationError,
-                "503": EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
+                "503": AppGetResponse503,
             },
         )
 
@@ -6587,8 +6587,8 @@ class EnterpriseAdminClient:
         """
 
         from ..models import (
+            AppGetResponse503,
             BasicError,
-            EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
             EnterprisesEnterpriseCopilotFusionModelPoliciesGetResponse200,
         )
 
@@ -6606,7 +6606,7 @@ class EnterpriseAdminClient:
                 "401": BasicError,
                 "403": BasicError,
                 "404": BasicError,
-                "503": EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
+                "503": AppGetResponse503,
             },
         )
 
@@ -6643,8 +6643,8 @@ class EnterpriseAdminClient:
         """
 
         from ..models import (
+            AppGetResponse503,
             BasicError,
-            EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
             EnterprisesEnterpriseCopilotFusionModelPoliciesGetResponse200,
         )
 
@@ -6662,7 +6662,7 @@ class EnterpriseAdminClient:
                 "401": BasicError,
                 "403": BasicError,
                 "404": BasicError,
-                "503": EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
+                "503": AppGetResponse503,
             },
         )
 
@@ -6731,8 +6731,8 @@ class EnterpriseAdminClient:
         """
 
         from ..models import (
+            AppGetResponse503,
             BasicError,
-            EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
             EnterprisesEnterpriseCopilotFusionModelPoliciesPatchBody,
             EnterprisesEnterpriseCopilotFusionModelPoliciesPatchResponse200,
             ValidationError,
@@ -6765,7 +6765,7 @@ class EnterpriseAdminClient:
                 "403": BasicError,
                 "404": BasicError,
                 "422": ValidationError,
-                "503": EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
+                "503": AppGetResponse503,
             },
         )
 
@@ -6834,8 +6834,8 @@ class EnterpriseAdminClient:
         """
 
         from ..models import (
+            AppGetResponse503,
             BasicError,
-            EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
             EnterprisesEnterpriseCopilotFusionModelPoliciesPatchBody,
             EnterprisesEnterpriseCopilotFusionModelPoliciesPatchResponse200,
             ValidationError,
@@ -6868,7 +6868,7 @@ class EnterpriseAdminClient:
                 "403": BasicError,
                 "404": BasicError,
                 "422": ValidationError,
-                "503": EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
+                "503": AppGetResponse503,
             },
         )
 
@@ -6898,8 +6898,8 @@ class EnterpriseAdminClient:
         """
 
         from ..models import (
+            AppGetResponse503,
             BasicError,
-            EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
             EnterprisesEnterpriseCopilotModelPoliciesGetResponse200,
         )
 
@@ -6917,7 +6917,7 @@ class EnterpriseAdminClient:
                 "401": BasicError,
                 "403": BasicError,
                 "404": BasicError,
-                "503": EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
+                "503": AppGetResponse503,
             },
         )
 
@@ -6947,8 +6947,8 @@ class EnterpriseAdminClient:
         """
 
         from ..models import (
+            AppGetResponse503,
             BasicError,
-            EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
             EnterprisesEnterpriseCopilotModelPoliciesGetResponse200,
         )
 
@@ -6966,7 +6966,7 @@ class EnterpriseAdminClient:
                 "401": BasicError,
                 "403": BasicError,
                 "404": BasicError,
-                "503": EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
+                "503": AppGetResponse503,
             },
         )
 
@@ -7031,8 +7031,8 @@ class EnterpriseAdminClient:
         """
 
         from ..models import (
+            AppGetResponse503,
             BasicError,
-            EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
             EnterprisesEnterpriseCopilotModelPoliciesPatchBody,
             EnterprisesEnterpriseCopilotModelPoliciesPatchResponse200,
             ValidationError,
@@ -7065,7 +7065,7 @@ class EnterpriseAdminClient:
                 "403": BasicError,
                 "404": BasicError,
                 "422": ValidationError,
-                "503": EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
+                "503": AppGetResponse503,
             },
         )
 
@@ -7130,8 +7130,8 @@ class EnterpriseAdminClient:
         """
 
         from ..models import (
+            AppGetResponse503,
             BasicError,
-            EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
             EnterprisesEnterpriseCopilotModelPoliciesPatchBody,
             EnterprisesEnterpriseCopilotModelPoliciesPatchResponse200,
             ValidationError,
@@ -7164,7 +7164,7 @@ class EnterpriseAdminClient:
                 "403": BasicError,
                 "404": BasicError,
                 "422": ValidationError,
-                "503": EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
+                "503": AppGetResponse503,
             },
         )
 
@@ -7591,6 +7591,10 @@ class EnterpriseAdminClient:
         This operation is performed asynchronously. A background job will be queued to process
         the revocations.
 
+        Only one enterprise-wide credential revocation or deletion operation can be queued
+        or running at a time. Conflicting requests return `409 Conflict`.
+        This covers the parent job; deferred audit or cleanup work may continue after it finishes.
+
         > [!WARNING]
         > If you use a personal access token to call this endpoint, that token may also be
         > revoked or destroyed as part of this operation.
@@ -7633,6 +7637,8 @@ class EnterpriseAdminClient:
             error_models={
                 "403": BasicError,
                 "404": BasicError,
+                "409": BasicError,
+                "503": BasicError,
                 "422": BasicError,
             },
         )
@@ -7694,6 +7700,10 @@ class EnterpriseAdminClient:
         This operation is performed asynchronously. A background job will be queued to process
         the revocations.
 
+        Only one enterprise-wide credential revocation or deletion operation can be queued
+        or running at a time. Conflicting requests return `409 Conflict`.
+        This covers the parent job; deferred audit or cleanup work may continue after it finishes.
+
         > [!WARNING]
         > If you use a personal access token to call this endpoint, that token may also be
         > revoked or destroyed as part of this operation.
@@ -7736,6 +7746,8 @@ class EnterpriseAdminClient:
             error_models={
                 "403": BasicError,
                 "404": BasicError,
+                "409": BasicError,
+                "503": BasicError,
                 "422": BasicError,
             },
         )
@@ -7798,6 +7810,10 @@ class EnterpriseAdminClient:
 
         This operation is performed asynchronously. A background job will be queued to process
         the revocations.
+
+        Only one operation submitted through this endpoint or the revoke-all endpoint can be
+        queued or running for an enterprise at a time. Conflicting requests return `409 Conflict`.
+        This covers the parent job; deferred audit or cleanup work may continue after it finishes.
 
         > [!WARNING]
         > If you use a personal access token to call this endpoint, that token may also be
@@ -7842,6 +7858,8 @@ class EnterpriseAdminClient:
             error_models={
                 "403": BasicError,
                 "404": BasicError,
+                "409": BasicError,
+                "503": BasicError,
                 "422": BasicError,
             },
         )
@@ -7905,6 +7923,10 @@ class EnterpriseAdminClient:
         This operation is performed asynchronously. A background job will be queued to process
         the revocations.
 
+        Only one operation submitted through this endpoint or the revoke-all endpoint can be
+        queued or running for an enterprise at a time. Conflicting requests return `409 Conflict`.
+        This covers the parent job; deferred audit or cleanup work may continue after it finishes.
+
         > [!WARNING]
         > If you use a personal access token to call this endpoint, that token may also be
         > revoked or destroyed as part of this operation.
@@ -7948,6 +7970,8 @@ class EnterpriseAdminClient:
             error_models={
                 "403": BasicError,
                 "404": BasicError,
+                "409": BasicError,
+                "503": BasicError,
                 "422": BasicError,
             },
         )
@@ -12364,6 +12388,126 @@ class EnterpriseAdminClient:
             },
         )
 
+    def download_server_license(
+        self,
+        enterprise: str,
+        *,
+        headers: Mapping[str, str] | None = None,
+        stream: bool = False,
+    ) -> Response[FileTypes, FileTypes]:
+        """enterprise-admin/download-server-license
+
+        GET /enterprises/{enterprise}/server-licenses/download
+
+        Downloads the file for the enterprise's newest GitHub Enterprise Server license
+        record, regardless of license status. Requires metered licensing eligibility and
+        a nonsuspended enterprise. Geographic restrictions return `451`. Does not generate,
+        renew, or fall back to older licenses.
+
+        Personal access tokens (classic) require `manage_billing:enterprise` or
+        `admin:enterprise`. The user must be an enterprise owner, billing manager, or
+        have enterprise billing-read or billing-write permission.
+
+        GitHub App installation and user access tokens require enterprise billing-read
+        permission on the target enterprise; user tokens also require the user's access
+        above. OAuth app tokens and fine-grained personal access tokens are unsupported.
+
+        For installation tokens only, the request IP must resolve to a permitted country;
+        an unknown country returns `500 Server Error`.
+
+        Successful responses contain a binary attachment named
+        `github-enterprise-{reference}.ghl`. Downloads and JSON errors, including authentication,
+        API-version, and rate-limit errors handled by this endpoint, use
+        `Cache-Control: private, no-store`, without ETag or Last-Modified headers.
+        Successful conditional requests return the complete file with `200`, not `304`.
+        JSONP callbacks are ignored, including when authentication fails.
+
+        See also: https://docs.github.com/enterprise-cloud@latest/rest/enterprise-admin/licensing#download-an-enterprise-server-license
+        """
+
+        from githubkit.typing import FileTypes
+
+        from ..models import BasicError
+
+        url = f"/enterprises/{enterprise}/server-licenses/download"
+
+        headers = {"X-GitHub-Api-Version": self._REST_API_VERSION, **(headers or {})}
+
+        return self._github.request(
+            "GET",
+            url,
+            headers=exclude_unset(headers),
+            stream=stream,
+            response_model=FileTypes,
+            error_models={
+                "401": BasicError,
+                "403": BasicError,
+                "404": BasicError,
+                "451": BasicError,
+                "500": BasicError,
+            },
+        )
+
+    async def async_download_server_license(
+        self,
+        enterprise: str,
+        *,
+        headers: Mapping[str, str] | None = None,
+        stream: bool = False,
+    ) -> Response[FileTypes, FileTypes]:
+        """enterprise-admin/download-server-license
+
+        GET /enterprises/{enterprise}/server-licenses/download
+
+        Downloads the file for the enterprise's newest GitHub Enterprise Server license
+        record, regardless of license status. Requires metered licensing eligibility and
+        a nonsuspended enterprise. Geographic restrictions return `451`. Does not generate,
+        renew, or fall back to older licenses.
+
+        Personal access tokens (classic) require `manage_billing:enterprise` or
+        `admin:enterprise`. The user must be an enterprise owner, billing manager, or
+        have enterprise billing-read or billing-write permission.
+
+        GitHub App installation and user access tokens require enterprise billing-read
+        permission on the target enterprise; user tokens also require the user's access
+        above. OAuth app tokens and fine-grained personal access tokens are unsupported.
+
+        For installation tokens only, the request IP must resolve to a permitted country;
+        an unknown country returns `500 Server Error`.
+
+        Successful responses contain a binary attachment named
+        `github-enterprise-{reference}.ghl`. Downloads and JSON errors, including authentication,
+        API-version, and rate-limit errors handled by this endpoint, use
+        `Cache-Control: private, no-store`, without ETag or Last-Modified headers.
+        Successful conditional requests return the complete file with `200`, not `304`.
+        JSONP callbacks are ignored, including when authentication fails.
+
+        See also: https://docs.github.com/enterprise-cloud@latest/rest/enterprise-admin/licensing#download-an-enterprise-server-license
+        """
+
+        from githubkit.typing import FileTypes
+
+        from ..models import BasicError
+
+        url = f"/enterprises/{enterprise}/server-licenses/download"
+
+        headers = {"X-GitHub-Api-Version": self._REST_API_VERSION, **(headers or {})}
+
+        return await self._github.arequest(
+            "GET",
+            url,
+            headers=exclude_unset(headers),
+            stream=stream,
+            response_model=FileTypes,
+            error_models={
+                "401": BasicError,
+                "403": BasicError,
+                "404": BasicError,
+                "451": BasicError,
+                "500": BasicError,
+            },
+        )
+
     def get_enterprise_team_model_policies(
         self,
         enterprise: str,
@@ -12397,8 +12541,8 @@ class EnterpriseAdminClient:
         """
 
         from ..models import (
+            AppGetResponse503,
             BasicError,
-            EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
             EnterprisesEnterpriseTeamsTeamIdCopilotModelPoliciesGetResponse200,
         )
 
@@ -12416,7 +12560,7 @@ class EnterpriseAdminClient:
                 "401": BasicError,
                 "403": BasicError,
                 "404": BasicError,
-                "503": EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
+                "503": AppGetResponse503,
             },
         )
 
@@ -12453,8 +12597,8 @@ class EnterpriseAdminClient:
         """
 
         from ..models import (
+            AppGetResponse503,
             BasicError,
-            EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
             EnterprisesEnterpriseTeamsTeamIdCopilotModelPoliciesGetResponse200,
         )
 
@@ -12472,7 +12616,7 @@ class EnterpriseAdminClient:
                 "401": BasicError,
                 "403": BasicError,
                 "404": BasicError,
-                "503": EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
+                "503": AppGetResponse503,
             },
         )
 
@@ -12545,8 +12689,8 @@ class EnterpriseAdminClient:
         """
 
         from ..models import (
+            AppGetResponse503,
             BasicError,
-            EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
             EnterprisesEnterpriseTeamsTeamIdCopilotModelPoliciesPatchBody,
             EnterprisesEnterpriseTeamsTeamIdCopilotModelPoliciesPatchResponse200,
             ValidationError,
@@ -12579,7 +12723,7 @@ class EnterpriseAdminClient:
                 "403": BasicError,
                 "404": BasicError,
                 "422": ValidationError,
-                "503": EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
+                "503": AppGetResponse503,
             },
         )
 
@@ -12652,8 +12796,8 @@ class EnterpriseAdminClient:
         """
 
         from ..models import (
+            AppGetResponse503,
             BasicError,
-            EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
             EnterprisesEnterpriseTeamsTeamIdCopilotModelPoliciesPatchBody,
             EnterprisesEnterpriseTeamsTeamIdCopilotModelPoliciesPatchResponse200,
             ValidationError,
@@ -12686,7 +12830,7 @@ class EnterpriseAdminClient:
                 "403": BasicError,
                 "404": BasicError,
                 "422": ValidationError,
-                "503": EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
+                "503": AppGetResponse503,
             },
         )
 

@@ -18,17 +18,17 @@ from githubkit.typing import Missing
 from githubkit.utils import UNSET
 
 from .group_0003 import SimpleUser
-from .group_0675 import EnterpriseWebhooks
-from .group_0676 import SimpleInstallation
-from .group_0677 import OrganizationSimpleWebhooks
-from .group_0678 import RepositoryWebhooks
-from .group_1026 import WebhookPullRequestDequeuedPropPullRequest
+from .group_0676 import EnterpriseWebhooks
+from .group_0677 import SimpleInstallation
+from .group_0678 import OrganizationSimpleWebhooks
+from .group_0679 import RepositoryWebhooks
+from .group_1026 import WebhookPullRequestAutoMergeDisabledPropPullRequest
 
 
-class WebhookPullRequestDequeued(GitHubModel):
-    """pull_request dequeued event"""
+class WebhookPullRequestAutoMergeDisabled(GitHubModel):
+    """pull_request auto_merge_disabled event"""
 
-    action: Literal["dequeued"] = Field()
+    action: Literal["auto_merge_disabled"] = Field()
     enterprise: Missing[EnterpriseWebhooks] = Field(
         default=UNSET,
         title="Enterprise",
@@ -45,23 +45,10 @@ class WebhookPullRequestDequeued(GitHubModel):
         title="Organization Simple",
         description="A GitHub organization. Webhook payloads contain the `organization` property when the webhook is configured for an\norganization, or when the event occurs from activity in a repository owned by an organization.",
     )
-    pull_request: WebhookPullRequestDequeuedPropPullRequest = Field(
+    pull_request: WebhookPullRequestAutoMergeDisabledPropPullRequest = Field(
         title="Pull Request"
     )
-    reason: Literal[
-        "UNKNOWN_REMOVAL_REASON",
-        "MANUAL",
-        "MERGE",
-        "MERGE_CONFLICT",
-        "CI_FAILURE",
-        "CI_TIMEOUT",
-        "ALREADY_MERGED",
-        "QUEUE_CLEARED",
-        "ROLL_BACK",
-        "BRANCH_PROTECTIONS",
-        "GIT_TREE_INVALID",
-        "INVALID_MERGE_COMMIT",
-    ] = Field()
+    reason: str = Field()
     repository: RepositoryWebhooks = Field(
         title="Repository",
         description="The repository on GitHub where the event occurred. Webhook payloads contain the `repository` property\nwhen the event occurs from activity in a repository.",
@@ -69,6 +56,6 @@ class WebhookPullRequestDequeued(GitHubModel):
     sender: SimpleUser = Field(title="Simple User", description="A GitHub user.")
 
 
-model_rebuild(WebhookPullRequestDequeued)
+model_rebuild(WebhookPullRequestAutoMergeDisabled)
 
-__all__ = ("WebhookPullRequestDequeued",)
+__all__ = ("WebhookPullRequestAutoMergeDisabled",)

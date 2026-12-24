@@ -31,10 +31,12 @@ if TYPE_CHECKING:
         DependabotAlert,
         DependabotAlertDismissalRequest,
         DependabotAlertWithRepository,
+        DependabotMultiEcosystemGroupUpdate,
         DependabotPublicKey,
         DependabotRepositoryAccessDetails,
         DependabotRunnerSettings,
         DependabotSecret,
+        DependabotUpdateJob,
         EmptyObject,
         OrganizationDependabotSecret,
         OrgsOrgDependabotSecretsGetResponse200,
@@ -46,11 +48,13 @@ if TYPE_CHECKING:
         DependabotAlertDismissalRequestTypeForResponse,
         DependabotAlertTypeForResponse,
         DependabotAlertWithRepositoryTypeForResponse,
+        DependabotMultiEcosystemGroupUpdateTypeForResponse,
         DependabotPublicKeyTypeForResponse,
         DependabotRepositoryAccessDetailsTypeForResponse,
         DependabotRunnerSettingsTypeForResponse,
         DependabotRunnerSettingsUpdateType,
         DependabotSecretTypeForResponse,
+        DependabotUpdateJobTypeForResponse,
         EmptyObjectTypeForResponse,
         EnterprisesEnterpriseDependabotRepositoryAccessDefaultLevelPutBodyType,
         EnterprisesEnterpriseDependabotRepositoryAccessPatchBodyType,
@@ -66,6 +70,7 @@ if TYPE_CHECKING:
         ReposOwnerRepoDependabotAlertsAlertNumberPatchBodyPropAgentAssignmentType,
         ReposOwnerRepoDependabotSecretsGetResponse200TypeForResponse,
         ReposOwnerRepoDependabotSecretsSecretNamePutBodyType,
+        ReposOwnerRepoDependabotUpdatesPostBodyType,
         ReposOwnerRepoDismissalRequestsDependabotAlertNumberPatchBodyType,
         ReposOwnerRepoDismissalRequestsDependabotAlertNumberPatchResponse200TypeForResponse,
         ReposOwnerRepoDismissalRequestsDependabotAlertNumberPostBodyType,
@@ -2520,9 +2525,9 @@ class DependabotClient:
         from typing import Union
 
         from ..models import (
+            AppGetResponse503,
             BasicError,
             DependabotAlert,
-            EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
             ReposOwnerRepoDependabotAlertsAlertNumberPatchBodyAnyof0,
             ReposOwnerRepoDependabotAlertsAlertNumberPatchBodyAnyof1,
             ValidationErrorSimple,
@@ -2561,7 +2566,7 @@ class DependabotClient:
                 "409": BasicError,
                 "410": BasicError,
                 "422": ValidationErrorSimple,
-                "503": EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
+                "503": AppGetResponse503,
             },
         )
 
@@ -2664,9 +2669,9 @@ class DependabotClient:
         from typing import Union
 
         from ..models import (
+            AppGetResponse503,
             BasicError,
             DependabotAlert,
-            EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
             ReposOwnerRepoDependabotAlertsAlertNumberPatchBodyAnyof0,
             ReposOwnerRepoDependabotAlertsAlertNumberPatchBodyAnyof1,
             ValidationErrorSimple,
@@ -2705,7 +2710,7 @@ class DependabotClient:
                 "409": BasicError,
                 "410": BasicError,
                 "422": ValidationErrorSimple,
-                "503": EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
+                "503": AppGetResponse503,
             },
         )
 
@@ -3441,6 +3446,370 @@ class DependabotClient:
             url,
             headers=exclude_unset(headers),
             stream=stream,
+        )
+
+    @overload
+    def trigger_version_update(
+        self,
+        owner: str,
+        repo: str,
+        *,
+        headers: Mapping[str, str] | None = None,
+        stream: bool = False,
+        data: ReposOwnerRepoDependabotUpdatesPostBodyType,
+    ) -> Response[DependabotUpdateJob, DependabotUpdateJobTypeForResponse]: ...
+
+    @overload
+    def trigger_version_update(
+        self,
+        owner: str,
+        repo: str,
+        *,
+        data: UnsetType = UNSET,
+        headers: Mapping[str, str] | None = None,
+        stream: bool = False,
+        package_ecosystem: str,
+        directory: str,
+        target_branch: Missing[str] = UNSET,
+    ) -> Response[DependabotUpdateJob, DependabotUpdateJobTypeForResponse]: ...
+
+    def trigger_version_update(
+        self,
+        owner: str,
+        repo: str,
+        *,
+        headers: Mapping[str, str] | None = None,
+        stream: bool = False,
+        data: Missing[ReposOwnerRepoDependabotUpdatesPostBodyType] = UNSET,
+        **kwargs,
+    ) -> Response[DependabotUpdateJob, DependabotUpdateJobTypeForResponse]:
+        """dependabot/trigger-version-update
+
+        POST /repos/{owner}/{repo}/dependabot/updates
+
+        Starts a Dependabot version update for one `dependabot.yml` entry, identified by its package ecosystem, a directory it covers, and its target branch. The job checks every directory of the entry.
+
+        If the entry's latest version update job is unfinished or started in the last minute, that job is returned instead of starting a new one.
+
+        Entries that belong to a multi-ecosystem group can't be updated on their own. Use "[Trigger Dependabot version updates for a multi-ecosystem group](https://docs.github.com/enterprise-cloud@latest/rest/dependabot/updates#trigger-dependabot-version-updates-for-a-multi-ecosystem-group)" instead.
+
+        OAuth app tokens and personal access tokens (classic) need the `repo` scope to use this endpoint, or the `public_repo` scope for a public repository.
+
+        See also: https://docs.github.com/enterprise-cloud@latest/rest/dependabot/updates#trigger-a-dependabot-version-update
+        """
+
+        from ..models import (
+            AppGetResponse503,
+            BasicError,
+            DependabotUpdateJob,
+            ReposOwnerRepoDependabotUpdatesPostBody,
+            ValidationErrorSimple,
+        )
+
+        url = f"/repos/{owner}/{repo}/dependabot/updates"
+
+        headers = {
+            "Content-Type": "application/json",
+            "X-GitHub-Api-Version": self._REST_API_VERSION,
+            **(headers or {}),
+        }
+
+        json = kwargs if data is UNSET else data
+        if self._github.config.rest_api_validate_body:
+            json = type_validate_python(ReposOwnerRepoDependabotUpdatesPostBody, json)
+        json = model_dump(json) if isinstance(json, BaseModel) else json
+
+        return self._github.request(
+            "POST",
+            url,
+            json=exclude_unset(json),
+            headers=exclude_unset(headers),
+            stream=stream,
+            response_model=DependabotUpdateJob,
+            error_models={
+                "401": BasicError,
+                "403": BasicError,
+                "404": BasicError,
+                "422": ValidationErrorSimple,
+                "429": BasicError,
+                "503": AppGetResponse503,
+            },
+        )
+
+    @overload
+    async def async_trigger_version_update(
+        self,
+        owner: str,
+        repo: str,
+        *,
+        headers: Mapping[str, str] | None = None,
+        stream: bool = False,
+        data: ReposOwnerRepoDependabotUpdatesPostBodyType,
+    ) -> Response[DependabotUpdateJob, DependabotUpdateJobTypeForResponse]: ...
+
+    @overload
+    async def async_trigger_version_update(
+        self,
+        owner: str,
+        repo: str,
+        *,
+        data: UnsetType = UNSET,
+        headers: Mapping[str, str] | None = None,
+        stream: bool = False,
+        package_ecosystem: str,
+        directory: str,
+        target_branch: Missing[str] = UNSET,
+    ) -> Response[DependabotUpdateJob, DependabotUpdateJobTypeForResponse]: ...
+
+    async def async_trigger_version_update(
+        self,
+        owner: str,
+        repo: str,
+        *,
+        headers: Mapping[str, str] | None = None,
+        stream: bool = False,
+        data: Missing[ReposOwnerRepoDependabotUpdatesPostBodyType] = UNSET,
+        **kwargs,
+    ) -> Response[DependabotUpdateJob, DependabotUpdateJobTypeForResponse]:
+        """dependabot/trigger-version-update
+
+        POST /repos/{owner}/{repo}/dependabot/updates
+
+        Starts a Dependabot version update for one `dependabot.yml` entry, identified by its package ecosystem, a directory it covers, and its target branch. The job checks every directory of the entry.
+
+        If the entry's latest version update job is unfinished or started in the last minute, that job is returned instead of starting a new one.
+
+        Entries that belong to a multi-ecosystem group can't be updated on their own. Use "[Trigger Dependabot version updates for a multi-ecosystem group](https://docs.github.com/enterprise-cloud@latest/rest/dependabot/updates#trigger-dependabot-version-updates-for-a-multi-ecosystem-group)" instead.
+
+        OAuth app tokens and personal access tokens (classic) need the `repo` scope to use this endpoint, or the `public_repo` scope for a public repository.
+
+        See also: https://docs.github.com/enterprise-cloud@latest/rest/dependabot/updates#trigger-a-dependabot-version-update
+        """
+
+        from ..models import (
+            AppGetResponse503,
+            BasicError,
+            DependabotUpdateJob,
+            ReposOwnerRepoDependabotUpdatesPostBody,
+            ValidationErrorSimple,
+        )
+
+        url = f"/repos/{owner}/{repo}/dependabot/updates"
+
+        headers = {
+            "Content-Type": "application/json",
+            "X-GitHub-Api-Version": self._REST_API_VERSION,
+            **(headers or {}),
+        }
+
+        json = kwargs if data is UNSET else data
+        if self._github.config.rest_api_validate_body:
+            json = type_validate_python(ReposOwnerRepoDependabotUpdatesPostBody, json)
+        json = model_dump(json) if isinstance(json, BaseModel) else json
+
+        return await self._github.arequest(
+            "POST",
+            url,
+            json=exclude_unset(json),
+            headers=exclude_unset(headers),
+            stream=stream,
+            response_model=DependabotUpdateJob,
+            error_models={
+                "401": BasicError,
+                "403": BasicError,
+                "404": BasicError,
+                "422": ValidationErrorSimple,
+                "429": BasicError,
+                "503": AppGetResponse503,
+            },
+        )
+
+    def trigger_multi_ecosystem_group_update(
+        self,
+        owner: str,
+        repo: str,
+        group_name: str,
+        *,
+        headers: Mapping[str, str] | None = None,
+        stream: bool = False,
+    ) -> Response[
+        DependabotMultiEcosystemGroupUpdate,
+        DependabotMultiEcosystemGroupUpdateTypeForResponse,
+    ]:
+        """dependabot/trigger-multi-ecosystem-group-update
+
+        POST /repos/{owner}/{repo}/dependabot/updates/multi-ecosystem-groups/{group_name}
+
+        Starts Dependabot version updates for every member of a multi-ecosystem group in `dependabot.yml`, together, so the group's combined pull request is created or updated.
+
+        If the group's latest jobs are unfinished or started in the last minute, those jobs are returned instead of starting new ones.
+
+        OAuth app tokens and personal access tokens (classic) need the `repo` scope to use this endpoint, or the `public_repo` scope for a public repository.
+
+        See also: https://docs.github.com/enterprise-cloud@latest/rest/dependabot/updates#trigger-dependabot-version-updates-for-a-multi-ecosystem-group
+        """
+
+        from ..models import (
+            AppGetResponse503,
+            BasicError,
+            DependabotMultiEcosystemGroupUpdate,
+            ValidationErrorSimple,
+        )
+
+        url = f"/repos/{owner}/{repo}/dependabot/updates/multi-ecosystem-groups/{group_name}"
+
+        headers = {"X-GitHub-Api-Version": self._REST_API_VERSION, **(headers or {})}
+
+        return self._github.request(
+            "POST",
+            url,
+            headers=exclude_unset(headers),
+            stream=stream,
+            response_model=DependabotMultiEcosystemGroupUpdate,
+            error_models={
+                "401": BasicError,
+                "403": BasicError,
+                "404": BasicError,
+                "422": ValidationErrorSimple,
+                "429": BasicError,
+                "503": AppGetResponse503,
+            },
+        )
+
+    async def async_trigger_multi_ecosystem_group_update(
+        self,
+        owner: str,
+        repo: str,
+        group_name: str,
+        *,
+        headers: Mapping[str, str] | None = None,
+        stream: bool = False,
+    ) -> Response[
+        DependabotMultiEcosystemGroupUpdate,
+        DependabotMultiEcosystemGroupUpdateTypeForResponse,
+    ]:
+        """dependabot/trigger-multi-ecosystem-group-update
+
+        POST /repos/{owner}/{repo}/dependabot/updates/multi-ecosystem-groups/{group_name}
+
+        Starts Dependabot version updates for every member of a multi-ecosystem group in `dependabot.yml`, together, so the group's combined pull request is created or updated.
+
+        If the group's latest jobs are unfinished or started in the last minute, those jobs are returned instead of starting new ones.
+
+        OAuth app tokens and personal access tokens (classic) need the `repo` scope to use this endpoint, or the `public_repo` scope for a public repository.
+
+        See also: https://docs.github.com/enterprise-cloud@latest/rest/dependabot/updates#trigger-dependabot-version-updates-for-a-multi-ecosystem-group
+        """
+
+        from ..models import (
+            AppGetResponse503,
+            BasicError,
+            DependabotMultiEcosystemGroupUpdate,
+            ValidationErrorSimple,
+        )
+
+        url = f"/repos/{owner}/{repo}/dependabot/updates/multi-ecosystem-groups/{group_name}"
+
+        headers = {"X-GitHub-Api-Version": self._REST_API_VERSION, **(headers or {})}
+
+        return await self._github.arequest(
+            "POST",
+            url,
+            headers=exclude_unset(headers),
+            stream=stream,
+            response_model=DependabotMultiEcosystemGroupUpdate,
+            error_models={
+                "401": BasicError,
+                "403": BasicError,
+                "404": BasicError,
+                "422": ValidationErrorSimple,
+                "429": BasicError,
+                "503": AppGetResponse503,
+            },
+        )
+
+    def get_update_job(
+        self,
+        owner: str,
+        repo: str,
+        update_job_id: int,
+        *,
+        headers: Mapping[str, str] | None = None,
+        stream: bool = False,
+    ) -> Response[DependabotUpdateJob, DependabotUpdateJobTypeForResponse]:
+        """dependabot/get-update-job
+
+        GET /repos/{owner}/{repo}/dependabot/updates/{update_job_id}
+
+        Gets the status of a Dependabot version update job, the pull requests it published, and what it ran against.
+
+        Requires write access to the repository, the same as the job's page on GitHub.
+
+        OAuth app tokens and personal access tokens (classic) need the `repo` scope to use this endpoint, or the `public_repo` scope for a public repository.
+
+        See also: https://docs.github.com/enterprise-cloud@latest/rest/dependabot/updates#get-a-dependabot-version-update-job
+        """
+
+        from ..models import AppGetResponse503, BasicError, DependabotUpdateJob
+
+        url = f"/repos/{owner}/{repo}/dependabot/updates/{update_job_id}"
+
+        headers = {"X-GitHub-Api-Version": self._REST_API_VERSION, **(headers or {})}
+
+        return self._github.request(
+            "GET",
+            url,
+            headers=exclude_unset(headers),
+            stream=stream,
+            response_model=DependabotUpdateJob,
+            error_models={
+                "401": BasicError,
+                "403": BasicError,
+                "404": BasicError,
+                "503": AppGetResponse503,
+            },
+        )
+
+    async def async_get_update_job(
+        self,
+        owner: str,
+        repo: str,
+        update_job_id: int,
+        *,
+        headers: Mapping[str, str] | None = None,
+        stream: bool = False,
+    ) -> Response[DependabotUpdateJob, DependabotUpdateJobTypeForResponse]:
+        """dependabot/get-update-job
+
+        GET /repos/{owner}/{repo}/dependabot/updates/{update_job_id}
+
+        Gets the status of a Dependabot version update job, the pull requests it published, and what it ran against.
+
+        Requires write access to the repository, the same as the job's page on GitHub.
+
+        OAuth app tokens and personal access tokens (classic) need the `repo` scope to use this endpoint, or the `public_repo` scope for a public repository.
+
+        See also: https://docs.github.com/enterprise-cloud@latest/rest/dependabot/updates#get-a-dependabot-version-update-job
+        """
+
+        from ..models import AppGetResponse503, BasicError, DependabotUpdateJob
+
+        url = f"/repos/{owner}/{repo}/dependabot/updates/{update_job_id}"
+
+        headers = {"X-GitHub-Api-Version": self._REST_API_VERSION, **(headers or {})}
+
+        return await self._github.arequest(
+            "GET",
+            url,
+            headers=exclude_unset(headers),
+            stream=stream,
+            response_model=DependabotUpdateJob,
+            error_models={
+                "401": BasicError,
+                "403": BasicError,
+                "404": BasicError,
+                "503": AppGetResponse503,
+            },
         )
 
     def list_dismissal_requests_for_repo(

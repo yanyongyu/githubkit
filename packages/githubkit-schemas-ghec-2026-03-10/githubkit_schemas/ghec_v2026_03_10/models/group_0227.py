@@ -14,7 +14,7 @@ from typing import Literal
 
 from pydantic import Field
 
-from githubkit.compat import GitHubModel, model_rebuild
+from githubkit.compat import ExtraGitHubModel, GitHubModel, model_rebuild
 from githubkit.typing import Missing
 from githubkit.utils import UNSET
 
@@ -84,6 +84,10 @@ class Budget(GitHubModel):
         default=UNSET,
         description="The name of the entity for the budget (enterprise does not require a name).",
     )
+    budget_entity_id: Missing[str] = Field(
+        default=UNSET,
+        description="The cost center UUID. When available, this field is returned by the enterprise budgets list endpoint for `cost_center` and `multi_user_cost_center` budgets.",
+    )
     user: Missing[str] = Field(
         default=UNSET,
         description="The user login when the budget is scoped to a single user (`user` scope).",
@@ -91,6 +95,10 @@ class Budget(GitHubModel):
     consumed_amount: Missing[float] = Field(
         default=UNSET,
         description="The amount consumed for a user-scoped budget, or for a multi-user budget when filtering by user.",
+    )
+    budget_thresholds: Missing[BudgetPropBudgetThresholds] = Field(
+        default=UNSET,
+        description="The number of users who reached each consumption threshold, keyed by threshold percentage.",
     )
     budget_product_sku: str = Field(
         description="A single product or sku to apply the budget to."
@@ -100,6 +108,14 @@ class Budget(GitHubModel):
         default=UNSET,
         description="The date the budget will expire in `YYYY-MM-DD` format. Only dates in the future are accepted.\nIf not provided, the budget will not expire.\n\nOnly supported for budgets with `budget_scope` of `user`",
     )
+
+
+class BudgetPropBudgetThresholds(ExtraGitHubModel):
+    """BudgetPropBudgetThresholds
+
+    The number of users who reached each consumption threshold, keyed by threshold
+    percentage.
+    """
 
 
 class BudgetPropBudgetAlerting(GitHubModel):
@@ -116,11 +132,13 @@ class BudgetPropBudgetAlerting(GitHubModel):
 model_rebuild(GetAllBudgets)
 model_rebuild(GetAllBudgetsPropEffectiveBudget)
 model_rebuild(Budget)
+model_rebuild(BudgetPropBudgetThresholds)
 model_rebuild(BudgetPropBudgetAlerting)
 
 __all__ = (
     "Budget",
     "BudgetPropBudgetAlerting",
+    "BudgetPropBudgetThresholds",
     "GetAllBudgets",
     "GetAllBudgetsPropEffectiveBudget",
 )

@@ -9,29 +9,26 @@ See https://github.com/github/rest-api-description for more information.
 
 from __future__ import annotations
 
-from typing import Literal
-from typing_extensions import TypedDict
+from typing_extensions import NotRequired, TypedDict
 
 
-class ReposOwnerRepoSecretScanningCustomPatternsDryRunsDryRunIdDeleteResponse202Type(
-    TypedDict
-):
-    """ReposOwnerRepoSecretScanningCustomPatternsDryRunsDryRunIdDeleteResponse202"""
+class ReposOwnerRepoReleasesAssetsAssetIdPatchBodyType(TypedDict):
+    """ReposOwnerRepoReleasesAssetsAssetIdPatchBody"""
 
-    dry_run_id: int
-    status: Literal["cancelling"]
+    name: NotRequired[str]
+    label: NotRequired[str]
+    state: NotRequired[str]
 
 
-class ReposOwnerRepoSecretScanningCustomPatternsDryRunsDryRunIdDeleteResponse202TypeForResponse(
-    TypedDict
-):
-    """ReposOwnerRepoSecretScanningCustomPatternsDryRunsDryRunIdDeleteResponse202"""
+class ReposOwnerRepoReleasesAssetsAssetIdPatchBodyTypeForResponse(TypedDict):
+    """ReposOwnerRepoReleasesAssetsAssetIdPatchBody"""
 
-    dry_run_id: int
-    status: Literal["cancelling"]
+    name: NotRequired[str]
+    label: NotRequired[str]
+    state: NotRequired[str]
 
 
 __all__ = (
-    "ReposOwnerRepoSecretScanningCustomPatternsDryRunsDryRunIdDeleteResponse202Type",
-    "ReposOwnerRepoSecretScanningCustomPatternsDryRunsDryRunIdDeleteResponse202TypeForResponse",
+    "ReposOwnerRepoReleasesAssetsAssetIdPatchBodyType",
+    "ReposOwnerRepoReleasesAssetsAssetIdPatchBodyTypeForResponse",
 )

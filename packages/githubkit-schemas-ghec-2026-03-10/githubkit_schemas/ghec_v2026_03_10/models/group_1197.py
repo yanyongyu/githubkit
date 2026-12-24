@@ -18,8 +18,8 @@ from githubkit.typing import Missing
 from githubkit.utils import UNSET
 
 
-class AgentsReposOwnerRepoAutomationTagsTagIdGetResponse403(GitHubModel):
-    """AgentsReposOwnerRepoAutomationTagsTagIdGetResponse403
+class AgentsReposOwnerRepoAutomationTagsPostResponse422(GitHubModel):
+    """AgentsReposOwnerRepoAutomationTagsPostResponse422
 
     Structured error response following GitHub REST API conventions.
     For 422 Unprocessable Entity the errors array contains validation
@@ -31,7 +31,7 @@ class AgentsReposOwnerRepoAutomationTagsTagIdGetResponse403(GitHubModel):
         description='Summary message (e.g. "Validation Failed", "Not Found")'
     )
     errors: Missing[
-        list[AgentsReposOwnerRepoAutomationTagsTagIdGetResponse403PropErrorsItems]
+        list[AgentsReposOwnerRepoAutomationTagsPostResponse422PropErrorsItems]
     ] = Field(
         default=UNSET,
         description="List of validation errors (present only for 422 responses)",
@@ -47,8 +47,8 @@ class AgentsReposOwnerRepoAutomationTagsTagIdGetResponse403(GitHubModel):
     )
 
 
-class AgentsReposOwnerRepoAutomationTagsTagIdGetResponse403PropErrorsItems(GitHubModel):
-    """AgentsReposOwnerRepoAutomationTagsTagIdGetResponse403PropErrorsItems
+class AgentsReposOwnerRepoAutomationTagsPostResponse422PropErrorsItems(GitHubModel):
+    """AgentsReposOwnerRepoAutomationTagsPostResponse422PropErrorsItems
 
     A single validation error
     """
@@ -67,10 +67,10 @@ class AgentsReposOwnerRepoAutomationTagsTagIdGetResponse403PropErrorsItems(GitHu
     )
 
 
-model_rebuild(AgentsReposOwnerRepoAutomationTagsTagIdGetResponse403)
-model_rebuild(AgentsReposOwnerRepoAutomationTagsTagIdGetResponse403PropErrorsItems)
+model_rebuild(AgentsReposOwnerRepoAutomationTagsPostResponse422)
+model_rebuild(AgentsReposOwnerRepoAutomationTagsPostResponse422PropErrorsItems)
 
 __all__ = (
-    "AgentsReposOwnerRepoAutomationTagsTagIdGetResponse403",
-    "AgentsReposOwnerRepoAutomationTagsTagIdGetResponse403PropErrorsItems",
+    "AgentsReposOwnerRepoAutomationTagsPostResponse422",
+    "AgentsReposOwnerRepoAutomationTagsPostResponse422PropErrorsItems",
 )

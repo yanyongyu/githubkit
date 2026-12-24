@@ -9,7 +9,7 @@ See https://github.com/github/rest-api-description for more information.
 
 from __future__ import annotations
 
-from typing import Literal
+from typing import Union
 
 from pydantic import Field
 
@@ -17,31 +17,31 @@ from githubkit.compat import GitHubModel, model_rebuild
 from githubkit.typing import Missing
 from githubkit.utils import UNSET
 
+from .group_0003 import SimpleUser
 
-class ReposOwnerRepoCopilotCodeReviewSettingsPatchBody(GitHubModel):
-    """ReposOwnerRepoCopilotCodeReviewSettingsPatchBody"""
 
-    review_effort: Missing[str] = Field(
-        default=UNSET,
-        description="The review effort for the repository. Use `inherit` to clear the repository's value. Only efforts listed in the settings' `available_review_efforts` are accepted, and a rejected effort's error message lists them. For more information, see [Review effort level](https://docs.github.com/copilot/concepts/agent-capabilities/agent-powered-workflows-and-operations/code-review#review-effort-level).",
+class ReposOwnerRepoCodespacesNewGetResponse200(GitHubModel):
+    """ReposOwnerRepoCodespacesNewGetResponse200"""
+
+    billable_owner: Missing[SimpleUser] = Field(
+        default=UNSET, title="Simple User", description="A GitHub user."
     )
-    severity_filter: Missing[Literal["no_filter", "low", "low_and_medium"]] = Field(
-        default=UNSET,
-        description="Which review comment severities Copilot code review leaves out. Can only be set when the severity filter is available for the repository.",
-    )
-    custom_instructions_enabled: Missing[bool] = Field(
-        default=UNSET,
-        description="Whether reviews use the repository's custom instructions.",
-    )
-    mcp_enabled: Missing[bool] = Field(
-        default=UNSET, description="Whether reviews can use MCP servers."
-    )
-    cross_repo_context_enabled: Missing[bool] = Field(
-        default=UNSET,
-        description="Whether reviews can use public repository search. Can only be set when the public repository search setting is available for the repository.",
+    defaults: Missing[ReposOwnerRepoCodespacesNewGetResponse200PropDefaults] = Field(
+        default=UNSET
     )
 
 
-model_rebuild(ReposOwnerRepoCopilotCodeReviewSettingsPatchBody)
+class ReposOwnerRepoCodespacesNewGetResponse200PropDefaults(GitHubModel):
+    """ReposOwnerRepoCodespacesNewGetResponse200PropDefaults"""
 
-__all__ = ("ReposOwnerRepoCopilotCodeReviewSettingsPatchBody",)
+    location: str = Field()
+    devcontainer_path: Union[str, None] = Field()
+
+
+model_rebuild(ReposOwnerRepoCodespacesNewGetResponse200)
+model_rebuild(ReposOwnerRepoCodespacesNewGetResponse200PropDefaults)
+
+__all__ = (
+    "ReposOwnerRepoCodespacesNewGetResponse200",
+    "ReposOwnerRepoCodespacesNewGetResponse200PropDefaults",
+)

@@ -12,19 +12,27 @@ from __future__ import annotations
 from pydantic import Field
 
 from githubkit.compat import GitHubModel, model_rebuild
+from githubkit.typing import Missing
+from githubkit.utils import UNSET
 
 
-class AgentsReposOwnerRepoAutomationTagsPostResponse409(GitHubModel):
-    """AgentsReposOwnerRepoAutomationTagsPostResponse409
+class AgentsReposOwnerRepoAutomationTagsPostBody(GitHubModel):
+    """AgentsReposOwnerRepoAutomationTagsPostBody
 
-    Structured error response with a stable machine-readable code.
+    Display fields and an idempotency key for creating an automation tag.
     """
 
-    message: str = Field(description="Human-readable summary of the error.")
-    code: str = Field(description="Stable machine-readable error code.")
-    documentation_url: str = Field(description="URL to relevant API documentation.")
+    name: str = Field(description="Display name for the new tag.")
+    description: Missing[str] = Field(
+        default=UNSET,
+        description="Description of the new tag. Omit for an empty description.",
+    )
+    idempotency_key: str = Field(
+        min_length=1,
+        description="Caller-generated key, 1-256 bytes of UTF-8, that names one logical create, such as a random UUID. When a create's outcome is unknown, retry with the same key: the retry returns the stored tag with its current display fields, even if the retry supplies a different name or description. It does not update the tag. Keys are scoped to the caller and repository. A new key creates a new tag, even when the name matches an existing one. Reusing a key after its tag was deleted returns 409.",
+    )
 
 
-model_rebuild(AgentsReposOwnerRepoAutomationTagsPostResponse409)
+model_rebuild(AgentsReposOwnerRepoAutomationTagsPostBody)
 
-__all__ = ("AgentsReposOwnerRepoAutomationTagsPostResponse409",)
+__all__ = ("AgentsReposOwnerRepoAutomationTagsPostBody",)

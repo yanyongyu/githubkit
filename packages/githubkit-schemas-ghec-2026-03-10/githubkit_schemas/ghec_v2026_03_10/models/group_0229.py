@@ -13,7 +13,7 @@ from typing import Literal
 
 from pydantic import Field
 
-from githubkit.compat import GitHubModel, model_rebuild
+from githubkit.compat import ExtraGitHubModel, GitHubModel, model_rebuild
 from githubkit.typing import Missing
 from githubkit.utils import UNSET
 
@@ -33,6 +33,10 @@ class GetBudget(GitHubModel):
     ] = Field(description="The type of scope for the budget")
     budget_entity_name: str = Field(
         description="The name of the entity to apply the budget to"
+    )
+    budget_entity_id: Missing[str] = Field(
+        default=UNSET,
+        description="The cost center UUID. When available, this field is returned by the enterprise get-budget endpoint for `cost_center` and `multi_user_cost_center` budgets.",
     )
     user: Missing[str] = Field(
         default=UNSET,
@@ -55,6 +59,14 @@ class GetBudget(GitHubModel):
         default=UNSET,
         description="The current usage amount counted toward the budget. How usage is calculated may vary by budget type.",
     )
+    budget_thresholds: Missing[GetBudgetPropBudgetThresholds] = Field(
+        default=UNSET,
+        description="The logins of users who reached each consumption threshold, keyed by threshold percentage.",
+    )
+    has_next_page: Missing[bool] = Field(
+        default=UNSET,
+        description="Whether additional user states are available for the budget thresholds.",
+    )
 
 
 class GetBudgetPropBudgetAlerting(GitHubModel):
@@ -70,10 +82,20 @@ class GetBudgetPropBudgetAlerting(GitHubModel):
     )
 
 
+class GetBudgetPropBudgetThresholds(ExtraGitHubModel):
+    """GetBudgetPropBudgetThresholds
+
+    The logins of users who reached each consumption threshold, keyed by threshold
+    percentage.
+    """
+
+
 model_rebuild(GetBudget)
 model_rebuild(GetBudgetPropBudgetAlerting)
+model_rebuild(GetBudgetPropBudgetThresholds)
 
 __all__ = (
     "GetBudget",
     "GetBudgetPropBudgetAlerting",
+    "GetBudgetPropBudgetThresholds",
 )

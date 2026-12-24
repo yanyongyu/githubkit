@@ -18,20 +18,18 @@ from githubkit.typing import Missing
 from githubkit.utils import UNSET
 
 from .group_0003 import SimpleUser
-from .group_0675 import EnterpriseWebhooks
-from .group_0676 import SimpleInstallation
-from .group_0677 import OrganizationSimpleWebhooks
-from .group_0678 import RepositoryWebhooks
-from .group_0684 import DependabotAlertWithdrawnWebhook
+from .group_0481 import DependabotAlert
+from .group_0676 import EnterpriseWebhooks
+from .group_0677 import SimpleInstallation
+from .group_0678 import OrganizationSimpleWebhooks
+from .group_0679 import RepositoryWebhooks
 
 
-class WebhookDependabotAlertWithdrawn(GitHubModel):
-    """Dependabot alert withdrawn event"""
+class WebhookDependabotAlertAutoDismissed(GitHubModel):
+    """Dependabot alert auto-dismissed event"""
 
-    action: Literal["withdrawn"] = Field()
-    alert: DependabotAlertWithdrawnWebhook = Field(
-        description="Identifiers for a withdrawn Dependabot alert, captured before deletion so that\nconsumers can reconcile external records. This is not a full alert representation.\n"
-    )
+    action: Literal["auto_dismissed"] = Field()
+    alert: DependabotAlert = Field(description="A Dependabot alert.")
     installation: Missing[SimpleInstallation] = Field(
         default=UNSET,
         title="Simple Installation",
@@ -54,6 +52,6 @@ class WebhookDependabotAlertWithdrawn(GitHubModel):
     sender: SimpleUser = Field(title="Simple User", description="A GitHub user.")
 
 
-model_rebuild(WebhookDependabotAlertWithdrawn)
+model_rebuild(WebhookDependabotAlertAutoDismissed)
 
-__all__ = ("WebhookDependabotAlertWithdrawn",)
+__all__ = ("WebhookDependabotAlertAutoDismissed",)

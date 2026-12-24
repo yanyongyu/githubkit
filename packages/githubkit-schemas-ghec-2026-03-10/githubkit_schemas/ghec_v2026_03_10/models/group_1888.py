@@ -9,30 +9,13 @@ See https://github.com/github/rest-api-description for more information.
 
 from __future__ import annotations
 
-from typing import Literal
-
-from pydantic import Field
-
 from githubkit.compat import GitHubModel, model_rebuild
-from githubkit.typing import Missing
-from githubkit.utils import UNSET
 
 
-class ReposOwnerRepoIssuesIssueNumberArtifactsPostBody(GitHubModel):
-    """ReposOwnerRepoIssuesIssueNumberArtifactsPostBody"""
-
-    type: Missing[Literal["generic", "link", "plan", "embedded_html"]] = Field(
-        default=UNSET, description="The artifact type."
-    )
-    name: str = Field(
-        min_length=1, description="The human-readable name of the artifact."
-    )
-    body: str = Field(
-        min_length=1,
-        description="The artifact content. For `embedded_html` artifacts, provide the HTML source.",
-    )
+class ReposOwnerRepoInteractionLimitsGetResponse200Anyof1(GitHubModel):
+    """ReposOwnerRepoInteractionLimitsGetResponse200Anyof1"""
 
 
-model_rebuild(ReposOwnerRepoIssuesIssueNumberArtifactsPostBody)
+model_rebuild(ReposOwnerRepoInteractionLimitsGetResponse200Anyof1)
 
-__all__ = ("ReposOwnerRepoIssuesIssueNumberArtifactsPostBody",)
+__all__ = ("ReposOwnerRepoInteractionLimitsGetResponse200Anyof1",)

@@ -9,48 +9,95 @@ See https://github.com/github/rest-api-description for more information.
 
 from __future__ import annotations
 
-from typing_extensions import TypedDict
+from typing import Literal
+from typing_extensions import NotRequired, TypedDict
 
-from githubkit.typing import UniqueList
 
+class AgentsReposOwnerRepoAutomationsAutomationIdRevisionsGetResponse404Type(TypedDict):
+    """AgentsReposOwnerRepoAutomationsAutomationIdRevisionsGetResponse404
 
-class AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdPutResponse200Type(TypedDict):
-    """AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdPutResponse200
-
-    Stored membership for an accessible automation, split into active and
-    unavailable IDs. Missing stored membership makes both arrays empty. The version
-    covers membership writes only: catalog changes can move IDs between the arrays
-    without changing this version. Reads are not cross-record snapshots. Unavailable
-    IDs disclose only references already stored on this accessible automation, not
-    names or catalog existence.
+    Structured error response following GitHub REST API conventions.
+    For 422 Unprocessable Entity the errors array contains validation
+    details; for other error status codes only message and
+    documentation_url are returned.
     """
 
-    automation_id: str
-    tag_ids: UniqueList[str]
-    unavailable_tag_ids: UniqueList[str]
-    version: str
+    message: str
+    errors: NotRequired[
+        list[
+            AgentsReposOwnerRepoAutomationsAutomationIdRevisionsGetResponse404PropErrorsItemsType
+        ]
+    ]
+    documentation_url: str
+    error_code: NotRequired[str]
+    limited_resource: NotRequired[str]
 
 
-class AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdPutResponse200TypeForResponse(
+class AgentsReposOwnerRepoAutomationsAutomationIdRevisionsGetResponse404TypeForResponse(
     TypedDict
 ):
-    """AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdPutResponse200
+    """AgentsReposOwnerRepoAutomationsAutomationIdRevisionsGetResponse404
 
-    Stored membership for an accessible automation, split into active and
-    unavailable IDs. Missing stored membership makes both arrays empty. The version
-    covers membership writes only: catalog changes can move IDs between the arrays
-    without changing this version. Reads are not cross-record snapshots. Unavailable
-    IDs disclose only references already stored on this accessible automation, not
-    names or catalog existence.
+    Structured error response following GitHub REST API conventions.
+    For 422 Unprocessable Entity the errors array contains validation
+    details; for other error status codes only message and
+    documentation_url are returned.
     """
 
-    automation_id: str
-    tag_ids: UniqueList[str]
-    unavailable_tag_ids: UniqueList[str]
-    version: str
+    message: str
+    errors: NotRequired[
+        list[
+            AgentsReposOwnerRepoAutomationsAutomationIdRevisionsGetResponse404PropErrorsItemsTypeForResponse
+        ]
+    ]
+    documentation_url: str
+    error_code: NotRequired[str]
+    limited_resource: NotRequired[str]
+
+
+class AgentsReposOwnerRepoAutomationsAutomationIdRevisionsGetResponse404PropErrorsItemsType(
+    TypedDict
+):
+    """AgentsReposOwnerRepoAutomationsAutomationIdRevisionsGetResponse404PropErrorsItem
+    s
+
+    A single validation error
+    """
+
+    code: Literal[
+        "missing",
+        "missing_field",
+        "invalid",
+        "already_exists",
+        "unprocessable",
+        "custom",
+    ]
+    message: NotRequired[str]
+
+
+class AgentsReposOwnerRepoAutomationsAutomationIdRevisionsGetResponse404PropErrorsItemsTypeForResponse(
+    TypedDict
+):
+    """AgentsReposOwnerRepoAutomationsAutomationIdRevisionsGetResponse404PropErrorsItem
+    s
+
+    A single validation error
+    """
+
+    code: Literal[
+        "missing",
+        "missing_field",
+        "invalid",
+        "already_exists",
+        "unprocessable",
+        "custom",
+    ]
+    message: NotRequired[str]
 
 
 __all__ = (
-    "AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdPutResponse200Type",
-    "AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdPutResponse200TypeForResponse",
+    "AgentsReposOwnerRepoAutomationsAutomationIdRevisionsGetResponse404PropErrorsItemsType",
+    "AgentsReposOwnerRepoAutomationsAutomationIdRevisionsGetResponse404PropErrorsItemsTypeForResponse",
+    "AgentsReposOwnerRepoAutomationsAutomationIdRevisionsGetResponse404Type",
+    "AgentsReposOwnerRepoAutomationsAutomationIdRevisionsGetResponse404TypeForResponse",
 )

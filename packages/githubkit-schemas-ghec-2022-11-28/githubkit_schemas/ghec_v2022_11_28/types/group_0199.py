@@ -21,10 +21,11 @@ from .group_0200 import (
 class RepositoryRuleCodeCoverageType(TypedDict):
     """code_coverage
 
-    Enforce minimum line coverage thresholds on pull requests. This rule evaluates
-    uploaded coverage data but does not wait for coverage uploads. To ensure
-    coverage is evaluated before merging, make each status check associated with a
-    coverage upload a required status check.
+    Block pull request merges when line coverage is below a minimum or drops more
+    than an allowed amount compared to the default branch. This rule doesn't wait
+    for coverage uploads: if no coverage data exists for the latest commit, the
+    merge isn't blocked. To make sure coverage is evaluated, make the status checks
+    that upload coverage required. Changes must be merged through a pull request.
     """
 
     type: Literal["code_coverage"]
@@ -34,10 +35,11 @@ class RepositoryRuleCodeCoverageType(TypedDict):
 class RepositoryRuleCodeCoverageTypeForResponse(TypedDict):
     """code_coverage
 
-    Enforce minimum line coverage thresholds on pull requests. This rule evaluates
-    uploaded coverage data but does not wait for coverage uploads. To ensure
-    coverage is evaluated before merging, make each status check associated with a
-    coverage upload a required status check.
+    Block pull request merges when line coverage is below a minimum or drops more
+    than an allowed amount compared to the default branch. This rule doesn't wait
+    for coverage uploads: if no coverage data exists for the latest commit, the
+    merge isn't blocked. To make sure coverage is evaluated, make the status checks
+    that upload coverage required. Changes must be merged through a pull request.
     """
 
     type: Literal["code_coverage"]

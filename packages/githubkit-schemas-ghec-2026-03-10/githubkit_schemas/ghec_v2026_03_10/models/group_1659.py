@@ -9,39 +9,20 @@ See https://github.com/github/rest-api-description for more information.
 
 from __future__ import annotations
 
-from typing import Literal
-
 from pydantic import Field
 
 from githubkit.compat import GitHubModel, model_rebuild
 
 
-class OrgsOrgCopilotFeaturePoliciesGetResponse200(GitHubModel):
-    """OrgsOrgCopilotFeaturePoliciesGetResponse200"""
+class OrgsOrgCopilotBillingSelectedUsersDeleteResponse200(GitHubModel):
+    """OrgsOrgCopilotBillingSelectedUsersDeleteResponse200
 
-    default_availability: OrgsOrgCopilotFeaturePoliciesGetResponse200PropDefaultAvailability = Field(
-        description="The default policy applied to newly released Copilot features and clients."
-    )
-
-
-class OrgsOrgCopilotFeaturePoliciesGetResponse200PropDefaultAvailability(GitHubModel):
-    """OrgsOrgCopilotFeaturePoliciesGetResponse200PropDefaultAvailability
-
-    The default policy applied to newly released Copilot features and clients.
+    The total number of seats set to "pending cancellation" for the specified users.
     """
 
-    policy_state: Literal["enabled", "disabled"] = Field(
-        description="The effective default availability. The enterprise default is used when the\nenterprise has set one. Otherwise, the organization's own default is used."
-    )
-    editable: bool = Field(
-        description="Whether the organization can update its default availability."
-    )
+    seats_cancelled: int = Field()
 
 
-model_rebuild(OrgsOrgCopilotFeaturePoliciesGetResponse200)
-model_rebuild(OrgsOrgCopilotFeaturePoliciesGetResponse200PropDefaultAvailability)
+model_rebuild(OrgsOrgCopilotBillingSelectedUsersDeleteResponse200)
 
-__all__ = (
-    "OrgsOrgCopilotFeaturePoliciesGetResponse200",
-    "OrgsOrgCopilotFeaturePoliciesGetResponse200PropDefaultAvailability",
-)
+__all__ = ("OrgsOrgCopilotBillingSelectedUsersDeleteResponse200",)

@@ -9,30 +9,24 @@ See https://github.com/github/rest-api-description for more information.
 
 from __future__ import annotations
 
-from typing import Literal
-
 from pydantic import Field
 
 from githubkit.compat import GitHubModel, model_rebuild
+from githubkit.typing import Missing
+from githubkit.utils import UNSET
 
 
-class ReposOwnerRepoSecretScanningCustomPatternsDryRunsDryRunIdDeleteResponse202(
-    GitHubModel
-):
-    """ReposOwnerRepoSecretScanningCustomPatternsDryRunsDryRunIdDeleteResponse202"""
+class ReposOwnerRepoReleasesAssetsAssetIdPatchBody(GitHubModel):
+    """ReposOwnerRepoReleasesAssetsAssetIdPatchBody"""
 
-    dry_run_id: int = Field(
-        description="The ID of the dry run that is being cancelled."
+    name: Missing[str] = Field(default=UNSET, description="The file name of the asset.")
+    label: Missing[str] = Field(
+        default=UNSET,
+        description="An alternate short description of the asset. Used in place of the filename.",
     )
-    status: Literal["cancelling"] = Field(
-        description="The status of the dry run. Always `cancelling`."
-    )
+    state: Missing[str] = Field(default=UNSET)
 
 
-model_rebuild(
-    ReposOwnerRepoSecretScanningCustomPatternsDryRunsDryRunIdDeleteResponse202
-)
+model_rebuild(ReposOwnerRepoReleasesAssetsAssetIdPatchBody)
 
-__all__ = (
-    "ReposOwnerRepoSecretScanningCustomPatternsDryRunsDryRunIdDeleteResponse202",
-)
+__all__ = ("ReposOwnerRepoReleasesAssetsAssetIdPatchBody",)

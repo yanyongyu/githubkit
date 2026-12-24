@@ -68,10 +68,21 @@ class OrganizationSecretScanningAlert(GitHubModel):
         description="Sets the state of the secret scanning alert. You must provide `resolution` when you set the state to `resolved`.",
     )
     resolution: Missing[
-        Union[Literal["false_positive", "wont_fix", "revoked", "used_in_tests"], None]
+        Union[
+            Literal[
+                "false_positive",
+                "wont_fix",
+                "revoked",
+                "used_in_tests",
+                "pattern_edited",
+                "pattern_deleted",
+                "hidden_by_config",
+            ],
+            None,
+        ]
     ] = Field(
         default=UNSET,
-        description="**Required when the `state` is `resolved`.** The reason for resolving the alert.",
+        description="The reason the alert was resolved, or `null` if the alert is open.\nOnly GitHub can set `pattern_edited`, `pattern_deleted`, or `hidden_by_config`.",
     )
     resolved_at: Missing[Union[_dt.datetime, None]] = Field(
         default=UNSET,

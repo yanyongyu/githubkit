@@ -9,28 +9,53 @@ See https://github.com/github/rest-api-description for more information.
 
 from __future__ import annotations
 
-from typing import Literal, Union
+from typing import Literal
 
 from pydantic import Field
 
-from githubkit.compat import PYDANTIC_V2, GitHubModel, model_rebuild
-from githubkit.typing import UniqueList
+from githubkit.compat import GitHubModel, model_rebuild
+from githubkit.typing import Missing
+from githubkit.utils import UNSET
 
 
-class EnterprisesEnterpriseCredentialAuthorizationsPostBody(GitHubModel):
-    """EnterprisesEnterpriseCredentialAuthorizationsPostBody"""
+class EnterprisesEnterpriseCopilotModelPoliciesPatchBody(GitHubModel):
+    """EnterprisesEnterpriseCopilotModelPoliciesPatchBody"""
 
-    credential_id: Union[int, str] = Field()
-    credential_type: Literal["classic_pat", "ssh_key"] = Field(
-        description="The type of credential to authorize."
+    default_availability: Missing[
+        EnterprisesEnterpriseCopilotModelPoliciesPatchBodyPropDefaultAvailability
+    ] = Field(default=UNSET)
+    models: Missing[
+        list[EnterprisesEnterpriseCopilotModelPoliciesPatchBodyPropModelsItems]
+    ] = Field(default=UNSET)
+
+
+class EnterprisesEnterpriseCopilotModelPoliciesPatchBodyPropDefaultAvailability(
+    GitHubModel
+):
+    """EnterprisesEnterpriseCopilotModelPoliciesPatchBodyPropDefaultAvailability"""
+
+    policy_state: Literal["enabled", "disabled", "delegate_to_organizations"] = Field(
+        description="`delegate_to_organizations` is only accepted for enterprises that manage Copilot through organizations."
     )
-    organizations: UniqueList[str] = Field(
-        max_length=50 if PYDANTIC_V2 else None,
-        min_length=1 if PYDANTIC_V2 else None,
-        description="Organization slugs within the enterprise. A maximum of 50 organizations can be specified.",
+
+
+class EnterprisesEnterpriseCopilotModelPoliciesPatchBodyPropModelsItems(GitHubModel):
+    """EnterprisesEnterpriseCopilotModelPoliciesPatchBodyPropModelsItems"""
+
+    model_name: str = Field(min_length=1)
+    policy_state: Literal[
+        "enabled", "disabled", "delegate_to_teams_and_apps", "delegate_to_organizations"
+    ] = Field(
+        description="`delegate_to_organizations` is only accepted for enterprises that manage Copilot through organizations."
     )
 
 
-model_rebuild(EnterprisesEnterpriseCredentialAuthorizationsPostBody)
+model_rebuild(EnterprisesEnterpriseCopilotModelPoliciesPatchBody)
+model_rebuild(EnterprisesEnterpriseCopilotModelPoliciesPatchBodyPropDefaultAvailability)
+model_rebuild(EnterprisesEnterpriseCopilotModelPoliciesPatchBodyPropModelsItems)
 
-__all__ = ("EnterprisesEnterpriseCredentialAuthorizationsPostBody",)
+__all__ = (
+    "EnterprisesEnterpriseCopilotModelPoliciesPatchBody",
+    "EnterprisesEnterpriseCopilotModelPoliciesPatchBodyPropDefaultAvailability",
+    "EnterprisesEnterpriseCopilotModelPoliciesPatchBodyPropModelsItems",
+)

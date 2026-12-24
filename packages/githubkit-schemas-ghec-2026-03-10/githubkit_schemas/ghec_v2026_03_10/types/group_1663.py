@@ -13,67 +13,21 @@ from typing import Literal
 from typing_extensions import NotRequired, TypedDict
 
 
-class OrgsOrgCopilotModelPoliciesPatchBodyType(TypedDict):
-    """OrgsOrgCopilotModelPoliciesPatchBody"""
+class OrgsOrgCopilotCodingAgentPermissionsGetResponse200Type(TypedDict):
+    """OrgsOrgCopilotCodingAgentPermissionsGetResponse200"""
 
-    default_availability: NotRequired[
-        OrgsOrgCopilotModelPoliciesPatchBodyPropDefaultAvailabilityType
-    ]
-    models: NotRequired[list[OrgsOrgCopilotModelPoliciesPatchBodyPropModelsItemsType]]
+    enabled_repositories: Literal["all", "selected", "none"]
+    selected_repositories_url: NotRequired[str]
 
 
-class OrgsOrgCopilotModelPoliciesPatchBodyTypeForResponse(TypedDict):
-    """OrgsOrgCopilotModelPoliciesPatchBody"""
+class OrgsOrgCopilotCodingAgentPermissionsGetResponse200TypeForResponse(TypedDict):
+    """OrgsOrgCopilotCodingAgentPermissionsGetResponse200"""
 
-    default_availability: NotRequired[
-        OrgsOrgCopilotModelPoliciesPatchBodyPropDefaultAvailabilityTypeForResponse
-    ]
-    models: NotRequired[
-        list[OrgsOrgCopilotModelPoliciesPatchBodyPropModelsItemsTypeForResponse]
-    ]
-
-
-class OrgsOrgCopilotModelPoliciesPatchBodyPropDefaultAvailabilityType(TypedDict):
-    """OrgsOrgCopilotModelPoliciesPatchBodyPropDefaultAvailability
-
-    The organization's default availability for eligible models without an explicit
-    policy. It cannot be updated when it is inherited from the enterprise.
-    """
-
-    policy_state: Literal["enabled", "disabled"]
-
-
-class OrgsOrgCopilotModelPoliciesPatchBodyPropDefaultAvailabilityTypeForResponse(
-    TypedDict
-):
-    """OrgsOrgCopilotModelPoliciesPatchBodyPropDefaultAvailability
-
-    The organization's default availability for eligible models without an explicit
-    policy. It cannot be updated when it is inherited from the enterprise.
-    """
-
-    policy_state: Literal["enabled", "disabled"]
-
-
-class OrgsOrgCopilotModelPoliciesPatchBodyPropModelsItemsType(TypedDict):
-    """OrgsOrgCopilotModelPoliciesPatchBodyPropModelsItems"""
-
-    model_name: str
-    policy_state: Literal["enabled", "disabled"]
-
-
-class OrgsOrgCopilotModelPoliciesPatchBodyPropModelsItemsTypeForResponse(TypedDict):
-    """OrgsOrgCopilotModelPoliciesPatchBodyPropModelsItems"""
-
-    model_name: str
-    policy_state: Literal["enabled", "disabled"]
+    enabled_repositories: Literal["all", "selected", "none"]
+    selected_repositories_url: NotRequired[str]
 
 
 __all__ = (
-    "OrgsOrgCopilotModelPoliciesPatchBodyPropDefaultAvailabilityType",
-    "OrgsOrgCopilotModelPoliciesPatchBodyPropDefaultAvailabilityTypeForResponse",
-    "OrgsOrgCopilotModelPoliciesPatchBodyPropModelsItemsType",
-    "OrgsOrgCopilotModelPoliciesPatchBodyPropModelsItemsTypeForResponse",
-    "OrgsOrgCopilotModelPoliciesPatchBodyType",
-    "OrgsOrgCopilotModelPoliciesPatchBodyTypeForResponse",
+    "OrgsOrgCopilotCodingAgentPermissionsGetResponse200Type",
+    "OrgsOrgCopilotCodingAgentPermissionsGetResponse200TypeForResponse",
 )

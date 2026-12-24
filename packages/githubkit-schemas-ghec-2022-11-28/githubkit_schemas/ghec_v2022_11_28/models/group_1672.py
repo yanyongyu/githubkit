@@ -9,25 +9,31 @@ See https://github.com/github/rest-api-description for more information.
 
 from __future__ import annotations
 
+from typing import Literal
+
 from pydantic import Field
 
 from githubkit.compat import GitHubModel, model_rebuild
-from githubkit.typing import Missing
-from githubkit.utils import UNSET
 
 
-class OrgsOrgCredentialAuthorizationsUsernameRevokePostResponse202(GitHubModel):
-    """OrgsOrgCredentialAuthorizationsUsernameRevokePostResponse202"""
+class OrgsOrgCopilotFeaturePoliciesPatchBodyAnyof0(GitHubModel):
+    """OrgsOrgCopilotFeaturePoliciesPatchBodyAnyof0"""
 
-    message: Missing[str] = Field(
-        default=UNSET, description="A message indicating the revocation has been queued"
+    default_availability: OrgsOrgCopilotFeaturePoliciesPatchBodyPropDefaultAvailability = Field()
+
+
+class OrgsOrgCopilotFeaturePoliciesPatchBodyPropDefaultAvailability(GitHubModel):
+    """OrgsOrgCopilotFeaturePoliciesPatchBodyPropDefaultAvailability"""
+
+    policy_state: Literal["enabled", "disabled"] = Field(
+        description="The organization default policy applied to newly released Copilot features and clients."
     )
-    warning: Missing[str] = Field(
-        default=UNSET,
-        description="A warning message if the token used for this request may be revoked",
-    )
 
 
-model_rebuild(OrgsOrgCredentialAuthorizationsUsernameRevokePostResponse202)
+model_rebuild(OrgsOrgCopilotFeaturePoliciesPatchBodyAnyof0)
+model_rebuild(OrgsOrgCopilotFeaturePoliciesPatchBodyPropDefaultAvailability)
 
-__all__ = ("OrgsOrgCredentialAuthorizationsUsernameRevokePostResponse202",)
+__all__ = (
+    "OrgsOrgCopilotFeaturePoliciesPatchBodyAnyof0",
+    "OrgsOrgCopilotFeaturePoliciesPatchBodyPropDefaultAvailability",
+)

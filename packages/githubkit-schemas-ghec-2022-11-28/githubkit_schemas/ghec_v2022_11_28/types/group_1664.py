@@ -9,75 +9,95 @@ See https://github.com/github/rest-api-description for more information.
 
 from __future__ import annotations
 
-from typing import Literal
-from typing_extensions import TypedDict
+from typing import Literal, Union
+from typing_extensions import NotRequired, TypedDict
 
 
-class OrgsOrgCopilotModelPoliciesGetResponse200Type(TypedDict):
-    """OrgsOrgCopilotModelPoliciesGetResponse200"""
+class OrgsOrgCopilotCodeReviewSettingsPatchResponse409Type(TypedDict):
+    """OrgsOrgCopilotCodeReviewSettingsPatchResponse409"""
 
-    default_availability: (
-        OrgsOrgCopilotModelPoliciesGetResponse200PropDefaultAvailabilityType
-    )
-    models: list[OrgsOrgCopilotModelPoliciesGetResponse200PropModelsItemsType]
-
-
-class OrgsOrgCopilotModelPoliciesGetResponse200TypeForResponse(TypedDict):
-    """OrgsOrgCopilotModelPoliciesGetResponse200"""
-
-    default_availability: (
-        OrgsOrgCopilotModelPoliciesGetResponse200PropDefaultAvailabilityTypeForResponse
-    )
-    models: list[
-        OrgsOrgCopilotModelPoliciesGetResponse200PropModelsItemsTypeForResponse
-    ]
+    message: str
+    documentation_url: NotRequired[str]
+    status: NotRequired[str]
+    code: Literal["SETTING_NOT_EDITABLE"]
+    settings: OrganizationCopilotCodeReviewSettingsType
 
 
-class OrgsOrgCopilotModelPoliciesGetResponse200PropDefaultAvailabilityType(TypedDict):
-    """OrgsOrgCopilotModelPoliciesGetResponse200PropDefaultAvailability
+class OrgsOrgCopilotCodeReviewSettingsPatchResponse409TypeForResponse(TypedDict):
+    """OrgsOrgCopilotCodeReviewSettingsPatchResponse409"""
 
-    The effective default availability for models reported as `delegate_to_default`.
+    message: str
+    documentation_url: NotRequired[str]
+    status: NotRequired[str]
+    code: Literal["SETTING_NOT_EDITABLE"]
+    settings: OrganizationCopilotCodeReviewSettingsTypeForResponse
+
+
+class OrganizationCopilotCodeReviewSettingsType(TypedDict):
+    """Organization Copilot Code Review Settings
+
+    The organization's Copilot code review settings.
     """
 
-    policy_state: Literal["enabled", "disabled"]
-    editable: bool
+    default_review_effort: (
+        OrganizationCopilotCodeReviewSettingsPropDefaultReviewEffortType
+    )
+    available_review_efforts: list[str]
 
 
-class OrgsOrgCopilotModelPoliciesGetResponse200PropDefaultAvailabilityTypeForResponse(
-    TypedDict
-):
-    """OrgsOrgCopilotModelPoliciesGetResponse200PropDefaultAvailability
+class OrganizationCopilotCodeReviewSettingsTypeForResponse(TypedDict):
+    """Organization Copilot Code Review Settings
 
-    The effective default availability for models reported as `delegate_to_default`.
+    The organization's Copilot code review settings.
     """
 
-    policy_state: Literal["enabled", "disabled"]
+    default_review_effort: (
+        OrganizationCopilotCodeReviewSettingsPropDefaultReviewEffortTypeForResponse
+    )
+    available_review_efforts: list[str]
+
+
+class OrganizationCopilotCodeReviewSettingsPropDefaultReviewEffortType(TypedDict):
+    """OrganizationCopilotCodeReviewSettingsPropDefaultReviewEffort
+
+    The default review effort for repositories in the organization that do not
+    choose their own. For more information, see [Review effort
+    level](https://docs.github.com/enterprise-cloud@latest/copilot/concepts/agent-
+    capabilities/agent-powered-workflows-and-operations/code-review#review-effort-
+    level).
+    """
+
+    configured: Union[str, None]
+    effective: str
+    github_default: str
     editable: bool
+    managed_by: Literal["enterprise", "organization"]
 
 
-class OrgsOrgCopilotModelPoliciesGetResponse200PropModelsItemsType(TypedDict):
-    """OrgsOrgCopilotModelPoliciesGetResponse200PropModelsItems"""
-
-    model_name: str
-    display_name: str
-    policy_state: Literal["enabled", "disabled", "delegate_to_default", "unconfigured"]
-
-
-class OrgsOrgCopilotModelPoliciesGetResponse200PropModelsItemsTypeForResponse(
+class OrganizationCopilotCodeReviewSettingsPropDefaultReviewEffortTypeForResponse(
     TypedDict
 ):
-    """OrgsOrgCopilotModelPoliciesGetResponse200PropModelsItems"""
+    """OrganizationCopilotCodeReviewSettingsPropDefaultReviewEffort
 
-    model_name: str
-    display_name: str
-    policy_state: Literal["enabled", "disabled", "delegate_to_default", "unconfigured"]
+    The default review effort for repositories in the organization that do not
+    choose their own. For more information, see [Review effort
+    level](https://docs.github.com/enterprise-cloud@latest/copilot/concepts/agent-
+    capabilities/agent-powered-workflows-and-operations/code-review#review-effort-
+    level).
+    """
+
+    configured: Union[str, None]
+    effective: str
+    github_default: str
+    editable: bool
+    managed_by: Literal["enterprise", "organization"]
 
 
 __all__ = (
-    "OrgsOrgCopilotModelPoliciesGetResponse200PropDefaultAvailabilityType",
-    "OrgsOrgCopilotModelPoliciesGetResponse200PropDefaultAvailabilityTypeForResponse",
-    "OrgsOrgCopilotModelPoliciesGetResponse200PropModelsItemsType",
-    "OrgsOrgCopilotModelPoliciesGetResponse200PropModelsItemsTypeForResponse",
-    "OrgsOrgCopilotModelPoliciesGetResponse200Type",
-    "OrgsOrgCopilotModelPoliciesGetResponse200TypeForResponse",
+    "OrganizationCopilotCodeReviewSettingsPropDefaultReviewEffortType",
+    "OrganizationCopilotCodeReviewSettingsPropDefaultReviewEffortTypeForResponse",
+    "OrganizationCopilotCodeReviewSettingsType",
+    "OrganizationCopilotCodeReviewSettingsTypeForResponse",
+    "OrgsOrgCopilotCodeReviewSettingsPatchResponse409Type",
+    "OrgsOrgCopilotCodeReviewSettingsPatchResponse409TypeForResponse",
 )

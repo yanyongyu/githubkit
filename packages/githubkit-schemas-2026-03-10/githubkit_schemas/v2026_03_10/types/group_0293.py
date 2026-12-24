@@ -53,7 +53,7 @@ class SecretScanningPatternOverrideType(TypedDict):
     false_positives: NotRequired[int]
     false_positive_rate: NotRequired[int]
     bypass_rate: NotRequired[int]
-    default_setting: NotRequired[Literal["disabled", "enabled"]]
+    default_setting: NotRequired[Literal["not-set", "disabled", "enabled"]]
     enterprise_setting: NotRequired[
         Union[Literal["not-set", "disabled", "enabled"], None]
     ]
@@ -72,7 +72,7 @@ class SecretScanningPatternOverrideTypeForResponse(TypedDict):
     false_positives: NotRequired[int]
     false_positive_rate: NotRequired[int]
     bypass_rate: NotRequired[int]
-    default_setting: NotRequired[Literal["disabled", "enabled"]]
+    default_setting: NotRequired[Literal["not-set", "disabled", "enabled"]]
     enterprise_setting: NotRequired[
         Union[Literal["not-set", "disabled", "enabled"], None]
     ]

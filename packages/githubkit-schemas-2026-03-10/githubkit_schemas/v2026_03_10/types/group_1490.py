@@ -9,31 +9,29 @@ See https://github.com/github/rest-api-description for more information.
 
 from __future__ import annotations
 
-from typing import Literal
 from typing_extensions import NotRequired, TypedDict
 
-
-class OrgsOrgSettingsNetworkConfigurationsPostBodyType(TypedDict):
-    """OrgsOrgSettingsNetworkConfigurationsPostBody"""
-
-    name: str
-    compute_service: NotRequired[Literal["none", "actions"]]
-    network_settings_ids: list[str]
-    failover_network_settings_ids: NotRequired[list[str]]
-    failover_network_enabled: NotRequired[bool]
+from .group_0292 import (
+    SecretScanningCustomPatternToDryRunType,
+    SecretScanningCustomPatternToDryRunTypeForResponse,
+)
 
 
-class OrgsOrgSettingsNetworkConfigurationsPostBodyTypeForResponse(TypedDict):
-    """OrgsOrgSettingsNetworkConfigurationsPostBody"""
+class OrgsOrgSecretScanningCustomPatternsDryRunsPostBodyType(TypedDict):
+    """OrgsOrgSecretScanningCustomPatternsDryRunsPostBody"""
 
-    name: str
-    compute_service: NotRequired[Literal["none", "actions"]]
-    network_settings_ids: list[str]
-    failover_network_settings_ids: NotRequired[list[str]]
-    failover_network_enabled: NotRequired[bool]
+    patterns: list[SecretScanningCustomPatternToDryRunType]
+    selected_repository_ids: NotRequired[list[int]]
+
+
+class OrgsOrgSecretScanningCustomPatternsDryRunsPostBodyTypeForResponse(TypedDict):
+    """OrgsOrgSecretScanningCustomPatternsDryRunsPostBody"""
+
+    patterns: list[SecretScanningCustomPatternToDryRunTypeForResponse]
+    selected_repository_ids: NotRequired[list[int]]
 
 
 __all__ = (
-    "OrgsOrgSettingsNetworkConfigurationsPostBodyType",
-    "OrgsOrgSettingsNetworkConfigurationsPostBodyTypeForResponse",
+    "OrgsOrgSecretScanningCustomPatternsDryRunsPostBodyType",
+    "OrgsOrgSecretScanningCustomPatternsDryRunsPostBodyTypeForResponse",
 )

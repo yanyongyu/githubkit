@@ -50,11 +50,11 @@ class SecretScanningBypassRequest(GitHubModel):
     )
     data: Missing[Union[list[SecretScanningBypassRequestPropDataItems], None]] = Field(
         default=UNSET,
-        description="Data describing the push rules that are being requested to be bypassed.",
+        description="The secrets detected by push protection and where they were found.",
     )
     resource_identifier: Missing[str] = Field(
         default=UNSET,
-        description="The unique identifier for the request type of the bypass request. For example, a commit SHA.",
+        description="The identifier of the push protection bypass placeholder.",
     )
     status: Missing[
         Literal[
@@ -74,7 +74,10 @@ class SecretScanningBypassRequest(GitHubModel):
     responses: Missing[Union[list[BypassResponse], None]] = Field(
         default=UNSET, description="The responses to the bypass request."
     )
-    url: Missing[str] = Field(default=UNSET)
+    url: Missing[str] = Field(
+        default=UNSET,
+        description="The API URL to get the bypass request by its request number.",
+    )
     html_url: Missing[str] = Field(
         default=UNSET, description="The URL to view the bypass request in a browser."
     )
@@ -130,18 +133,29 @@ class SecretScanningBypassRequestPropDataItems(GitHubModel):
     """SecretScanningBypassRequestPropDataItems"""
 
     secret_type: Missing[str] = Field(
-        default=UNSET, description="The type of secret that secret scanning detected."
+        default=UNSET, description="The display name of the detected secret type."
     )
-    bypass_reason: Missing[Literal["used_in_tests", "false_positive", "fix_later"]] = (
-        Field(default=UNSET, description="The reason the bypass was requested.")
+    locations: Missing[
+        list[SecretScanningBypassRequestPropDataItemsPropLocationsItems]
+    ] = Field(
+        default=UNSET,
+        description="The locations where push protection detected the secret.",
+    )
+
+
+class SecretScanningBypassRequestPropDataItemsPropLocationsItems(GitHubModel):
+    """SecretScanningBypassRequestPropDataItemsPropLocationsItems"""
+
+    branch: Missing[str] = Field(
+        default=UNSET, description="The full Git ref for the branch."
+    )
+    commit: Missing[str] = Field(
+        default=UNSET,
+        description="The commit SHA for a Git push or `Pending (from file editor)` for a change made in the web editor.",
     )
     path: Missing[str] = Field(
         default=UNSET,
-        description="The path in the repo where the secret was located during the request.",
-    )
-    branch: Missing[str] = Field(
-        default=UNSET,
-        description="The branch in the repo where the secret was located during the request.",
+        description="The file path, starting line number, and byte position on that line, separated by colons.",
     )
 
 
@@ -150,10 +164,12 @@ model_rebuild(SecretScanningBypassRequestPropRepository)
 model_rebuild(SecretScanningBypassRequestPropOrganization)
 model_rebuild(SecretScanningBypassRequestPropRequester)
 model_rebuild(SecretScanningBypassRequestPropDataItems)
+model_rebuild(SecretScanningBypassRequestPropDataItemsPropLocationsItems)
 
 __all__ = (
     "SecretScanningBypassRequest",
     "SecretScanningBypassRequestPropDataItems",
+    "SecretScanningBypassRequestPropDataItemsPropLocationsItems",
     "SecretScanningBypassRequestPropOrganization",
     "SecretScanningBypassRequestPropRepository",
     "SecretScanningBypassRequestPropRequester",

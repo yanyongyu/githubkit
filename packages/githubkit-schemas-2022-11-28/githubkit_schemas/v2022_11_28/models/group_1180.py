@@ -18,8 +18,10 @@ from githubkit.typing import Missing
 from githubkit.utils import UNSET
 
 
-class AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdPutResponse404(GitHubModel):
-    """AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdPutResponse404
+class AgentsReposOwnerRepoAutomationsAutomationIdRevisionsRevisionIdGetResponse401(
+    GitHubModel
+):
+    """AgentsReposOwnerRepoAutomationsAutomationIdRevisionsRevisionIdGetResponse401
 
     Structured error response following GitHub REST API conventions.
     For 422 Unprocessable Entity the errors array contains validation
@@ -32,7 +34,7 @@ class AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdPutResponse404(GitHubM
     )
     errors: Missing[
         list[
-            AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdPutResponse404PropErrorsItems
+            AgentsReposOwnerRepoAutomationsAutomationIdRevisionsRevisionIdGetResponse401PropErrorsItems
         ]
     ] = Field(
         default=UNSET,
@@ -49,11 +51,11 @@ class AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdPutResponse404(GitHubM
     )
 
 
-class AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdPutResponse404PropErrorsItems(
+class AgentsReposOwnerRepoAutomationsAutomationIdRevisionsRevisionIdGetResponse401PropErrorsItems(
     GitHubModel
 ):
-    """AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdPutResponse404PropErrorsItem
-    s
+    """AgentsReposOwnerRepoAutomationsAutomationIdRevisionsRevisionIdGetResponse401Prop
+    ErrorsItems
 
     A single validation error
     """
@@ -72,12 +74,14 @@ class AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdPutResponse404PropErro
     )
 
 
-model_rebuild(AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdPutResponse404)
 model_rebuild(
-    AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdPutResponse404PropErrorsItems
+    AgentsReposOwnerRepoAutomationsAutomationIdRevisionsRevisionIdGetResponse401
+)
+model_rebuild(
+    AgentsReposOwnerRepoAutomationsAutomationIdRevisionsRevisionIdGetResponse401PropErrorsItems
 )
 
 __all__ = (
-    "AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdPutResponse404",
-    "AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdPutResponse404PropErrorsItems",
+    "AgentsReposOwnerRepoAutomationsAutomationIdRevisionsRevisionIdGetResponse401",
+    "AgentsReposOwnerRepoAutomationsAutomationIdRevisionsRevisionIdGetResponse401PropErrorsItems",
 )

@@ -9,32 +9,23 @@ See https://github.com/github/rest-api-description for more information.
 
 from __future__ import annotations
 
-from typing import Literal
-
 from pydantic import Field
 
-from githubkit.compat import GitHubModel, model_rebuild
+from githubkit.compat import PYDANTIC_V2, GitHubModel, model_rebuild
+
+from .group_0145 import CustomPropertyBatchItemPayload
 
 
-class EnterprisesEnterpriseSecretScanningCustomPatternsDryRunsDryRunIdDeleteResponse202(
-    GitHubModel
-):
-    """EnterprisesEnterpriseSecretScanningCustomPatternsDryRunsDryRunIdDeleteResponse20
-    2
-    """
+class EnterprisesEnterprisePropertiesSchemaPatchBody(GitHubModel):
+    """EnterprisesEnterprisePropertiesSchemaPatchBody"""
 
-    dry_run_id: int = Field(
-        description="The ID of the dry run that is being cancelled."
-    )
-    status: Literal["cancelling"] = Field(
-        description="The status of the dry run. Always `cancelling`."
+    properties: list[CustomPropertyBatchItemPayload] = Field(
+        max_length=100 if PYDANTIC_V2 else None,
+        min_length=1 if PYDANTIC_V2 else None,
+        description="The array of custom properties to create or update.",
     )
 
 
-model_rebuild(
-    EnterprisesEnterpriseSecretScanningCustomPatternsDryRunsDryRunIdDeleteResponse202
-)
+model_rebuild(EnterprisesEnterprisePropertiesSchemaPatchBody)
 
-__all__ = (
-    "EnterprisesEnterpriseSecretScanningCustomPatternsDryRunsDryRunIdDeleteResponse202",
-)
+__all__ = ("EnterprisesEnterprisePropertiesSchemaPatchBody",)

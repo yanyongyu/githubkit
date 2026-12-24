@@ -11,20 +11,24 @@ from __future__ import annotations
 
 from typing_extensions import NotRequired, TypedDict
 
-
-class OrgsOrgCopilotCodeReviewSettingsPatchBodyType(TypedDict):
-    """OrgsOrgCopilotCodeReviewSettingsPatchBody"""
-
-    default_review_effort: NotRequired[str]
+from .group_0111 import CopilotSeatDetailsType, CopilotSeatDetailsTypeForResponse
 
 
-class OrgsOrgCopilotCodeReviewSettingsPatchBodyTypeForResponse(TypedDict):
-    """OrgsOrgCopilotCodeReviewSettingsPatchBody"""
+class OrgsOrgCopilotBillingSeatsGetResponse200Type(TypedDict):
+    """OrgsOrgCopilotBillingSeatsGetResponse200"""
 
-    default_review_effort: NotRequired[str]
+    total_seats: NotRequired[int]
+    seats: NotRequired[list[CopilotSeatDetailsType]]
+
+
+class OrgsOrgCopilotBillingSeatsGetResponse200TypeForResponse(TypedDict):
+    """OrgsOrgCopilotBillingSeatsGetResponse200"""
+
+    total_seats: NotRequired[int]
+    seats: NotRequired[list[CopilotSeatDetailsTypeForResponse]]
 
 
 __all__ = (
-    "OrgsOrgCopilotCodeReviewSettingsPatchBodyType",
-    "OrgsOrgCopilotCodeReviewSettingsPatchBodyTypeForResponse",
+    "OrgsOrgCopilotBillingSeatsGetResponse200Type",
+    "OrgsOrgCopilotBillingSeatsGetResponse200TypeForResponse",
 )

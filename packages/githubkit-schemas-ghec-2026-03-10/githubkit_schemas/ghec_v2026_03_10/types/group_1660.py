@@ -9,43 +9,29 @@ See https://github.com/github/rest-api-description for more information.
 
 from __future__ import annotations
 
-from typing import Literal
-from typing_extensions import TypedDict
+from typing import Literal, Union
+from typing_extensions import NotRequired, TypedDict
 
 
-class OrgsOrgCopilotFeaturePoliciesPatchBodyAnyof0Type(TypedDict):
-    """OrgsOrgCopilotFeaturePoliciesPatchBodyAnyof0"""
+class OrgsOrgCopilotCodeReviewRunnerPutBodyType(TypedDict):
+    """OrgsOrgCopilotCodeReviewRunnerPutBody"""
 
-    default_availability: (
-        OrgsOrgCopilotFeaturePoliciesPatchBodyPropDefaultAvailabilityType
-    )
-
-
-class OrgsOrgCopilotFeaturePoliciesPatchBodyAnyof0TypeForResponse(TypedDict):
-    """OrgsOrgCopilotFeaturePoliciesPatchBodyAnyof0"""
-
-    default_availability: (
-        OrgsOrgCopilotFeaturePoliciesPatchBodyPropDefaultAvailabilityTypeForResponse
-    )
+    runner_type: Literal["standard", "labeled"]
+    runner_labels: NotRequired[Union[list[str], None]]
+    runner_group_name: NotRequired[Union[str, None]]
+    allow_repository_customization: NotRequired[bool]
 
 
-class OrgsOrgCopilotFeaturePoliciesPatchBodyPropDefaultAvailabilityType(TypedDict):
-    """OrgsOrgCopilotFeaturePoliciesPatchBodyPropDefaultAvailability"""
+class OrgsOrgCopilotCodeReviewRunnerPutBodyTypeForResponse(TypedDict):
+    """OrgsOrgCopilotCodeReviewRunnerPutBody"""
 
-    policy_state: Literal["enabled", "disabled"]
-
-
-class OrgsOrgCopilotFeaturePoliciesPatchBodyPropDefaultAvailabilityTypeForResponse(
-    TypedDict
-):
-    """OrgsOrgCopilotFeaturePoliciesPatchBodyPropDefaultAvailability"""
-
-    policy_state: Literal["enabled", "disabled"]
+    runner_type: Literal["standard", "labeled"]
+    runner_labels: NotRequired[Union[list[str], None]]
+    runner_group_name: NotRequired[Union[str, None]]
+    allow_repository_customization: NotRequired[bool]
 
 
 __all__ = (
-    "OrgsOrgCopilotFeaturePoliciesPatchBodyAnyof0Type",
-    "OrgsOrgCopilotFeaturePoliciesPatchBodyAnyof0TypeForResponse",
-    "OrgsOrgCopilotFeaturePoliciesPatchBodyPropDefaultAvailabilityType",
-    "OrgsOrgCopilotFeaturePoliciesPatchBodyPropDefaultAvailabilityTypeForResponse",
+    "OrgsOrgCopilotCodeReviewRunnerPutBodyType",
+    "OrgsOrgCopilotCodeReviewRunnerPutBodyTypeForResponse",
 )

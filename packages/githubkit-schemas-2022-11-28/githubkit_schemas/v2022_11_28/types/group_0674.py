@@ -12,39 +12,61 @@ from __future__ import annotations
 from typing import Literal
 from typing_extensions import NotRequired, TypedDict
 
-from .group_0003 import SimpleUserType, SimpleUserTypeForResponse
-from .group_0221 import CustomPropertyType, CustomPropertyTypeForResponse
-from .group_0586 import EnterpriseWebhooksType, EnterpriseWebhooksTypeForResponse
-from .group_0587 import SimpleInstallationType, SimpleInstallationTypeForResponse
-from .group_0588 import (
-    OrganizationSimpleWebhooksType,
-    OrganizationSimpleWebhooksTypeForResponse,
+from githubkit.typing import UniqueList
+
+from .group_0676 import (
+    WebhookCodeScanningAnalysisCompletedPropCodeScanningAnalysisAllof0PropToolsItemsType,
+    WebhookCodeScanningAnalysisCompletedPropCodeScanningAnalysisAllof0PropToolsItemsTypeForResponse,
+    WebhookCodeScanningAnalysisCompletedPropCodeScanningAnalysisAllof0PropWorkflowRunType,
+    WebhookCodeScanningAnalysisCompletedPropCodeScanningAnalysisAllof0PropWorkflowRunTypeForResponse,
 )
 
 
-class WebhookCustomPropertyCreatedType(TypedDict):
-    """custom property created event"""
+class WebhookCodeScanningAnalysisCompletedPropCodeScanningAnalysisType(TypedDict):
+    """WebhookCodeScanningAnalysisCompletedPropCodeScanningAnalysis
 
-    action: Literal["created"]
-    definition: CustomPropertyType
-    enterprise: NotRequired[EnterpriseWebhooksType]
-    installation: NotRequired[SimpleInstallationType]
-    organization: NotRequired[OrganizationSimpleWebhooksType]
-    sender: NotRequired[SimpleUserType]
+    The completed SARIF upload processing operation.
+    """
+
+    conclusion: Literal["success"]
+    sarif_id: str
+    ref: str
+    commit_sha: str
+    tools: NotRequired[
+        UniqueList[
+            WebhookCodeScanningAnalysisCompletedPropCodeScanningAnalysisAllof0PropToolsItemsType
+        ]
+    ]
+    workflow_run: NotRequired[
+        WebhookCodeScanningAnalysisCompletedPropCodeScanningAnalysisAllof0PropWorkflowRunType
+    ]
+    analyses_url: str
 
 
-class WebhookCustomPropertyCreatedTypeForResponse(TypedDict):
-    """custom property created event"""
+class WebhookCodeScanningAnalysisCompletedPropCodeScanningAnalysisTypeForResponse(
+    TypedDict
+):
+    """WebhookCodeScanningAnalysisCompletedPropCodeScanningAnalysis
 
-    action: Literal["created"]
-    definition: CustomPropertyTypeForResponse
-    enterprise: NotRequired[EnterpriseWebhooksTypeForResponse]
-    installation: NotRequired[SimpleInstallationTypeForResponse]
-    organization: NotRequired[OrganizationSimpleWebhooksTypeForResponse]
-    sender: NotRequired[SimpleUserTypeForResponse]
+    The completed SARIF upload processing operation.
+    """
+
+    conclusion: Literal["success"]
+    sarif_id: str
+    ref: str
+    commit_sha: str
+    tools: NotRequired[
+        UniqueList[
+            WebhookCodeScanningAnalysisCompletedPropCodeScanningAnalysisAllof0PropToolsItemsTypeForResponse
+        ]
+    ]
+    workflow_run: NotRequired[
+        WebhookCodeScanningAnalysisCompletedPropCodeScanningAnalysisAllof0PropWorkflowRunTypeForResponse
+    ]
+    analyses_url: str
 
 
 __all__ = (
-    "WebhookCustomPropertyCreatedType",
-    "WebhookCustomPropertyCreatedTypeForResponse",
+    "WebhookCodeScanningAnalysisCompletedPropCodeScanningAnalysisType",
+    "WebhookCodeScanningAnalysisCompletedPropCodeScanningAnalysisTypeForResponse",
 )

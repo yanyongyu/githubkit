@@ -94,9 +94,9 @@ class DependencyGraphClient:
         """
 
         from ..models import (
+            AppGetResponse503,
             BasicError,
             EnterpriseLicensePolicyResponse,
-            EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
         )
 
         url = f"/enterprises/{enterprise}/license-compliance/policies/{policy_id}"
@@ -111,7 +111,7 @@ class DependencyGraphClient:
             response_model=EnterpriseLicensePolicyResponse,
             error_models={
                 "404": BasicError,
-                "503": EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
+                "503": AppGetResponse503,
             },
         )
 
@@ -139,9 +139,9 @@ class DependencyGraphClient:
         """
 
         from ..models import (
+            AppGetResponse503,
             BasicError,
             EnterpriseLicensePolicyResponse,
-            EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
         )
 
         url = f"/enterprises/{enterprise}/license-compliance/policies/{policy_id}"
@@ -156,7 +156,7 @@ class DependencyGraphClient:
             response_model=EnterpriseLicensePolicyResponse,
             error_models={
                 "404": BasicError,
-                "503": EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
+                "503": AppGetResponse503,
             },
         )
 
@@ -208,9 +208,9 @@ class DependencyGraphClient:
         """
 
         from ..models import (
+            AppGetResponse503,
             BasicError,
             EnterpriseLicensePolicyItem,
-            EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
             ValidationError,
         )
 
@@ -236,7 +236,7 @@ class DependencyGraphClient:
             error_models={
                 "404": BasicError,
                 "422": ValidationError,
-                "503": EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
+                "503": AppGetResponse503,
             },
         )
 
@@ -288,9 +288,9 @@ class DependencyGraphClient:
         """
 
         from ..models import (
+            AppGetResponse503,
             BasicError,
             EnterpriseLicensePolicyItem,
-            EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
             ValidationError,
         )
 
@@ -316,7 +316,7 @@ class DependencyGraphClient:
             error_models={
                 "404": BasicError,
                 "422": ValidationError,
-                "503": EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
+                "503": AppGetResponse503,
             },
         )
 
@@ -341,11 +341,7 @@ class DependencyGraphClient:
         See also: https://docs.github.com/enterprise-cloud@latest/rest/dependency-graph/dependency-review#get-a-diff-of-the-dependencies-between-commits
         """
 
-        from ..models import (
-            BasicError,
-            DependencyGraphDiffItems,
-            EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
-        )
+        from ..models import AppGetResponse503, BasicError, DependencyGraphDiffItems
 
         url = f"/repos/{owner}/{repo}/dependency-graph/compare/{basehead}"
 
@@ -367,7 +363,7 @@ class DependencyGraphClient:
                 "403": BasicError,
                 "400": BasicError,
                 "500": BasicError,
-                "503": EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
+                "503": AppGetResponse503,
             },
         )
 
@@ -392,11 +388,7 @@ class DependencyGraphClient:
         See also: https://docs.github.com/enterprise-cloud@latest/rest/dependency-graph/dependency-review#get-a-diff-of-the-dependencies-between-commits
         """
 
-        from ..models import (
-            BasicError,
-            DependencyGraphDiffItems,
-            EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
-        )
+        from ..models import AppGetResponse503, BasicError, DependencyGraphDiffItems
 
         url = f"/repos/{owner}/{repo}/dependency-graph/compare/{basehead}"
 
@@ -418,7 +410,7 @@ class DependencyGraphClient:
                 "403": BasicError,
                 "400": BasicError,
                 "500": BasicError,
-                "503": EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
+                "503": AppGetResponse503,
             },
         )
 
@@ -891,8 +883,8 @@ class DependencyGraphClient:
         """
 
         from ..models import (
+            AppGetResponse503,
             BasicError,
-            EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
             ReposOwnerRepoLicenseCompliancePackageChecksPostBody,
             ReposOwnerRepoLicenseCompliancePackageChecksPostResponse200,
             ValidationError,
@@ -924,7 +916,7 @@ class DependencyGraphClient:
                 "403": BasicError,
                 "404": BasicError,
                 "422": ValidationError,
-                "503": EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
+                "503": AppGetResponse503,
             },
         )
 
@@ -983,8 +975,8 @@ class DependencyGraphClient:
         """
 
         from ..models import (
+            AppGetResponse503,
             BasicError,
-            EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
             ReposOwnerRepoLicenseCompliancePackageChecksPostBody,
             ReposOwnerRepoLicenseCompliancePackageChecksPostResponse200,
             ValidationError,
@@ -1016,6 +1008,6 @@ class DependencyGraphClient:
                 "403": BasicError,
                 "404": BasicError,
                 "422": ValidationError,
-                "503": EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
+                "503": AppGetResponse503,
             },
         )

@@ -18,15 +18,15 @@ from githubkit.typing import Missing
 from githubkit.utils import UNSET
 
 from .group_0003 import SimpleUser
-from .group_0675 import EnterpriseWebhooks
-from .group_0676 import SimpleInstallation
-from .group_0677 import OrganizationSimpleWebhooks
-from .group_0678 import RepositoryWebhooks
-from .group_0717 import WebhooksProjectColumn
+from .group_0676 import EnterpriseWebhooks
+from .group_0677 import SimpleInstallation
+from .group_0678 import OrganizationSimpleWebhooks
+from .group_0679 import RepositoryWebhooks
+from .group_0716 import WebhooksProjectCard
 
 
-class WebhookProjectColumnCreated(GitHubModel):
-    """project_column created event"""
+class WebhookProjectCardCreated(GitHubModel):
+    """project_card created event"""
 
     action: Literal["created"] = Field()
     enterprise: Missing[EnterpriseWebhooks] = Field(
@@ -44,17 +44,15 @@ class WebhookProjectColumnCreated(GitHubModel):
         title="Organization Simple",
         description="A GitHub organization. Webhook payloads contain the `organization` property when the webhook is configured for an\norganization, or when the event occurs from activity in a repository owned by an organization.",
     )
-    project_column: WebhooksProjectColumn = Field(title="Project Column")
+    project_card: WebhooksProjectCard = Field(title="Project Card")
     repository: Missing[RepositoryWebhooks] = Field(
         default=UNSET,
         title="Repository",
         description="The repository on GitHub where the event occurred. Webhook payloads contain the `repository` property\nwhen the event occurs from activity in a repository.",
     )
-    sender: Missing[SimpleUser] = Field(
-        default=UNSET, title="Simple User", description="A GitHub user."
-    )
+    sender: SimpleUser = Field(title="Simple User", description="A GitHub user.")
 
 
-model_rebuild(WebhookProjectColumnCreated)
+model_rebuild(WebhookProjectCardCreated)
 
-__all__ = ("WebhookProjectColumnCreated",)
+__all__ = ("WebhookProjectCardCreated",)

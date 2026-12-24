@@ -18,22 +18,17 @@ from githubkit.typing import Missing
 from githubkit.utils import UNSET
 
 from .group_0003 import SimpleUser
-from .group_0245 import Discussion
-from .group_0675 import EnterpriseWebhooks
-from .group_0676 import SimpleInstallation
-from .group_0677 import OrganizationSimpleWebhooks
-from .group_0678 import RepositoryWebhooks
-from .group_0691 import WebhooksAnswer
+from .group_0676 import EnterpriseWebhooks
+from .group_0677 import SimpleInstallation
+from .group_0678 import OrganizationSimpleWebhooks
+from .group_0679 import RepositoryWebhooks
+from .group_0687 import WebhooksDeployKey
 
 
-class WebhookDiscussionAnswered(GitHubModel):
-    """discussion answered event"""
+class WebhookDeployKeyDeleted(GitHubModel):
+    """deploy_key deleted event"""
 
-    action: Literal["answered"] = Field()
-    answer: WebhooksAnswer = Field()
-    discussion: Discussion = Field(
-        title="Discussion", description="A Discussion in a repository."
-    )
+    action: Literal["deleted"] = Field()
     enterprise: Missing[EnterpriseWebhooks] = Field(
         default=UNSET,
         title="Enterprise",
@@ -43,6 +38,9 @@ class WebhookDiscussionAnswered(GitHubModel):
         default=UNSET,
         title="Simple Installation",
         description='The GitHub App installation. Webhook payloads contain the `installation` property when the event is configured\nfor and sent to a GitHub App. For more information,\nsee "[Using webhooks with GitHub Apps](https://docs.github.com/enterprise-cloud@latest/apps/creating-github-apps/registering-a-github-app/using-webhooks-with-github-apps)."',
+    )
+    key: WebhooksDeployKey = Field(
+        description="The [`deploy key`](https://docs.github.com/enterprise-cloud@latest/rest/deploy-keys/deploy-keys#get-a-deploy-key) resource."
     )
     organization: Missing[OrganizationSimpleWebhooks] = Field(
         default=UNSET,
@@ -56,6 +54,6 @@ class WebhookDiscussionAnswered(GitHubModel):
     sender: SimpleUser = Field(title="Simple User", description="A GitHub user.")
 
 
-model_rebuild(WebhookDiscussionAnswered)
+model_rebuild(WebhookDeployKeyDeleted)
 
-__all__ = ("WebhookDiscussionAnswered",)
+__all__ = ("WebhookDeployKeyDeleted",)

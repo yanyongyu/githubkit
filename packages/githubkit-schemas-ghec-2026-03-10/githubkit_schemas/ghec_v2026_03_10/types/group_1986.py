@@ -9,24 +9,24 @@ See https://github.com/github/rest-api-description for more information.
 
 from __future__ import annotations
 
-from typing_extensions import NotRequired, TypedDict
+from typing_extensions import TypedDict
 
 
-class ReposOwnerRepoSubscriptionPutBodyType(TypedDict):
-    """ReposOwnerRepoSubscriptionPutBody"""
+class ReposOwnerRepoSecretScanningCustomPatternsDryRunsPostResponse202Type(TypedDict):
+    """ReposOwnerRepoSecretScanningCustomPatternsDryRunsPostResponse202"""
 
-    subscribed: NotRequired[bool]
-    ignored: NotRequired[bool]
+    dry_run_id: int
 
 
-class ReposOwnerRepoSubscriptionPutBodyTypeForResponse(TypedDict):
-    """ReposOwnerRepoSubscriptionPutBody"""
+class ReposOwnerRepoSecretScanningCustomPatternsDryRunsPostResponse202TypeForResponse(
+    TypedDict
+):
+    """ReposOwnerRepoSecretScanningCustomPatternsDryRunsPostResponse202"""
 
-    subscribed: NotRequired[bool]
-    ignored: NotRequired[bool]
+    dry_run_id: int
 
 
 __all__ = (
-    "ReposOwnerRepoSubscriptionPutBodyType",
-    "ReposOwnerRepoSubscriptionPutBodyTypeForResponse",
+    "ReposOwnerRepoSecretScanningCustomPatternsDryRunsPostResponse202Type",
+    "ReposOwnerRepoSecretScanningCustomPatternsDryRunsPostResponse202TypeForResponse",
 )

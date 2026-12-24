@@ -135,14 +135,7 @@ class SecretScanningClient:
         time_period: Missing[Literal["hour", "day", "week", "month"]] = UNSET,
         request_status: Missing[
             Literal[
-                "completed",
-                "cancelled",
-                "approved",
-                "expired",
-                "deleted",
-                "denied",
-                "open",
-                "all",
+                "completed", "cancelled", "approved", "expired", "denied", "open", "all"
             ]
         ] = UNSET,
         per_page: Missing[int] = UNSET,
@@ -157,9 +150,9 @@ class SecretScanningClient:
 
         GET /enterprises/{enterprise}/bypass-requests/secret-scanning
 
-        List requests to bypass secret scanning push protection in an enterprise.
+        Lists requests to bypass secret scanning push protection in an enterprise.
 
-        Delegated bypass must be enabled on repositories in the enterprise and the user must be a bypass reviewer to access this endpoint.
+        The authenticated user must be an enterprise owner or an enterprise security manager to access this endpoint.
         Personal access tokens (classic) need the `security_events` scope to use this endpoint.
 
         See also: https://docs.github.com/enterprise-cloud@latest/rest/secret-scanning/delegated-bypass#list-bypass-requests-for-secret-scanning-for-an-enterprise
@@ -204,14 +197,7 @@ class SecretScanningClient:
         time_period: Missing[Literal["hour", "day", "week", "month"]] = UNSET,
         request_status: Missing[
             Literal[
-                "completed",
-                "cancelled",
-                "approved",
-                "expired",
-                "deleted",
-                "denied",
-                "open",
-                "all",
+                "completed", "cancelled", "approved", "expired", "denied", "open", "all"
             ]
         ] = UNSET,
         per_page: Missing[int] = UNSET,
@@ -226,9 +212,9 @@ class SecretScanningClient:
 
         GET /enterprises/{enterprise}/bypass-requests/secret-scanning
 
-        List requests to bypass secret scanning push protection in an enterprise.
+        Lists requests to bypass secret scanning push protection in an enterprise.
 
-        Delegated bypass must be enabled on repositories in the enterprise and the user must be a bypass reviewer to access this endpoint.
+        The authenticated user must be an enterprise owner or an enterprise security manager to access this endpoint.
         Personal access tokens (classic) need the `security_events` scope to use this endpoint.
 
         See also: https://docs.github.com/enterprise-cloud@latest/rest/secret-scanning/delegated-bypass#list-bypass-requests-for-secret-scanning-for-an-enterprise
@@ -429,8 +415,8 @@ class SecretScanningClient:
         """
 
         from ..models import (
+            AppGetResponse503,
             BasicError,
-            EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
             OrganizationSecretScanningAlert,
         )
 
@@ -469,7 +455,7 @@ class SecretScanningClient:
             response_model=list[OrganizationSecretScanningAlert],
             error_models={
                 "404": BasicError,
-                "503": EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
+                "503": AppGetResponse503,
             },
         )
 
@@ -513,8 +499,8 @@ class SecretScanningClient:
         """
 
         from ..models import (
+            AppGetResponse503,
             BasicError,
-            EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
             OrganizationSecretScanningAlert,
         )
 
@@ -553,7 +539,7 @@ class SecretScanningClient:
             response_model=list[OrganizationSecretScanningAlert],
             error_models={
                 "404": BasicError,
-                "503": EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
+                "503": AppGetResponse503,
             },
         )
 
@@ -1646,6 +1632,10 @@ class SecretScanningClient:
 
         Updates the secret scanning pattern configurations for an enterprise.
 
+        At least one of `provider_pattern_settings` or `custom_pattern_settings` must be a non-empty array.
+
+        Omit `pattern_config_version` when creating a configuration. When updating an existing configuration, provide its current `pattern_config_version`.
+
         Personal access tokens (classic) need the `admin:enterprise` scope to use this endpoint.
 
         See also: https://docs.github.com/enterprise-cloud@latest/rest/secret-scanning/push-protection#update-enterprise-pattern-configurations
@@ -1746,6 +1736,10 @@ class SecretScanningClient:
 
         Updates the secret scanning pattern configurations for an enterprise.
 
+        At least one of `provider_pattern_settings` or `custom_pattern_settings` must be a non-empty array.
+
+        Omit `pattern_config_version` when creating a configuration. When updating an existing configuration, provide its current `pattern_config_version`.
+
         Personal access tokens (classic) need the `admin:enterprise` scope to use this endpoint.
 
         See also: https://docs.github.com/enterprise-cloud@latest/rest/secret-scanning/push-protection#update-enterprise-pattern-configurations
@@ -1825,8 +1819,8 @@ class SecretScanningClient:
         """
 
         from ..models import (
+            AppGetResponse503,
             BasicError,
-            EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
             PublicMonitoringAlert,
             ValidationError,
         )
@@ -1858,7 +1852,7 @@ class SecretScanningClient:
                 "403": BasicError,
                 "404": BasicError,
                 "422": ValidationError,
-                "503": EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
+                "503": AppGetResponse503,
             },
         )
 
@@ -1898,8 +1892,8 @@ class SecretScanningClient:
         """
 
         from ..models import (
+            AppGetResponse503,
             BasicError,
-            EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
             PublicMonitoringAlert,
             ValidationError,
         )
@@ -1931,7 +1925,7 @@ class SecretScanningClient:
                 "403": BasicError,
                 "404": BasicError,
                 "422": ValidationError,
-                "503": EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
+                "503": AppGetResponse503,
             },
         )
 
@@ -1960,11 +1954,7 @@ class SecretScanningClient:
         See also: https://docs.github.com/enterprise-cloud@latest/rest/secret-scanning/secret-scanning#get-a-public-monitoring-alert-for-an-enterprise
         """
 
-        from ..models import (
-            BasicError,
-            EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
-            PublicMonitoringAlert,
-        )
+        from ..models import AppGetResponse503, BasicError, PublicMonitoringAlert
 
         url = f"/enterprises/{enterprise}/secret-scanning/public-monitoring-alerts/{alert_number}"
 
@@ -1981,7 +1971,7 @@ class SecretScanningClient:
                 "403": BasicError,
                 "404": BasicError,
                 "500": BasicError,
-                "503": EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
+                "503": AppGetResponse503,
             },
         )
 
@@ -2010,11 +2000,7 @@ class SecretScanningClient:
         See also: https://docs.github.com/enterprise-cloud@latest/rest/secret-scanning/secret-scanning#get-a-public-monitoring-alert-for-an-enterprise
         """
 
-        from ..models import (
-            BasicError,
-            EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
-            PublicMonitoringAlert,
-        )
+        from ..models import AppGetResponse503, BasicError, PublicMonitoringAlert
 
         url = f"/enterprises/{enterprise}/secret-scanning/public-monitoring-alerts/{alert_number}"
 
@@ -2031,7 +2017,7 @@ class SecretScanningClient:
                 "403": BasicError,
                 "404": BasicError,
                 "500": BasicError,
-                "503": EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
+                "503": AppGetResponse503,
             },
         )
 
@@ -2090,8 +2076,8 @@ class SecretScanningClient:
         """
 
         from ..models import (
+            AppGetResponse503,
             BasicError,
-            EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
             EnterprisesEnterpriseSecretScanningPublicMonitoringAlertsAlertNumberPatchBody,
             PublicMonitoringAlert,
         )
@@ -2122,7 +2108,7 @@ class SecretScanningClient:
             error_models={
                 "403": BasicError,
                 "500": BasicError,
-                "503": EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
+                "503": AppGetResponse503,
             },
         )
 
@@ -2181,8 +2167,8 @@ class SecretScanningClient:
         """
 
         from ..models import (
+            AppGetResponse503,
             BasicError,
-            EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
             EnterprisesEnterpriseSecretScanningPublicMonitoringAlertsAlertNumberPatchBody,
             PublicMonitoringAlert,
         )
@@ -2213,7 +2199,7 @@ class SecretScanningClient:
             error_models={
                 "403": BasicError,
                 "500": BasicError,
-                "503": EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
+                "503": AppGetResponse503,
             },
         )
 
@@ -2227,14 +2213,7 @@ class SecretScanningClient:
         time_period: Missing[Literal["hour", "day", "week", "month"]] = UNSET,
         request_status: Missing[
             Literal[
-                "completed",
-                "cancelled",
-                "approved",
-                "expired",
-                "deleted",
-                "denied",
-                "open",
-                "all",
+                "completed", "cancelled", "approved", "expired", "denied", "open", "all"
             ]
         ] = UNSET,
         per_page: Missing[int] = UNSET,
@@ -2249,9 +2228,9 @@ class SecretScanningClient:
 
         GET /orgs/{org}/bypass-requests/secret-scanning
 
-        List requests to bypass secret scanning push protection in an org.
+        Lists requests to bypass secret scanning push protection in an organization.
 
-        Delegated bypass must be enabled on repositories in the org and the user must be a bypass reviewer to access this endpoint.
+        The authenticated user must have the "Review and manage secret scanning bypass requests" permission for the organization.
         Personal access tokens (classic) need the `security_events` scope to use this endpoint.
 
         See also: https://docs.github.com/enterprise-cloud@latest/rest/secret-scanning/delegated-bypass#list-bypass-requests-for-secret-scanning-for-an-org
@@ -2296,14 +2275,7 @@ class SecretScanningClient:
         time_period: Missing[Literal["hour", "day", "week", "month"]] = UNSET,
         request_status: Missing[
             Literal[
-                "completed",
-                "cancelled",
-                "approved",
-                "expired",
-                "deleted",
-                "denied",
-                "open",
-                "all",
+                "completed", "cancelled", "approved", "expired", "denied", "open", "all"
             ]
         ] = UNSET,
         per_page: Missing[int] = UNSET,
@@ -2318,9 +2290,9 @@ class SecretScanningClient:
 
         GET /orgs/{org}/bypass-requests/secret-scanning
 
-        List requests to bypass secret scanning push protection in an org.
+        Lists requests to bypass secret scanning push protection in an organization.
 
-        Delegated bypass must be enabled on repositories in the org and the user must be a bypass reviewer to access this endpoint.
+        The authenticated user must have the "Review and manage secret scanning bypass requests" permission for the organization.
         Personal access tokens (classic) need the `security_events` scope to use this endpoint.
 
         See also: https://docs.github.com/enterprise-cloud@latest/rest/secret-scanning/delegated-bypass#list-bypass-requests-for-secret-scanning-for-an-org
@@ -2525,8 +2497,8 @@ class SecretScanningClient:
         """
 
         from ..models import (
+            AppGetResponse503,
             BasicError,
-            EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
             OrganizationSecretScanningAlert,
         )
 
@@ -2566,7 +2538,7 @@ class SecretScanningClient:
             response_model=list[OrganizationSecretScanningAlert],
             error_models={
                 "404": BasicError,
-                "503": EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
+                "503": AppGetResponse503,
             },
         )
 
@@ -2614,8 +2586,8 @@ class SecretScanningClient:
         """
 
         from ..models import (
+            AppGetResponse503,
             BasicError,
-            EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
             OrganizationSecretScanningAlert,
         )
 
@@ -2655,7 +2627,7 @@ class SecretScanningClient:
             response_model=list[OrganizationSecretScanningAlert],
             error_models={
                 "404": BasicError,
-                "503": EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
+                "503": AppGetResponse503,
             },
         )
 
@@ -3716,6 +3688,10 @@ class SecretScanningClient:
 
         Updates the secret scanning pattern configurations for an organization.
 
+        At least one of `provider_pattern_settings` or `custom_pattern_settings` must be a non-empty array.
+
+        Omit `pattern_config_version` when creating a configuration. When updating an existing configuration, provide its current `pattern_config_version`.
+
         Personal access tokens (classic) need the `write:org` scope to use this endpoint.
 
         See also: https://docs.github.com/enterprise-cloud@latest/rest/secret-scanning/push-protection#update-organization-pattern-configurations
@@ -3814,6 +3790,10 @@ class SecretScanningClient:
 
         Updates the secret scanning pattern configurations for an organization.
 
+        At least one of `provider_pattern_settings` or `custom_pattern_settings` must be a non-empty array.
+
+        Omit `pattern_config_version` when creating a configuration. When updating an existing configuration, provide its current `pattern_config_version`.
+
         Personal access tokens (classic) need the `write:org` scope to use this endpoint.
 
         See also: https://docs.github.com/enterprise-cloud@latest/rest/secret-scanning/push-protection#update-organization-pattern-configurations
@@ -3867,14 +3847,7 @@ class SecretScanningClient:
         time_period: Missing[Literal["hour", "day", "week", "month"]] = UNSET,
         request_status: Missing[
             Literal[
-                "completed",
-                "cancelled",
-                "approved",
-                "expired",
-                "deleted",
-                "denied",
-                "open",
-                "all",
+                "completed", "cancelled", "approved", "expired", "denied", "open", "all"
             ]
         ] = UNSET,
         per_page: Missing[int] = UNSET,
@@ -3936,14 +3909,7 @@ class SecretScanningClient:
         time_period: Missing[Literal["hour", "day", "week", "month"]] = UNSET,
         request_status: Missing[
             Literal[
-                "completed",
-                "cancelled",
-                "approved",
-                "expired",
-                "deleted",
-                "denied",
-                "open",
-                "all",
+                "completed", "cancelled", "approved", "expired", "denied", "open", "all"
             ]
         ] = UNSET,
         per_page: Missing[int] = UNSET,
@@ -4494,10 +4460,9 @@ class SecretScanningClient:
 
         GET /repos/{owner}/{repo}/dismissal-requests/secret-scanning/{alert_number}
 
-        Gets a specific request to dismiss a secret scanning alert in a repository.
+        Gets the latest dismissal request for a secret scanning alert in a repository.
 
-        Delegated alert dismissal must be enabled on the repository and the user must be an org admin, security manager,
-        or have the "Review and manage secret scanning alert dismissal requests" permission to access this endpoint.
+        Delegated alert dismissal must be enabled on the repository. The authenticated user must have read access to the repository's contents and secret scanning alerts.
         Personal access tokens (classic) need the `security_events` scope to use this endpoint.
 
         See also: https://docs.github.com/enterprise-cloud@latest/rest/secret-scanning/alert-dismissal-requests#get-an-alert-dismissal-request-for-secret-scanning
@@ -4537,10 +4502,9 @@ class SecretScanningClient:
 
         GET /repos/{owner}/{repo}/dismissal-requests/secret-scanning/{alert_number}
 
-        Gets a specific request to dismiss a secret scanning alert in a repository.
+        Gets the latest dismissal request for a secret scanning alert in a repository.
 
-        Delegated alert dismissal must be enabled on the repository and the user must be an org admin, security manager,
-        or have the "Review and manage secret scanning alert dismissal requests" permission to access this endpoint.
+        Delegated alert dismissal must be enabled on the repository. The authenticated user must have read access to the repository's contents and secret scanning alerts.
         Personal access tokens (classic) need the `security_events` scope to use this endpoint.
 
         See also: https://docs.github.com/enterprise-cloud@latest/rest/secret-scanning/alert-dismissal-requests#get-an-alert-dismissal-request-for-secret-scanning
@@ -4795,17 +4759,14 @@ class SecretScanningClient:
 
         Lists secret scanning alerts for an eligible repository, from newest to oldest.
 
-        The authenticated user must be an administrator for the repository or for the organization that owns the repository to use this endpoint.
+        The authenticated user must be a repository administrator, an organization owner or security manager, or have a custom role with permission to view secret scanning alerts.
 
         OAuth app tokens and personal access tokens (classic) need the `repo` or `security_events` scope to use this endpoint. If this endpoint is only used with public repositories, the token can use the `public_repo` scope instead.
 
         See also: https://docs.github.com/enterprise-cloud@latest/rest/secret-scanning/secret-scanning#list-secret-scanning-alerts-for-a-repository
         """
 
-        from ..models import (
-            EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
-            SecretScanningAlert,
-        )
+        from ..models import AppGetResponse503, SecretScanningAlert
 
         url = f"/repos/{owner}/{repo}/secret-scanning/alerts"
 
@@ -4842,7 +4803,7 @@ class SecretScanningClient:
             stream=stream,
             response_model=list[SecretScanningAlert],
             error_models={
-                "503": EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
+                "503": AppGetResponse503,
             },
         )
 
@@ -4880,17 +4841,14 @@ class SecretScanningClient:
 
         Lists secret scanning alerts for an eligible repository, from newest to oldest.
 
-        The authenticated user must be an administrator for the repository or for the organization that owns the repository to use this endpoint.
+        The authenticated user must be a repository administrator, an organization owner or security manager, or have a custom role with permission to view secret scanning alerts.
 
         OAuth app tokens and personal access tokens (classic) need the `repo` or `security_events` scope to use this endpoint. If this endpoint is only used with public repositories, the token can use the `public_repo` scope instead.
 
         See also: https://docs.github.com/enterprise-cloud@latest/rest/secret-scanning/secret-scanning#list-secret-scanning-alerts-for-a-repository
         """
 
-        from ..models import (
-            EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
-            SecretScanningAlert,
-        )
+        from ..models import AppGetResponse503, SecretScanningAlert
 
         url = f"/repos/{owner}/{repo}/secret-scanning/alerts"
 
@@ -4927,7 +4885,7 @@ class SecretScanningClient:
             stream=stream,
             response_model=list[SecretScanningAlert],
             error_models={
-                "503": EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
+                "503": AppGetResponse503,
             },
         )
 
@@ -4949,17 +4907,14 @@ class SecretScanningClient:
 
         Gets a single secret scanning alert detected in an eligible repository.
 
-        The authenticated user must be an administrator for the repository or for the organization that owns the repository to use this endpoint.
+        The authenticated user must be a repository administrator, an organization owner or security manager, or have a custom role with permission to view secret scanning alerts.
 
         OAuth app tokens and personal access tokens (classic) need the `repo` or `security_events` scope to use this endpoint. If this endpoint is only used with public repositories, the token can use the `public_repo` scope instead.
 
         See also: https://docs.github.com/enterprise-cloud@latest/rest/secret-scanning/secret-scanning#get-a-secret-scanning-alert
         """
 
-        from ..models import (
-            EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
-            SecretScanningAlertWithMetadata,
-        )
+        from ..models import AppGetResponse503, SecretScanningAlertWithMetadata
 
         url = f"/repos/{owner}/{repo}/secret-scanning/alerts/{alert_number}"
 
@@ -4977,7 +4932,7 @@ class SecretScanningClient:
             stream=stream,
             response_model=SecretScanningAlertWithMetadata,
             error_models={
-                "503": EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
+                "503": AppGetResponse503,
             },
         )
 
@@ -4999,17 +4954,14 @@ class SecretScanningClient:
 
         Gets a single secret scanning alert detected in an eligible repository.
 
-        The authenticated user must be an administrator for the repository or for the organization that owns the repository to use this endpoint.
+        The authenticated user must be a repository administrator, an organization owner or security manager, or have a custom role with permission to view secret scanning alerts.
 
         OAuth app tokens and personal access tokens (classic) need the `repo` or `security_events` scope to use this endpoint. If this endpoint is only used with public repositories, the token can use the `public_repo` scope instead.
 
         See also: https://docs.github.com/enterprise-cloud@latest/rest/secret-scanning/secret-scanning#get-a-secret-scanning-alert
         """
 
-        from ..models import (
-            EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
-            SecretScanningAlertWithMetadata,
-        )
+        from ..models import AppGetResponse503, SecretScanningAlertWithMetadata
 
         url = f"/repos/{owner}/{repo}/secret-scanning/alerts/{alert_number}"
 
@@ -5027,7 +4979,7 @@ class SecretScanningClient:
             stream=stream,
             response_model=SecretScanningAlertWithMetadata,
             error_models={
-                "503": EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
+                "503": AppGetResponse503,
             },
         )
 
@@ -5145,7 +5097,9 @@ class SecretScanningClient:
 
         You can also use this endpoint to assign or unassign an alert to a user who has write access to the repository.
 
-        The authenticated user must be an administrator for the repository or for the organization that owns the repository to use this endpoint.
+        The response omits `metadata`. To retrieve available metadata, use [Get a secret scanning alert](https://docs.github.com/enterprise-cloud@latest/rest/secret-scanning/secret-scanning#get-a-secret-scanning-alert).
+
+        The authenticated user must be a repository administrator, an organization owner or security manager, or have a custom role with permission to view and resolve secret scanning alerts.
 
         OAuth app tokens and personal access tokens (classic) need the `repo` or `security_events` scope to use this endpoint. If this endpoint is only used with public repositories, the token can use the `public_repo` scope instead.
 
@@ -5158,7 +5112,7 @@ class SecretScanningClient:
         from typing import Union
 
         from ..models import (
-            EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
+            AppGetResponse503,
             ReposOwnerRepoSecretScanningAlertsAlertNumberPatchBodyAnyof0,
             ReposOwnerRepoSecretScanningAlertsAlertNumberPatchBodyAnyof1,
             ReposOwnerRepoSecretScanningAlertsAlertNumberPatchBodyAnyof2,
@@ -5193,7 +5147,7 @@ class SecretScanningClient:
             stream=stream,
             response_model=SecretScanningAlertWithMetadata,
             error_models={
-                "503": EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
+                "503": AppGetResponse503,
             },
         )
 
@@ -5311,7 +5265,9 @@ class SecretScanningClient:
 
         You can also use this endpoint to assign or unassign an alert to a user who has write access to the repository.
 
-        The authenticated user must be an administrator for the repository or for the organization that owns the repository to use this endpoint.
+        The response omits `metadata`. To retrieve available metadata, use [Get a secret scanning alert](https://docs.github.com/enterprise-cloud@latest/rest/secret-scanning/secret-scanning#get-a-secret-scanning-alert).
+
+        The authenticated user must be a repository administrator, an organization owner or security manager, or have a custom role with permission to view and resolve secret scanning alerts.
 
         OAuth app tokens and personal access tokens (classic) need the `repo` or `security_events` scope to use this endpoint. If this endpoint is only used with public repositories, the token can use the `public_repo` scope instead.
 
@@ -5324,7 +5280,7 @@ class SecretScanningClient:
         from typing import Union
 
         from ..models import (
-            EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
+            AppGetResponse503,
             ReposOwnerRepoSecretScanningAlertsAlertNumberPatchBodyAnyof0,
             ReposOwnerRepoSecretScanningAlertsAlertNumberPatchBodyAnyof1,
             ReposOwnerRepoSecretScanningAlertsAlertNumberPatchBodyAnyof2,
@@ -5359,7 +5315,7 @@ class SecretScanningClient:
             stream=stream,
             response_model=SecretScanningAlertWithMetadata,
             error_models={
-                "503": EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
+                "503": AppGetResponse503,
             },
         )
 
@@ -5382,17 +5338,14 @@ class SecretScanningClient:
 
         Lists all locations for a given secret scanning alert for an eligible repository.
 
-        The authenticated user must be an administrator for the repository or for the organization that owns the repository to use this endpoint.
+        The authenticated user must be a repository administrator, an organization owner or security manager, or have a custom role with permission to view secret scanning alerts.
 
         OAuth app tokens and personal access tokens (classic) need the `repo` or `security_events` scope to use this endpoint. If this endpoint is only used with public repositories, the token can use the `public_repo` scope instead.
 
         See also: https://docs.github.com/enterprise-cloud@latest/rest/secret-scanning/secret-scanning#list-locations-for-a-secret-scanning-alert
         """
 
-        from ..models import (
-            EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
-            SecretScanningLocation,
-        )
+        from ..models import AppGetResponse503, SecretScanningLocation
 
         url = f"/repos/{owner}/{repo}/secret-scanning/alerts/{alert_number}/locations"
 
@@ -5411,7 +5364,7 @@ class SecretScanningClient:
             stream=stream,
             response_model=list[SecretScanningLocation],
             error_models={
-                "503": EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
+                "503": AppGetResponse503,
             },
         )
 
@@ -5434,17 +5387,14 @@ class SecretScanningClient:
 
         Lists all locations for a given secret scanning alert for an eligible repository.
 
-        The authenticated user must be an administrator for the repository or for the organization that owns the repository to use this endpoint.
+        The authenticated user must be a repository administrator, an organization owner or security manager, or have a custom role with permission to view secret scanning alerts.
 
         OAuth app tokens and personal access tokens (classic) need the `repo` or `security_events` scope to use this endpoint. If this endpoint is only used with public repositories, the token can use the `public_repo` scope instead.
 
         See also: https://docs.github.com/enterprise-cloud@latest/rest/secret-scanning/secret-scanning#list-locations-for-a-secret-scanning-alert
         """
 
-        from ..models import (
-            EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
-            SecretScanningLocation,
-        )
+        from ..models import AppGetResponse503, SecretScanningLocation
 
         url = f"/repos/{owner}/{repo}/secret-scanning/alerts/{alert_number}/locations"
 
@@ -5463,7 +5413,7 @@ class SecretScanningClient:
             stream=stream,
             response_model=list[SecretScanningLocation],
             error_models={
-                "503": EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
+                "503": AppGetResponse503,
             },
         )
 
@@ -6502,7 +6452,7 @@ class SecretScanningClient:
         """
 
         from ..models import (
-            EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
+            AppGetResponse503,
             ReposOwnerRepoSecretScanningPushProtectionBypassesPostBody,
             SecretScanningPushProtectionBypass,
         )
@@ -6530,7 +6480,7 @@ class SecretScanningClient:
             stream=stream,
             response_model=SecretScanningPushProtectionBypass,
             error_models={
-                "503": EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
+                "503": AppGetResponse503,
             },
         )
 
@@ -6593,7 +6543,7 @@ class SecretScanningClient:
         """
 
         from ..models import (
-            EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
+            AppGetResponse503,
             ReposOwnerRepoSecretScanningPushProtectionBypassesPostBody,
             SecretScanningPushProtectionBypass,
         )
@@ -6621,7 +6571,7 @@ class SecretScanningClient:
             stream=stream,
             response_model=SecretScanningPushProtectionBypass,
             error_models={
-                "503": EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
+                "503": AppGetResponse503,
             },
         )
 
@@ -6639,6 +6589,8 @@ class SecretScanningClient:
 
         Lists the latest default incremental and backfill scans by type for a repository.
 
+        Each custom pattern backfill appears as a single entry in `custom_pattern_backfill_scans` with `type` set to `mixed`. Its status covers all scanned content types.
+
         > [!NOTE]
         > This endpoint requires [GitHub Advanced Security](https://docs.github.com/enterprise-cloud@latest/get-started/learning-about-github/about-github-advanced-security).
 
@@ -6647,10 +6599,7 @@ class SecretScanningClient:
         See also: https://docs.github.com/enterprise-cloud@latest/rest/secret-scanning/secret-scanning#get-secret-scanning-scan-history-for-a-repository
         """
 
-        from ..models import (
-            EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
-            SecretScanningScanHistory,
-        )
+        from ..models import AppGetResponse503, SecretScanningScanHistory
 
         url = f"/repos/{owner}/{repo}/secret-scanning/scan-history"
 
@@ -6663,7 +6612,7 @@ class SecretScanningClient:
             stream=stream,
             response_model=SecretScanningScanHistory,
             error_models={
-                "503": EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
+                "503": AppGetResponse503,
             },
         )
 
@@ -6681,6 +6630,8 @@ class SecretScanningClient:
 
         Lists the latest default incremental and backfill scans by type for a repository.
 
+        Each custom pattern backfill appears as a single entry in `custom_pattern_backfill_scans` with `type` set to `mixed`. Its status covers all scanned content types.
+
         > [!NOTE]
         > This endpoint requires [GitHub Advanced Security](https://docs.github.com/enterprise-cloud@latest/get-started/learning-about-github/about-github-advanced-security).
 
@@ -6689,10 +6640,7 @@ class SecretScanningClient:
         See also: https://docs.github.com/enterprise-cloud@latest/rest/secret-scanning/secret-scanning#get-secret-scanning-scan-history-for-a-repository
         """
 
-        from ..models import (
-            EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
-            SecretScanningScanHistory,
-        )
+        from ..models import AppGetResponse503, SecretScanningScanHistory
 
         url = f"/repos/{owner}/{repo}/secret-scanning/scan-history"
 
@@ -6705,6 +6653,6 @@ class SecretScanningClient:
             stream=stream,
             response_model=SecretScanningScanHistory,
             error_models={
-                "503": EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
+                "503": AppGetResponse503,
             },
         )

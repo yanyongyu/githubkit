@@ -18,6 +18,7 @@ if TYPE_CHECKING or is_lazy_disabled():
         CheckRunEvent as CheckRunEvent,
         CheckSuiteEvent as CheckSuiteEvent,
         CodeScanningAlertEvent as CodeScanningAlertEvent,
+        CodeScanningAnalysisEvent as CodeScanningAnalysisEvent,
         CommitCommentEvent as CommitCommentEvent,
         CreateEvent as CreateEvent,
         CustomPropertyEvent as CustomPropertyEvent,
@@ -95,6 +96,7 @@ if TYPE_CHECKING or is_lazy_disabled():
         check_run_action_types as check_run_action_types,
         check_suite_action_types as check_suite_action_types,
         code_scanning_alert_action_types as code_scanning_alert_action_types,
+        code_scanning_analysis_action_types as code_scanning_analysis_action_types,
         commit_comment_action_types as commit_comment_action_types,
         create_action_types as create_action_types,
         custom_property_action_types as custom_property_action_types,
@@ -199,6 +201,10 @@ else:
         "githubkit_schemas.v2026_03_10.webhooks.code_scanning_alert": (
             "CodeScanningAlertEvent",
             "code_scanning_alert_action_types",
+        ),
+        "githubkit_schemas.v2026_03_10.webhooks.code_scanning_analysis": (
+            "CodeScanningAnalysisEvent",
+            "code_scanning_analysis_action_types",
         ),
         "githubkit_schemas.v2026_03_10.webhooks.commit_comment": (
             "CommitCommentEvent",

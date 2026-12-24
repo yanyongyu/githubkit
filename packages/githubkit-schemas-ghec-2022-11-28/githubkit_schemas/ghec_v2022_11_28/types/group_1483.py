@@ -9,37 +9,29 @@ See https://github.com/github/rest-api-description for more information.
 
 from __future__ import annotations
 
-from typing import Literal
-from typing_extensions import NotRequired, TypedDict
+from typing import Literal, Union
+from typing_extensions import TypedDict
+
+from githubkit.typing import UniqueList
 
 
-class EnterprisesEnterpriseCredentialAuthorizationsUsernameRevokeCredentialTypePostBodyType(
-    TypedDict
-):
-    """EnterprisesEnterpriseCredentialAuthorizationsUsernameRevokeCredentialTypePostBod
-    y
-    """
+class EnterprisesEnterpriseCredentialAuthorizationsPostBodyType(TypedDict):
+    """EnterprisesEnterpriseCredentialAuthorizationsPostBody"""
 
-    credential_type: Literal[
-        "classic_pat", "fine_grained_pat", "ssh_key", "oauth_app_token"
-    ]
-    revoke_credentials: NotRequired[bool]
+    credential_id: Union[int, str]
+    credential_type: Literal["classic_pat", "ssh_key"]
+    organizations: UniqueList[str]
 
 
-class EnterprisesEnterpriseCredentialAuthorizationsUsernameRevokeCredentialTypePostBodyTypeForResponse(
-    TypedDict
-):
-    """EnterprisesEnterpriseCredentialAuthorizationsUsernameRevokeCredentialTypePostBod
-    y
-    """
+class EnterprisesEnterpriseCredentialAuthorizationsPostBodyTypeForResponse(TypedDict):
+    """EnterprisesEnterpriseCredentialAuthorizationsPostBody"""
 
-    credential_type: Literal[
-        "classic_pat", "fine_grained_pat", "ssh_key", "oauth_app_token"
-    ]
-    revoke_credentials: NotRequired[bool]
+    credential_id: Union[int, str]
+    credential_type: Literal["classic_pat", "ssh_key"]
+    organizations: UniqueList[str]
 
 
 __all__ = (
-    "EnterprisesEnterpriseCredentialAuthorizationsUsernameRevokeCredentialTypePostBodyType",
-    "EnterprisesEnterpriseCredentialAuthorizationsUsernameRevokeCredentialTypePostBodyTypeForResponse",
+    "EnterprisesEnterpriseCredentialAuthorizationsPostBodyType",
+    "EnterprisesEnterpriseCredentialAuthorizationsPostBodyTypeForResponse",
 )

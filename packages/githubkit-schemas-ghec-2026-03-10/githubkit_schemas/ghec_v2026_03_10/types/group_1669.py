@@ -9,26 +9,49 @@ See https://github.com/github/rest-api-description for more information.
 
 from __future__ import annotations
 
-from typing_extensions import NotRequired, TypedDict
+from typing import Literal
+from typing_extensions import TypedDict
 
 
-class OrgsOrgCredentialAuthorizationsRevokeCredentialTypePostResponse202Type(TypedDict):
-    """OrgsOrgCredentialAuthorizationsRevokeCredentialTypePostResponse202"""
+class OrgsOrgCopilotFeaturePoliciesGetResponse200Type(TypedDict):
+    """OrgsOrgCopilotFeaturePoliciesGetResponse200"""
 
-    message: NotRequired[str]
-    warning: NotRequired[str]
+    default_availability: (
+        OrgsOrgCopilotFeaturePoliciesGetResponse200PropDefaultAvailabilityType
+    )
 
 
-class OrgsOrgCredentialAuthorizationsRevokeCredentialTypePostResponse202TypeForResponse(
+class OrgsOrgCopilotFeaturePoliciesGetResponse200TypeForResponse(TypedDict):
+    """OrgsOrgCopilotFeaturePoliciesGetResponse200"""
+
+    default_availability: OrgsOrgCopilotFeaturePoliciesGetResponse200PropDefaultAvailabilityTypeForResponse
+
+
+class OrgsOrgCopilotFeaturePoliciesGetResponse200PropDefaultAvailabilityType(TypedDict):
+    """OrgsOrgCopilotFeaturePoliciesGetResponse200PropDefaultAvailability
+
+    The default policy applied to newly released Copilot features and clients.
+    """
+
+    policy_state: Literal["enabled", "disabled"]
+    editable: bool
+
+
+class OrgsOrgCopilotFeaturePoliciesGetResponse200PropDefaultAvailabilityTypeForResponse(
     TypedDict
 ):
-    """OrgsOrgCredentialAuthorizationsRevokeCredentialTypePostResponse202"""
+    """OrgsOrgCopilotFeaturePoliciesGetResponse200PropDefaultAvailability
 
-    message: NotRequired[str]
-    warning: NotRequired[str]
+    The default policy applied to newly released Copilot features and clients.
+    """
+
+    policy_state: Literal["enabled", "disabled"]
+    editable: bool
 
 
 __all__ = (
-    "OrgsOrgCredentialAuthorizationsRevokeCredentialTypePostResponse202Type",
-    "OrgsOrgCredentialAuthorizationsRevokeCredentialTypePostResponse202TypeForResponse",
+    "OrgsOrgCopilotFeaturePoliciesGetResponse200PropDefaultAvailabilityType",
+    "OrgsOrgCopilotFeaturePoliciesGetResponse200PropDefaultAvailabilityTypeForResponse",
+    "OrgsOrgCopilotFeaturePoliciesGetResponse200Type",
+    "OrgsOrgCopilotFeaturePoliciesGetResponse200TypeForResponse",
 )

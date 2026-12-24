@@ -21,6 +21,7 @@ class CodeScanningAiScanEnablementUpdateType(TypedDict):
 
     pr_scan: NotRequired[Literal["enabled", "disabled"]]
     repository_scan: NotRequired[Literal["enabled", "disabled"]]
+    scheduled_repository_scan: NotRequired[Literal["enabled", "disabled"]]
 
 
 class CodeScanningAiScanEnablementUpdateTypeForResponse(TypedDict):
@@ -31,6 +32,7 @@ class CodeScanningAiScanEnablementUpdateTypeForResponse(TypedDict):
 
     pr_scan: NotRequired[Literal["enabled", "disabled"]]
     repository_scan: NotRequired[Literal["enabled", "disabled"]]
+    scheduled_repository_scan: NotRequired[Literal["enabled", "disabled"]]
 
 
 __all__ = (

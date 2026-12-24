@@ -12,16 +12,18 @@ from __future__ import annotations
 from pydantic import Field
 
 from githubkit.compat import GitHubModel, model_rebuild
+from githubkit.typing import Missing
+from githubkit.utils import UNSET
 
 
-class ApplicationsClientIdTokenDeleteBody(GitHubModel):
-    """ApplicationsClientIdTokenDeleteBody"""
+class AppGetResponse503(GitHubModel):
+    """AppGetResponse503"""
 
-    access_token: str = Field(
-        description="The OAuth access token used to authenticate to the GitHub API."
-    )
+    code: Missing[str] = Field(default=UNSET)
+    message: Missing[str] = Field(default=UNSET)
+    documentation_url: Missing[str] = Field(default=UNSET)
 
 
-model_rebuild(ApplicationsClientIdTokenDeleteBody)
+model_rebuild(AppGetResponse503)
 
-__all__ = ("ApplicationsClientIdTokenDeleteBody",)
+__all__ = ("AppGetResponse503",)

@@ -23,9 +23,10 @@ from .group_0261 import RepositoryRuleCodeQualityPropParameters
 class RepositoryRuleCodeQuality(GitHubModel):
     """code_quality
 
-    Choose which severity levels of code quality results should block pull request
-    merges. When configured, a code quality analysis must be done on the pull
-    request before the changes can be merged.
+    Choose which severity levels of code quality findings block pull request merges.
+    When Code Quality is enabled, merges wait for analysis to finish, and findings
+    at or above the selected severity must be fixed or dismissed. If Code Quality
+    isn't enabled on the repository, this rule has no effect.
     """
 
     type: Literal["code_quality"] = Field()

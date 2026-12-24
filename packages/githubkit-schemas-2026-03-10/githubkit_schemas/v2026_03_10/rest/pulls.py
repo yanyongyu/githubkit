@@ -33,6 +33,7 @@ if TYPE_CHECKING:
         CopilotCodeReviewRequest,
         DiffEntry,
         PullRequest,
+        PullRequestArtifact,
         PullRequestMergeAsyncResult,
         PullRequestMergeResult,
         PullRequestReview,
@@ -40,6 +41,7 @@ if TYPE_CHECKING:
         PullRequestReviewRequest,
         PullRequestSimple,
         PullRequestStackMinimal,
+        ReposOwnerRepoPullsPullNumberArtifactsIdentifierGetResponse200,
         ReposOwnerRepoPullsPullNumberUpdateBranchPutResponse202,
         ReposOwnerRepoStacksPostResponse201,
         ReposOwnerRepoStacksStackNumberAddPostResponse200,
@@ -51,6 +53,7 @@ if TYPE_CHECKING:
         CommitTypeForResponse,
         CopilotCodeReviewRequestTypeForResponse,
         DiffEntryTypeForResponse,
+        PullRequestArtifactTypeForResponse,
         PullRequestMergeAsyncResultTypeForResponse,
         PullRequestMergeResultTypeForResponse,
         PullRequestReviewCommentTypeForResponse,
@@ -61,6 +64,10 @@ if TYPE_CHECKING:
         PullRequestTypeForResponse,
         ReposOwnerRepoPullsCommentsCommentIdPatchBodyType,
         ReposOwnerRepoPullsPostBodyType,
+        ReposOwnerRepoPullsPullNumberArtifactsIdentifierGetResponse200TypeForResponse,
+        ReposOwnerRepoPullsPullNumberArtifactsIdentifierPatchBodyAnyof0Type,
+        ReposOwnerRepoPullsPullNumberArtifactsIdentifierPatchBodyAnyof1Type,
+        ReposOwnerRepoPullsPullNumberArtifactsIdentifierPutBodyType,
         ReposOwnerRepoPullsPullNumberCommentsCommentIdRepliesPostBodyType,
         ReposOwnerRepoPullsPullNumberCommentsPostBodyType,
         ReposOwnerRepoPullsPullNumberCopilotCodeReviewPostBodyType,
@@ -885,6 +892,13 @@ class PullsClient:
 
         Pass the appropriate [media type](https://docs.github.com/rest/using-the-rest-api/getting-started-with-the-rest-api#media-types) to fetch diff and patch formats.
 
+        When fine-grained repository permissions are required, the required permission depends on whether the request includes the diff media type:
+
+        - Requests that include a diff media type (for example, `application/vnd.github.diff`) require the "Contents" repository permission (read).
+        - Requests without a diff media type, including JSON and patch (`application/vnd.github.patch`), require the "Pull requests" repository permission (read).
+
+        "Contents" read permission doesn't authorize JSON or patch responses.
+
         This endpoint supports the following custom media types. For more information, see "[Media types](https://docs.github.com/rest/using-the-rest-api/getting-started-with-the-rest-api#media-types)."
 
         - **`application/vnd.github.raw+json`**: Returns the raw markdown body. Response will include `body`. This is the default if you do not pass any specific media type.
@@ -896,12 +910,7 @@ class PullsClient:
         See also: https://docs.github.com/rest/pulls/pulls#get-a-pull-request
         """
 
-        from ..models import (
-            BasicError,
-            EventsGetResponse503,
-            PullRequest,
-            ValidationError,
-        )
+        from ..models import AppGetResponse503, BasicError, PullRequest, ValidationError
 
         url = f"/repos/{owner}/{repo}/pulls/{pull_number}"
 
@@ -918,7 +927,7 @@ class PullsClient:
                 "406": BasicError,
                 "422": ValidationError,
                 "500": BasicError,
-                "503": EventsGetResponse503,
+                "503": AppGetResponse503,
             },
         )
 
@@ -951,6 +960,13 @@ class PullsClient:
 
         Pass the appropriate [media type](https://docs.github.com/rest/using-the-rest-api/getting-started-with-the-rest-api#media-types) to fetch diff and patch formats.
 
+        When fine-grained repository permissions are required, the required permission depends on whether the request includes the diff media type:
+
+        - Requests that include a diff media type (for example, `application/vnd.github.diff`) require the "Contents" repository permission (read).
+        - Requests without a diff media type, including JSON and patch (`application/vnd.github.patch`), require the "Pull requests" repository permission (read).
+
+        "Contents" read permission doesn't authorize JSON or patch responses.
+
         This endpoint supports the following custom media types. For more information, see "[Media types](https://docs.github.com/rest/using-the-rest-api/getting-started-with-the-rest-api#media-types)."
 
         - **`application/vnd.github.raw+json`**: Returns the raw markdown body. Response will include `body`. This is the default if you do not pass any specific media type.
@@ -962,12 +978,7 @@ class PullsClient:
         See also: https://docs.github.com/rest/pulls/pulls#get-a-pull-request
         """
 
-        from ..models import (
-            BasicError,
-            EventsGetResponse503,
-            PullRequest,
-            ValidationError,
-        )
+        from ..models import AppGetResponse503, BasicError, PullRequest, ValidationError
 
         url = f"/repos/{owner}/{repo}/pulls/{pull_number}"
 
@@ -984,7 +995,7 @@ class PullsClient:
                 "406": BasicError,
                 "422": ValidationError,
                 "500": BasicError,
-                "503": EventsGetResponse503,
+                "503": AppGetResponse503,
             },
         )
 
@@ -1167,6 +1178,798 @@ class PullsClient:
             error_models={
                 "422": ValidationError,
                 "403": BasicError,
+            },
+        )
+
+    def list_pull_request_artifacts(
+        self,
+        owner: str,
+        repo: str,
+        pull_number: int,
+        *,
+        commit_oid: Missing[str] = UNSET,
+        page: Missing[int] = UNSET,
+        per_page: Missing[int] = UNSET,
+        headers: Mapping[str, str] | None = None,
+        stream: bool = False,
+    ) -> Response[list[PullRequestArtifact], list[PullRequestArtifactTypeForResponse]]:
+        """pulls/list-pull-request-artifacts
+
+        GET /repos/{owner}/{repo}/pulls/{pull_number}/artifacts
+
+        > [!NOTE]
+        > This endpoint is in public preview and is subject to change.
+
+        Lists artifacts attached to a pull request.
+        Authentication is required, including for public repositories.
+        Results are paginated using the `page` and `per_page` parameters and `Link` headers.
+
+        By default, returns the newest retained version of each artifact matching the
+        pull request's current head commit. If an artifact has no matching version,
+        returns its newest retained version without a commit association instead.
+        Artifacts with neither are omitted. Both timestamps describe the selected version. Use `all` to select
+        the newest retained version of each artifact regardless of commit.
+
+        See also: https://docs.github.com/rest/pulls/artifacts#list-pull-request-artifacts
+        """
+
+        from ..models import (
+            AppGetResponse503,
+            BasicError,
+            PullRequestArtifact,
+            ValidationErrorSimple,
+        )
+
+        url = f"/repos/{owner}/{repo}/pulls/{pull_number}/artifacts"
+
+        params = {
+            "commit_oid": commit_oid,
+            "page": page,
+            "per_page": per_page,
+        }
+
+        headers = {"X-GitHub-Api-Version": self._REST_API_VERSION, **(headers or {})}
+
+        return self._github.request(
+            "GET",
+            url,
+            params=exclude_unset(parse_query_params(params)),
+            headers=exclude_unset(headers),
+            stream=stream,
+            response_model=list[PullRequestArtifact],
+            error_models={
+                "404": BasicError,
+                "422": ValidationErrorSimple,
+                "503": AppGetResponse503,
+            },
+        )
+
+    async def async_list_pull_request_artifacts(
+        self,
+        owner: str,
+        repo: str,
+        pull_number: int,
+        *,
+        commit_oid: Missing[str] = UNSET,
+        page: Missing[int] = UNSET,
+        per_page: Missing[int] = UNSET,
+        headers: Mapping[str, str] | None = None,
+        stream: bool = False,
+    ) -> Response[list[PullRequestArtifact], list[PullRequestArtifactTypeForResponse]]:
+        """pulls/list-pull-request-artifacts
+
+        GET /repos/{owner}/{repo}/pulls/{pull_number}/artifacts
+
+        > [!NOTE]
+        > This endpoint is in public preview and is subject to change.
+
+        Lists artifacts attached to a pull request.
+        Authentication is required, including for public repositories.
+        Results are paginated using the `page` and `per_page` parameters and `Link` headers.
+
+        By default, returns the newest retained version of each artifact matching the
+        pull request's current head commit. If an artifact has no matching version,
+        returns its newest retained version without a commit association instead.
+        Artifacts with neither are omitted. Both timestamps describe the selected version. Use `all` to select
+        the newest retained version of each artifact regardless of commit.
+
+        See also: https://docs.github.com/rest/pulls/artifacts#list-pull-request-artifacts
+        """
+
+        from ..models import (
+            AppGetResponse503,
+            BasicError,
+            PullRequestArtifact,
+            ValidationErrorSimple,
+        )
+
+        url = f"/repos/{owner}/{repo}/pulls/{pull_number}/artifacts"
+
+        params = {
+            "commit_oid": commit_oid,
+            "page": page,
+            "per_page": per_page,
+        }
+
+        headers = {"X-GitHub-Api-Version": self._REST_API_VERSION, **(headers or {})}
+
+        return await self._github.arequest(
+            "GET",
+            url,
+            params=exclude_unset(parse_query_params(params)),
+            headers=exclude_unset(headers),
+            stream=stream,
+            response_model=list[PullRequestArtifact],
+            error_models={
+                "404": BasicError,
+                "422": ValidationErrorSimple,
+                "503": AppGetResponse503,
+            },
+        )
+
+    def get_pull_request_artifact(
+        self,
+        owner: str,
+        repo: str,
+        pull_number: int,
+        identifier: str,
+        *,
+        page: Missing[int] = UNSET,
+        per_page: Missing[int] = UNSET,
+        headers: Mapping[str, str] | None = None,
+        stream: bool = False,
+    ) -> Response[
+        ReposOwnerRepoPullsPullNumberArtifactsIdentifierGetResponse200,
+        ReposOwnerRepoPullsPullNumberArtifactsIdentifierGetResponse200TypeForResponse,
+    ]:
+        """pulls/get-pull-request-artifact
+
+        GET /repos/{owner}/{repo}/pulls/{pull_number}/artifacts/{identifier}
+
+        > [!NOTE]
+        > This endpoint is in public preview and is subject to change.
+
+        Gets any artifact on a pull request by its number, along with a page of its retained versions ordered
+        from newest to oldest. Authentication is required, including for public repositories.
+        Artifacts can only be fetched by number: a value that is not made up only of digits returns `404`.
+
+        See also: https://docs.github.com/rest/pulls/artifacts#get-a-pull-request-artifact
+        """
+
+        from ..models import (
+            AppGetResponse503,
+            BasicError,
+            ReposOwnerRepoPullsPullNumberArtifactsIdentifierGetResponse200,
+            ValidationErrorSimple,
+        )
+
+        url = f"/repos/{owner}/{repo}/pulls/{pull_number}/artifacts/{identifier}"
+
+        params = {
+            "page": page,
+            "per_page": per_page,
+        }
+
+        headers = {"X-GitHub-Api-Version": self._REST_API_VERSION, **(headers or {})}
+
+        return self._github.request(
+            "GET",
+            url,
+            params=exclude_unset(parse_query_params(params)),
+            headers=exclude_unset(headers),
+            stream=stream,
+            response_model=ReposOwnerRepoPullsPullNumberArtifactsIdentifierGetResponse200,
+            error_models={
+                "404": BasicError,
+                "422": ValidationErrorSimple,
+                "503": AppGetResponse503,
+            },
+        )
+
+    async def async_get_pull_request_artifact(
+        self,
+        owner: str,
+        repo: str,
+        pull_number: int,
+        identifier: str,
+        *,
+        page: Missing[int] = UNSET,
+        per_page: Missing[int] = UNSET,
+        headers: Mapping[str, str] | None = None,
+        stream: bool = False,
+    ) -> Response[
+        ReposOwnerRepoPullsPullNumberArtifactsIdentifierGetResponse200,
+        ReposOwnerRepoPullsPullNumberArtifactsIdentifierGetResponse200TypeForResponse,
+    ]:
+        """pulls/get-pull-request-artifact
+
+        GET /repos/{owner}/{repo}/pulls/{pull_number}/artifacts/{identifier}
+
+        > [!NOTE]
+        > This endpoint is in public preview and is subject to change.
+
+        Gets any artifact on a pull request by its number, along with a page of its retained versions ordered
+        from newest to oldest. Authentication is required, including for public repositories.
+        Artifacts can only be fetched by number: a value that is not made up only of digits returns `404`.
+
+        See also: https://docs.github.com/rest/pulls/artifacts#get-a-pull-request-artifact
+        """
+
+        from ..models import (
+            AppGetResponse503,
+            BasicError,
+            ReposOwnerRepoPullsPullNumberArtifactsIdentifierGetResponse200,
+            ValidationErrorSimple,
+        )
+
+        url = f"/repos/{owner}/{repo}/pulls/{pull_number}/artifacts/{identifier}"
+
+        params = {
+            "page": page,
+            "per_page": per_page,
+        }
+
+        headers = {"X-GitHub-Api-Version": self._REST_API_VERSION, **(headers or {})}
+
+        return await self._github.arequest(
+            "GET",
+            url,
+            params=exclude_unset(parse_query_params(params)),
+            headers=exclude_unset(headers),
+            stream=stream,
+            response_model=ReposOwnerRepoPullsPullNumberArtifactsIdentifierGetResponse200,
+            error_models={
+                "404": BasicError,
+                "422": ValidationErrorSimple,
+                "503": AppGetResponse503,
+            },
+        )
+
+    @overload
+    def create_or_update_pull_request_artifact(
+        self,
+        owner: str,
+        repo: str,
+        pull_number: int,
+        identifier: str,
+        *,
+        headers: Mapping[str, str] | None = None,
+        stream: bool = False,
+        data: ReposOwnerRepoPullsPullNumberArtifactsIdentifierPutBodyType,
+    ) -> Response[PullRequestArtifact, PullRequestArtifactTypeForResponse]: ...
+
+    @overload
+    def create_or_update_pull_request_artifact(
+        self,
+        owner: str,
+        repo: str,
+        pull_number: int,
+        identifier: str,
+        *,
+        data: UnsetType = UNSET,
+        headers: Mapping[str, str] | None = None,
+        stream: bool = False,
+        type: Missing[Literal["generic", "embedded_html"]] = UNSET,
+        body: str,
+        commit_oid: Missing[str] = UNSET,
+    ) -> Response[PullRequestArtifact, PullRequestArtifactTypeForResponse]: ...
+
+    def create_or_update_pull_request_artifact(
+        self,
+        owner: str,
+        repo: str,
+        pull_number: int,
+        identifier: str,
+        *,
+        headers: Mapping[str, str] | None = None,
+        stream: bool = False,
+        data: Missing[
+            ReposOwnerRepoPullsPullNumberArtifactsIdentifierPutBodyType
+        ] = UNSET,
+        **kwargs,
+    ) -> Response[PullRequestArtifact, PullRequestArtifactTypeForResponse]:
+        """pulls/create-or-update-pull-request-artifact
+
+        PUT /repos/{owner}/{repo}/pulls/{pull_number}/artifacts/{identifier}
+
+        > [!NOTE]
+        > This endpoint is in public preview and is subject to change.
+
+        Creates or updates the authenticated caller's artifact with the given name on a pull request.
+        Authentication and permission to write pull request artifacts are required.
+        Artifacts can only be created or replaced by name: a value made up only of digits returns `422`.
+
+        Set `type` to `embedded_html` and provide HTML source in `body` to create or update an HTML artifact.
+        An omitted type defaults to `generic` on both creation and update.
+        The type cannot be changed; omitting it when updating an HTML artifact returns a conflict.
+
+        See also: https://docs.github.com/rest/pulls/artifacts#create-or-update-a-pull-request-artifact
+        """
+
+        from ..models import (
+            AppGetResponse503,
+            BasicError,
+            PullRequestArtifact,
+            ReposOwnerRepoPullsPullNumberArtifactsIdentifierPutBody,
+            ValidationErrorSimple,
+        )
+
+        url = f"/repos/{owner}/{repo}/pulls/{pull_number}/artifacts/{identifier}"
+
+        headers = {
+            "Content-Type": "application/json",
+            "X-GitHub-Api-Version": self._REST_API_VERSION,
+            **(headers or {}),
+        }
+
+        json = kwargs if data is UNSET else data
+        if self._github.config.rest_api_validate_body:
+            json = type_validate_python(
+                ReposOwnerRepoPullsPullNumberArtifactsIdentifierPutBody, json
+            )
+        json = model_dump(json) if isinstance(json, BaseModel) else json
+
+        return self._github.request(
+            "PUT",
+            url,
+            json=exclude_unset(json),
+            headers=exclude_unset(headers),
+            stream=stream,
+            response_model=PullRequestArtifact,
+            error_models={
+                "400": BasicError,
+                "404": BasicError,
+                "409": BasicError,
+                "422": ValidationErrorSimple,
+                "429": BasicError,
+                "500": BasicError,
+                "503": AppGetResponse503,
+            },
+        )
+
+    @overload
+    async def async_create_or_update_pull_request_artifact(
+        self,
+        owner: str,
+        repo: str,
+        pull_number: int,
+        identifier: str,
+        *,
+        headers: Mapping[str, str] | None = None,
+        stream: bool = False,
+        data: ReposOwnerRepoPullsPullNumberArtifactsIdentifierPutBodyType,
+    ) -> Response[PullRequestArtifact, PullRequestArtifactTypeForResponse]: ...
+
+    @overload
+    async def async_create_or_update_pull_request_artifact(
+        self,
+        owner: str,
+        repo: str,
+        pull_number: int,
+        identifier: str,
+        *,
+        data: UnsetType = UNSET,
+        headers: Mapping[str, str] | None = None,
+        stream: bool = False,
+        type: Missing[Literal["generic", "embedded_html"]] = UNSET,
+        body: str,
+        commit_oid: Missing[str] = UNSET,
+    ) -> Response[PullRequestArtifact, PullRequestArtifactTypeForResponse]: ...
+
+    async def async_create_or_update_pull_request_artifact(
+        self,
+        owner: str,
+        repo: str,
+        pull_number: int,
+        identifier: str,
+        *,
+        headers: Mapping[str, str] | None = None,
+        stream: bool = False,
+        data: Missing[
+            ReposOwnerRepoPullsPullNumberArtifactsIdentifierPutBodyType
+        ] = UNSET,
+        **kwargs,
+    ) -> Response[PullRequestArtifact, PullRequestArtifactTypeForResponse]:
+        """pulls/create-or-update-pull-request-artifact
+
+        PUT /repos/{owner}/{repo}/pulls/{pull_number}/artifacts/{identifier}
+
+        > [!NOTE]
+        > This endpoint is in public preview and is subject to change.
+
+        Creates or updates the authenticated caller's artifact with the given name on a pull request.
+        Authentication and permission to write pull request artifacts are required.
+        Artifacts can only be created or replaced by name: a value made up only of digits returns `422`.
+
+        Set `type` to `embedded_html` and provide HTML source in `body` to create or update an HTML artifact.
+        An omitted type defaults to `generic` on both creation and update.
+        The type cannot be changed; omitting it when updating an HTML artifact returns a conflict.
+
+        See also: https://docs.github.com/rest/pulls/artifacts#create-or-update-a-pull-request-artifact
+        """
+
+        from ..models import (
+            AppGetResponse503,
+            BasicError,
+            PullRequestArtifact,
+            ReposOwnerRepoPullsPullNumberArtifactsIdentifierPutBody,
+            ValidationErrorSimple,
+        )
+
+        url = f"/repos/{owner}/{repo}/pulls/{pull_number}/artifacts/{identifier}"
+
+        headers = {
+            "Content-Type": "application/json",
+            "X-GitHub-Api-Version": self._REST_API_VERSION,
+            **(headers or {}),
+        }
+
+        json = kwargs if data is UNSET else data
+        if self._github.config.rest_api_validate_body:
+            json = type_validate_python(
+                ReposOwnerRepoPullsPullNumberArtifactsIdentifierPutBody, json
+            )
+        json = model_dump(json) if isinstance(json, BaseModel) else json
+
+        return await self._github.arequest(
+            "PUT",
+            url,
+            json=exclude_unset(json),
+            headers=exclude_unset(headers),
+            stream=stream,
+            response_model=PullRequestArtifact,
+            error_models={
+                "400": BasicError,
+                "404": BasicError,
+                "409": BasicError,
+                "422": ValidationErrorSimple,
+                "429": BasicError,
+                "500": BasicError,
+                "503": AppGetResponse503,
+            },
+        )
+
+    def delete_pull_request_artifact(
+        self,
+        owner: str,
+        repo: str,
+        pull_number: int,
+        identifier: str,
+        *,
+        headers: Mapping[str, str] | None = None,
+        stream: bool = False,
+    ) -> Response:
+        """pulls/delete-pull-request-artifact
+
+        DELETE /repos/{owner}/{repo}/pulls/{pull_number}/artifacts/{identifier}
+
+        > [!NOTE]
+        > This endpoint is in public preview and is subject to change.
+
+        Deletes any artifact on a pull request by its number, or the authenticated caller's own artifact by its exact name.
+        The caller must have write access.
+        When deleting by name, returns `404` if no artifact matches both the name and
+        creator, or `409` without deleting anything if multiple artifacts match.
+
+        See also: https://docs.github.com/rest/pulls/artifacts#delete-a-pull-request-artifact
+        """
+
+        from ..models import AppGetResponse503, BasicError, ValidationErrorSimple
+
+        url = f"/repos/{owner}/{repo}/pulls/{pull_number}/artifacts/{identifier}"
+
+        headers = {"X-GitHub-Api-Version": self._REST_API_VERSION, **(headers or {})}
+
+        return self._github.request(
+            "DELETE",
+            url,
+            headers=exclude_unset(headers),
+            stream=stream,
+            error_models={
+                "404": BasicError,
+                "409": BasicError,
+                "422": ValidationErrorSimple,
+                "429": BasicError,
+                "503": AppGetResponse503,
+            },
+        )
+
+    async def async_delete_pull_request_artifact(
+        self,
+        owner: str,
+        repo: str,
+        pull_number: int,
+        identifier: str,
+        *,
+        headers: Mapping[str, str] | None = None,
+        stream: bool = False,
+    ) -> Response:
+        """pulls/delete-pull-request-artifact
+
+        DELETE /repos/{owner}/{repo}/pulls/{pull_number}/artifacts/{identifier}
+
+        > [!NOTE]
+        > This endpoint is in public preview and is subject to change.
+
+        Deletes any artifact on a pull request by its number, or the authenticated caller's own artifact by its exact name.
+        The caller must have write access.
+        When deleting by name, returns `404` if no artifact matches both the name and
+        creator, or `409` without deleting anything if multiple artifacts match.
+
+        See also: https://docs.github.com/rest/pulls/artifacts#delete-a-pull-request-artifact
+        """
+
+        from ..models import AppGetResponse503, BasicError, ValidationErrorSimple
+
+        url = f"/repos/{owner}/{repo}/pulls/{pull_number}/artifacts/{identifier}"
+
+        headers = {"X-GitHub-Api-Version": self._REST_API_VERSION, **(headers or {})}
+
+        return await self._github.arequest(
+            "DELETE",
+            url,
+            headers=exclude_unset(headers),
+            stream=stream,
+            error_models={
+                "404": BasicError,
+                "409": BasicError,
+                "422": ValidationErrorSimple,
+                "429": BasicError,
+                "503": AppGetResponse503,
+            },
+        )
+
+    @overload
+    def update_pull_request_artifact(
+        self,
+        owner: str,
+        repo: str,
+        pull_number: int,
+        identifier: str,
+        *,
+        headers: Mapping[str, str] | None = None,
+        stream: bool = False,
+        data: Union[
+            ReposOwnerRepoPullsPullNumberArtifactsIdentifierPatchBodyAnyof0Type,
+            ReposOwnerRepoPullsPullNumberArtifactsIdentifierPatchBodyAnyof1Type,
+        ],
+    ) -> Response[PullRequestArtifact, PullRequestArtifactTypeForResponse]: ...
+
+    @overload
+    def update_pull_request_artifact(
+        self,
+        owner: str,
+        repo: str,
+        pull_number: int,
+        identifier: str,
+        *,
+        data: UnsetType = UNSET,
+        headers: Mapping[str, str] | None = None,
+        stream: bool = False,
+        body: str,
+        commit_oid: Missing[str] = UNSET,
+    ) -> Response[PullRequestArtifact, PullRequestArtifactTypeForResponse]: ...
+
+    @overload
+    def update_pull_request_artifact(
+        self,
+        owner: str,
+        repo: str,
+        pull_number: int,
+        identifier: str,
+        *,
+        data: UnsetType = UNSET,
+        headers: Mapping[str, str] | None = None,
+        stream: bool = False,
+        body: Missing[str] = UNSET,
+        commit_oid: str,
+    ) -> Response[PullRequestArtifact, PullRequestArtifactTypeForResponse]: ...
+
+    def update_pull_request_artifact(
+        self,
+        owner: str,
+        repo: str,
+        pull_number: int,
+        identifier: str,
+        *,
+        headers: Mapping[str, str] | None = None,
+        stream: bool = False,
+        data: Missing[
+            Union[
+                ReposOwnerRepoPullsPullNumberArtifactsIdentifierPatchBodyAnyof0Type,
+                ReposOwnerRepoPullsPullNumberArtifactsIdentifierPatchBodyAnyof1Type,
+            ]
+        ] = UNSET,
+        **kwargs,
+    ) -> Response[PullRequestArtifact, PullRequestArtifactTypeForResponse]:
+        """pulls/update-pull-request-artifact
+
+        PATCH /repos/{owner}/{repo}/pulls/{pull_number}/artifacts/{identifier}
+
+        > [!NOTE]
+        > This endpoint is in public preview and is subject to change.
+
+        Updates the content or commit association of any artifact on a pull request by its number, or of the
+        authenticated caller's own artifact by its exact name. Each update adds a new version.
+        The caller must have write access. The artifact's name and type cannot be changed.
+
+        When updating by name, returns `404` if no artifact matches both the name and creator, or `409` without
+        updating anything if multiple artifacts match.
+
+        See also: https://docs.github.com/rest/pulls/artifacts#update-a-pull-request-artifact
+        """
+
+        from typing import Union
+
+        from ..models import (
+            AppGetResponse503,
+            BasicError,
+            PullRequestArtifact,
+            ReposOwnerRepoPullsPullNumberArtifactsIdentifierPatchBodyAnyof0,
+            ReposOwnerRepoPullsPullNumberArtifactsIdentifierPatchBodyAnyof1,
+            ValidationErrorSimple,
+        )
+
+        url = f"/repos/{owner}/{repo}/pulls/{pull_number}/artifacts/{identifier}"
+
+        headers = {
+            "Content-Type": "application/json",
+            "X-GitHub-Api-Version": self._REST_API_VERSION,
+            **(headers or {}),
+        }
+
+        json = kwargs if data is UNSET else data
+        if self._github.config.rest_api_validate_body:
+            json = type_validate_python(
+                Union[
+                    ReposOwnerRepoPullsPullNumberArtifactsIdentifierPatchBodyAnyof0,
+                    ReposOwnerRepoPullsPullNumberArtifactsIdentifierPatchBodyAnyof1,
+                ],
+                json,
+            )
+        json = model_dump(json) if isinstance(json, BaseModel) else json
+
+        return self._github.request(
+            "PATCH",
+            url,
+            json=exclude_unset(json),
+            headers=exclude_unset(headers),
+            stream=stream,
+            response_model=PullRequestArtifact,
+            error_models={
+                "400": BasicError,
+                "404": BasicError,
+                "409": BasicError,
+                "422": ValidationErrorSimple,
+                "429": BasicError,
+                "503": AppGetResponse503,
+            },
+        )
+
+    @overload
+    async def async_update_pull_request_artifact(
+        self,
+        owner: str,
+        repo: str,
+        pull_number: int,
+        identifier: str,
+        *,
+        headers: Mapping[str, str] | None = None,
+        stream: bool = False,
+        data: Union[
+            ReposOwnerRepoPullsPullNumberArtifactsIdentifierPatchBodyAnyof0Type,
+            ReposOwnerRepoPullsPullNumberArtifactsIdentifierPatchBodyAnyof1Type,
+        ],
+    ) -> Response[PullRequestArtifact, PullRequestArtifactTypeForResponse]: ...
+
+    @overload
+    async def async_update_pull_request_artifact(
+        self,
+        owner: str,
+        repo: str,
+        pull_number: int,
+        identifier: str,
+        *,
+        data: UnsetType = UNSET,
+        headers: Mapping[str, str] | None = None,
+        stream: bool = False,
+        body: str,
+        commit_oid: Missing[str] = UNSET,
+    ) -> Response[PullRequestArtifact, PullRequestArtifactTypeForResponse]: ...
+
+    @overload
+    async def async_update_pull_request_artifact(
+        self,
+        owner: str,
+        repo: str,
+        pull_number: int,
+        identifier: str,
+        *,
+        data: UnsetType = UNSET,
+        headers: Mapping[str, str] | None = None,
+        stream: bool = False,
+        body: Missing[str] = UNSET,
+        commit_oid: str,
+    ) -> Response[PullRequestArtifact, PullRequestArtifactTypeForResponse]: ...
+
+    async def async_update_pull_request_artifact(
+        self,
+        owner: str,
+        repo: str,
+        pull_number: int,
+        identifier: str,
+        *,
+        headers: Mapping[str, str] | None = None,
+        stream: bool = False,
+        data: Missing[
+            Union[
+                ReposOwnerRepoPullsPullNumberArtifactsIdentifierPatchBodyAnyof0Type,
+                ReposOwnerRepoPullsPullNumberArtifactsIdentifierPatchBodyAnyof1Type,
+            ]
+        ] = UNSET,
+        **kwargs,
+    ) -> Response[PullRequestArtifact, PullRequestArtifactTypeForResponse]:
+        """pulls/update-pull-request-artifact
+
+        PATCH /repos/{owner}/{repo}/pulls/{pull_number}/artifacts/{identifier}
+
+        > [!NOTE]
+        > This endpoint is in public preview and is subject to change.
+
+        Updates the content or commit association of any artifact on a pull request by its number, or of the
+        authenticated caller's own artifact by its exact name. Each update adds a new version.
+        The caller must have write access. The artifact's name and type cannot be changed.
+
+        When updating by name, returns `404` if no artifact matches both the name and creator, or `409` without
+        updating anything if multiple artifacts match.
+
+        See also: https://docs.github.com/rest/pulls/artifacts#update-a-pull-request-artifact
+        """
+
+        from typing import Union
+
+        from ..models import (
+            AppGetResponse503,
+            BasicError,
+            PullRequestArtifact,
+            ReposOwnerRepoPullsPullNumberArtifactsIdentifierPatchBodyAnyof0,
+            ReposOwnerRepoPullsPullNumberArtifactsIdentifierPatchBodyAnyof1,
+            ValidationErrorSimple,
+        )
+
+        url = f"/repos/{owner}/{repo}/pulls/{pull_number}/artifacts/{identifier}"
+
+        headers = {
+            "Content-Type": "application/json",
+            "X-GitHub-Api-Version": self._REST_API_VERSION,
+            **(headers or {}),
+        }
+
+        json = kwargs if data is UNSET else data
+        if self._github.config.rest_api_validate_body:
+            json = type_validate_python(
+                Union[
+                    ReposOwnerRepoPullsPullNumberArtifactsIdentifierPatchBodyAnyof0,
+                    ReposOwnerRepoPullsPullNumberArtifactsIdentifierPatchBodyAnyof1,
+                ],
+                json,
+            )
+        json = model_dump(json) if isinstance(json, BaseModel) else json
+
+        return await self._github.arequest(
+            "PATCH",
+            url,
+            json=exclude_unset(json),
+            headers=exclude_unset(headers),
+            stream=stream,
+            response_model=PullRequestArtifact,
+            error_models={
+                "400": BasicError,
+                "404": BasicError,
+                "409": BasicError,
+                "422": ValidationErrorSimple,
+                "429": BasicError,
+                "503": AppGetResponse503,
             },
         )
 
@@ -2023,12 +2826,7 @@ class PullsClient:
         See also: https://docs.github.com/rest/pulls/pulls#list-pull-requests-files
         """
 
-        from ..models import (
-            BasicError,
-            DiffEntry,
-            EventsGetResponse503,
-            ValidationError,
-        )
+        from ..models import AppGetResponse503, BasicError, DiffEntry, ValidationError
 
         url = f"/repos/{owner}/{repo}/pulls/{pull_number}/files"
 
@@ -2049,7 +2847,7 @@ class PullsClient:
             error_models={
                 "422": ValidationError,
                 "500": BasicError,
-                "503": EventsGetResponse503,
+                "503": AppGetResponse503,
             },
         )
 
@@ -2076,12 +2874,7 @@ class PullsClient:
         See also: https://docs.github.com/rest/pulls/pulls#list-pull-requests-files
         """
 
-        from ..models import (
-            BasicError,
-            DiffEntry,
-            EventsGetResponse503,
-            ValidationError,
-        )
+        from ..models import AppGetResponse503, BasicError, DiffEntry, ValidationError
 
         url = f"/repos/{owner}/{repo}/pulls/{pull_number}/files"
 
@@ -2102,7 +2895,7 @@ class PullsClient:
             error_models={
                 "422": ValidationError,
                 "500": BasicError,
-                "503": EventsGetResponse503,
+                "503": AppGetResponse503,
             },
         )
 
@@ -2826,8 +3619,8 @@ class PullsClient:
         from typing import Union
 
         from ..models import (
+            AppGetResponse503,
             BasicError,
-            EventsGetResponse503,
             PullRequestSimple,
             ReposOwnerRepoPullsPullNumberRequestedReviewersPostBodyAnyof0,
             ReposOwnerRepoPullsPullNumberRequestedReviewersPostBodyAnyof1,
@@ -2861,7 +3654,7 @@ class PullsClient:
             response_model=PullRequestSimple,
             error_models={
                 "403": BasicError,
-                "503": EventsGetResponse503,
+                "503": AppGetResponse503,
             },
         )
 
@@ -2939,8 +3732,8 @@ class PullsClient:
         from typing import Union
 
         from ..models import (
+            AppGetResponse503,
             BasicError,
-            EventsGetResponse503,
             PullRequestSimple,
             ReposOwnerRepoPullsPullNumberRequestedReviewersPostBodyAnyof0,
             ReposOwnerRepoPullsPullNumberRequestedReviewersPostBodyAnyof1,
@@ -2974,7 +3767,7 @@ class PullsClient:
             response_model=PullRequestSimple,
             error_models={
                 "403": BasicError,
-                "503": EventsGetResponse503,
+                "503": AppGetResponse503,
             },
         )
 

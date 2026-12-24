@@ -9,207 +9,175 @@ See https://github.com/github/rest-api-description for more information.
 
 from __future__ import annotations
 
-from typing import Literal, Union
+import datetime as _dt
 from typing_extensions import NotRequired, TypedDict
 
-from .group_0147 import (
-    RepositoryRulesetBypassActorType,
-    RepositoryRulesetBypassActorTypeForResponse,
-)
-from .group_0150 import (
-    EnterpriseRulesetConditionsOneof0Type,
-    EnterpriseRulesetConditionsOneof0TypeForResponse,
-)
-from .group_0151 import (
-    EnterpriseRulesetConditionsOneof1Type,
-    EnterpriseRulesetConditionsOneof1TypeForResponse,
-)
-from .group_0152 import (
-    EnterpriseRulesetConditionsOneof2Type,
-    EnterpriseRulesetConditionsOneof2TypeForResponse,
-)
-from .group_0153 import (
-    EnterpriseRulesetConditionsOneof3Type,
-    EnterpriseRulesetConditionsOneof3TypeForResponse,
-)
-from .group_0154 import (
-    EnterpriseRulesetConditionsOneof4Type,
-    EnterpriseRulesetConditionsOneof4TypeForResponse,
-)
-from .group_0155 import (
-    EnterpriseRulesetConditionsOneof5Type,
-    EnterpriseRulesetConditionsOneof5TypeForResponse,
-)
-from .group_0156 import (
-    RepositoryRuleCreationType,
-    RepositoryRuleCreationTypeForResponse,
-    RepositoryRuleDeletionType,
-    RepositoryRuleDeletionTypeForResponse,
-    RepositoryRuleNonFastForwardType,
-    RepositoryRuleNonFastForwardTypeForResponse,
-    RepositoryRuleRequiredSignaturesType,
-    RepositoryRuleRequiredSignaturesTypeForResponse,
-)
-from .group_0157 import RepositoryRuleUpdateType, RepositoryRuleUpdateTypeForResponse
-from .group_0159 import (
-    RepositoryRuleRequiredLinearHistoryType,
-    RepositoryRuleRequiredLinearHistoryTypeForResponse,
-)
-from .group_0160 import (
-    RepositoryRuleRequiredDeploymentsType,
-    RepositoryRuleRequiredDeploymentsTypeForResponse,
-)
-from .group_0163 import (
-    RepositoryRulePullRequestType,
-    RepositoryRulePullRequestTypeForResponse,
-)
-from .group_0165 import (
-    RepositoryRuleRequiredStatusChecksType,
-    RepositoryRuleRequiredStatusChecksTypeForResponse,
-)
-from .group_0167 import (
-    RepositoryRuleCommitMessagePatternType,
-    RepositoryRuleCommitMessagePatternTypeForResponse,
-)
-from .group_0169 import (
-    RepositoryRuleCommitAuthorEmailPatternType,
-    RepositoryRuleCommitAuthorEmailPatternTypeForResponse,
-)
-from .group_0171 import (
-    RepositoryRuleCommitterEmailPatternType,
-    RepositoryRuleCommitterEmailPatternTypeForResponse,
-)
-from .group_0173 import (
-    RepositoryRuleBranchNamePatternType,
-    RepositoryRuleBranchNamePatternTypeForResponse,
-)
-from .group_0175 import (
-    RepositoryRuleTagNamePatternType,
-    RepositoryRuleTagNamePatternTypeForResponse,
-)
-from .group_0177 import (
-    RepositoryRuleFilePathRestrictionType,
-    RepositoryRuleFilePathRestrictionTypeForResponse,
-)
-from .group_0179 import (
-    RepositoryRuleMaxFilePathLengthType,
-    RepositoryRuleMaxFilePathLengthTypeForResponse,
-)
-from .group_0181 import (
-    RepositoryRuleFileExtensionRestrictionType,
-    RepositoryRuleFileExtensionRestrictionTypeForResponse,
-)
-from .group_0183 import (
-    RepositoryRuleMaxFileSizeType,
-    RepositoryRuleMaxFileSizeTypeForResponse,
-)
-from .group_0186 import (
-    RepositoryRuleWorkflowsType,
-    RepositoryRuleWorkflowsTypeForResponse,
-)
-from .group_0188 import (
-    RepositoryRuleCodeScanningType,
-    RepositoryRuleCodeScanningTypeForResponse,
-)
-from .group_0190 import (
-    RepositoryRuleCopilotCodeReviewType,
-    RepositoryRuleCopilotCodeReviewTypeForResponse,
-)
+
+class EnterprisesEnterpriseInnersourceVulnerabilitiesSyncPostBodyType(TypedDict):
+    """EnterprisesEnterpriseInnersourceVulnerabilitiesSyncPostBody"""
+
+    vulnerabilities: list[OsvVulnerabilityType]
 
 
-class EnterprisesEnterpriseRulesetsRulesetIdPutBodyType(TypedDict):
-    """EnterprisesEnterpriseRulesetsRulesetIdPutBody"""
+class EnterprisesEnterpriseInnersourceVulnerabilitiesSyncPostBodyTypeForResponse(
+    TypedDict
+):
+    """EnterprisesEnterpriseInnersourceVulnerabilitiesSyncPostBody"""
 
+    vulnerabilities: list[OsvVulnerabilityTypeForResponse]
+
+
+class OsvVulnerabilityType(TypedDict):
+    """OSV Vulnerability
+
+    A vulnerability in OSV (Open Source Vulnerability) format
+    """
+
+    id: str
+    schema_version: NotRequired[str]
+    summary: NotRequired[str]
+    details: NotRequired[str]
+    aliases: NotRequired[list[str]]
+    severity: NotRequired[list[OsvVulnerabilityPropSeverityItemsType]]
+    affected: NotRequired[list[OsvVulnerabilityPropAffectedItemsType]]
+    references: NotRequired[list[OsvVulnerabilityPropReferencesItemsType]]
+    published: NotRequired[_dt.datetime]
+    modified: NotRequired[_dt.datetime]
+    withdrawn: NotRequired[_dt.datetime]
+
+
+class OsvVulnerabilityTypeForResponse(TypedDict):
+    """OSV Vulnerability
+
+    A vulnerability in OSV (Open Source Vulnerability) format
+    """
+
+    id: str
+    schema_version: NotRequired[str]
+    summary: NotRequired[str]
+    details: NotRequired[str]
+    aliases: NotRequired[list[str]]
+    severity: NotRequired[list[OsvVulnerabilityPropSeverityItemsTypeForResponse]]
+    affected: NotRequired[list[OsvVulnerabilityPropAffectedItemsTypeForResponse]]
+    references: NotRequired[list[OsvVulnerabilityPropReferencesItemsTypeForResponse]]
+    published: NotRequired[str]
+    modified: NotRequired[str]
+    withdrawn: NotRequired[str]
+
+
+class OsvVulnerabilityPropSeverityItemsType(TypedDict):
+    """OsvVulnerabilityPropSeverityItems"""
+
+    type: NotRequired[str]
+    score: NotRequired[str]
+
+
+class OsvVulnerabilityPropSeverityItemsTypeForResponse(TypedDict):
+    """OsvVulnerabilityPropSeverityItems"""
+
+    type: NotRequired[str]
+    score: NotRequired[str]
+
+
+class OsvVulnerabilityPropReferencesItemsType(TypedDict):
+    """OsvVulnerabilityPropReferencesItems"""
+
+    type: NotRequired[str]
+    url: NotRequired[str]
+
+
+class OsvVulnerabilityPropReferencesItemsTypeForResponse(TypedDict):
+    """OsvVulnerabilityPropReferencesItems"""
+
+    type: NotRequired[str]
+    url: NotRequired[str]
+
+
+class OsvVulnerabilityPropAffectedItemsType(TypedDict):
+    """OsvVulnerabilityPropAffectedItems"""
+
+    package: NotRequired[OsvVulnerabilityPropAffectedItemsPropPackageType]
+    ranges: NotRequired[list[OsvVulnerabilityPropAffectedItemsPropRangesItemsType]]
+
+
+class OsvVulnerabilityPropAffectedItemsTypeForResponse(TypedDict):
+    """OsvVulnerabilityPropAffectedItems"""
+
+    package: NotRequired[OsvVulnerabilityPropAffectedItemsPropPackageTypeForResponse]
+    ranges: NotRequired[
+        list[OsvVulnerabilityPropAffectedItemsPropRangesItemsTypeForResponse]
+    ]
+
+
+class OsvVulnerabilityPropAffectedItemsPropPackageType(TypedDict):
+    """OsvVulnerabilityPropAffectedItemsPropPackage"""
+
+    ecosystem: NotRequired[str]
     name: NotRequired[str]
-    target: NotRequired[Literal["branch", "tag", "push", "repository"]]
-    enforcement: NotRequired[Literal["disabled", "active", "evaluate"]]
-    bypass_actors: NotRequired[list[RepositoryRulesetBypassActorType]]
-    conditions: NotRequired[
-        Union[
-            EnterpriseRulesetConditionsOneof0Type,
-            EnterpriseRulesetConditionsOneof1Type,
-            EnterpriseRulesetConditionsOneof2Type,
-            EnterpriseRulesetConditionsOneof3Type,
-            EnterpriseRulesetConditionsOneof4Type,
-            EnterpriseRulesetConditionsOneof5Type,
-        ]
-    ]
-    rules: NotRequired[
-        list[
-            Union[
-                RepositoryRuleCreationType,
-                RepositoryRuleUpdateType,
-                RepositoryRuleDeletionType,
-                RepositoryRuleRequiredLinearHistoryType,
-                RepositoryRuleRequiredDeploymentsType,
-                RepositoryRuleRequiredSignaturesType,
-                RepositoryRulePullRequestType,
-                RepositoryRuleRequiredStatusChecksType,
-                RepositoryRuleNonFastForwardType,
-                RepositoryRuleCommitMessagePatternType,
-                RepositoryRuleCommitAuthorEmailPatternType,
-                RepositoryRuleCommitterEmailPatternType,
-                RepositoryRuleBranchNamePatternType,
-                RepositoryRuleTagNamePatternType,
-                RepositoryRuleFilePathRestrictionType,
-                RepositoryRuleMaxFilePathLengthType,
-                RepositoryRuleFileExtensionRestrictionType,
-                RepositoryRuleMaxFileSizeType,
-                RepositoryRuleWorkflowsType,
-                RepositoryRuleCodeScanningType,
-                RepositoryRuleCopilotCodeReviewType,
-            ]
-        ]
-    ]
 
 
-class EnterprisesEnterpriseRulesetsRulesetIdPutBodyTypeForResponse(TypedDict):
-    """EnterprisesEnterpriseRulesetsRulesetIdPutBody"""
+class OsvVulnerabilityPropAffectedItemsPropPackageTypeForResponse(TypedDict):
+    """OsvVulnerabilityPropAffectedItemsPropPackage"""
 
+    ecosystem: NotRequired[str]
     name: NotRequired[str]
-    target: NotRequired[Literal["branch", "tag", "push", "repository"]]
-    enforcement: NotRequired[Literal["disabled", "active", "evaluate"]]
-    bypass_actors: NotRequired[list[RepositoryRulesetBypassActorTypeForResponse]]
-    conditions: NotRequired[
-        Union[
-            EnterpriseRulesetConditionsOneof0TypeForResponse,
-            EnterpriseRulesetConditionsOneof1TypeForResponse,
-            EnterpriseRulesetConditionsOneof2TypeForResponse,
-            EnterpriseRulesetConditionsOneof3TypeForResponse,
-            EnterpriseRulesetConditionsOneof4TypeForResponse,
-            EnterpriseRulesetConditionsOneof5TypeForResponse,
-        ]
+
+
+class OsvVulnerabilityPropAffectedItemsPropRangesItemsType(TypedDict):
+    """OsvVulnerabilityPropAffectedItemsPropRangesItems"""
+
+    type: NotRequired[str]
+    events: NotRequired[
+        list[OsvVulnerabilityPropAffectedItemsPropRangesItemsPropEventsItemsType]
     ]
-    rules: NotRequired[
+
+
+class OsvVulnerabilityPropAffectedItemsPropRangesItemsTypeForResponse(TypedDict):
+    """OsvVulnerabilityPropAffectedItemsPropRangesItems"""
+
+    type: NotRequired[str]
+    events: NotRequired[
         list[
-            Union[
-                RepositoryRuleCreationTypeForResponse,
-                RepositoryRuleUpdateTypeForResponse,
-                RepositoryRuleDeletionTypeForResponse,
-                RepositoryRuleRequiredLinearHistoryTypeForResponse,
-                RepositoryRuleRequiredDeploymentsTypeForResponse,
-                RepositoryRuleRequiredSignaturesTypeForResponse,
-                RepositoryRulePullRequestTypeForResponse,
-                RepositoryRuleRequiredStatusChecksTypeForResponse,
-                RepositoryRuleNonFastForwardTypeForResponse,
-                RepositoryRuleCommitMessagePatternTypeForResponse,
-                RepositoryRuleCommitAuthorEmailPatternTypeForResponse,
-                RepositoryRuleCommitterEmailPatternTypeForResponse,
-                RepositoryRuleBranchNamePatternTypeForResponse,
-                RepositoryRuleTagNamePatternTypeForResponse,
-                RepositoryRuleFilePathRestrictionTypeForResponse,
-                RepositoryRuleMaxFilePathLengthTypeForResponse,
-                RepositoryRuleFileExtensionRestrictionTypeForResponse,
-                RepositoryRuleMaxFileSizeTypeForResponse,
-                RepositoryRuleWorkflowsTypeForResponse,
-                RepositoryRuleCodeScanningTypeForResponse,
-                RepositoryRuleCopilotCodeReviewTypeForResponse,
-            ]
+            OsvVulnerabilityPropAffectedItemsPropRangesItemsPropEventsItemsTypeForResponse
         ]
     ]
+
+
+class OsvVulnerabilityPropAffectedItemsPropRangesItemsPropEventsItemsType(TypedDict):
+    """OsvVulnerabilityPropAffectedItemsPropRangesItemsPropEventsItems"""
+
+    introduced: NotRequired[str]
+    fixed: NotRequired[str]
+    last_affected: NotRequired[str]
+    limit: NotRequired[str]
+
+
+class OsvVulnerabilityPropAffectedItemsPropRangesItemsPropEventsItemsTypeForResponse(
+    TypedDict
+):
+    """OsvVulnerabilityPropAffectedItemsPropRangesItemsPropEventsItems"""
+
+    introduced: NotRequired[str]
+    fixed: NotRequired[str]
+    last_affected: NotRequired[str]
+    limit: NotRequired[str]
 
 
 __all__ = (
-    "EnterprisesEnterpriseRulesetsRulesetIdPutBodyType",
-    "EnterprisesEnterpriseRulesetsRulesetIdPutBodyTypeForResponse",
+    "EnterprisesEnterpriseInnersourceVulnerabilitiesSyncPostBodyType",
+    "EnterprisesEnterpriseInnersourceVulnerabilitiesSyncPostBodyTypeForResponse",
+    "OsvVulnerabilityPropAffectedItemsPropPackageType",
+    "OsvVulnerabilityPropAffectedItemsPropPackageTypeForResponse",
+    "OsvVulnerabilityPropAffectedItemsPropRangesItemsPropEventsItemsType",
+    "OsvVulnerabilityPropAffectedItemsPropRangesItemsPropEventsItemsTypeForResponse",
+    "OsvVulnerabilityPropAffectedItemsPropRangesItemsType",
+    "OsvVulnerabilityPropAffectedItemsPropRangesItemsTypeForResponse",
+    "OsvVulnerabilityPropAffectedItemsType",
+    "OsvVulnerabilityPropAffectedItemsTypeForResponse",
+    "OsvVulnerabilityPropReferencesItemsType",
+    "OsvVulnerabilityPropReferencesItemsTypeForResponse",
+    "OsvVulnerabilityPropSeverityItemsType",
+    "OsvVulnerabilityPropSeverityItemsTypeForResponse",
+    "OsvVulnerabilityType",
+    "OsvVulnerabilityTypeForResponse",
 )

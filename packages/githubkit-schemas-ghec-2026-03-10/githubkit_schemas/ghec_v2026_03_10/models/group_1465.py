@@ -14,48 +14,30 @@ from typing import Literal
 from pydantic import Field
 
 from githubkit.compat import GitHubModel, model_rebuild
-from githubkit.typing import Missing
-from githubkit.utils import UNSET
 
 
-class EnterprisesEnterpriseCopilotModelPoliciesPatchBody(GitHubModel):
-    """EnterprisesEnterpriseCopilotModelPoliciesPatchBody"""
+class EnterprisesEnterpriseCopilotFeaturePoliciesGetResponse200(GitHubModel):
+    """EnterprisesEnterpriseCopilotFeaturePoliciesGetResponse200"""
 
-    default_availability: Missing[
-        EnterprisesEnterpriseCopilotModelPoliciesPatchBodyPropDefaultAvailability
-    ] = Field(default=UNSET)
-    models: Missing[
-        list[EnterprisesEnterpriseCopilotModelPoliciesPatchBodyPropModelsItems]
-    ] = Field(default=UNSET)
+    default_availability: EnterprisesEnterpriseCopilotFeaturePoliciesGetResponse200PropDefaultAvailability = Field()
 
 
-class EnterprisesEnterpriseCopilotModelPoliciesPatchBodyPropDefaultAvailability(
+class EnterprisesEnterpriseCopilotFeaturePoliciesGetResponse200PropDefaultAvailability(
     GitHubModel
 ):
-    """EnterprisesEnterpriseCopilotModelPoliciesPatchBodyPropDefaultAvailability"""
+    """EnterprisesEnterpriseCopilotFeaturePoliciesGetResponse200PropDefaultAvailability"""
 
     policy_state: Literal["enabled", "disabled", "delegate_to_organizations"] = Field(
-        description="`delegate_to_organizations` is only accepted for enterprises that manage Copilot through organizations."
+        description="The enterprise default policy applied to newly released Copilot features and clients. `delegate_to_organizations` means each organization sets its own default."
     )
 
 
-class EnterprisesEnterpriseCopilotModelPoliciesPatchBodyPropModelsItems(GitHubModel):
-    """EnterprisesEnterpriseCopilotModelPoliciesPatchBodyPropModelsItems"""
-
-    model_name: str = Field(min_length=1)
-    policy_state: Literal[
-        "enabled", "disabled", "delegate_to_teams_and_apps", "delegate_to_organizations"
-    ] = Field(
-        description="`delegate_to_organizations` is only accepted for enterprises that manage Copilot through organizations."
-    )
-
-
-model_rebuild(EnterprisesEnterpriseCopilotModelPoliciesPatchBody)
-model_rebuild(EnterprisesEnterpriseCopilotModelPoliciesPatchBodyPropDefaultAvailability)
-model_rebuild(EnterprisesEnterpriseCopilotModelPoliciesPatchBodyPropModelsItems)
+model_rebuild(EnterprisesEnterpriseCopilotFeaturePoliciesGetResponse200)
+model_rebuild(
+    EnterprisesEnterpriseCopilotFeaturePoliciesGetResponse200PropDefaultAvailability
+)
 
 __all__ = (
-    "EnterprisesEnterpriseCopilotModelPoliciesPatchBody",
-    "EnterprisesEnterpriseCopilotModelPoliciesPatchBodyPropDefaultAvailability",
-    "EnterprisesEnterpriseCopilotModelPoliciesPatchBodyPropModelsItems",
+    "EnterprisesEnterpriseCopilotFeaturePoliciesGetResponse200",
+    "EnterprisesEnterpriseCopilotFeaturePoliciesGetResponse200PropDefaultAvailability",
 )

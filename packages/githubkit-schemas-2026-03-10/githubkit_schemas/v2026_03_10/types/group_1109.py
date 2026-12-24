@@ -13,26 +13,8 @@ from typing import Literal
 from typing_extensions import NotRequired, TypedDict
 
 
-class AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse401Type(TypedDict):
-    """AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse401
-
-    Structured error response following GitHub REST API conventions.
-    For 422 Unprocessable Entity the errors array contains validation
-    details; for other error status codes only message and
-    documentation_url are returned.
-    """
-
-    message: str
-    errors: NotRequired[
-        list[AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse401PropErrorsItemsType]
-    ]
-    documentation_url: str
-    error_code: NotRequired[str]
-    limited_resource: NotRequired[str]
-
-
-class AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse401TypeForResponse(TypedDict):
-    """AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse401
+class AgentsReposOwnerRepoAutomationTagsTagIdDeleteResponse422Type(TypedDict):
+    """AgentsReposOwnerRepoAutomationTagsTagIdDeleteResponse422
 
     Structured error response following GitHub REST API conventions.
     For 422 Unprocessable Entity the errors array contains validation
@@ -43,7 +25,7 @@ class AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse401TypeForResponse(Typ
     message: str
     errors: NotRequired[
         list[
-            AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse401PropErrorsItemsTypeForResponse
+            AgentsReposOwnerRepoAutomationTagsTagIdDeleteResponse422PropErrorsItemsType
         ]
     ]
     documentation_url: str
@@ -51,10 +33,32 @@ class AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse401TypeForResponse(Typ
     limited_resource: NotRequired[str]
 
 
-class AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse401PropErrorsItemsType(
+class AgentsReposOwnerRepoAutomationTagsTagIdDeleteResponse422TypeForResponse(
     TypedDict
 ):
-    """AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse401PropErrorsItems
+    """AgentsReposOwnerRepoAutomationTagsTagIdDeleteResponse422
+
+    Structured error response following GitHub REST API conventions.
+    For 422 Unprocessable Entity the errors array contains validation
+    details; for other error status codes only message and
+    documentation_url are returned.
+    """
+
+    message: str
+    errors: NotRequired[
+        list[
+            AgentsReposOwnerRepoAutomationTagsTagIdDeleteResponse422PropErrorsItemsTypeForResponse
+        ]
+    ]
+    documentation_url: str
+    error_code: NotRequired[str]
+    limited_resource: NotRequired[str]
+
+
+class AgentsReposOwnerRepoAutomationTagsTagIdDeleteResponse422PropErrorsItemsType(
+    TypedDict
+):
+    """AgentsReposOwnerRepoAutomationTagsTagIdDeleteResponse422PropErrorsItems
 
     A single validation error
     """
@@ -70,10 +74,10 @@ class AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse401PropErrorsItemsType
     message: NotRequired[str]
 
 
-class AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse401PropErrorsItemsTypeForResponse(
+class AgentsReposOwnerRepoAutomationTagsTagIdDeleteResponse422PropErrorsItemsTypeForResponse(
     TypedDict
 ):
-    """AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse401PropErrorsItems
+    """AgentsReposOwnerRepoAutomationTagsTagIdDeleteResponse422PropErrorsItems
 
     A single validation error
     """
@@ -90,8 +94,8 @@ class AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse401PropErrorsItemsType
 
 
 __all__ = (
-    "AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse401PropErrorsItemsType",
-    "AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse401PropErrorsItemsTypeForResponse",
-    "AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse401Type",
-    "AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse401TypeForResponse",
+    "AgentsReposOwnerRepoAutomationTagsTagIdDeleteResponse422PropErrorsItemsType",
+    "AgentsReposOwnerRepoAutomationTagsTagIdDeleteResponse422PropErrorsItemsTypeForResponse",
+    "AgentsReposOwnerRepoAutomationTagsTagIdDeleteResponse422Type",
+    "AgentsReposOwnerRepoAutomationTagsTagIdDeleteResponse422TypeForResponse",
 )

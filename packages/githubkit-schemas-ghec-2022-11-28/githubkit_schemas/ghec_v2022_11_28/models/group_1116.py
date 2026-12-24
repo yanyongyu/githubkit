@@ -18,18 +18,21 @@ from githubkit.typing import Missing
 from githubkit.utils import UNSET
 
 from .group_0003 import SimpleUser
-from .group_0676 import EnterpriseWebhooks
-from .group_0677 import SimpleInstallation
-from .group_0678 import OrganizationSimpleWebhooks
-from .group_0679 import RepositoryWebhooks
-from .group_0729 import SecretScanningAlertWebhook
+from .group_0677 import EnterpriseWebhooks
+from .group_0678 import SimpleInstallation
+from .group_0679 import OrganizationSimpleWebhooks
+from .group_0680 import RepositoryWebhooks
+from .group_0729 import WebhooksAlert
 
 
-class WebhookSecretScanningAlertMetadataRemoved(GitHubModel):
-    """secret_scanning_alert metadata removed event"""
+class WebhookRepositoryVulnerabilityAlertReopen(GitHubModel):
+    """repository_vulnerability_alert reopen event"""
 
-    action: Literal["metadata_removed"] = Field()
-    alert: SecretScanningAlertWebhook = Field()
+    action: Literal["reopen"] = Field()
+    alert: WebhooksAlert = Field(
+        title="Repository Vulnerability Alert Alert",
+        description="The security alert of the vulnerable dependency.",
+    )
     enterprise: Missing[EnterpriseWebhooks] = Field(
         default=UNSET,
         title="Enterprise",
@@ -49,11 +52,9 @@ class WebhookSecretScanningAlertMetadataRemoved(GitHubModel):
         title="Repository",
         description="The repository on GitHub where the event occurred. Webhook payloads contain the `repository` property\nwhen the event occurs from activity in a repository.",
     )
-    sender: Missing[SimpleUser] = Field(
-        default=UNSET, title="Simple User", description="A GitHub user."
-    )
+    sender: SimpleUser = Field(title="Simple User", description="A GitHub user.")
 
 
-model_rebuild(WebhookSecretScanningAlertMetadataRemoved)
+model_rebuild(WebhookRepositoryVulnerabilityAlertReopen)
 
-__all__ = ("WebhookSecretScanningAlertMetadataRemoved",)
+__all__ = ("WebhookRepositoryVulnerabilityAlertReopen",)

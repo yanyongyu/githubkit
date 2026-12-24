@@ -92,6 +92,7 @@ class AppsClient:
     def get_authenticated(
         self,
         *,
+        client_id: Missing[str] = UNSET,
         headers: Mapping[str, str] | None = None,
         stream: bool = False,
     ) -> Response[Union[Integration, None], Union[IntegrationTypeForResponse, None]]:
@@ -101,30 +102,40 @@ class AppsClient:
 
         Returns the GitHub App associated with the authentication credentials used. To see how many app installations are associated with this GitHub App, see the `installations_count` in the response. For more details about your app's installations, see the "[List installations for the authenticated app](https://docs.github.com/rest/apps/apps#list-installations-for-the-authenticated-app)" endpoint.
 
-        You must use a [JWT](https://docs.github.com/apps/building-github-apps/authenticating-with-github-apps/#authenticating-as-a-github-app) to access this endpoint.
+        To access this endpoint, you must use a [JWT](https://docs.github.com/apps/building-github-apps/authenticating-with-github-apps/#authenticating-as-a-github-app) or a federated credential. If you use a federated credential, you must also provide the `client_id` query parameter.
 
         See also: https://docs.github.com/rest/apps/apps#get-the-authenticated-app
         """
 
         from typing import Union
 
-        from ..models import Integration
+        from ..models import AppGetResponse503, BasicError, Integration
 
         url = "/app"
+
+        params = {
+            "client_id": client_id,
+        }
 
         headers = {"X-GitHub-Api-Version": self._REST_API_VERSION, **(headers or {})}
 
         return self._github.request(
             "GET",
             url,
+            params=exclude_unset(parse_query_params(params)),
             headers=exclude_unset(headers),
             stream=stream,
             response_model=Union[None, Integration],
+            error_models={
+                "401": BasicError,
+                "503": AppGetResponse503,
+            },
         )
 
     async def async_get_authenticated(
         self,
         *,
+        client_id: Missing[str] = UNSET,
         headers: Mapping[str, str] | None = None,
         stream: bool = False,
     ) -> Response[Union[Integration, None], Union[IntegrationTypeForResponse, None]]:
@@ -134,25 +145,34 @@ class AppsClient:
 
         Returns the GitHub App associated with the authentication credentials used. To see how many app installations are associated with this GitHub App, see the `installations_count` in the response. For more details about your app's installations, see the "[List installations for the authenticated app](https://docs.github.com/rest/apps/apps#list-installations-for-the-authenticated-app)" endpoint.
 
-        You must use a [JWT](https://docs.github.com/apps/building-github-apps/authenticating-with-github-apps/#authenticating-as-a-github-app) to access this endpoint.
+        To access this endpoint, you must use a [JWT](https://docs.github.com/apps/building-github-apps/authenticating-with-github-apps/#authenticating-as-a-github-app) or a federated credential. If you use a federated credential, you must also provide the `client_id` query parameter.
 
         See also: https://docs.github.com/rest/apps/apps#get-the-authenticated-app
         """
 
         from typing import Union
 
-        from ..models import Integration
+        from ..models import AppGetResponse503, BasicError, Integration
 
         url = "/app"
+
+        params = {
+            "client_id": client_id,
+        }
 
         headers = {"X-GitHub-Api-Version": self._REST_API_VERSION, **(headers or {})}
 
         return await self._github.arequest(
             "GET",
             url,
+            params=exclude_unset(parse_query_params(params)),
             headers=exclude_unset(headers),
             stream=stream,
             response_model=Union[None, Integration],
+            error_models={
+                "401": BasicError,
+                "503": AppGetResponse503,
+            },
         )
 
     def create_from_manifest(
@@ -992,6 +1012,7 @@ class AppsClient:
         self,
         installation_id: int,
         *,
+        client_id: Missing[str] = UNSET,
         headers: Mapping[str, str] | None = None,
         stream: bool = False,
         data: Missing[AppInstallationsInstallationIdAccessTokensPostBodyType] = UNSET,
@@ -1002,6 +1023,7 @@ class AppsClient:
         self,
         installation_id: int,
         *,
+        client_id: Missing[str] = UNSET,
         data: UnsetType = UNSET,
         headers: Mapping[str, str] | None = None,
         stream: bool = False,
@@ -1014,6 +1036,7 @@ class AppsClient:
         self,
         installation_id: int,
         *,
+        client_id: Missing[str] = UNSET,
         headers: Mapping[str, str] | None = None,
         stream: bool = False,
         data: Missing[AppInstallationsInstallationIdAccessTokensPostBodyType] = UNSET,
@@ -1032,12 +1055,13 @@ class AppsClient:
 
         Optionally, use the `permissions` body parameter to specify the permissions that the installation access token should have. If `permissions` is not specified, the installation access token will have all of the permissions that were granted to the app. The installation access token cannot be granted permissions that the app was not granted.
 
-        You must use a [JWT](https://docs.github.com/apps/building-github-apps/authenticating-with-github-apps/#authenticating-as-a-github-app) to access this endpoint.
+        To access this endpoint, you must use a [JWT](https://docs.github.com/apps/building-github-apps/authenticating-with-github-apps/#authenticating-as-a-github-app) or a federated credential. If you use a federated credential, you must also provide the `client_id` query parameter.
 
         See also: https://docs.github.com/rest/apps/apps#create-an-installation-access-token-for-an-app
         """
 
         from ..models import (
+            AppGetResponse503,
             AppInstallationsInstallationIdAccessTokensPostBody,
             BasicError,
             InstallationToken,
@@ -1045,6 +1069,10 @@ class AppsClient:
         )
 
         url = f"/app/installations/{installation_id}/access_tokens"
+
+        params = {
+            "client_id": client_id,
+        }
 
         headers = {
             "Content-Type": "application/json",
@@ -1062,6 +1090,7 @@ class AppsClient:
         return self._github.request(
             "POST",
             url,
+            params=exclude_unset(parse_query_params(params)),
             json=exclude_unset(json),
             headers=exclude_unset(headers),
             stream=stream,
@@ -1071,6 +1100,7 @@ class AppsClient:
                 "401": BasicError,
                 "404": BasicError,
                 "422": ValidationError,
+                "503": AppGetResponse503,
             },
         )
 
@@ -1079,6 +1109,7 @@ class AppsClient:
         self,
         installation_id: int,
         *,
+        client_id: Missing[str] = UNSET,
         headers: Mapping[str, str] | None = None,
         stream: bool = False,
         data: Missing[AppInstallationsInstallationIdAccessTokensPostBodyType] = UNSET,
@@ -1089,6 +1120,7 @@ class AppsClient:
         self,
         installation_id: int,
         *,
+        client_id: Missing[str] = UNSET,
         data: UnsetType = UNSET,
         headers: Mapping[str, str] | None = None,
         stream: bool = False,
@@ -1101,6 +1133,7 @@ class AppsClient:
         self,
         installation_id: int,
         *,
+        client_id: Missing[str] = UNSET,
         headers: Mapping[str, str] | None = None,
         stream: bool = False,
         data: Missing[AppInstallationsInstallationIdAccessTokensPostBodyType] = UNSET,
@@ -1119,12 +1152,13 @@ class AppsClient:
 
         Optionally, use the `permissions` body parameter to specify the permissions that the installation access token should have. If `permissions` is not specified, the installation access token will have all of the permissions that were granted to the app. The installation access token cannot be granted permissions that the app was not granted.
 
-        You must use a [JWT](https://docs.github.com/apps/building-github-apps/authenticating-with-github-apps/#authenticating-as-a-github-app) to access this endpoint.
+        To access this endpoint, you must use a [JWT](https://docs.github.com/apps/building-github-apps/authenticating-with-github-apps/#authenticating-as-a-github-app) or a federated credential. If you use a federated credential, you must also provide the `client_id` query parameter.
 
         See also: https://docs.github.com/rest/apps/apps#create-an-installation-access-token-for-an-app
         """
 
         from ..models import (
+            AppGetResponse503,
             AppInstallationsInstallationIdAccessTokensPostBody,
             BasicError,
             InstallationToken,
@@ -1132,6 +1166,10 @@ class AppsClient:
         )
 
         url = f"/app/installations/{installation_id}/access_tokens"
+
+        params = {
+            "client_id": client_id,
+        }
 
         headers = {
             "Content-Type": "application/json",
@@ -1149,6 +1187,7 @@ class AppsClient:
         return await self._github.arequest(
             "POST",
             url,
+            params=exclude_unset(parse_query_params(params)),
             json=exclude_unset(json),
             headers=exclude_unset(headers),
             stream=stream,
@@ -1158,6 +1197,7 @@ class AppsClient:
                 "401": BasicError,
                 "404": BasicError,
                 "422": ValidationError,
+                "503": AppGetResponse503,
             },
         )
 
@@ -2753,6 +2793,7 @@ class AppsClient:
         self,
         org: str,
         *,
+        client_id: Missing[str] = UNSET,
         headers: Mapping[str, str] | None = None,
         stream: bool = False,
     ) -> Response[Installation, InstallationTypeForResponse]:
@@ -2762,29 +2803,39 @@ class AppsClient:
 
         Enables an authenticated GitHub App to find the organization's installation information.
 
-        You must use a [JWT](https://docs.github.com/apps/building-github-apps/authenticating-with-github-apps/#authenticating-as-a-github-app) to access this endpoint.
+        To access this endpoint, you must use a [JWT](https://docs.github.com/apps/building-github-apps/authenticating-with-github-apps/#authenticating-as-a-github-app) or a federated credential. If you use a federated credential, you must also provide the `client_id` query parameter.
 
         See also: https://docs.github.com/rest/apps/apps#get-an-organization-installation-for-the-authenticated-app
         """
 
-        from ..models import Installation
+        from ..models import AppGetResponse503, BasicError, Installation
 
         url = f"/orgs/{org}/installation"
+
+        params = {
+            "client_id": client_id,
+        }
 
         headers = {"X-GitHub-Api-Version": self._REST_API_VERSION, **(headers or {})}
 
         return self._github.request(
             "GET",
             url,
+            params=exclude_unset(parse_query_params(params)),
             headers=exclude_unset(headers),
             stream=stream,
             response_model=Installation,
+            error_models={
+                "401": BasicError,
+                "503": AppGetResponse503,
+            },
         )
 
     async def async_get_org_installation(
         self,
         org: str,
         *,
+        client_id: Missing[str] = UNSET,
         headers: Mapping[str, str] | None = None,
         stream: bool = False,
     ) -> Response[Installation, InstallationTypeForResponse]:
@@ -2794,23 +2845,32 @@ class AppsClient:
 
         Enables an authenticated GitHub App to find the organization's installation information.
 
-        You must use a [JWT](https://docs.github.com/apps/building-github-apps/authenticating-with-github-apps/#authenticating-as-a-github-app) to access this endpoint.
+        To access this endpoint, you must use a [JWT](https://docs.github.com/apps/building-github-apps/authenticating-with-github-apps/#authenticating-as-a-github-app) or a federated credential. If you use a federated credential, you must also provide the `client_id` query parameter.
 
         See also: https://docs.github.com/rest/apps/apps#get-an-organization-installation-for-the-authenticated-app
         """
 
-        from ..models import Installation
+        from ..models import AppGetResponse503, BasicError, Installation
 
         url = f"/orgs/{org}/installation"
+
+        params = {
+            "client_id": client_id,
+        }
 
         headers = {"X-GitHub-Api-Version": self._REST_API_VERSION, **(headers or {})}
 
         return await self._github.arequest(
             "GET",
             url,
+            params=exclude_unset(parse_query_params(params)),
             headers=exclude_unset(headers),
             stream=stream,
             response_model=Installation,
+            error_models={
+                "401": BasicError,
+                "503": AppGetResponse503,
+            },
         )
 
     def get_repo_installation(
@@ -2818,6 +2878,7 @@ class AppsClient:
         owner: str,
         repo: str,
         *,
+        client_id: Missing[str] = UNSET,
         headers: Mapping[str, str] | None = None,
         stream: bool = False,
     ) -> Response[Installation, InstallationTypeForResponse]:
@@ -2827,25 +2888,32 @@ class AppsClient:
 
         Enables an authenticated GitHub App to find the repository's installation information. The installation's account type will be either an organization or a user account, depending which account the repository belongs to.
 
-        You must use a [JWT](https://docs.github.com/apps/building-github-apps/authenticating-with-github-apps/#authenticating-as-a-github-app) to access this endpoint.
+        To access this endpoint, you must use a [JWT](https://docs.github.com/apps/building-github-apps/authenticating-with-github-apps/#authenticating-as-a-github-app) or a federated credential. If you use a federated credential, you must also provide the `client_id` query parameter.
 
         See also: https://docs.github.com/rest/apps/apps#get-a-repository-installation-for-the-authenticated-app
         """
 
-        from ..models import BasicError, Installation
+        from ..models import AppGetResponse503, BasicError, Installation
 
         url = f"/repos/{owner}/{repo}/installation"
+
+        params = {
+            "client_id": client_id,
+        }
 
         headers = {"X-GitHub-Api-Version": self._REST_API_VERSION, **(headers or {})}
 
         return self._github.request(
             "GET",
             url,
+            params=exclude_unset(parse_query_params(params)),
             headers=exclude_unset(headers),
             stream=stream,
             response_model=Installation,
             error_models={
+                "401": BasicError,
                 "404": BasicError,
+                "503": AppGetResponse503,
             },
         )
 
@@ -2854,6 +2922,7 @@ class AppsClient:
         owner: str,
         repo: str,
         *,
+        client_id: Missing[str] = UNSET,
         headers: Mapping[str, str] | None = None,
         stream: bool = False,
     ) -> Response[Installation, InstallationTypeForResponse]:
@@ -2863,25 +2932,32 @@ class AppsClient:
 
         Enables an authenticated GitHub App to find the repository's installation information. The installation's account type will be either an organization or a user account, depending which account the repository belongs to.
 
-        You must use a [JWT](https://docs.github.com/apps/building-github-apps/authenticating-with-github-apps/#authenticating-as-a-github-app) to access this endpoint.
+        To access this endpoint, you must use a [JWT](https://docs.github.com/apps/building-github-apps/authenticating-with-github-apps/#authenticating-as-a-github-app) or a federated credential. If you use a federated credential, you must also provide the `client_id` query parameter.
 
         See also: https://docs.github.com/rest/apps/apps#get-a-repository-installation-for-the-authenticated-app
         """
 
-        from ..models import BasicError, Installation
+        from ..models import AppGetResponse503, BasicError, Installation
 
         url = f"/repos/{owner}/{repo}/installation"
+
+        params = {
+            "client_id": client_id,
+        }
 
         headers = {"X-GitHub-Api-Version": self._REST_API_VERSION, **(headers or {})}
 
         return await self._github.arequest(
             "GET",
             url,
+            params=exclude_unset(parse_query_params(params)),
             headers=exclude_unset(headers),
             stream=stream,
             response_model=Installation,
             error_models={
+                "401": BasicError,
                 "404": BasicError,
+                "503": AppGetResponse503,
             },
         )
 
@@ -3397,6 +3473,7 @@ class AppsClient:
         self,
         username: str,
         *,
+        client_id: Missing[str] = UNSET,
         headers: Mapping[str, str] | None = None,
         stream: bool = False,
     ) -> Response[Installation, InstallationTypeForResponse]:
@@ -3406,29 +3483,39 @@ class AppsClient:
 
         Enables an authenticated GitHub App to find the user’s installation information.
 
-        You must use a [JWT](https://docs.github.com/apps/building-github-apps/authenticating-with-github-apps/#authenticating-as-a-github-app) to access this endpoint.
+        To access this endpoint, you must use a [JWT](https://docs.github.com/apps/building-github-apps/authenticating-with-github-apps/#authenticating-as-a-github-app) or a federated credential. If you use a federated credential, you must also provide the `client_id` query parameter.
 
         See also: https://docs.github.com/rest/apps/apps#get-a-user-installation-for-the-authenticated-app
         """
 
-        from ..models import Installation
+        from ..models import AppGetResponse503, BasicError, Installation
 
         url = f"/users/{username}/installation"
+
+        params = {
+            "client_id": client_id,
+        }
 
         headers = {"X-GitHub-Api-Version": self._REST_API_VERSION, **(headers or {})}
 
         return self._github.request(
             "GET",
             url,
+            params=exclude_unset(parse_query_params(params)),
             headers=exclude_unset(headers),
             stream=stream,
             response_model=Installation,
+            error_models={
+                "401": BasicError,
+                "503": AppGetResponse503,
+            },
         )
 
     async def async_get_user_installation(
         self,
         username: str,
         *,
+        client_id: Missing[str] = UNSET,
         headers: Mapping[str, str] | None = None,
         stream: bool = False,
     ) -> Response[Installation, InstallationTypeForResponse]:
@@ -3438,21 +3525,30 @@ class AppsClient:
 
         Enables an authenticated GitHub App to find the user’s installation information.
 
-        You must use a [JWT](https://docs.github.com/apps/building-github-apps/authenticating-with-github-apps/#authenticating-as-a-github-app) to access this endpoint.
+        To access this endpoint, you must use a [JWT](https://docs.github.com/apps/building-github-apps/authenticating-with-github-apps/#authenticating-as-a-github-app) or a federated credential. If you use a federated credential, you must also provide the `client_id` query parameter.
 
         See also: https://docs.github.com/rest/apps/apps#get-a-user-installation-for-the-authenticated-app
         """
 
-        from ..models import Installation
+        from ..models import AppGetResponse503, BasicError, Installation
 
         url = f"/users/{username}/installation"
+
+        params = {
+            "client_id": client_id,
+        }
 
         headers = {"X-GitHub-Api-Version": self._REST_API_VERSION, **(headers or {})}
 
         return await self._github.arequest(
             "GET",
             url,
+            params=exclude_unset(parse_query_params(params)),
             headers=exclude_unset(headers),
             stream=stream,
             response_model=Installation,
+            error_models={
+                "401": BasicError,
+                "503": AppGetResponse503,
+            },
         )

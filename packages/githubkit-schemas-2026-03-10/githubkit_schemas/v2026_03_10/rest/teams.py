@@ -958,6 +958,7 @@ class TeamsClient:
         """
 
         from ..models import (
+            BasicError,
             OrgsOrgTeamsTeamSlugMembershipsUsernamePutBody,
             TeamMembership,
         )
@@ -984,7 +985,9 @@ class TeamsClient:
             headers=exclude_unset(headers),
             stream=stream,
             response_model=TeamMembership,
-            error_models={},
+            error_models={
+                "409": BasicError,
+            },
         )
 
     @overload
@@ -1045,6 +1048,7 @@ class TeamsClient:
         """
 
         from ..models import (
+            BasicError,
             OrgsOrgTeamsTeamSlugMembershipsUsernamePutBody,
             TeamMembership,
         )
@@ -1071,7 +1075,9 @@ class TeamsClient:
             headers=exclude_unset(headers),
             stream=stream,
             response_model=TeamMembership,
-            error_models={},
+            error_models={
+                "409": BasicError,
+            },
         )
 
     def remove_membership_for_user_in_org(
@@ -2239,6 +2245,7 @@ class TeamsClient:
             headers=exclude_unset(headers),
             stream=stream,
             error_models={
+                "409": BasicError,
                 "403": BasicError,
             },
         )
@@ -2284,6 +2291,7 @@ class TeamsClient:
             headers=exclude_unset(headers),
             stream=stream,
             error_models={
+                "409": BasicError,
                 "403": BasicError,
             },
         )
@@ -2540,6 +2548,7 @@ class TeamsClient:
             stream=stream,
             response_model=TeamMembership,
             error_models={
+                "409": BasicError,
                 "404": BasicError,
             },
         )
@@ -2628,6 +2637,7 @@ class TeamsClient:
             stream=stream,
             response_model=TeamMembership,
             error_models={
+                "409": BasicError,
                 "404": BasicError,
             },
         )

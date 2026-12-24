@@ -9,29 +9,29 @@ See https://github.com/github/rest-api-description for more information.
 
 from __future__ import annotations
 
-from typing import Literal, Union
-from typing_extensions import NotRequired, TypedDict
+from typing_extensions import TypedDict
+
+from .group_0218 import (
+    SecretScanningCustomPatternToDryRunType,
+    SecretScanningCustomPatternToDryRunTypeForResponse,
+)
 
 
-class ReposOwnerRepoStatusesShaPostBodyType(TypedDict):
-    """ReposOwnerRepoStatusesShaPostBody"""
+class ReposOwnerRepoSecretScanningCustomPatternsDryRunsPostBodyType(TypedDict):
+    """ReposOwnerRepoSecretScanningCustomPatternsDryRunsPostBody"""
 
-    state: Literal["error", "failure", "pending", "success"]
-    target_url: NotRequired[Union[str, None]]
-    description: NotRequired[Union[str, None]]
-    context: NotRequired[str]
+    patterns: list[SecretScanningCustomPatternToDryRunType]
 
 
-class ReposOwnerRepoStatusesShaPostBodyTypeForResponse(TypedDict):
-    """ReposOwnerRepoStatusesShaPostBody"""
+class ReposOwnerRepoSecretScanningCustomPatternsDryRunsPostBodyTypeForResponse(
+    TypedDict
+):
+    """ReposOwnerRepoSecretScanningCustomPatternsDryRunsPostBody"""
 
-    state: Literal["error", "failure", "pending", "success"]
-    target_url: NotRequired[Union[str, None]]
-    description: NotRequired[Union[str, None]]
-    context: NotRequired[str]
+    patterns: list[SecretScanningCustomPatternToDryRunTypeForResponse]
 
 
 __all__ = (
-    "ReposOwnerRepoStatusesShaPostBodyType",
-    "ReposOwnerRepoStatusesShaPostBodyTypeForResponse",
+    "ReposOwnerRepoSecretScanningCustomPatternsDryRunsPostBodyType",
+    "ReposOwnerRepoSecretScanningCustomPatternsDryRunsPostBodyTypeForResponse",
 )

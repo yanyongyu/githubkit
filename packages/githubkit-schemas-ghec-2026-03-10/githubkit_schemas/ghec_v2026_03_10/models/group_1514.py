@@ -11,28 +11,44 @@ from __future__ import annotations
 
 from pydantic import Field
 
-from githubkit.compat import GitHubModel, model_rebuild
+from githubkit.compat import ExtraGitHubModel, GitHubModel, model_rebuild
 from githubkit.typing import Missing
 from githubkit.utils import UNSET
 
 
-class EnterprisesEnterpriseSettingsBillingCostCentersCostCenterIdPatchBodyAnyof1(
+class EnterprisesEnterpriseSecretScanningCustomPatternsDryRunsPostResponse422(
     GitHubModel
 ):
-    """EnterprisesEnterpriseSettingsBillingCostCentersCostCenterIdPatchBodyAnyof1"""
+    """EnterprisesEnterpriseSecretScanningCustomPatternsDryRunsPostResponse422"""
 
-    name: Missing[str] = Field(
-        default=UNSET, description="The new name for the cost center"
+    message: Missing[str] = Field(
+        default=UNSET, description="A summary message describing the error."
     )
-    ai_credit_pool_enabled: bool = Field(
-        description="Whether the cost center draws from the AI credit pool.\n\nThis can only be enabled for cost centers that contain only user or team resources.\n\nIt can't be enabled for enterprises on Copilot pay-as-you-go billing.\n\n- `false` — no cap; the cost center draws from the shared enterprise pool.\n- `true` — the cost center is capped at an amount derived from its members' license entitlements."
+    validation_errors: Missing[
+        EnterprisesEnterpriseSecretScanningCustomPatternsDryRunsPostResponse422PropValidationErrors
+    ] = Field(
+        default=UNSET,
+        description="A map of validation errors keyed by the zero-based index of the pattern that failed.",
     )
 
 
+class EnterprisesEnterpriseSecretScanningCustomPatternsDryRunsPostResponse422PropValidationErrors(
+    ExtraGitHubModel
+):
+    """EnterprisesEnterpriseSecretScanningCustomPatternsDryRunsPostResponse422PropValid
+    ationErrors
+
+    A map of validation errors keyed by the zero-based index of the pattern that
+    failed.
+    """
+
+
+model_rebuild(EnterprisesEnterpriseSecretScanningCustomPatternsDryRunsPostResponse422)
 model_rebuild(
-    EnterprisesEnterpriseSettingsBillingCostCentersCostCenterIdPatchBodyAnyof1
+    EnterprisesEnterpriseSecretScanningCustomPatternsDryRunsPostResponse422PropValidationErrors
 )
 
 __all__ = (
-    "EnterprisesEnterpriseSettingsBillingCostCentersCostCenterIdPatchBodyAnyof1",
+    "EnterprisesEnterpriseSecretScanningCustomPatternsDryRunsPostResponse422",
+    "EnterprisesEnterpriseSecretScanningCustomPatternsDryRunsPostResponse422PropValidationErrors",
 )

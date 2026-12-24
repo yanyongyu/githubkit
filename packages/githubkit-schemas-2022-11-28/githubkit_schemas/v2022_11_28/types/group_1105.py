@@ -13,8 +13,8 @@ from typing import Literal
 from typing_extensions import NotRequired, TypedDict
 
 
-class AgentsReposOwnerRepoAutomationTagsTagIdDeleteResponse500Type(TypedDict):
-    """AgentsReposOwnerRepoAutomationTagsTagIdDeleteResponse500
+class AgentsReposOwnerRepoAutomationTagsTagIdDeleteResponse401Type(TypedDict):
+    """AgentsReposOwnerRepoAutomationTagsTagIdDeleteResponse401
 
     Structured error response following GitHub REST API conventions.
     For 422 Unprocessable Entity the errors array contains validation
@@ -25,7 +25,7 @@ class AgentsReposOwnerRepoAutomationTagsTagIdDeleteResponse500Type(TypedDict):
     message: str
     errors: NotRequired[
         list[
-            AgentsReposOwnerRepoAutomationTagsTagIdDeleteResponse500PropErrorsItemsType
+            AgentsReposOwnerRepoAutomationTagsTagIdDeleteResponse401PropErrorsItemsType
         ]
     ]
     documentation_url: str
@@ -33,10 +33,10 @@ class AgentsReposOwnerRepoAutomationTagsTagIdDeleteResponse500Type(TypedDict):
     limited_resource: NotRequired[str]
 
 
-class AgentsReposOwnerRepoAutomationTagsTagIdDeleteResponse500TypeForResponse(
+class AgentsReposOwnerRepoAutomationTagsTagIdDeleteResponse401TypeForResponse(
     TypedDict
 ):
-    """AgentsReposOwnerRepoAutomationTagsTagIdDeleteResponse500
+    """AgentsReposOwnerRepoAutomationTagsTagIdDeleteResponse401
 
     Structured error response following GitHub REST API conventions.
     For 422 Unprocessable Entity the errors array contains validation
@@ -47,7 +47,7 @@ class AgentsReposOwnerRepoAutomationTagsTagIdDeleteResponse500TypeForResponse(
     message: str
     errors: NotRequired[
         list[
-            AgentsReposOwnerRepoAutomationTagsTagIdDeleteResponse500PropErrorsItemsTypeForResponse
+            AgentsReposOwnerRepoAutomationTagsTagIdDeleteResponse401PropErrorsItemsTypeForResponse
         ]
     ]
     documentation_url: str
@@ -55,10 +55,10 @@ class AgentsReposOwnerRepoAutomationTagsTagIdDeleteResponse500TypeForResponse(
     limited_resource: NotRequired[str]
 
 
-class AgentsReposOwnerRepoAutomationTagsTagIdDeleteResponse500PropErrorsItemsType(
+class AgentsReposOwnerRepoAutomationTagsTagIdDeleteResponse401PropErrorsItemsType(
     TypedDict
 ):
-    """AgentsReposOwnerRepoAutomationTagsTagIdDeleteResponse500PropErrorsItems
+    """AgentsReposOwnerRepoAutomationTagsTagIdDeleteResponse401PropErrorsItems
 
     A single validation error
     """
@@ -74,10 +74,10 @@ class AgentsReposOwnerRepoAutomationTagsTagIdDeleteResponse500PropErrorsItemsTyp
     message: NotRequired[str]
 
 
-class AgentsReposOwnerRepoAutomationTagsTagIdDeleteResponse500PropErrorsItemsTypeForResponse(
+class AgentsReposOwnerRepoAutomationTagsTagIdDeleteResponse401PropErrorsItemsTypeForResponse(
     TypedDict
 ):
-    """AgentsReposOwnerRepoAutomationTagsTagIdDeleteResponse500PropErrorsItems
+    """AgentsReposOwnerRepoAutomationTagsTagIdDeleteResponse401PropErrorsItems
 
     A single validation error
     """
@@ -94,8 +94,8 @@ class AgentsReposOwnerRepoAutomationTagsTagIdDeleteResponse500PropErrorsItemsTyp
 
 
 __all__ = (
-    "AgentsReposOwnerRepoAutomationTagsTagIdDeleteResponse500PropErrorsItemsType",
-    "AgentsReposOwnerRepoAutomationTagsTagIdDeleteResponse500PropErrorsItemsTypeForResponse",
-    "AgentsReposOwnerRepoAutomationTagsTagIdDeleteResponse500Type",
-    "AgentsReposOwnerRepoAutomationTagsTagIdDeleteResponse500TypeForResponse",
+    "AgentsReposOwnerRepoAutomationTagsTagIdDeleteResponse401PropErrorsItemsType",
+    "AgentsReposOwnerRepoAutomationTagsTagIdDeleteResponse401PropErrorsItemsTypeForResponse",
+    "AgentsReposOwnerRepoAutomationTagsTagIdDeleteResponse401Type",
+    "AgentsReposOwnerRepoAutomationTagsTagIdDeleteResponse401TypeForResponse",
 )

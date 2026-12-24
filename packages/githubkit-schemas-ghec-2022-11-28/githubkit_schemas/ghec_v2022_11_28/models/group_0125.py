@@ -51,12 +51,12 @@ class SecretScanningDismissalRequest(GitHubModel):
     data: Missing[Union[list[SecretScanningDismissalRequestPropDataItems], None]] = (
         Field(
             default=UNSET,
-            description="Data describing the secret alert that is being requested to be dismissed.",
+            description="The secret scanning alert and the reason for requesting dismissal.",
         )
     )
     resource_identifier: Missing[str] = Field(
         default=UNSET,
-        description="The number of the secret scanning alert that was detected.",
+        description="The number of the secret scanning alert, as a string.",
     )
     status: Missing[
         Literal["pending", "denied", "approved", "cancelled", "expired", "deleted"]
@@ -76,9 +76,13 @@ class SecretScanningDismissalRequest(GitHubModel):
     responses: Missing[Union[list[BypassResponse], None]] = Field(
         default=UNSET, description="The responses to the dismissal request."
     )
-    url: Missing[str] = Field(default=UNSET)
+    url: Missing[str] = Field(
+        default=UNSET,
+        description="The API URL to get the latest dismissal request for the alert.",
+    )
     html_url: Missing[str] = Field(
-        default=UNSET, description="The URL to view the dismissal request in a browser."
+        default=UNSET,
+        description="The URL to view the secret scanning alert in a browser.",
     )
 
 
@@ -136,17 +140,17 @@ class SecretScanningDismissalRequestPropDataItems(GitHubModel):
     """SecretScanningDismissalRequestPropDataItems"""
 
     secret_type: Missing[str] = Field(
-        default=UNSET, description="The type of secret that secret scanning detected."
+        default=UNSET, description="The display name of the detected secret type."
     )
     alert_number: Missing[str] = Field(
         default=UNSET,
         description="The number of the secret scanning alert that was detected.",
     )
-    reason: Missing[Literal["fixed_later", "false_positive", "tests", "revoked"]] = (
-        Field(
-            default=UNSET,
-            description="The reason the user provided for requesting the dismissal.",
-        )
+    reason: Missing[
+        Literal["false_positive", "revoked", "used_in_tests", "wont_fix"]
+    ] = Field(
+        default=UNSET,
+        description="The reason the user provided for requesting the dismissal.",
     )
 
 

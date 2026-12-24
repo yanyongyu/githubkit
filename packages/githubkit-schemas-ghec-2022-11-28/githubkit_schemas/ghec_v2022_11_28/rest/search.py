@@ -99,8 +99,8 @@ class SearchClient:
         """
 
         from ..models import (
+            AppGetResponse503,
             BasicError,
-            EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
             SearchCodeGetResponse200,
             ValidationError,
         )
@@ -125,7 +125,7 @@ class SearchClient:
             stream=stream,
             response_model=SearchCodeGetResponse200,
             error_models={
-                "503": EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
+                "503": AppGetResponse503,
                 "422": ValidationError,
                 "403": BasicError,
             },
@@ -171,8 +171,8 @@ class SearchClient:
         """
 
         from ..models import (
+            AppGetResponse503,
             BasicError,
-            EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
             SearchCodeGetResponse200,
             ValidationError,
         )
@@ -197,7 +197,7 @@ class SearchClient:
             stream=stream,
             response_model=SearchCodeGetResponse200,
             error_models={
-                "503": EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
+                "503": AppGetResponse503,
                 "422": ValidationError,
                 "403": BasicError,
             },
@@ -358,8 +358,8 @@ class SearchClient:
         """
 
         from ..models import (
+            AppGetResponse503,
             BasicError,
-            EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
             SearchIssuesGetResponse200,
             ValidationError,
         )
@@ -386,7 +386,7 @@ class SearchClient:
             stream=stream,
             response_model=SearchIssuesGetResponse200,
             error_models={
-                "503": EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
+                "503": AppGetResponse503,
                 "422": ValidationError,
                 "403": BasicError,
                 "401": BasicError,
@@ -444,8 +444,8 @@ class SearchClient:
         """
 
         from ..models import (
+            AppGetResponse503,
             BasicError,
-            EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
             SearchIssuesGetResponse200,
             ValidationError,
         )
@@ -472,7 +472,7 @@ class SearchClient:
             stream=stream,
             response_model=SearchIssuesGetResponse200,
             error_models={
-                "503": EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
+                "503": AppGetResponse503,
                 "422": ValidationError,
                 "403": BasicError,
                 "401": BasicError,
@@ -633,7 +633,7 @@ class SearchClient:
         """
 
         from ..models import (
-            EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
+            AppGetResponse503,
             SearchRepositoriesGetResponse200,
             ValidationError,
         )
@@ -658,7 +658,7 @@ class SearchClient:
             stream=stream,
             response_model=SearchRepositoriesGetResponse200,
             error_models={
-                "503": EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
+                "503": AppGetResponse503,
                 "422": ValidationError,
             },
         )
@@ -697,7 +697,7 @@ class SearchClient:
         """
 
         from ..models import (
-            EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
+            AppGetResponse503,
             SearchRepositoriesGetResponse200,
             ValidationError,
         )
@@ -722,7 +722,7 @@ class SearchClient:
             stream=stream,
             response_model=SearchRepositoriesGetResponse200,
             error_models={
-                "503": EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
+                "503": AppGetResponse503,
                 "422": ValidationError,
             },
         )
@@ -856,7 +856,7 @@ class SearchClient:
         """
 
         from ..models import (
-            EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
+            AppGetResponse503,
             SearchUsersGetResponse200,
             ValidationError,
         )
@@ -881,7 +881,7 @@ class SearchClient:
             stream=stream,
             response_model=SearchUsersGetResponse200,
             error_models={
-                "503": EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
+                "503": AppGetResponse503,
                 "422": ValidationError,
             },
         )
@@ -917,7 +917,7 @@ class SearchClient:
         """
 
         from ..models import (
-            EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
+            AppGetResponse503,
             SearchUsersGetResponse200,
             ValidationError,
         )
@@ -942,7 +942,7 @@ class SearchClient:
             stream=stream,
             response_model=SearchUsersGetResponse200,
             error_models={
-                "503": EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
+                "503": AppGetResponse503,
                 "422": ValidationError,
             },
         )

@@ -43,6 +43,7 @@ class CheckRunType(TypedDict):
             "skipped",
             "timed_out",
             "action_required",
+            "stale",
         ],
         None,
     ]
@@ -81,6 +82,7 @@ class CheckRunTypeForResponse(TypedDict):
             "skipped",
             "timed_out",
             "action_required",
+            "stale",
         ],
         None,
     ]

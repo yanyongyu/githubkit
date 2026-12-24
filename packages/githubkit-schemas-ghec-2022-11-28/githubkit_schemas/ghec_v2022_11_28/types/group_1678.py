@@ -9,54 +9,57 @@ See https://github.com/github/rest-api-description for more information.
 
 from __future__ import annotations
 
-import datetime as _dt
-from typing import Literal
+from typing import Literal, Union
 from typing_extensions import NotRequired, TypedDict
 
 
-class OrgsOrgDependabotSecretsGetResponse200Type(TypedDict):
-    """OrgsOrgDependabotSecretsGetResponse200"""
+class OrgsOrgCopilotPoliciesCodeReviewPutResponse409Type(TypedDict):
+    """OrgsOrgCopilotPoliciesCodeReviewPutResponse409"""
 
-    total_count: int
-    secrets: list[OrganizationDependabotSecretType]
-
-
-class OrgsOrgDependabotSecretsGetResponse200TypeForResponse(TypedDict):
-    """OrgsOrgDependabotSecretsGetResponse200"""
-
-    total_count: int
-    secrets: list[OrganizationDependabotSecretTypeForResponse]
+    message: str
+    documentation_url: NotRequired[str]
+    status: NotRequired[str]
+    code: Literal["POLICY_MANAGED_BY_ENTERPRISE"]
+    policy: OrganizationCopilotCodeReviewPolicyType
 
 
-class OrganizationDependabotSecretType(TypedDict):
-    """Dependabot Secret for an Organization
+class OrgsOrgCopilotPoliciesCodeReviewPutResponse409TypeForResponse(TypedDict):
+    """OrgsOrgCopilotPoliciesCodeReviewPutResponse409"""
 
-    Secrets for GitHub Dependabot for an organization.
+    message: str
+    documentation_url: NotRequired[str]
+    status: NotRequired[str]
+    code: Literal["POLICY_MANAGED_BY_ENTERPRISE"]
+    policy: OrganizationCopilotCodeReviewPolicyTypeForResponse
+
+
+class OrganizationCopilotCodeReviewPolicyType(TypedDict):
+    """Organization Copilot Code Review Policy
+
+    The organization's configured and effective Copilot code review policy.
     """
 
-    name: str
-    created_at: _dt.datetime
-    updated_at: _dt.datetime
-    visibility: Literal["all", "private", "selected"]
-    selected_repositories_url: NotRequired[str]
+    configured_state: Union[Literal["enabled", "disabled"], None]
+    effective_state: Literal["enabled", "disabled"]
+    editable: bool
+    managed_by: Literal["enterprise", "organization"]
 
 
-class OrganizationDependabotSecretTypeForResponse(TypedDict):
-    """Dependabot Secret for an Organization
+class OrganizationCopilotCodeReviewPolicyTypeForResponse(TypedDict):
+    """Organization Copilot Code Review Policy
 
-    Secrets for GitHub Dependabot for an organization.
+    The organization's configured and effective Copilot code review policy.
     """
 
-    name: str
-    created_at: str
-    updated_at: str
-    visibility: Literal["all", "private", "selected"]
-    selected_repositories_url: NotRequired[str]
+    configured_state: Union[Literal["enabled", "disabled"], None]
+    effective_state: Literal["enabled", "disabled"]
+    editable: bool
+    managed_by: Literal["enterprise", "organization"]
 
 
 __all__ = (
-    "OrganizationDependabotSecretType",
-    "OrganizationDependabotSecretTypeForResponse",
-    "OrgsOrgDependabotSecretsGetResponse200Type",
-    "OrgsOrgDependabotSecretsGetResponse200TypeForResponse",
+    "OrganizationCopilotCodeReviewPolicyType",
+    "OrganizationCopilotCodeReviewPolicyTypeForResponse",
+    "OrgsOrgCopilotPoliciesCodeReviewPutResponse409Type",
+    "OrgsOrgCopilotPoliciesCodeReviewPutResponse409TypeForResponse",
 )

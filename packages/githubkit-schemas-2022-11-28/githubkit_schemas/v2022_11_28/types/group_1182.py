@@ -12,31 +12,27 @@ from __future__ import annotations
 from typing_extensions import TypedDict
 
 
-class AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdPutResponse409Type(TypedDict):
-    """AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdPutResponse409
+class AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdPutBodyType(TypedDict):
+    """AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdPutBody
 
-    Structured error response with a stable machine-readable code.
+    Membership version used to guard the attachment.
     """
 
-    message: str
-    code: str
-    documentation_url: str
+    expected_tag_membership_version: str
 
 
-class AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdPutResponse409TypeForResponse(
+class AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdPutBodyTypeForResponse(
     TypedDict
 ):
-    """AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdPutResponse409
+    """AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdPutBody
 
-    Structured error response with a stable machine-readable code.
+    Membership version used to guard the attachment.
     """
 
-    message: str
-    code: str
-    documentation_url: str
+    expected_tag_membership_version: str
 
 
 __all__ = (
-    "AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdPutResponse409Type",
-    "AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdPutResponse409TypeForResponse",
+    "AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdPutBodyType",
+    "AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdPutBodyTypeForResponse",
 )

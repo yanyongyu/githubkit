@@ -9,49 +9,28 @@ See https://github.com/github/rest-api-description for more information.
 
 from __future__ import annotations
 
-from typing import Literal
 from typing_extensions import TypedDict
 
 
-class OrgsOrgCopilotFeaturePoliciesGetResponse200Type(TypedDict):
-    """OrgsOrgCopilotFeaturePoliciesGetResponse200"""
+class OrgsOrgCopilotBillingSelectedUsersDeleteResponse200Type(TypedDict):
+    """OrgsOrgCopilotBillingSelectedUsersDeleteResponse200
 
-    default_availability: (
-        OrgsOrgCopilotFeaturePoliciesGetResponse200PropDefaultAvailabilityType
-    )
-
-
-class OrgsOrgCopilotFeaturePoliciesGetResponse200TypeForResponse(TypedDict):
-    """OrgsOrgCopilotFeaturePoliciesGetResponse200"""
-
-    default_availability: OrgsOrgCopilotFeaturePoliciesGetResponse200PropDefaultAvailabilityTypeForResponse
-
-
-class OrgsOrgCopilotFeaturePoliciesGetResponse200PropDefaultAvailabilityType(TypedDict):
-    """OrgsOrgCopilotFeaturePoliciesGetResponse200PropDefaultAvailability
-
-    The default policy applied to newly released Copilot features and clients.
+    The total number of seats set to "pending cancellation" for the specified users.
     """
 
-    policy_state: Literal["enabled", "disabled"]
-    editable: bool
+    seats_cancelled: int
 
 
-class OrgsOrgCopilotFeaturePoliciesGetResponse200PropDefaultAvailabilityTypeForResponse(
-    TypedDict
-):
-    """OrgsOrgCopilotFeaturePoliciesGetResponse200PropDefaultAvailability
+class OrgsOrgCopilotBillingSelectedUsersDeleteResponse200TypeForResponse(TypedDict):
+    """OrgsOrgCopilotBillingSelectedUsersDeleteResponse200
 
-    The default policy applied to newly released Copilot features and clients.
+    The total number of seats set to "pending cancellation" for the specified users.
     """
 
-    policy_state: Literal["enabled", "disabled"]
-    editable: bool
+    seats_cancelled: int
 
 
 __all__ = (
-    "OrgsOrgCopilotFeaturePoliciesGetResponse200PropDefaultAvailabilityType",
-    "OrgsOrgCopilotFeaturePoliciesGetResponse200PropDefaultAvailabilityTypeForResponse",
-    "OrgsOrgCopilotFeaturePoliciesGetResponse200Type",
-    "OrgsOrgCopilotFeaturePoliciesGetResponse200TypeForResponse",
+    "OrgsOrgCopilotBillingSelectedUsersDeleteResponse200Type",
+    "OrgsOrgCopilotBillingSelectedUsersDeleteResponse200TypeForResponse",
 )

@@ -9,27 +9,51 @@ See https://github.com/github/rest-api-description for more information.
 
 from __future__ import annotations
 
+from typing import Literal
+
 from pydantic import Field
 
 from githubkit.compat import GitHubModel, model_rebuild
 
 
-class EnterprisesEnterpriseCopilotBillingSelectedEnterpriseTeamsDeleteResponse200(
+class EnterprisesEnterpriseCopilotAppsModelPoliciesGetResponse200(GitHubModel):
+    """EnterprisesEnterpriseCopilotAppsModelPoliciesGetResponse200"""
+
+    models: list[
+        EnterprisesEnterpriseCopilotAppsModelPoliciesGetResponse200PropModelsItems
+    ] = Field()
+
+
+class EnterprisesEnterpriseCopilotAppsModelPoliciesGetResponse200PropModelsItems(
     GitHubModel
 ):
-    """EnterprisesEnterpriseCopilotBillingSelectedEnterpriseTeamsDeleteResponse200
+    """EnterprisesEnterpriseCopilotAppsModelPoliciesGetResponse200PropModelsItems"""
 
-    The total number of seats set to "pending cancellation" for the members of the
-    specified enterprise team(s).
-    """
+    model_name: str = Field()
+    display_name: str = Field()
+    policy_state: Literal["enabled", "disabled", "optional"] = Field(
+        description="When editable, the agent apps policy's configured value, or `optional` if no agent apps policy has been configured for this model.\nWhen locked, the enterprise's explicit value or its applied default availability for an eligible model.\nReturns `disabled` when locked without an explicit enterprise value and the model is excluded from default availability."
+    )
+    enterprise_policy_state: Literal[
+        "enabled",
+        "disabled",
+        "delegate_to_teams_and_apps",
+        "delegate_to_default",
+        "unconfigured",
+    ] = Field(
+        description="The separately read enterprise-layer policy for this model, used to determine whether the agent apps policy can be edited."
+    )
+    editable: bool = Field(
+        description="Whether the enterprise policy and available apps policy controls allow the agent apps policy to be updated."
+    )
 
-    seats_cancelled: int = Field()
 
-
+model_rebuild(EnterprisesEnterpriseCopilotAppsModelPoliciesGetResponse200)
 model_rebuild(
-    EnterprisesEnterpriseCopilotBillingSelectedEnterpriseTeamsDeleteResponse200
+    EnterprisesEnterpriseCopilotAppsModelPoliciesGetResponse200PropModelsItems
 )
 
 __all__ = (
-    "EnterprisesEnterpriseCopilotBillingSelectedEnterpriseTeamsDeleteResponse200",
+    "EnterprisesEnterpriseCopilotAppsModelPoliciesGetResponse200",
+    "EnterprisesEnterpriseCopilotAppsModelPoliciesGetResponse200PropModelsItems",
 )

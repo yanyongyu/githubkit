@@ -32,6 +32,10 @@ class CodeScanningAiScanEnablementUpdate(GitHubModel):
         default=UNSET,
         description="Whether to enable or disable the full repository AI Scan for the repository.",
     )
+    scheduled_repository_scan: Missing[Literal["enabled", "disabled"]] = Field(
+        default=UNSET,
+        description="Whether to enable or disable rescanning the default branch with AI Scan on a weekly schedule. Each scan uses AI credits. To enable scheduled scans, AI Scan for repositories (`repository_scan`) must already be enabled, or be enabled in the same request.",
+    )
 
 
 model_rebuild(CodeScanningAiScanEnablementUpdate)

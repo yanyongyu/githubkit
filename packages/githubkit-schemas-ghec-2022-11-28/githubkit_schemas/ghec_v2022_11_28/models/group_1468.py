@@ -16,16 +16,30 @@ from pydantic import Field
 from githubkit.compat import GitHubModel, model_rebuild
 
 
-class EnterprisesEnterpriseCopilotPoliciesCodeReviewPutBody(GitHubModel):
-    """EnterprisesEnterpriseCopilotPoliciesCodeReviewPutBody"""
+class EnterprisesEnterpriseCopilotFeaturePoliciesPatchResponse200(GitHubModel):
+    """EnterprisesEnterpriseCopilotFeaturePoliciesPatchResponse200"""
 
-    policy_state: Literal[
-        "enabled_for_all_organizations",
-        "disabled_for_all_organizations",
-        "configured_by_organization_admins",
-    ] = Field(description="The enterprise's Copilot code review policy.")
+    default_availability: EnterprisesEnterpriseCopilotFeaturePoliciesPatchResponse200PropDefaultAvailability = Field()
 
 
-model_rebuild(EnterprisesEnterpriseCopilotPoliciesCodeReviewPutBody)
+class EnterprisesEnterpriseCopilotFeaturePoliciesPatchResponse200PropDefaultAvailability(
+    GitHubModel
+):
+    """EnterprisesEnterpriseCopilotFeaturePoliciesPatchResponse200PropDefaultAvailabili
+    ty
+    """
 
-__all__ = ("EnterprisesEnterpriseCopilotPoliciesCodeReviewPutBody",)
+    policy_state: Literal["enabled", "disabled", "delegate_to_organizations"] = Field(
+        description="The enterprise default policy applied to newly released Copilot features and clients. `delegate_to_organizations` means each organization sets its own default."
+    )
+
+
+model_rebuild(EnterprisesEnterpriseCopilotFeaturePoliciesPatchResponse200)
+model_rebuild(
+    EnterprisesEnterpriseCopilotFeaturePoliciesPatchResponse200PropDefaultAvailability
+)
+
+__all__ = (
+    "EnterprisesEnterpriseCopilotFeaturePoliciesPatchResponse200",
+    "EnterprisesEnterpriseCopilotFeaturePoliciesPatchResponse200PropDefaultAvailability",
+)

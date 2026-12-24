@@ -78,7 +78,7 @@ class CampaignsClient:
         See also: https://docs.github.com/rest/campaigns/campaigns#list-campaigns-for-an-organization
         """
 
-        from ..models import BasicError, CampaignSummary, EventsGetResponse503
+        from ..models import AppGetResponse503, BasicError, CampaignSummary
 
         url = f"/orgs/{org}/campaigns"
 
@@ -101,7 +101,7 @@ class CampaignsClient:
             response_model=list[CampaignSummary],
             error_models={
                 "404": BasicError,
-                "503": EventsGetResponse503,
+                "503": AppGetResponse503,
             },
         )
 
@@ -130,7 +130,7 @@ class CampaignsClient:
         See also: https://docs.github.com/rest/campaigns/campaigns#list-campaigns-for-an-organization
         """
 
-        from ..models import BasicError, CampaignSummary, EventsGetResponse503
+        from ..models import AppGetResponse503, BasicError, CampaignSummary
 
         url = f"/orgs/{org}/campaigns"
 
@@ -153,7 +153,7 @@ class CampaignsClient:
             response_model=list[CampaignSummary],
             error_models={
                 "404": BasicError,
-                "503": EventsGetResponse503,
+                "503": AppGetResponse503,
             },
         )
 
@@ -241,9 +241,9 @@ class CampaignsClient:
         from typing import Union
 
         from ..models import (
+            AppGetResponse503,
             BasicError,
             CampaignSummary,
-            EventsGetResponse503,
             OrgsOrgCampaignsPostBodyOneof0,
             OrgsOrgCampaignsPostBodyOneof1,
         )
@@ -275,7 +275,7 @@ class CampaignsClient:
                 "400": BasicError,
                 "404": BasicError,
                 "422": BasicError,
-                "503": EventsGetResponse503,
+                "503": AppGetResponse503,
             },
         )
 
@@ -363,9 +363,9 @@ class CampaignsClient:
         from typing import Union
 
         from ..models import (
+            AppGetResponse503,
             BasicError,
             CampaignSummary,
-            EventsGetResponse503,
             OrgsOrgCampaignsPostBodyOneof0,
             OrgsOrgCampaignsPostBodyOneof1,
         )
@@ -397,7 +397,7 @@ class CampaignsClient:
                 "400": BasicError,
                 "404": BasicError,
                 "422": BasicError,
-                "503": EventsGetResponse503,
+                "503": AppGetResponse503,
             },
         )
 
@@ -422,7 +422,7 @@ class CampaignsClient:
         See also: https://docs.github.com/rest/campaigns/campaigns#get-a-campaign-for-an-organization
         """
 
-        from ..models import BasicError, CampaignSummary, EventsGetResponse503
+        from ..models import AppGetResponse503, BasicError, CampaignSummary
 
         url = f"/orgs/{org}/campaigns/{campaign_number}"
 
@@ -437,7 +437,7 @@ class CampaignsClient:
             error_models={
                 "404": BasicError,
                 "422": BasicError,
-                "503": EventsGetResponse503,
+                "503": AppGetResponse503,
             },
         )
 
@@ -462,7 +462,7 @@ class CampaignsClient:
         See also: https://docs.github.com/rest/campaigns/campaigns#get-a-campaign-for-an-organization
         """
 
-        from ..models import BasicError, CampaignSummary, EventsGetResponse503
+        from ..models import AppGetResponse503, BasicError, CampaignSummary
 
         url = f"/orgs/{org}/campaigns/{campaign_number}"
 
@@ -477,7 +477,7 @@ class CampaignsClient:
             error_models={
                 "404": BasicError,
                 "422": BasicError,
-                "503": EventsGetResponse503,
+                "503": AppGetResponse503,
             },
         )
 
@@ -502,7 +502,7 @@ class CampaignsClient:
         See also: https://docs.github.com/rest/campaigns/campaigns#delete-a-campaign-for-an-organization
         """
 
-        from ..models import BasicError, EventsGetResponse503
+        from ..models import AppGetResponse503, BasicError
 
         url = f"/orgs/{org}/campaigns/{campaign_number}"
 
@@ -515,7 +515,7 @@ class CampaignsClient:
             stream=stream,
             error_models={
                 "404": BasicError,
-                "503": EventsGetResponse503,
+                "503": AppGetResponse503,
             },
         )
 
@@ -540,7 +540,7 @@ class CampaignsClient:
         See also: https://docs.github.com/rest/campaigns/campaigns#delete-a-campaign-for-an-organization
         """
 
-        from ..models import BasicError, EventsGetResponse503
+        from ..models import AppGetResponse503, BasicError
 
         url = f"/orgs/{org}/campaigns/{campaign_number}"
 
@@ -553,7 +553,7 @@ class CampaignsClient:
             stream=stream,
             error_models={
                 "404": BasicError,
-                "503": EventsGetResponse503,
+                "503": AppGetResponse503,
             },
         )
 
@@ -610,9 +610,9 @@ class CampaignsClient:
         """
 
         from ..models import (
+            AppGetResponse503,
             BasicError,
             CampaignSummary,
-            EventsGetResponse503,
             OrgsOrgCampaignsCampaignNumberPatchBody,
         )
 
@@ -640,7 +640,7 @@ class CampaignsClient:
                 "400": BasicError,
                 "404": BasicError,
                 "422": BasicError,
-                "503": EventsGetResponse503,
+                "503": AppGetResponse503,
             },
         )
 
@@ -697,9 +697,9 @@ class CampaignsClient:
         """
 
         from ..models import (
+            AppGetResponse503,
             BasicError,
             CampaignSummary,
-            EventsGetResponse503,
             OrgsOrgCampaignsCampaignNumberPatchBody,
         )
 
@@ -727,6 +727,6 @@ class CampaignsClient:
                 "400": BasicError,
                 "404": BasicError,
                 "422": BasicError,
-                "503": EventsGetResponse503,
+                "503": AppGetResponse503,
             },
         )

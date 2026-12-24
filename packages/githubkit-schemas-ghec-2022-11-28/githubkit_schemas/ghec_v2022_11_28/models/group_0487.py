@@ -9,6 +9,7 @@ See https://github.com/github/rest-api-description for more information.
 
 from __future__ import annotations
 
+import datetime as _dt
 from typing import Literal, Union
 
 from pydantic import Field
@@ -16,36 +17,74 @@ from pydantic import Field
 from githubkit.compat import GitHubModel, model_rebuild
 
 
-class DependencyGraphDiffItems(GitHubModel):
-    """DependencyGraphDiffItems"""
+class DependabotMultiEcosystemGroupUpdate(GitHubModel):
+    """Dependabot multi-ecosystem group update
 
-    change_type: Literal["added", "removed"] = Field()
-    manifest: str = Field()
-    ecosystem: str = Field()
-    name: str = Field()
-    version: str = Field()
-    package_url: Union[str, None] = Field()
-    license_: Union[str, None] = Field(alias="license")
-    source_repository_url: Union[str, None] = Field()
-    vulnerabilities: list[DependencyGraphDiffItemsPropVulnerabilitiesItems] = Field()
-    scope: Literal["unknown", "runtime", "development"] = Field(
-        description="Where the dependency is utilized. `development` means that the dependency is only utilized in the development environment. `runtime` means that the dependency is utilized at runtime and in the development environment."
+    The Dependabot version update jobs for a multi-ecosystem group, one per member.
+    """
+
+    multi_ecosystem_group: str = Field(
+        description="The name of the multi-ecosystem group."
+    )
+    jobs: list[DependabotUpdateJob] = Field(
+        description="One job per member of the group."
     )
 
 
-class DependencyGraphDiffItemsPropVulnerabilitiesItems(GitHubModel):
-    """DependencyGraphDiffItemsPropVulnerabilitiesItems"""
+class DependabotUpdateJob(GitHubModel):
+    """Dependabot update job
 
-    severity: str = Field()
-    advisory_ghsa_id: str = Field()
-    advisory_summary: str = Field()
-    advisory_url: str = Field()
+    A Dependabot version update job.
+    """
+
+    job_id: int = Field(description="The ID of the job.")
+    update_config_id: int = Field(
+        description="The ID of the `dependabot.yml` entry the job ran."
+    )
+    status: Literal[
+        "queued",
+        "in_progress",
+        "completed",
+        "completed_with_errors",
+        "failed",
+        "cancelled",
+    ] = Field(description="The status of the job.")
+    finished_at: Union[_dt.datetime, None] = Field(
+        description="The time the job finished, in ISO 8601 format: `YYYY-MM-DDTHH:MM:SSZ`."
+    )
+    trigger: Literal["api", "schedule", "button", "config_change", "unknown"] = Field(
+        description="What started the job."
+    )
+    package_ecosystem: Union[str, None] = Field(
+        description="The `package-ecosystem` of the `dependabot.yml` entry, for example `npm` or `github-actions`."
+    )
+    directories: list[str] = Field(description="The directories the job checked.")
+    target_branch: str = Field(description="The branch the job checked.")
+    multi_ecosystem_group: Union[str, None] = Field(
+        description="The name of the multi-ecosystem group, if the job ran as part of a group run."
+    )
+    pull_requests: list[int] = Field(
+        description="Numbers of the pull requests the job published."
+    )
+    errors: list[DependabotUpdateJobPropErrorsItems] = Field(
+        description="Errors the job reported."
+    )
+    html_url: str = Field(description="The URL of the job's page on GitHub.")
 
 
-model_rebuild(DependencyGraphDiffItems)
-model_rebuild(DependencyGraphDiffItemsPropVulnerabilitiesItems)
+class DependabotUpdateJobPropErrorsItems(GitHubModel):
+    """DependabotUpdateJobPropErrorsItems"""
+
+    type: str = Field(description="The type of error.")
+    message: str = Field(description="A description of the error.")
+
+
+model_rebuild(DependabotMultiEcosystemGroupUpdate)
+model_rebuild(DependabotUpdateJob)
+model_rebuild(DependabotUpdateJobPropErrorsItems)
 
 __all__ = (
-    "DependencyGraphDiffItems",
-    "DependencyGraphDiffItemsPropVulnerabilitiesItems",
+    "DependabotMultiEcosystemGroupUpdate",
+    "DependabotUpdateJob",
+    "DependabotUpdateJobPropErrorsItems",
 )

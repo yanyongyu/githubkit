@@ -9,22 +9,26 @@ See https://github.com/github/rest-api-description for more information.
 
 from __future__ import annotations
 
-from typing_extensions import TypedDict
+from typing_extensions import NotRequired, TypedDict
 
 
-class ApplicationsClientIdTokenDeleteBodyType(TypedDict):
-    """ApplicationsClientIdTokenDeleteBody"""
+class AppGetResponse503Type(TypedDict):
+    """AppGetResponse503"""
 
-    access_token: str
+    code: NotRequired[str]
+    message: NotRequired[str]
+    documentation_url: NotRequired[str]
 
 
-class ApplicationsClientIdTokenDeleteBodyTypeForResponse(TypedDict):
-    """ApplicationsClientIdTokenDeleteBody"""
+class AppGetResponse503TypeForResponse(TypedDict):
+    """AppGetResponse503"""
 
-    access_token: str
+    code: NotRequired[str]
+    message: NotRequired[str]
+    documentation_url: NotRequired[str]
 
 
 __all__ = (
-    "ApplicationsClientIdTokenDeleteBodyType",
-    "ApplicationsClientIdTokenDeleteBodyTypeForResponse",
+    "AppGetResponse503Type",
+    "AppGetResponse503TypeForResponse",
 )

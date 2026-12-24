@@ -142,21 +142,41 @@ class SecretScanningBypassRequestPropDataItemsType(TypedDict):
     """SecretScanningBypassRequestPropDataItems"""
 
     secret_type: NotRequired[str]
-    bypass_reason: NotRequired[Literal["used_in_tests", "false_positive", "fix_later"]]
-    path: NotRequired[str]
-    branch: NotRequired[str]
+    locations: NotRequired[
+        list[SecretScanningBypassRequestPropDataItemsPropLocationsItemsType]
+    ]
 
 
 class SecretScanningBypassRequestPropDataItemsTypeForResponse(TypedDict):
     """SecretScanningBypassRequestPropDataItems"""
 
     secret_type: NotRequired[str]
-    bypass_reason: NotRequired[Literal["used_in_tests", "false_positive", "fix_later"]]
-    path: NotRequired[str]
+    locations: NotRequired[
+        list[SecretScanningBypassRequestPropDataItemsPropLocationsItemsTypeForResponse]
+    ]
+
+
+class SecretScanningBypassRequestPropDataItemsPropLocationsItemsType(TypedDict):
+    """SecretScanningBypassRequestPropDataItemsPropLocationsItems"""
+
     branch: NotRequired[str]
+    commit: NotRequired[str]
+    path: NotRequired[str]
+
+
+class SecretScanningBypassRequestPropDataItemsPropLocationsItemsTypeForResponse(
+    TypedDict
+):
+    """SecretScanningBypassRequestPropDataItemsPropLocationsItems"""
+
+    branch: NotRequired[str]
+    commit: NotRequired[str]
+    path: NotRequired[str]
 
 
 __all__ = (
+    "SecretScanningBypassRequestPropDataItemsPropLocationsItemsType",
+    "SecretScanningBypassRequestPropDataItemsPropLocationsItemsTypeForResponse",
     "SecretScanningBypassRequestPropDataItemsType",
     "SecretScanningBypassRequestPropDataItemsTypeForResponse",
     "SecretScanningBypassRequestPropOrganizationType",

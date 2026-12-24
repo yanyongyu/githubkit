@@ -9,7 +9,7 @@ See https://github.com/github/rest-api-description for more information.
 
 from __future__ import annotations
 
-from typing import Literal, Union
+from typing import Literal
 
 from pydantic import Field
 
@@ -18,20 +18,19 @@ from githubkit.typing import Missing
 from githubkit.utils import UNSET
 
 from .group_0003 import SimpleUser
-from .group_0676 import EnterpriseWebhooks
-from .group_0677 import SimpleInstallation
-from .group_0678 import OrganizationSimpleWebhooks
-from .group_0679 import RepositoryWebhooks
-from .group_0700 import WebhooksIssue
+from .group_0677 import EnterpriseWebhooks
+from .group_0678 import SimpleInstallation
+from .group_0679 import OrganizationSimpleWebhooks
+from .group_0680 import RepositoryWebhooks
+from .group_0926 import WebhookIssuesOpenedPropChanges
+from .group_0928 import WebhookIssuesOpenedPropIssue
 
 
-class WebhookIssuesStatusChanged(GitHubModel):
-    """issues status_changed event"""
+class WebhookIssuesOpened(GitHubModel):
+    """issues opened event"""
 
-    action: Literal["status_changed"] = Field()
-    changes: WebhookIssuesStatusChangedPropChanges = Field(
-        description="The changes to the issue. `state` and `state_reason` are only included when the status change also closed or reopened the issue, or changed the reason it was closed."
-    )
+    action: Literal["opened"] = Field()
+    changes: Missing[WebhookIssuesOpenedPropChanges] = Field(default=UNSET)
     enterprise: Missing[EnterpriseWebhooks] = Field(
         default=UNSET,
         title="Enterprise",
@@ -42,7 +41,7 @@ class WebhookIssuesStatusChanged(GitHubModel):
         title="Simple Installation",
         description='The GitHub App installation. Webhook payloads contain the `installation` property when the event is configured\nfor and sent to a GitHub App. For more information,\nsee "[Using webhooks with GitHub Apps](https://docs.github.com/enterprise-cloud@latest/apps/creating-github-apps/registering-a-github-app/using-webhooks-with-github-apps)."',
     )
-    issue: WebhooksIssue = Field(
+    issue: WebhookIssuesOpenedPropIssue = Field(
         title="Issue",
         description="The [issue](https://docs.github.com/enterprise-cloud@latest/rest/issues/issues#get-an-issue) itself.",
     )
@@ -56,99 +55,8 @@ class WebhookIssuesStatusChanged(GitHubModel):
         description="The repository on GitHub where the event occurred. Webhook payloads contain the `repository` property\nwhen the event occurs from activity in a repository.",
     )
     sender: SimpleUser = Field(title="Simple User", description="A GitHub user.")
-    status: WebhookIssuesStatusChangedPropStatus = Field(
-        title="Planning status", description="The status the issue changed to."
-    )
 
 
-class WebhookIssuesStatusChangedPropStatus(GitHubModel):
-    """Planning status
+model_rebuild(WebhookIssuesOpened)
 
-    The status the issue changed to.
-    """
-
-    id: int = Field(description="The stable identifier of the planning status.")
-    name: str = Field(
-        description="The display name of the planning status, which may change in the future."
-    )
-    category: str = Field(
-        description="A stable identifier for the category, such as `backlog`, `planned`, `started`, `completed`, `not_planned` or `duplicate`. Clients should expect new keys to be added."
-    )
-
-
-class WebhookIssuesStatusChangedPropChanges(GitHubModel):
-    """WebhookIssuesStatusChangedPropChanges
-
-    The changes to the issue. `state` and `state_reason` are only included when the
-    status change also closed or reopened the issue, or changed the reason it was
-    closed.
-    """
-
-    status: WebhookIssuesStatusChangedPropChangesPropStatus = Field()
-    state: Missing[WebhookIssuesStatusChangedPropChangesPropState] = Field(
-        default=UNSET
-    )
-    state_reason: Missing[WebhookIssuesStatusChangedPropChangesPropStateReason] = Field(
-        default=UNSET
-    )
-
-
-class WebhookIssuesStatusChangedPropChangesPropState(GitHubModel):
-    """WebhookIssuesStatusChangedPropChangesPropState"""
-
-    from_: Literal["open", "closed"] = Field(
-        alias="from", description="The state of the issue before the change."
-    )
-
-
-class WebhookIssuesStatusChangedPropChangesPropStateReason(GitHubModel):
-    """WebhookIssuesStatusChangedPropChangesPropStateReason"""
-
-    from_: Union[str, None] = Field(
-        alias="from",
-        description="The reason for the state of the issue before the change.",
-    )
-
-
-class WebhookIssuesStatusChangedPropChangesPropStatus(GitHubModel):
-    """WebhookIssuesStatusChangedPropChangesPropStatus"""
-
-    from_: Union[WebhookIssuesStatusChangedPropChangesPropStatusPropFrom, None] = Field(
-        alias="from",
-        title="Planning status",
-        description="The status the issue had before the change, or `null` if it had none.",
-    )
-
-
-class WebhookIssuesStatusChangedPropChangesPropStatusPropFrom(GitHubModel):
-    """Planning status
-
-    The status the issue had before the change, or `null` if it had none.
-    """
-
-    id: int = Field(description="The stable identifier of the planning status.")
-    name: str = Field(
-        description="The display name of the planning status, which may change in the future."
-    )
-    category: str = Field(
-        description="A stable identifier for the category, such as `backlog`, `planned`, `started`, `completed`, `not_planned` or `duplicate`. Clients should expect new keys to be added."
-    )
-
-
-model_rebuild(WebhookIssuesStatusChanged)
-model_rebuild(WebhookIssuesStatusChangedPropStatus)
-model_rebuild(WebhookIssuesStatusChangedPropChanges)
-model_rebuild(WebhookIssuesStatusChangedPropChangesPropState)
-model_rebuild(WebhookIssuesStatusChangedPropChangesPropStateReason)
-model_rebuild(WebhookIssuesStatusChangedPropChangesPropStatus)
-model_rebuild(WebhookIssuesStatusChangedPropChangesPropStatusPropFrom)
-
-__all__ = (
-    "WebhookIssuesStatusChanged",
-    "WebhookIssuesStatusChangedPropChanges",
-    "WebhookIssuesStatusChangedPropChangesPropState",
-    "WebhookIssuesStatusChangedPropChangesPropStateReason",
-    "WebhookIssuesStatusChangedPropChangesPropStatus",
-    "WebhookIssuesStatusChangedPropChangesPropStatusPropFrom",
-    "WebhookIssuesStatusChangedPropStatus",
-)
+__all__ = ("WebhookIssuesOpened",)

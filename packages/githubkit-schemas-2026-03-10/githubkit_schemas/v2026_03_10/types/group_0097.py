@@ -10,7 +10,7 @@ See https://github.com/github/rest-api-description for more information.
 from __future__ import annotations
 
 import datetime as _dt
-from typing import Literal
+from typing import Any, Literal, TypeAlias
 from typing_extensions import NotRequired, TypedDict
 
 
@@ -75,8 +75,10 @@ class BudgetType(TypedDict):
         "user",
     ]
     budget_entity_name: NotRequired[str]
+    budget_entity_id: NotRequired[str]
     user: NotRequired[str]
     consumed_amount: NotRequired[float]
+    budget_thresholds: NotRequired[BudgetPropBudgetThresholdsType]
     budget_product_sku: str
     budget_alerting: BudgetPropBudgetAlertingType
     expires_at: NotRequired[_dt.date]
@@ -99,11 +101,29 @@ class BudgetTypeForResponse(TypedDict):
         "user",
     ]
     budget_entity_name: NotRequired[str]
+    budget_entity_id: NotRequired[str]
     user: NotRequired[str]
     consumed_amount: NotRequired[float]
+    budget_thresholds: NotRequired[BudgetPropBudgetThresholdsTypeForResponse]
     budget_product_sku: str
     budget_alerting: BudgetPropBudgetAlertingTypeForResponse
     expires_at: NotRequired[str]
+
+
+BudgetPropBudgetThresholdsType: TypeAlias = dict[str, Any]
+"""BudgetPropBudgetThresholds
+
+The number of users who reached each consumption threshold, keyed by threshold
+percentage.
+"""
+
+
+BudgetPropBudgetThresholdsTypeForResponse: TypeAlias = dict[str, Any]
+"""BudgetPropBudgetThresholds
+
+The number of users who reached each consumption threshold, keyed by threshold
+percentage.
+"""
 
 
 class BudgetPropBudgetAlertingType(TypedDict):
@@ -123,6 +143,8 @@ class BudgetPropBudgetAlertingTypeForResponse(TypedDict):
 __all__ = (
     "BudgetPropBudgetAlertingType",
     "BudgetPropBudgetAlertingTypeForResponse",
+    "BudgetPropBudgetThresholdsType",
+    "BudgetPropBudgetThresholdsTypeForResponse",
     "BudgetType",
     "BudgetTypeForResponse",
     "GetAllBudgetsPropEffectiveBudgetType",

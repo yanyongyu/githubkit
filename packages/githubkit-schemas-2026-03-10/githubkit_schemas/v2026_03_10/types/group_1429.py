@@ -13,53 +13,25 @@ from typing import Literal, Union
 from typing_extensions import NotRequired, TypedDict
 
 
-class OrgsOrgCopilotPoliciesCodeReviewPutResponse409Type(TypedDict):
-    """OrgsOrgCopilotPoliciesCodeReviewPutResponse409"""
+class OrgsOrgCopilotCodeReviewRunnerPutBodyType(TypedDict):
+    """OrgsOrgCopilotCodeReviewRunnerPutBody"""
 
-    message: str
-    documentation_url: NotRequired[str]
-    status: NotRequired[str]
-    code: Literal["POLICY_MANAGED_BY_ENTERPRISE"]
-    policy: OrganizationCopilotCodeReviewPolicyType
-
-
-class OrgsOrgCopilotPoliciesCodeReviewPutResponse409TypeForResponse(TypedDict):
-    """OrgsOrgCopilotPoliciesCodeReviewPutResponse409"""
-
-    message: str
-    documentation_url: NotRequired[str]
-    status: NotRequired[str]
-    code: Literal["POLICY_MANAGED_BY_ENTERPRISE"]
-    policy: OrganizationCopilotCodeReviewPolicyTypeForResponse
+    runner_type: Literal["standard", "labeled"]
+    runner_labels: NotRequired[Union[list[str], None]]
+    runner_group_name: NotRequired[Union[str, None]]
+    allow_repository_customization: NotRequired[bool]
 
 
-class OrganizationCopilotCodeReviewPolicyType(TypedDict):
-    """Organization Copilot Code Review Policy
+class OrgsOrgCopilotCodeReviewRunnerPutBodyTypeForResponse(TypedDict):
+    """OrgsOrgCopilotCodeReviewRunnerPutBody"""
 
-    The organization's configured and effective Copilot code review policy.
-    """
-
-    configured_state: Union[Literal["enabled", "disabled"], None]
-    effective_state: Literal["enabled", "disabled"]
-    editable: bool
-    managed_by: Literal["enterprise", "organization"]
-
-
-class OrganizationCopilotCodeReviewPolicyTypeForResponse(TypedDict):
-    """Organization Copilot Code Review Policy
-
-    The organization's configured and effective Copilot code review policy.
-    """
-
-    configured_state: Union[Literal["enabled", "disabled"], None]
-    effective_state: Literal["enabled", "disabled"]
-    editable: bool
-    managed_by: Literal["enterprise", "organization"]
+    runner_type: Literal["standard", "labeled"]
+    runner_labels: NotRequired[Union[list[str], None]]
+    runner_group_name: NotRequired[Union[str, None]]
+    allow_repository_customization: NotRequired[bool]
 
 
 __all__ = (
-    "OrganizationCopilotCodeReviewPolicyType",
-    "OrganizationCopilotCodeReviewPolicyTypeForResponse",
-    "OrgsOrgCopilotPoliciesCodeReviewPutResponse409Type",
-    "OrgsOrgCopilotPoliciesCodeReviewPutResponse409TypeForResponse",
+    "OrgsOrgCopilotCodeReviewRunnerPutBodyType",
+    "OrgsOrgCopilotCodeReviewRunnerPutBodyTypeForResponse",
 )

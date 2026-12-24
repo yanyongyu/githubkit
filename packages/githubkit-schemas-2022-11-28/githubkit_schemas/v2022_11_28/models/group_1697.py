@@ -9,8 +9,6 @@ See https://github.com/github/rest-api-description for more information.
 
 from __future__ import annotations
 
-from typing import Literal
-
 from pydantic import Field
 
 from githubkit.compat import GitHubModel, model_rebuild
@@ -18,15 +16,22 @@ from githubkit.typing import Missing
 from githubkit.utils import UNSET
 
 
-class ReposOwnerRepoPullsPullNumberReviewsReviewIdDismissalsPutBody(GitHubModel):
-    """ReposOwnerRepoPullsPullNumberReviewsReviewIdDismissalsPutBody"""
+class ReposOwnerRepoPullsPullNumberArtifactsIdentifierPatchBodyAnyof1(GitHubModel):
+    """ReposOwnerRepoPullsPullNumberArtifactsIdentifierPatchBodyAnyof1"""
 
-    message: str = Field(
-        description="The message for the pull request review dismissal"
+    body: Missing[str] = Field(
+        min_length=1,
+        default=UNSET,
+        description="The new artifact content in Markdown, or HTML source for embedded_html artifacts.",
     )
-    event: Missing[Literal["DISMISS"]] = Field(default=UNSET)
+    commit_oid: str = Field(
+        min_length=40,
+        max_length=64,
+        pattern="^([0-9a-f]{40}(?:[0-9a-f]{24})?)$",
+        description="A commit association for the new version. When omitted, the new version keeps the\nprevious version's commit association.",
+    )
 
 
-model_rebuild(ReposOwnerRepoPullsPullNumberReviewsReviewIdDismissalsPutBody)
+model_rebuild(ReposOwnerRepoPullsPullNumberArtifactsIdentifierPatchBodyAnyof1)
 
-__all__ = ("ReposOwnerRepoPullsPullNumberReviewsReviewIdDismissalsPutBody",)
+__all__ = ("ReposOwnerRepoPullsPullNumberArtifactsIdentifierPatchBodyAnyof1",)

@@ -9,33 +9,27 @@ See https://github.com/github/rest-api-description for more information.
 
 from __future__ import annotations
 
-from typing import Literal
 from typing_extensions import TypedDict
 
-
-class EnterprisesEnterpriseSecretScanningCustomPatternsDryRunsDryRunIdDeleteResponse202Type(
-    TypedDict
-):
-    """EnterprisesEnterpriseSecretScanningCustomPatternsDryRunsDryRunIdDeleteResponse20
-    2
-    """
-
-    dry_run_id: int
-    status: Literal["cancelling"]
+from .group_0145 import (
+    CustomPropertyBatchItemPayloadType,
+    CustomPropertyBatchItemPayloadTypeForResponse,
+)
 
 
-class EnterprisesEnterpriseSecretScanningCustomPatternsDryRunsDryRunIdDeleteResponse202TypeForResponse(
-    TypedDict
-):
-    """EnterprisesEnterpriseSecretScanningCustomPatternsDryRunsDryRunIdDeleteResponse20
-    2
-    """
+class EnterprisesEnterprisePropertiesSchemaPatchBodyType(TypedDict):
+    """EnterprisesEnterprisePropertiesSchemaPatchBody"""
 
-    dry_run_id: int
-    status: Literal["cancelling"]
+    properties: list[CustomPropertyBatchItemPayloadType]
+
+
+class EnterprisesEnterprisePropertiesSchemaPatchBodyTypeForResponse(TypedDict):
+    """EnterprisesEnterprisePropertiesSchemaPatchBody"""
+
+    properties: list[CustomPropertyBatchItemPayloadTypeForResponse]
 
 
 __all__ = (
-    "EnterprisesEnterpriseSecretScanningCustomPatternsDryRunsDryRunIdDeleteResponse202Type",
-    "EnterprisesEnterpriseSecretScanningCustomPatternsDryRunsDryRunIdDeleteResponse202TypeForResponse",
+    "EnterprisesEnterprisePropertiesSchemaPatchBodyType",
+    "EnterprisesEnterprisePropertiesSchemaPatchBodyTypeForResponse",
 )

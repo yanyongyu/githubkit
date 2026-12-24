@@ -11,24 +11,25 @@ from __future__ import annotations
 
 from typing_extensions import TypedDict
 
-
-class EnterprisesEnterpriseSecretScanningCustomPatternsDryRunsPostResponse202Type(
-    TypedDict
-):
-    """EnterprisesEnterpriseSecretScanningCustomPatternsDryRunsPostResponse202"""
-
-    dry_run_id: int
+from .group_0139 import (
+    OrganizationCustomPropertyType,
+    OrganizationCustomPropertyTypeForResponse,
+)
 
 
-class EnterprisesEnterpriseSecretScanningCustomPatternsDryRunsPostResponse202TypeForResponse(
-    TypedDict
-):
-    """EnterprisesEnterpriseSecretScanningCustomPatternsDryRunsPostResponse202"""
+class EnterprisesEnterpriseOrgPropertiesSchemaPatchBodyType(TypedDict):
+    """EnterprisesEnterpriseOrgPropertiesSchemaPatchBody"""
 
-    dry_run_id: int
+    properties: list[OrganizationCustomPropertyType]
+
+
+class EnterprisesEnterpriseOrgPropertiesSchemaPatchBodyTypeForResponse(TypedDict):
+    """EnterprisesEnterpriseOrgPropertiesSchemaPatchBody"""
+
+    properties: list[OrganizationCustomPropertyTypeForResponse]
 
 
 __all__ = (
-    "EnterprisesEnterpriseSecretScanningCustomPatternsDryRunsPostResponse202Type",
-    "EnterprisesEnterpriseSecretScanningCustomPatternsDryRunsPostResponse202TypeForResponse",
+    "EnterprisesEnterpriseOrgPropertiesSchemaPatchBodyType",
+    "EnterprisesEnterpriseOrgPropertiesSchemaPatchBodyTypeForResponse",
 )

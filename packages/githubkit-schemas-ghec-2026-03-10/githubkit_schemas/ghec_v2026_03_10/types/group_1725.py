@@ -9,53 +9,26 @@ See https://github.com/github/rest-api-description for more information.
 
 from __future__ import annotations
 
-from typing import Any, TypeAlias
-from typing_extensions import NotRequired, TypedDict
+from typing_extensions import TypedDict
+
+from .group_0142 import CustomPropertyValueType, CustomPropertyValueTypeForResponse
 
 
-class OrgsOrgSecretScanningCustomPatternsDryRunsPostResponse422Type(TypedDict):
-    """OrgsOrgSecretScanningCustomPatternsDryRunsPostResponse422"""
+class OrgsOrgPropertiesValuesPatchBodyType(TypedDict):
+    """OrgsOrgPropertiesValuesPatchBody"""
 
-    message: NotRequired[str]
-    validation_errors: NotRequired[
-        OrgsOrgSecretScanningCustomPatternsDryRunsPostResponse422PropValidationErrorsType
-    ]
+    repository_names: list[str]
+    properties: list[CustomPropertyValueType]
 
 
-class OrgsOrgSecretScanningCustomPatternsDryRunsPostResponse422TypeForResponse(
-    TypedDict
-):
-    """OrgsOrgSecretScanningCustomPatternsDryRunsPostResponse422"""
+class OrgsOrgPropertiesValuesPatchBodyTypeForResponse(TypedDict):
+    """OrgsOrgPropertiesValuesPatchBody"""
 
-    message: NotRequired[str]
-    validation_errors: NotRequired[
-        OrgsOrgSecretScanningCustomPatternsDryRunsPostResponse422PropValidationErrorsTypeForResponse
-    ]
-
-
-OrgsOrgSecretScanningCustomPatternsDryRunsPostResponse422PropValidationErrorsType: TypeAlias = dict[
-    str, Any
-]
-"""OrgsOrgSecretScanningCustomPatternsDryRunsPostResponse422PropValidationErrors
-
-A map of validation errors keyed by the zero-based index of the pattern that
-failed.
-"""
-
-
-OrgsOrgSecretScanningCustomPatternsDryRunsPostResponse422PropValidationErrorsTypeForResponse: TypeAlias = dict[
-    str, Any
-]
-"""OrgsOrgSecretScanningCustomPatternsDryRunsPostResponse422PropValidationErrors
-
-A map of validation errors keyed by the zero-based index of the pattern that
-failed.
-"""
+    repository_names: list[str]
+    properties: list[CustomPropertyValueTypeForResponse]
 
 
 __all__ = (
-    "OrgsOrgSecretScanningCustomPatternsDryRunsPostResponse422PropValidationErrorsType",
-    "OrgsOrgSecretScanningCustomPatternsDryRunsPostResponse422PropValidationErrorsTypeForResponse",
-    "OrgsOrgSecretScanningCustomPatternsDryRunsPostResponse422Type",
-    "OrgsOrgSecretScanningCustomPatternsDryRunsPostResponse422TypeForResponse",
+    "OrgsOrgPropertiesValuesPatchBodyType",
+    "OrgsOrgPropertiesValuesPatchBodyTypeForResponse",
 )

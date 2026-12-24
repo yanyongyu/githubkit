@@ -9,8 +9,7 @@ See https://github.com/github/rest-api-description for more information.
 
 from __future__ import annotations
 
-import datetime as _dt
-from typing import Literal
+from typing import Literal, Union
 
 from pydantic import Field
 
@@ -19,32 +18,43 @@ from githubkit.typing import Missing
 from githubkit.utils import UNSET
 
 
-class OrgsOrgDependabotSecretsGetResponse200(GitHubModel):
-    """OrgsOrgDependabotSecretsGetResponse200"""
+class OrgsOrgCopilotPoliciesCodeReviewPutResponse409(GitHubModel):
+    """OrgsOrgCopilotPoliciesCodeReviewPutResponse409"""
 
-    total_count: int = Field()
-    secrets: list[OrganizationDependabotSecret] = Field()
+    message: str = Field()
+    documentation_url: Missing[str] = Field(default=UNSET)
+    status: Missing[str] = Field(default=UNSET)
+    code: Literal["POLICY_MANAGED_BY_ENTERPRISE"] = Field()
+    policy: OrganizationCopilotCodeReviewPolicy = Field(
+        title="Organization Copilot Code Review Policy",
+        description="The organization's configured and effective Copilot code review policy.",
+    )
 
 
-class OrganizationDependabotSecret(GitHubModel):
-    """Dependabot Secret for an Organization
+class OrganizationCopilotCodeReviewPolicy(GitHubModel):
+    """Organization Copilot Code Review Policy
 
-    Secrets for GitHub Dependabot for an organization.
+    The organization's configured and effective Copilot code review policy.
     """
 
-    name: str = Field(description="The name of the secret.")
-    created_at: _dt.datetime = Field()
-    updated_at: _dt.datetime = Field()
-    visibility: Literal["all", "private", "selected"] = Field(
-        description="Visibility of a secret"
+    configured_state: Union[Literal["enabled", "disabled"], None] = Field(
+        description="The policy stored for the organization. Null means the organization has not configured a policy."
     )
-    selected_repositories_url: Missing[str] = Field(default=UNSET)
+    effective_state: Literal["enabled", "disabled"] = Field(
+        description="The policy that applies to the organization after enterprise policy is considered."
+    )
+    editable: bool = Field(
+        description="Whether organization administrators can update the policy."
+    )
+    managed_by: Literal["enterprise", "organization"] = Field(
+        description="Whether the enterprise or the organization controls the policy."
+    )
 
 
-model_rebuild(OrgsOrgDependabotSecretsGetResponse200)
-model_rebuild(OrganizationDependabotSecret)
+model_rebuild(OrgsOrgCopilotPoliciesCodeReviewPutResponse409)
+model_rebuild(OrganizationCopilotCodeReviewPolicy)
 
 __all__ = (
-    "OrganizationDependabotSecret",
-    "OrgsOrgDependabotSecretsGetResponse200",
+    "OrganizationCopilotCodeReviewPolicy",
+    "OrgsOrgCopilotPoliciesCodeReviewPutResponse409",
 )

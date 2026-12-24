@@ -9,32 +9,68 @@ See https://github.com/github/rest-api-description for more information.
 
 from __future__ import annotations
 
+from typing import Literal
+
 from pydantic import Field
 
 from githubkit.compat import GitHubModel, model_rebuild
+from githubkit.typing import Missing
+from githubkit.utils import UNSET
 
 
-class AgentsReposOwnerRepoAutomationsConfigurationGetResponse200(GitHubModel):
-    """AgentsReposOwnerRepoAutomationsConfigurationGetResponse200
+class AgentsReposOwnerRepoAutomationsPostResponse422(GitHubModel):
+    """AgentsReposOwnerRepoAutomationsPostResponse422
 
-    Effective repository automation enablement, caller management permission, and
-    policy constraints.
+    Structured error response following GitHub REST API conventions.
+    For 422 Unprocessable Entity the errors array contains validation
+    details; for other error status codes only message and
+    documentation_url are returned.
     """
 
-    automations_enabled: bool = Field(
-        description="Whether repository rollout, visibility restrictions, and effective organization and repository policies permit automations, independent of the caller's write permission."
+    message: str = Field(
+        description='Summary message (e.g. "Validation Failed", "Not Found")'
     )
-    can_manage_automations: bool = Field(
-        description="Whether automations are enabled and the authenticated caller's token has the repository permission required to manage them. Always false when automations_enabled is false. Creating or changing an automation still validates the submitted definition and current authorization."
+    errors: Missing[
+        list[AgentsReposOwnerRepoAutomationsPostResponse422PropErrorsItems]
+    ] = Field(
+        default=UNSET,
+        description="List of validation errors (present only for 422 responses)",
     )
-    allow_read_access_triggers: bool = Field(
-        description="Whether repository policy permits an automation to accept events from read-access actors. Individual automations may still require write access."
+    documentation_url: str = Field(description="URL to relevant API documentation")
+    error_code: Missing[str] = Field(
+        default=UNSET,
+        description="Stable machine-readable code identifying the specific known failure. Omitted for failures without a classified cause.",
     )
-    require_trigger_scoped_writes: bool = Field(
-        description="Whether effective policy and its enforcement rollout require writes to stay scoped to the triggering resource."
+    limited_resource: Missing[str] = Field(
+        default=UNSET,
+        description="Which resource was rate limited, present when `error_code` is `rate_limit_exceeded` and the resource is known. One of `api`, `sandbox`, or `token_mint`. Clients should tolerate new values.",
     )
 
 
-model_rebuild(AgentsReposOwnerRepoAutomationsConfigurationGetResponse200)
+class AgentsReposOwnerRepoAutomationsPostResponse422PropErrorsItems(GitHubModel):
+    """AgentsReposOwnerRepoAutomationsPostResponse422PropErrorsItems
 
-__all__ = ("AgentsReposOwnerRepoAutomationsConfigurationGetResponse200",)
+    A single validation error
+    """
+
+    code: Literal[
+        "missing",
+        "missing_field",
+        "invalid",
+        "already_exists",
+        "unprocessable",
+        "custom",
+    ] = Field(description="Machine-readable error code")
+    message: Missing[str] = Field(
+        default=UNSET,
+        description='Human-readable message (populated when code is "custom")',
+    )
+
+
+model_rebuild(AgentsReposOwnerRepoAutomationsPostResponse422)
+model_rebuild(AgentsReposOwnerRepoAutomationsPostResponse422PropErrorsItems)
+
+__all__ = (
+    "AgentsReposOwnerRepoAutomationsPostResponse422",
+    "AgentsReposOwnerRepoAutomationsPostResponse422PropErrorsItems",
+)

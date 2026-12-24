@@ -174,7 +174,7 @@ class AppPermissions(GitHubModel):
     )
     organization_copilot_requests: Missing[Literal["read"]] = Field(
         default=UNSET,
-        description="The level of permission to grant the access token to make Copilot requests billed to the organization where the app is installed. This property is in public preview and is subject to change.",
+        description="The level of permission to grant the access token to make Copilot requests billed to the organization where the app is installed.",
     )
     organization_external_properties_for_repos: Missing[
         Literal["read", "write", "admin"]

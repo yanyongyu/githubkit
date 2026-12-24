@@ -12,44 +12,52 @@ from __future__ import annotations
 from typing import Literal
 from typing_extensions import NotRequired, TypedDict
 
-from .group_0003 import SimpleUserType, SimpleUserTypeForResponse
-from .group_0220 import CustomPropertyValueType, CustomPropertyValueTypeForResponse
-from .group_0585 import EnterpriseWebhooksType, EnterpriseWebhooksTypeForResponse
-from .group_0586 import SimpleInstallationType, SimpleInstallationTypeForResponse
-from .group_0587 import (
-    OrganizationSimpleWebhooksType,
-    OrganizationSimpleWebhooksTypeForResponse,
-)
-from .group_0588 import RepositoryWebhooksType, RepositoryWebhooksTypeForResponse
+
+class WebhookCodeScanningAnalysisCompletedPropCodeScanningAnalysisAllof1Oneof1Type(
+    TypedDict
+):
+    """Failed SARIF processing"""
+
+    conclusion: NotRequired[Literal["failure"]]
+    failure: WebhookCodeScanningAnalysisCompletedPropCodeScanningAnalysisAllof1Oneof1PropFailureType
 
 
-class WebhookCustomPropertyValuesUpdatedType(TypedDict):
-    """Custom property values updated event"""
+class WebhookCodeScanningAnalysisCompletedPropCodeScanningAnalysisAllof1Oneof1TypeForResponse(
+    TypedDict
+):
+    """Failed SARIF processing"""
 
-    action: Literal["updated"]
-    enterprise: NotRequired[EnterpriseWebhooksType]
-    installation: NotRequired[SimpleInstallationType]
-    repository: RepositoryWebhooksType
-    organization: OrganizationSimpleWebhooksType
-    sender: NotRequired[SimpleUserType]
-    new_property_values: list[CustomPropertyValueType]
-    old_property_values: list[CustomPropertyValueType]
+    conclusion: NotRequired[Literal["failure"]]
+    failure: WebhookCodeScanningAnalysisCompletedPropCodeScanningAnalysisAllof1Oneof1PropFailureTypeForResponse
 
 
-class WebhookCustomPropertyValuesUpdatedTypeForResponse(TypedDict):
-    """Custom property values updated event"""
+class WebhookCodeScanningAnalysisCompletedPropCodeScanningAnalysisAllof1Oneof1PropFailureType(
+    TypedDict
+):
+    """WebhookCodeScanningAnalysisCompletedPropCodeScanningAnalysisAllof1Oneof1PropFail
+    ure
 
-    action: Literal["updated"]
-    enterprise: NotRequired[EnterpriseWebhooksTypeForResponse]
-    installation: NotRequired[SimpleInstallationTypeForResponse]
-    repository: RepositoryWebhooksTypeForResponse
-    organization: OrganizationSimpleWebhooksTypeForResponse
-    sender: NotRequired[SimpleUserTypeForResponse]
-    new_property_values: list[CustomPropertyValueTypeForResponse]
-    old_property_values: list[CustomPropertyValueTypeForResponse]
+    Information about why processing failed.
+    """
+
+    errors: NotRequired[list[str]]
+
+
+class WebhookCodeScanningAnalysisCompletedPropCodeScanningAnalysisAllof1Oneof1PropFailureTypeForResponse(
+    TypedDict
+):
+    """WebhookCodeScanningAnalysisCompletedPropCodeScanningAnalysisAllof1Oneof1PropFail
+    ure
+
+    Information about why processing failed.
+    """
+
+    errors: NotRequired[list[str]]
 
 
 __all__ = (
-    "WebhookCustomPropertyValuesUpdatedType",
-    "WebhookCustomPropertyValuesUpdatedTypeForResponse",
+    "WebhookCodeScanningAnalysisCompletedPropCodeScanningAnalysisAllof1Oneof1PropFailureType",
+    "WebhookCodeScanningAnalysisCompletedPropCodeScanningAnalysisAllof1Oneof1PropFailureTypeForResponse",
+    "WebhookCodeScanningAnalysisCompletedPropCodeScanningAnalysisAllof1Oneof1Type",
+    "WebhookCodeScanningAnalysisCompletedPropCodeScanningAnalysisAllof1Oneof1TypeForResponse",
 )

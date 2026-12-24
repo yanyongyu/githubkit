@@ -9,23 +9,55 @@ See https://github.com/github/rest-api-description for more information.
 
 from __future__ import annotations
 
-from typing import Literal
-from typing_extensions import TypedDict
+from typing import Any, TypeAlias
+from typing_extensions import NotRequired, TypedDict
 
 
-class UserEmailVisibilityPatchBodyType(TypedDict):
-    """UserEmailVisibilityPatchBody"""
+class ReposOwnerRepoTransferPostBodyType(TypedDict):
+    """ReposOwnerRepoTransferPostBody"""
 
-    visibility: Literal["public", "private"]
+    new_owner: str
+    new_name: NotRequired[str]
+    custom_properties: NotRequired[
+        ReposOwnerRepoTransferPostBodyPropCustomPropertiesType
+    ]
+    team_ids: NotRequired[list[int]]
 
 
-class UserEmailVisibilityPatchBodyTypeForResponse(TypedDict):
-    """UserEmailVisibilityPatchBody"""
+class ReposOwnerRepoTransferPostBodyTypeForResponse(TypedDict):
+    """ReposOwnerRepoTransferPostBody"""
 
-    visibility: Literal["public", "private"]
+    new_owner: str
+    new_name: NotRequired[str]
+    custom_properties: NotRequired[
+        ReposOwnerRepoTransferPostBodyPropCustomPropertiesTypeForResponse
+    ]
+    team_ids: NotRequired[list[int]]
+
+
+ReposOwnerRepoTransferPostBodyPropCustomPropertiesType: TypeAlias = dict[str, Any]
+"""ReposOwnerRepoTransferPostBodyPropCustomProperties
+
+Custom property values to set when the transfer does not require approval from
+the new owner. The keys are custom property names, and the values are the
+corresponding custom property values.
+"""
+
+
+ReposOwnerRepoTransferPostBodyPropCustomPropertiesTypeForResponse: TypeAlias = dict[
+    str, Any
+]
+"""ReposOwnerRepoTransferPostBodyPropCustomProperties
+
+Custom property values to set when the transfer does not require approval from
+the new owner. The keys are custom property names, and the values are the
+corresponding custom property values.
+"""
 
 
 __all__ = (
-    "UserEmailVisibilityPatchBodyType",
-    "UserEmailVisibilityPatchBodyTypeForResponse",
+    "ReposOwnerRepoTransferPostBodyPropCustomPropertiesType",
+    "ReposOwnerRepoTransferPostBodyPropCustomPropertiesTypeForResponse",
+    "ReposOwnerRepoTransferPostBodyType",
+    "ReposOwnerRepoTransferPostBodyTypeForResponse",
 )

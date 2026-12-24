@@ -11,18 +11,15 @@ from __future__ import annotations
 
 from pydantic import Field
 
-from githubkit.compat import PYDANTIC_V2, GitHubModel, model_rebuild
+from githubkit.compat import GitHubModel, model_rebuild
 
 
-class ReposOwnerRepoLicenseCompliancePackageChecksPostBody(GitHubModel):
-    """ReposOwnerRepoLicenseCompliancePackageChecksPostBody"""
+class ReposOwnerRepoIssuesIssueNumberLabelsPutBodyOneof3Items(GitHubModel):
+    """ReposOwnerRepoIssuesIssueNumberLabelsPutBodyOneof3Items"""
 
-    purls: list[str] = Field(
-        max_length=40 if PYDANTIC_V2 else None,
-        description="Up to 40 package URLs to check against the license compliance policy. Duplicate package URLs count toward the limit but are checked once.",
-    )
+    name: str = Field()
 
 
-model_rebuild(ReposOwnerRepoLicenseCompliancePackageChecksPostBody)
+model_rebuild(ReposOwnerRepoIssuesIssueNumberLabelsPutBodyOneof3Items)
 
-__all__ = ("ReposOwnerRepoLicenseCompliancePackageChecksPostBody",)
+__all__ = ("ReposOwnerRepoIssuesIssueNumberLabelsPutBodyOneof3Items",)

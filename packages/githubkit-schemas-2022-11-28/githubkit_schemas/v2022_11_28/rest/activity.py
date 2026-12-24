@@ -100,7 +100,7 @@ class ActivityClient:
         See also: https://docs.github.com/rest/activity/events#list-public-events
         """
 
-        from ..models import BasicError, Event, EventsGetResponse503
+        from ..models import AppGetResponse503, BasicError, Event
 
         url = "/events"
 
@@ -120,7 +120,7 @@ class ActivityClient:
             response_model=list[Event],
             error_models={
                 "403": BasicError,
-                "503": EventsGetResponse503,
+                "503": AppGetResponse503,
             },
         )
 
@@ -142,7 +142,7 @@ class ActivityClient:
         See also: https://docs.github.com/rest/activity/events#list-public-events
         """
 
-        from ..models import BasicError, Event, EventsGetResponse503
+        from ..models import AppGetResponse503, BasicError, Event
 
         url = "/events"
 
@@ -162,7 +162,7 @@ class ActivityClient:
             response_model=list[Event],
             error_models={
                 "403": BasicError,
-                "503": EventsGetResponse503,
+                "503": AppGetResponse503,
             },
         )
 

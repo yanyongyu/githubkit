@@ -9,32 +9,32 @@ See https://github.com/github/rest-api-description for more information.
 
 from __future__ import annotations
 
-from typing_extensions import TypedDict
+from typing_extensions import NotRequired, TypedDict
 
 
-class AgentsReposOwnerRepoAutomationTagsPostResponse409Type(TypedDict):
-    """AgentsReposOwnerRepoAutomationTagsPostResponse409
+class AgentsReposOwnerRepoAutomationTagsPostBodyType(TypedDict):
+    """AgentsReposOwnerRepoAutomationTagsPostBody
 
-    Structured error response with a stable machine-readable code.
+    Display fields and an idempotency key for creating an automation tag.
     """
 
-    message: str
-    code: str
-    documentation_url: str
+    name: str
+    description: NotRequired[str]
+    idempotency_key: str
 
 
-class AgentsReposOwnerRepoAutomationTagsPostResponse409TypeForResponse(TypedDict):
-    """AgentsReposOwnerRepoAutomationTagsPostResponse409
+class AgentsReposOwnerRepoAutomationTagsPostBodyTypeForResponse(TypedDict):
+    """AgentsReposOwnerRepoAutomationTagsPostBody
 
-    Structured error response with a stable machine-readable code.
+    Display fields and an idempotency key for creating an automation tag.
     """
 
-    message: str
-    code: str
-    documentation_url: str
+    name: str
+    description: NotRequired[str]
+    idempotency_key: str
 
 
 __all__ = (
-    "AgentsReposOwnerRepoAutomationTagsPostResponse409Type",
-    "AgentsReposOwnerRepoAutomationTagsPostResponse409TypeForResponse",
+    "AgentsReposOwnerRepoAutomationTagsPostBodyType",
+    "AgentsReposOwnerRepoAutomationTagsPostBodyTypeForResponse",
 )

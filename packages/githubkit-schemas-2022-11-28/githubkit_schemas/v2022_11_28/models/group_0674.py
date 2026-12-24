@@ -14,44 +14,50 @@ from typing import Literal
 from pydantic import Field
 
 from githubkit.compat import GitHubModel, model_rebuild
-from githubkit.typing import Missing
+from githubkit.typing import Missing, UniqueList
 from githubkit.utils import UNSET
 
-from .group_0003 import SimpleUser
-from .group_0221 import CustomProperty
-from .group_0586 import EnterpriseWebhooks
-from .group_0587 import SimpleInstallation
-from .group_0588 import OrganizationSimpleWebhooks
+from .group_0676 import (
+    WebhookCodeScanningAnalysisCompletedPropCodeScanningAnalysisAllof0PropToolsItems,
+    WebhookCodeScanningAnalysisCompletedPropCodeScanningAnalysisAllof0PropWorkflowRun,
+)
 
 
-class WebhookCustomPropertyCreated(GitHubModel):
-    """custom property created event"""
+class WebhookCodeScanningAnalysisCompletedPropCodeScanningAnalysis(GitHubModel):
+    """WebhookCodeScanningAnalysisCompletedPropCodeScanningAnalysis
 
-    action: Literal["created"] = Field()
-    definition: CustomProperty = Field(
-        title="Organization Custom Property",
-        description="Custom property defined on an organization",
+    The completed SARIF upload processing operation.
+    """
+
+    conclusion: Literal["success"] = Field()
+    sarif_id: str = Field(
+        description="The identifier of the uploaded SARIF file. Together with `repository.id`, this value identifies the upload."
     )
-    enterprise: Missing[EnterpriseWebhooks] = Field(
+    ref: str = Field(
+        description="The full Git reference of the code analyzed by the uploaded SARIF file."
+    )
+    commit_sha: str = Field(
+        description="The SHA of the commit analyzed by the uploaded SARIF file."
+    )
+    tools: Missing[
+        UniqueList[
+            WebhookCodeScanningAnalysisCompletedPropCodeScanningAnalysisAllof0PropToolsItems
+        ]
+    ] = Field(
         default=UNSET,
-        title="Enterprise",
-        description='An enterprise on GitHub. Webhook payloads contain the `enterprise` property when the webhook is configured\non an enterprise account or an organization that\'s part of an enterprise account. For more information,\nsee "[About enterprise accounts](https://docs.github.com/admin/overview/about-enterprise-accounts)."',
+        description="The unordered set of distinct tool names in the uploaded SARIF file. If this property is omitted, the tools are unknown. An empty array indicates that the upload authoritatively contained no tools.",
     )
-    installation: Missing[SimpleInstallation] = Field(
+    workflow_run: Missing[
+        WebhookCodeScanningAnalysisCompletedPropCodeScanningAnalysisAllof0PropWorkflowRun
+    ] = Field(
         default=UNSET,
-        title="Simple Installation",
-        description='The GitHub App installation. Webhook payloads contain the `installation` property when the event is configured\nfor and sent to a GitHub App. For more information,\nsee "[Using webhooks with GitHub Apps](https://docs.github.com/apps/creating-github-apps/registering-a-github-app/using-webhooks-with-github-apps)."',
+        description="Information about the workflow run that uploaded the SARIF file. This property is omitted for uploads that did not originate from GitHub Actions.",
     )
-    organization: Missing[OrganizationSimpleWebhooks] = Field(
-        default=UNSET,
-        title="Organization Simple",
-        description="A GitHub organization. Webhook payloads contain the `organization` property when the webhook is configured for an\norganization, or when the event occurs from activity in a repository owned by an organization.",
-    )
-    sender: Missing[SimpleUser] = Field(
-        default=UNSET, title="Simple User", description="A GitHub user."
+    analyses_url: str = Field(
+        description="The URL for retrieving code scanning analyses associated with the SARIF upload."
     )
 
 
-model_rebuild(WebhookCustomPropertyCreated)
+model_rebuild(WebhookCodeScanningAnalysisCompletedPropCodeScanningAnalysis)
 
-__all__ = ("WebhookCustomPropertyCreated",)
+__all__ = ("WebhookCodeScanningAnalysisCompletedPropCodeScanningAnalysis",)

@@ -42,6 +42,10 @@ if TYPE_CHECKING or is_lazy_disabled():
         CodeScanningAlertEvent as CodeScanningAlertEvent,
         code_scanning_alert_action_types as code_scanning_alert_action_types,
     )
+    from .code_scanning_analysis import (
+        CodeScanningAnalysisEvent as CodeScanningAnalysisEvent,
+        code_scanning_analysis_action_types as code_scanning_analysis_action_types,
+    )
     from .commit_comment import (
         CommitCommentEvent as CommitCommentEvent,
         commit_comment_action_types as commit_comment_action_types,
@@ -367,6 +371,10 @@ else:
         ".code_scanning_alert": (
             "CodeScanningAlertEvent",
             "code_scanning_alert_action_types",
+        ),
+        ".code_scanning_analysis": (
+            "CodeScanningAnalysisEvent",
+            "code_scanning_analysis_action_types",
         ),
         ".commit_comment": ("CommitCommentEvent", "commit_comment_action_types"),
         ".create": ("CreateEvent", "create_action_types"),

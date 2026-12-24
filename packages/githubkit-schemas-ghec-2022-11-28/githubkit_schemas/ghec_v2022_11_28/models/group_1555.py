@@ -13,14 +13,17 @@ from pydantic import Field
 
 from githubkit.compat import GitHubModel, model_rebuild
 
-
-class OrgsOrgActionsHostedRunnersPlatformsGetResponse200(GitHubModel):
-    """OrgsOrgActionsHostedRunnersPlatformsGetResponse200"""
-
-    total_count: int = Field()
-    platforms: list[str] = Field()
+from .group_0142 import CustomPropertyValue
 
 
-model_rebuild(OrgsOrgActionsHostedRunnersPlatformsGetResponse200)
+class OrganizationsOrgOrgPropertiesValuesPatchBody(GitHubModel):
+    """OrganizationsOrgOrgPropertiesValuesPatchBody"""
 
-__all__ = ("OrgsOrgActionsHostedRunnersPlatformsGetResponse200",)
+    properties: list[CustomPropertyValue] = Field(
+        description="A list of custom property names and associated values to apply to the organization."
+    )
+
+
+model_rebuild(OrganizationsOrgOrgPropertiesValuesPatchBody)
+
+__all__ = ("OrganizationsOrgOrgPropertiesValuesPatchBody",)

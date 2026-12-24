@@ -18,8 +18,8 @@ from githubkit.typing import Missing
 from githubkit.utils import UNSET
 
 
-class AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse503(GitHubModel):
-    """AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse503
+class AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse403(GitHubModel):
+    """AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse403
 
     Structured error response following GitHub REST API conventions.
     For 422 Unprocessable Entity the errors array contains validation
@@ -31,7 +31,7 @@ class AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse503(GitHubModel):
         description='Summary message (e.g. "Validation Failed", "Not Found")'
     )
     errors: Missing[
-        list[AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse503PropErrorsItems]
+        list[AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse403PropErrorsItems]
     ] = Field(
         default=UNSET,
         description="List of validation errors (present only for 422 responses)",
@@ -47,10 +47,10 @@ class AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse503(GitHubModel):
     )
 
 
-class AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse503PropErrorsItems(
+class AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse403PropErrorsItems(
     GitHubModel
 ):
-    """AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse503PropErrorsItems
+    """AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse403PropErrorsItems
 
     A single validation error
     """
@@ -69,10 +69,10 @@ class AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse503PropErrorsItems(
     )
 
 
-model_rebuild(AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse503)
-model_rebuild(AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse503PropErrorsItems)
+model_rebuild(AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse403)
+model_rebuild(AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse403PropErrorsItems)
 
 __all__ = (
-    "AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse503",
-    "AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse503PropErrorsItems",
+    "AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse403",
+    "AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse403PropErrorsItems",
 )

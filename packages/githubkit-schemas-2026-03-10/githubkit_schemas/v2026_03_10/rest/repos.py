@@ -404,6 +404,11 @@ class ReposClient:
         > [!NOTE]
         > In order to see the `security_and_analysis` block for a repository you must have admin permissions for the repository or be an owner or security manager for the organization that owns the repository. For more information, see "[Managing security managers in your organization](https://docs.github.com/organizations/managing-peoples-access-to-your-organization-with-roles/managing-security-managers-in-your-organization)."
 
+        On this endpoint, the "Organization administration" organization permission (read)
+        also grants access to the `security_and_analysis` block for repositories accessible to the token.
+        This organization permission does not grant access to the setting on the single-repository endpoint.
+        For permission details, see "[Get a repository](https://docs.github.com/rest/repos/repos#get-a-repository)."
+
         See also: https://docs.github.com/rest/repos/repos#list-organization-repositories
         """
 
@@ -452,6 +457,11 @@ class ReposClient:
 
         > [!NOTE]
         > In order to see the `security_and_analysis` block for a repository you must have admin permissions for the repository or be an owner or security manager for the organization that owns the repository. For more information, see "[Managing security managers in your organization](https://docs.github.com/organizations/managing-peoples-access-to-your-organization-with-roles/managing-security-managers-in-your-organization)."
+
+        On this endpoint, the "Organization administration" organization permission (read)
+        also grants access to the `security_and_analysis` block for repositories accessible to the token.
+        This organization permission does not grant access to the setting on the single-repository endpoint.
+        For permission details, see "[Get a repository](https://docs.github.com/rest/repos/repos#get-a-repository)."
 
         See also: https://docs.github.com/rest/repos/repos#list-organization-repositories
         """
@@ -1581,6 +1591,7 @@ class ReposClient:
 
         > [!NOTE]
         > - In order to see the `security_and_analysis` block for a repository you must have admin permissions for the repository or be an owner or security manager for the organization that owns the repository. For more information, see "[Managing security managers in your organization](https://docs.github.com/organizations/managing-peoples-access-to-your-organization-with-roles/managing-security-managers-in-your-organization)."
+        > - For GitHub Apps and fine-grained personal access tokens, the "Administration" repository permission (read) grants access to these settings. User tokens also require the user to have access to the repository's security settings. The "Code scanning alerts" permission alone does not grant access.
         > - To view merge-related settings, you must have the `contents:read` and `contents:write` permissions.
 
         See also: https://docs.github.com/rest/repos/repos#get-a-repository
@@ -1622,6 +1633,7 @@ class ReposClient:
 
         > [!NOTE]
         > - In order to see the `security_and_analysis` block for a repository you must have admin permissions for the repository or be an owner or security manager for the organization that owns the repository. For more information, see "[Managing security managers in your organization](https://docs.github.com/organizations/managing-peoples-access-to-your-organization-with-roles/managing-security-managers-in-your-organization)."
+        > - For GitHub Apps and fine-grained personal access tokens, the "Administration" repository permission (read) grants access to these settings. User tokens also require the user to have access to the repository's security settings. The "Code scanning alerts" permission alone does not grant access.
         > - To view merge-related settings, you must have the `contents:read` and `contents:write` permissions.
 
         See also: https://docs.github.com/rest/repos/repos#get-a-repository
@@ -9104,7 +9116,7 @@ class ReposClient:
         See also: https://docs.github.com/rest/commits/commits#get-a-commit
         """
 
-        from ..models import BasicError, Commit, EventsGetResponse503, ValidationError
+        from ..models import AppGetResponse503, BasicError, Commit, ValidationError
 
         url = f"/repos/{owner}/{repo}/commits/{ref}"
 
@@ -9127,7 +9139,7 @@ class ReposClient:
                 "404": BasicError,
                 "429": BasicError,
                 "500": BasicError,
-                "503": EventsGetResponse503,
+                "503": AppGetResponse503,
                 "409": BasicError,
             },
         )
@@ -9191,7 +9203,7 @@ class ReposClient:
         See also: https://docs.github.com/rest/commits/commits#get-a-commit
         """
 
-        from ..models import BasicError, Commit, EventsGetResponse503, ValidationError
+        from ..models import AppGetResponse503, BasicError, Commit, ValidationError
 
         url = f"/repos/{owner}/{repo}/commits/{ref}"
 
@@ -9214,7 +9226,7 @@ class ReposClient:
                 "404": BasicError,
                 "429": BasicError,
                 "500": BasicError,
-                "503": EventsGetResponse503,
+                "503": AppGetResponse503,
                 "409": BasicError,
             },
         )
@@ -9556,9 +9568,9 @@ class ReposClient:
         """
 
         from ..models import (
+            AppGetResponse503,
             BasicError,
             CommitComparison,
-            EventsGetResponse503,
             ValidationError,
         )
 
@@ -9582,7 +9594,7 @@ class ReposClient:
                 "404": BasicError,
                 "422": ValidationError,
                 "500": BasicError,
-                "503": EventsGetResponse503,
+                "503": AppGetResponse503,
             },
         )
 
@@ -9657,9 +9669,9 @@ class ReposClient:
         """
 
         from ..models import (
+            AppGetResponse503,
             BasicError,
             CommitComparison,
-            EventsGetResponse503,
             ValidationError,
         )
 
@@ -9683,7 +9695,7 @@ class ReposClient:
                 "404": BasicError,
                 "422": ValidationError,
                 "500": BasicError,
-                "503": EventsGetResponse503,
+                "503": AppGetResponse503,
             },
         )
 
@@ -10110,8 +10122,8 @@ class ReposClient:
         """
 
         from ..models import (
+            AppGetResponse503,
             BasicError,
-            EventsGetResponse503,
             FileCommit,
             ReposOwnerRepoContentsPathDeleteBody,
             ValidationError,
@@ -10141,7 +10153,7 @@ class ReposClient:
                 "422": ValidationError,
                 "404": BasicError,
                 "409": BasicError,
-                "503": EventsGetResponse503,
+                "503": AppGetResponse503,
             },
         )
 
@@ -10206,8 +10218,8 @@ class ReposClient:
         """
 
         from ..models import (
+            AppGetResponse503,
             BasicError,
-            EventsGetResponse503,
             FileCommit,
             ReposOwnerRepoContentsPathDeleteBody,
             ValidationError,
@@ -10237,7 +10249,7 @@ class ReposClient:
                 "422": ValidationError,
                 "404": BasicError,
                 "409": BasicError,
-                "503": EventsGetResponse503,
+                "503": AppGetResponse503,
             },
         )
 
@@ -12958,7 +12970,7 @@ class ReposClient:
         > Forking a Repository happens asynchronously. You may have to wait a short period of time before you can access the git objects. If this takes longer than 5 minutes, be sure to contact [GitHub Support](https://support.github.com/contact?tags=dotcom-rest-api).
 
         > [!NOTE]
-        > Although this endpoint works with GitHub Apps, the GitHub App must be installed on the destination account with access to all repositories and on the source account with access to the source repository.
+        > Although this endpoint works with GitHub Apps, a GitHub App can only fork a repository into another account if the source repository is public. The GitHub App must be installed on the destination account with access to all repositories. With an organization installation access token, the fork is created in the organization where the GitHub App is installed, and the `organization` parameter is ignored. Enterprise installations with access to all organizations must specify an `organization` to choose a covered destination.
 
         See also: https://docs.github.com/rest/repos/forks#create-a-fork
         """
@@ -13045,7 +13057,7 @@ class ReposClient:
         > Forking a Repository happens asynchronously. You may have to wait a short period of time before you can access the git objects. If this takes longer than 5 minutes, be sure to contact [GitHub Support](https://support.github.com/contact?tags=dotcom-rest-api).
 
         > [!NOTE]
-        > Although this endpoint works with GitHub Apps, the GitHub App must be installed on the destination account with access to all repositories and on the source account with access to the source repository.
+        > Although this endpoint works with GitHub Apps, a GitHub App can only fork a repository into another account if the source repository is public. The GitHub App must be installed on the destination account with access to all repositories. With an organization installation access token, the fork is created in the organization where the GitHub App is installed, and the `organization` parameter is ignored. Enterprise installations with access to all organizations must specify an `organization` to choose a covered destination.
 
         See also: https://docs.github.com/rest/repos/forks#create-a-fork
         """

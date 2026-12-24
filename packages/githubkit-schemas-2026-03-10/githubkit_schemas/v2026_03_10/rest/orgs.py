@@ -6578,6 +6578,7 @@ class OrgsClient:
             stream=stream,
             error_models={
                 "403": BasicError,
+                "409": BasicError,
                 "451": ValidationError,
             },
         )
@@ -6615,6 +6616,7 @@ class OrgsClient:
             stream=stream,
             error_models={
                 "403": BasicError,
+                "409": BasicError,
                 "451": ValidationError,
             },
         )
@@ -6769,6 +6771,7 @@ class OrgsClient:
             error_models={
                 "422": ValidationError,
                 "403": BasicError,
+                "409": BasicError,
                 "451": ValidationError,
             },
         )
@@ -6853,6 +6856,7 @@ class OrgsClient:
             error_models={
                 "422": ValidationError,
                 "403": BasicError,
+                "409": BasicError,
                 "451": ValidationError,
             },
         )
@@ -6893,6 +6897,7 @@ class OrgsClient:
             error_models={
                 "403": BasicError,
                 "404": BasicError,
+                "409": BasicError,
             },
         )
 
@@ -6932,6 +6937,7 @@ class OrgsClient:
             error_models={
                 "403": BasicError,
                 "404": BasicError,
+                "409": BasicError,
             },
         )
 

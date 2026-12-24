@@ -9,24 +9,65 @@ See https://github.com/github/rest-api-description for more information.
 
 from __future__ import annotations
 
-from typing_extensions import TypedDict
+from typing import Literal, Union
+from typing_extensions import NotRequired, TypedDict
 
 
-class OrgsOrgSecretScanningCustomPatternsDryRunsPostResponse202Type(TypedDict):
-    """OrgsOrgSecretScanningCustomPatternsDryRunsPostResponse202"""
+class OrgsOrgPropertiesSchemaPatchBodyType(TypedDict):
+    """OrgsOrgPropertiesSchemaPatchBody"""
 
-    dry_run_id: int
+    properties: list[CustomPropertyBatchItemPayloadType]
 
 
-class OrgsOrgSecretScanningCustomPatternsDryRunsPostResponse202TypeForResponse(
-    TypedDict
-):
-    """OrgsOrgSecretScanningCustomPatternsDryRunsPostResponse202"""
+class OrgsOrgPropertiesSchemaPatchBodyTypeForResponse(TypedDict):
+    """OrgsOrgPropertiesSchemaPatchBody"""
 
-    dry_run_id: int
+    properties: list[CustomPropertyBatchItemPayloadTypeForResponse]
+
+
+class CustomPropertyBatchItemPayloadType(TypedDict):
+    """Custom Property Batch Item Payload
+
+    Payload for a single custom property definition when creating or updating custom
+    properties in a batch
+    """
+
+    property_name: str
+    value_type: Literal["string", "single_select", "multi_select", "true_false", "url"]
+    required: NotRequired[bool]
+    default_value: NotRequired[Union[str, list[str], None]]
+    description: NotRequired[Union[str, None]]
+    allowed_values: NotRequired[Union[list[str], None]]
+    values_editable_by: NotRequired[
+        Union[Literal["org_actors", "org_and_repo_actors"], None]
+    ]
+    regex: NotRequired[Union[str, None]]
+    require_explicit_values: NotRequired[bool]
+
+
+class CustomPropertyBatchItemPayloadTypeForResponse(TypedDict):
+    """Custom Property Batch Item Payload
+
+    Payload for a single custom property definition when creating or updating custom
+    properties in a batch
+    """
+
+    property_name: str
+    value_type: Literal["string", "single_select", "multi_select", "true_false", "url"]
+    required: NotRequired[bool]
+    default_value: NotRequired[Union[str, list[str], None]]
+    description: NotRequired[Union[str, None]]
+    allowed_values: NotRequired[Union[list[str], None]]
+    values_editable_by: NotRequired[
+        Union[Literal["org_actors", "org_and_repo_actors"], None]
+    ]
+    regex: NotRequired[Union[str, None]]
+    require_explicit_values: NotRequired[bool]
 
 
 __all__ = (
-    "OrgsOrgSecretScanningCustomPatternsDryRunsPostResponse202Type",
-    "OrgsOrgSecretScanningCustomPatternsDryRunsPostResponse202TypeForResponse",
+    "CustomPropertyBatchItemPayloadType",
+    "CustomPropertyBatchItemPayloadTypeForResponse",
+    "OrgsOrgPropertiesSchemaPatchBodyType",
+    "OrgsOrgPropertiesSchemaPatchBodyTypeForResponse",
 )

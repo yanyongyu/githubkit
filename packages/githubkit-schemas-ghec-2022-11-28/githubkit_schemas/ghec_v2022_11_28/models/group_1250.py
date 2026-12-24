@@ -18,8 +18,8 @@ from githubkit.typing import Missing
 from githubkit.utils import UNSET
 
 
-class AgentsReposOwnerRepoAutomationsConfigurationGetResponse404(GitHubModel):
-    """AgentsReposOwnerRepoAutomationsConfigurationGetResponse404
+class AgentsReposOwnerRepoAutomationsAvailableToolsGetResponse401(GitHubModel):
+    """AgentsReposOwnerRepoAutomationsAvailableToolsGetResponse401
 
     Structured error response following GitHub REST API conventions.
     For 422 Unprocessable Entity the errors array contains validation
@@ -31,7 +31,7 @@ class AgentsReposOwnerRepoAutomationsConfigurationGetResponse404(GitHubModel):
         description='Summary message (e.g. "Validation Failed", "Not Found")'
     )
     errors: Missing[
-        list[AgentsReposOwnerRepoAutomationsConfigurationGetResponse404PropErrorsItems]
+        list[AgentsReposOwnerRepoAutomationsAvailableToolsGetResponse401PropErrorsItems]
     ] = Field(
         default=UNSET,
         description="List of validation errors (present only for 422 responses)",
@@ -47,10 +47,10 @@ class AgentsReposOwnerRepoAutomationsConfigurationGetResponse404(GitHubModel):
     )
 
 
-class AgentsReposOwnerRepoAutomationsConfigurationGetResponse404PropErrorsItems(
+class AgentsReposOwnerRepoAutomationsAvailableToolsGetResponse401PropErrorsItems(
     GitHubModel
 ):
-    """AgentsReposOwnerRepoAutomationsConfigurationGetResponse404PropErrorsItems
+    """AgentsReposOwnerRepoAutomationsAvailableToolsGetResponse401PropErrorsItems
 
     A single validation error
     """
@@ -69,10 +69,12 @@ class AgentsReposOwnerRepoAutomationsConfigurationGetResponse404PropErrorsItems(
     )
 
 
-model_rebuild(AgentsReposOwnerRepoAutomationsConfigurationGetResponse404)
-model_rebuild(AgentsReposOwnerRepoAutomationsConfigurationGetResponse404PropErrorsItems)
+model_rebuild(AgentsReposOwnerRepoAutomationsAvailableToolsGetResponse401)
+model_rebuild(
+    AgentsReposOwnerRepoAutomationsAvailableToolsGetResponse401PropErrorsItems
+)
 
 __all__ = (
-    "AgentsReposOwnerRepoAutomationsConfigurationGetResponse404",
-    "AgentsReposOwnerRepoAutomationsConfigurationGetResponse404PropErrorsItems",
+    "AgentsReposOwnerRepoAutomationsAvailableToolsGetResponse401",
+    "AgentsReposOwnerRepoAutomationsAvailableToolsGetResponse401PropErrorsItems",
 )

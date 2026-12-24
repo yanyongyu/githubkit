@@ -106,9 +106,9 @@ class BillingClient:
         """
 
         from ..models import (
+            AppGetResponse503,
             BasicError,
             BillingAiCreditUsageReportOrg,
-            EventsGetResponse503,
         )
 
         url = f"/organizations/{org}/settings/billing/ai_credit/usage"
@@ -136,7 +136,7 @@ class BillingClient:
                 "403": BasicError,
                 "404": BasicError,
                 "500": BasicError,
-                "503": EventsGetResponse503,
+                "503": AppGetResponse503,
             },
         )
 
@@ -167,9 +167,9 @@ class BillingClient:
         """
 
         from ..models import (
+            AppGetResponse503,
             BasicError,
             BillingAiCreditUsageReportOrg,
-            EventsGetResponse503,
         )
 
         url = f"/organizations/{org}/settings/billing/ai_credit/usage"
@@ -197,7 +197,7 @@ class BillingClient:
                 "403": BasicError,
                 "404": BasicError,
                 "500": BasicError,
-                "503": EventsGetResponse503,
+                "503": AppGetResponse503,
             },
         )
 
@@ -518,7 +518,7 @@ class BillingClient:
         See also: https://docs.github.com/rest/billing/budgets#get-a-budget-by-id-for-an-organization
         """
 
-        from ..models import BasicError, EventsGetResponse503, GetBudget
+        from ..models import AppGetResponse503, BasicError, GetBudget
 
         url = f"/organizations/{org}/settings/billing/budgets/{budget_id}"
 
@@ -535,7 +535,7 @@ class BillingClient:
                 "404": BasicError,
                 "403": BasicError,
                 "500": BasicError,
-                "503": EventsGetResponse503,
+                "503": AppGetResponse503,
             },
         )
 
@@ -556,7 +556,7 @@ class BillingClient:
         See also: https://docs.github.com/rest/billing/budgets#get-a-budget-by-id-for-an-organization
         """
 
-        from ..models import BasicError, EventsGetResponse503, GetBudget
+        from ..models import AppGetResponse503, BasicError, GetBudget
 
         url = f"/organizations/{org}/settings/billing/budgets/{budget_id}"
 
@@ -573,7 +573,7 @@ class BillingClient:
                 "404": BasicError,
                 "403": BasicError,
                 "500": BasicError,
-                "503": EventsGetResponse503,
+                "503": AppGetResponse503,
             },
         )
 
@@ -594,7 +594,7 @@ class BillingClient:
         See also: https://docs.github.com/rest/billing/budgets#delete-a-budget-for-an-organization
         """
 
-        from ..models import BasicError, DeleteBudget, EventsGetResponse503
+        from ..models import AppGetResponse503, BasicError, DeleteBudget
 
         url = f"/organizations/{org}/settings/billing/budgets/{budget_id}"
 
@@ -611,7 +611,7 @@ class BillingClient:
                 "404": BasicError,
                 "403": BasicError,
                 "500": BasicError,
-                "503": EventsGetResponse503,
+                "503": AppGetResponse503,
             },
         )
 
@@ -632,7 +632,7 @@ class BillingClient:
         See also: https://docs.github.com/rest/billing/budgets#delete-a-budget-for-an-organization
         """
 
-        from ..models import BasicError, DeleteBudget, EventsGetResponse503
+        from ..models import AppGetResponse503, BasicError, DeleteBudget
 
         url = f"/organizations/{org}/settings/billing/budgets/{budget_id}"
 
@@ -649,7 +649,7 @@ class BillingClient:
                 "404": BasicError,
                 "403": BasicError,
                 "500": BasicError,
-                "503": EventsGetResponse503,
+                "503": AppGetResponse503,
             },
         )
 
@@ -857,9 +857,9 @@ class BillingClient:
         """
 
         from ..models import (
+            AppGetResponse503,
             BasicError,
             BillingPremiumRequestUsageReportOrg,
-            EventsGetResponse503,
         )
 
         url = f"/organizations/{org}/settings/billing/premium_request/usage"
@@ -887,7 +887,7 @@ class BillingClient:
                 "403": BasicError,
                 "404": BasicError,
                 "500": BasicError,
-                "503": EventsGetResponse503,
+                "503": AppGetResponse503,
             },
         )
 
@@ -919,9 +919,9 @@ class BillingClient:
         """
 
         from ..models import (
+            AppGetResponse503,
             BasicError,
             BillingPremiumRequestUsageReportOrg,
-            EventsGetResponse503,
         )
 
         url = f"/organizations/{org}/settings/billing/premium_request/usage"
@@ -949,7 +949,7 @@ class BillingClient:
                 "403": BasicError,
                 "404": BasicError,
                 "500": BasicError,
-                "503": EventsGetResponse503,
+                "503": AppGetResponse503,
             },
         )
 
@@ -974,7 +974,7 @@ class BillingClient:
         See also: https://docs.github.com/rest/billing/usage#get-billing-usage-report-for-an-organization
         """
 
-        from ..models import BasicError, BillingUsageReport, EventsGetResponse503
+        from ..models import AppGetResponse503, BasicError, BillingUsageReport
 
         url = f"/organizations/{org}/settings/billing/usage"
 
@@ -997,7 +997,7 @@ class BillingClient:
                 "400": BasicError,
                 "403": BasicError,
                 "500": BasicError,
-                "503": EventsGetResponse503,
+                "503": AppGetResponse503,
             },
         )
 
@@ -1022,7 +1022,7 @@ class BillingClient:
         See also: https://docs.github.com/rest/billing/usage#get-billing-usage-report-for-an-organization
         """
 
-        from ..models import BasicError, BillingUsageReport, EventsGetResponse503
+        from ..models import AppGetResponse503, BasicError, BillingUsageReport
 
         url = f"/organizations/{org}/settings/billing/usage"
 
@@ -1045,7 +1045,7 @@ class BillingClient:
                 "400": BasicError,
                 "403": BasicError,
                 "500": BasicError,
-                "503": EventsGetResponse503,
+                "503": AppGetResponse503,
             },
         )
 
@@ -1078,11 +1078,7 @@ class BillingClient:
         See also: https://docs.github.com/rest/billing/usage#get-billing-usage-summary-for-an-organization
         """
 
-        from ..models import (
-            BasicError,
-            BillingUsageSummaryReportOrg,
-            EventsGetResponse503,
-        )
+        from ..models import AppGetResponse503, BasicError, BillingUsageSummaryReportOrg
 
         url = f"/organizations/{org}/settings/billing/usage/summary"
 
@@ -1108,7 +1104,7 @@ class BillingClient:
                 "400": BasicError,
                 "403": BasicError,
                 "500": BasicError,
-                "503": EventsGetResponse503,
+                "503": AppGetResponse503,
             },
         )
 
@@ -1141,11 +1137,7 @@ class BillingClient:
         See also: https://docs.github.com/rest/billing/usage#get-billing-usage-summary-for-an-organization
         """
 
-        from ..models import (
-            BasicError,
-            BillingUsageSummaryReportOrg,
-            EventsGetResponse503,
-        )
+        from ..models import AppGetResponse503, BasicError, BillingUsageSummaryReportOrg
 
         url = f"/organizations/{org}/settings/billing/usage/summary"
 
@@ -1171,7 +1163,7 @@ class BillingClient:
                 "400": BasicError,
                 "403": BasicError,
                 "500": BasicError,
-                "503": EventsGetResponse503,
+                "503": AppGetResponse503,
             },
         )
 
@@ -1201,9 +1193,9 @@ class BillingClient:
         """
 
         from ..models import (
+            AppGetResponse503,
             BasicError,
             BillingAiCreditUsageReportUser,
-            EventsGetResponse503,
         )
 
         url = f"/users/{username}/settings/billing/ai_credit/usage"
@@ -1230,7 +1222,7 @@ class BillingClient:
                 "403": BasicError,
                 "404": BasicError,
                 "500": BasicError,
-                "503": EventsGetResponse503,
+                "503": AppGetResponse503,
             },
         )
 
@@ -1260,9 +1252,9 @@ class BillingClient:
         """
 
         from ..models import (
+            AppGetResponse503,
             BasicError,
             BillingAiCreditUsageReportUser,
-            EventsGetResponse503,
         )
 
         url = f"/users/{username}/settings/billing/ai_credit/usage"
@@ -1289,7 +1281,7 @@ class BillingClient:
                 "403": BasicError,
                 "404": BasicError,
                 "500": BasicError,
-                "503": EventsGetResponse503,
+                "503": AppGetResponse503,
             },
         )
 
@@ -1320,9 +1312,9 @@ class BillingClient:
         """
 
         from ..models import (
+            AppGetResponse503,
             BasicError,
             BillingPremiumRequestUsageReportUser,
-            EventsGetResponse503,
         )
 
         url = f"/users/{username}/settings/billing/premium_request/usage"
@@ -1349,7 +1341,7 @@ class BillingClient:
                 "403": BasicError,
                 "404": BasicError,
                 "500": BasicError,
-                "503": EventsGetResponse503,
+                "503": AppGetResponse503,
             },
         )
 
@@ -1380,9 +1372,9 @@ class BillingClient:
         """
 
         from ..models import (
+            AppGetResponse503,
             BasicError,
             BillingPremiumRequestUsageReportUser,
-            EventsGetResponse503,
         )
 
         url = f"/users/{username}/settings/billing/premium_request/usage"
@@ -1409,7 +1401,7 @@ class BillingClient:
                 "403": BasicError,
                 "404": BasicError,
                 "500": BasicError,
-                "503": EventsGetResponse503,
+                "503": AppGetResponse503,
             },
         )
 
@@ -1434,7 +1426,7 @@ class BillingClient:
         See also: https://docs.github.com/rest/billing/usage#get-billing-usage-report-for-a-user
         """
 
-        from ..models import BasicError, BillingUsageReportUser, EventsGetResponse503
+        from ..models import AppGetResponse503, BasicError, BillingUsageReportUser
 
         url = f"/users/{username}/settings/billing/usage"
 
@@ -1457,7 +1449,7 @@ class BillingClient:
                 "400": BasicError,
                 "403": BasicError,
                 "500": BasicError,
-                "503": EventsGetResponse503,
+                "503": AppGetResponse503,
             },
         )
 
@@ -1482,7 +1474,7 @@ class BillingClient:
         See also: https://docs.github.com/rest/billing/usage#get-billing-usage-report-for-a-user
         """
 
-        from ..models import BasicError, BillingUsageReportUser, EventsGetResponse503
+        from ..models import AppGetResponse503, BasicError, BillingUsageReportUser
 
         url = f"/users/{username}/settings/billing/usage"
 
@@ -1505,7 +1497,7 @@ class BillingClient:
                 "400": BasicError,
                 "403": BasicError,
                 "500": BasicError,
-                "503": EventsGetResponse503,
+                "503": AppGetResponse503,
             },
         )
 
@@ -1539,9 +1531,9 @@ class BillingClient:
         """
 
         from ..models import (
+            AppGetResponse503,
             BasicError,
             BillingUsageSummaryReportUser,
-            EventsGetResponse503,
         )
 
         url = f"/users/{username}/settings/billing/usage/summary"
@@ -1569,7 +1561,7 @@ class BillingClient:
                 "403": BasicError,
                 "404": BasicError,
                 "500": BasicError,
-                "503": EventsGetResponse503,
+                "503": AppGetResponse503,
             },
         )
 
@@ -1603,9 +1595,9 @@ class BillingClient:
         """
 
         from ..models import (
+            AppGetResponse503,
             BasicError,
             BillingUsageSummaryReportUser,
-            EventsGetResponse503,
         )
 
         url = f"/users/{username}/settings/billing/usage/summary"
@@ -1633,6 +1625,6 @@ class BillingClient:
                 "403": BasicError,
                 "404": BasicError,
                 "500": BasicError,
-                "503": EventsGetResponse503,
+                "503": AppGetResponse503,
             },
         )

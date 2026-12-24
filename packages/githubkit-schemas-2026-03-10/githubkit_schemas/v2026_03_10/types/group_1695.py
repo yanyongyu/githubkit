@@ -9,22 +9,26 @@ See https://github.com/github/rest-api-description for more information.
 
 from __future__ import annotations
 
-from typing_extensions import TypedDict
+from typing_extensions import NotRequired, TypedDict
 
 
-class ReposOwnerRepoPullsPullNumberReviewsReviewIdPutBodyType(TypedDict):
-    """ReposOwnerRepoPullsPullNumberReviewsReviewIdPutBody"""
-
-    body: str
-
-
-class ReposOwnerRepoPullsPullNumberReviewsReviewIdPutBodyTypeForResponse(TypedDict):
-    """ReposOwnerRepoPullsPullNumberReviewsReviewIdPutBody"""
+class ReposOwnerRepoPullsPullNumberArtifactsIdentifierPatchBodyAnyof0Type(TypedDict):
+    """ReposOwnerRepoPullsPullNumberArtifactsIdentifierPatchBodyAnyof0"""
 
     body: str
+    commit_oid: NotRequired[str]
+
+
+class ReposOwnerRepoPullsPullNumberArtifactsIdentifierPatchBodyAnyof0TypeForResponse(
+    TypedDict
+):
+    """ReposOwnerRepoPullsPullNumberArtifactsIdentifierPatchBodyAnyof0"""
+
+    body: str
+    commit_oid: NotRequired[str]
 
 
 __all__ = (
-    "ReposOwnerRepoPullsPullNumberReviewsReviewIdPutBodyType",
-    "ReposOwnerRepoPullsPullNumberReviewsReviewIdPutBodyTypeForResponse",
+    "ReposOwnerRepoPullsPullNumberArtifactsIdentifierPatchBodyAnyof0Type",
+    "ReposOwnerRepoPullsPullNumberArtifactsIdentifierPatchBodyAnyof0TypeForResponse",
 )

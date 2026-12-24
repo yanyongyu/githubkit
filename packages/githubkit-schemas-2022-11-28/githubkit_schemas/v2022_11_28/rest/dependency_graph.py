@@ -83,7 +83,7 @@ class DependencyGraphClient:
         See also: https://docs.github.com/rest/dependency-graph/dependency-review#get-a-diff-of-the-dependencies-between-commits
         """
 
-        from ..models import BasicError, DependencyGraphDiffItems, EventsGetResponse503
+        from ..models import AppGetResponse503, BasicError, DependencyGraphDiffItems
 
         url = f"/repos/{owner}/{repo}/dependency-graph/compare/{basehead}"
 
@@ -105,7 +105,7 @@ class DependencyGraphClient:
                 "403": BasicError,
                 "400": BasicError,
                 "500": BasicError,
-                "503": EventsGetResponse503,
+                "503": AppGetResponse503,
             },
         )
 
@@ -130,7 +130,7 @@ class DependencyGraphClient:
         See also: https://docs.github.com/rest/dependency-graph/dependency-review#get-a-diff-of-the-dependencies-between-commits
         """
 
-        from ..models import BasicError, DependencyGraphDiffItems, EventsGetResponse503
+        from ..models import AppGetResponse503, BasicError, DependencyGraphDiffItems
 
         url = f"/repos/{owner}/{repo}/dependency-graph/compare/{basehead}"
 
@@ -152,7 +152,7 @@ class DependencyGraphClient:
                 "403": BasicError,
                 "400": BasicError,
                 "500": BasicError,
-                "503": EventsGetResponse503,
+                "503": AppGetResponse503,
             },
         )
 

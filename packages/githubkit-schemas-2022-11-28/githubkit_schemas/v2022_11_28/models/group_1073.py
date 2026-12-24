@@ -18,8 +18,8 @@ from githubkit.typing import Missing
 from githubkit.utils import UNSET
 
 
-class AgentsReposOwnerRepoAutomationTagsGetResponse422(GitHubModel):
-    """AgentsReposOwnerRepoAutomationTagsGetResponse422
+class AgentsAutomationsGetResponse401(GitHubModel):
+    """AgentsAutomationsGetResponse401
 
     Structured error response following GitHub REST API conventions.
     For 422 Unprocessable Entity the errors array contains validation
@@ -30,9 +30,7 @@ class AgentsReposOwnerRepoAutomationTagsGetResponse422(GitHubModel):
     message: str = Field(
         description='Summary message (e.g. "Validation Failed", "Not Found")'
     )
-    errors: Missing[
-        list[AgentsReposOwnerRepoAutomationTagsGetResponse422PropErrorsItems]
-    ] = Field(
+    errors: Missing[list[AgentsAutomationsGetResponse401PropErrorsItems]] = Field(
         default=UNSET,
         description="List of validation errors (present only for 422 responses)",
     )
@@ -47,8 +45,8 @@ class AgentsReposOwnerRepoAutomationTagsGetResponse422(GitHubModel):
     )
 
 
-class AgentsReposOwnerRepoAutomationTagsGetResponse422PropErrorsItems(GitHubModel):
-    """AgentsReposOwnerRepoAutomationTagsGetResponse422PropErrorsItems
+class AgentsAutomationsGetResponse401PropErrorsItems(GitHubModel):
+    """AgentsAutomationsGetResponse401PropErrorsItems
 
     A single validation error
     """
@@ -67,10 +65,10 @@ class AgentsReposOwnerRepoAutomationTagsGetResponse422PropErrorsItems(GitHubMode
     )
 
 
-model_rebuild(AgentsReposOwnerRepoAutomationTagsGetResponse422)
-model_rebuild(AgentsReposOwnerRepoAutomationTagsGetResponse422PropErrorsItems)
+model_rebuild(AgentsAutomationsGetResponse401)
+model_rebuild(AgentsAutomationsGetResponse401PropErrorsItems)
 
 __all__ = (
-    "AgentsReposOwnerRepoAutomationTagsGetResponse422",
-    "AgentsReposOwnerRepoAutomationTagsGetResponse422PropErrorsItems",
+    "AgentsAutomationsGetResponse401",
+    "AgentsAutomationsGetResponse401PropErrorsItems",
 )

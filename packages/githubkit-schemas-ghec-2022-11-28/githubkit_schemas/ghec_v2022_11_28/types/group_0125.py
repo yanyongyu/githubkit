@@ -141,7 +141,9 @@ class SecretScanningDismissalRequestPropDataItemsType(TypedDict):
 
     secret_type: NotRequired[str]
     alert_number: NotRequired[str]
-    reason: NotRequired[Literal["fixed_later", "false_positive", "tests", "revoked"]]
+    reason: NotRequired[
+        Literal["false_positive", "revoked", "used_in_tests", "wont_fix"]
+    ]
 
 
 class SecretScanningDismissalRequestPropDataItemsTypeForResponse(TypedDict):
@@ -149,7 +151,9 @@ class SecretScanningDismissalRequestPropDataItemsTypeForResponse(TypedDict):
 
     secret_type: NotRequired[str]
     alert_number: NotRequired[str]
-    reason: NotRequired[Literal["fixed_later", "false_positive", "tests", "revoked"]]
+    reason: NotRequired[
+        Literal["false_positive", "revoked", "used_in_tests", "wont_fix"]
+    ]
 
 
 __all__ = (

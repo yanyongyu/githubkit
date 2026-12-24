@@ -18,8 +18,8 @@ from githubkit.typing import Missing
 from githubkit.utils import UNSET
 
 
-class AgentsReposOwnerRepoAutomationTagsPostResponse408(GitHubModel):
-    """AgentsReposOwnerRepoAutomationTagsPostResponse408
+class AgentsReposOwnerRepoAutomationTagsGetResponse503(GitHubModel):
+    """AgentsReposOwnerRepoAutomationTagsGetResponse503
 
     Structured error response following GitHub REST API conventions.
     For 422 Unprocessable Entity the errors array contains validation
@@ -31,7 +31,7 @@ class AgentsReposOwnerRepoAutomationTagsPostResponse408(GitHubModel):
         description='Summary message (e.g. "Validation Failed", "Not Found")'
     )
     errors: Missing[
-        list[AgentsReposOwnerRepoAutomationTagsPostResponse408PropErrorsItems]
+        list[AgentsReposOwnerRepoAutomationTagsGetResponse503PropErrorsItems]
     ] = Field(
         default=UNSET,
         description="List of validation errors (present only for 422 responses)",
@@ -47,8 +47,8 @@ class AgentsReposOwnerRepoAutomationTagsPostResponse408(GitHubModel):
     )
 
 
-class AgentsReposOwnerRepoAutomationTagsPostResponse408PropErrorsItems(GitHubModel):
-    """AgentsReposOwnerRepoAutomationTagsPostResponse408PropErrorsItems
+class AgentsReposOwnerRepoAutomationTagsGetResponse503PropErrorsItems(GitHubModel):
+    """AgentsReposOwnerRepoAutomationTagsGetResponse503PropErrorsItems
 
     A single validation error
     """
@@ -67,10 +67,10 @@ class AgentsReposOwnerRepoAutomationTagsPostResponse408PropErrorsItems(GitHubMod
     )
 
 
-model_rebuild(AgentsReposOwnerRepoAutomationTagsPostResponse408)
-model_rebuild(AgentsReposOwnerRepoAutomationTagsPostResponse408PropErrorsItems)
+model_rebuild(AgentsReposOwnerRepoAutomationTagsGetResponse503)
+model_rebuild(AgentsReposOwnerRepoAutomationTagsGetResponse503PropErrorsItems)
 
 __all__ = (
-    "AgentsReposOwnerRepoAutomationTagsPostResponse408",
-    "AgentsReposOwnerRepoAutomationTagsPostResponse408PropErrorsItems",
+    "AgentsReposOwnerRepoAutomationTagsGetResponse503",
+    "AgentsReposOwnerRepoAutomationTagsGetResponse503PropErrorsItems",
 )

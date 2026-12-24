@@ -9,27 +9,112 @@ See https://github.com/github/rest-api-description for more information.
 
 from __future__ import annotations
 
+import datetime as _dt
+from typing import Union
+
 from pydantic import Field
 
 from githubkit.compat import GitHubModel, model_rebuild
-from githubkit.typing import Missing
-from githubkit.utils import UNSET
 
 
-class ReposOwnerRepoPullsPullNumberRequestedReviewersRerequestPostBodyAnyof1(
-    GitHubModel
-):
-    """ReposOwnerRepoPullsPullNumberRequestedReviewersRerequestPostBodyAnyof1"""
+class ReposOwnerRepoPullsPullNumberArtifactsIdentifierGetResponse200(GitHubModel):
+    """ReposOwnerRepoPullsPullNumberArtifactsIdentifierGetResponse200"""
 
-    reviewers: Missing[list[str]] = Field(
-        default=UNSET,
-        description="An array of user `login`s whose reviews will be rerequested.",
+    artifact: PullRequestArtifact = Field()
+    versions: list[PullRequestArtifactVersion] = Field(
+        description="The artifact's retained versions, ordered from newest to oldest."
     )
-    team_reviewers: list[str] = Field(
-        description="An array of team `slug`s whose reviews will be rerequested."
+    has_next_page: bool = Field(
+        description="Whether another page of retained versions is available."
     )
 
 
-model_rebuild(ReposOwnerRepoPullsPullNumberRequestedReviewersRerequestPostBodyAnyof1)
+class PullRequestArtifact(GitHubModel):
+    """PullRequestArtifact"""
 
-__all__ = ("ReposOwnerRepoPullsPullNumberRequestedReviewersRerequestPostBodyAnyof1",)
+    id: int = Field(description="The globally unique identifier of the artifact.")
+    number: int = Field(description="The artifact number within the pull request.")
+    name: str = Field(description="The immutable artifact name.")
+    type: str = Field(
+        description="The artifact type. HTML artifacts use embedded_html; Markdown artifacts use generic."
+    )
+    body: str = Field(description="The artifact content.")
+    creator: PullRequestArtifactPropCreator = Field(
+        description="The user or integration that created the artifact."
+    )
+    updated_by_actor: Union[PullRequestArtifactPropUpdatedByActor, None] = Field(
+        description="The user or integration that wrote the returned version of the artifact."
+    )
+    commit_oid: Union[str, None] = Field(
+        description="The commit object ID associated with the returned version, or null if the version has no commit association."
+    )
+    created_at: Union[_dt.datetime, None] = Field(
+        description="The time the artifact was created."
+    )
+    updated_at: Union[_dt.datetime, None] = Field(
+        description="The time the artifact was last updated."
+    )
+
+
+class PullRequestArtifactPropCreator(GitHubModel):
+    """PullRequestArtifactPropCreator
+
+    The user or integration that created the artifact.
+    """
+
+    login: str = Field()
+    id: int = Field()
+
+
+class PullRequestArtifactPropUpdatedByActor(GitHubModel):
+    """PullRequestArtifactPropUpdatedByActor
+
+    The user or integration that wrote the returned version of the artifact.
+    """
+
+    login: str = Field()
+    id: int = Field()
+
+
+class PullRequestArtifactVersion(GitHubModel):
+    """PullRequestArtifactVersion"""
+
+    version: int = Field(description="The sequential version number.")
+    name: str = Field(description="The artifact name at this version.")
+    body: str = Field(description="The artifact content at this version.")
+    commit_oid: Union[str, None] = Field(
+        description="The commit object ID associated with this version, or null if the version has no commit association."
+    )
+    actor: Union[PullRequestArtifactVersionPropActor, None] = Field(
+        description="The user or integration that wrote this version."
+    )
+    created_at: Union[_dt.datetime, None] = Field(
+        description="The time this version was created."
+    )
+
+
+class PullRequestArtifactVersionPropActor(GitHubModel):
+    """PullRequestArtifactVersionPropActor
+
+    The user or integration that wrote this version.
+    """
+
+    login: str = Field()
+    id: int = Field()
+
+
+model_rebuild(ReposOwnerRepoPullsPullNumberArtifactsIdentifierGetResponse200)
+model_rebuild(PullRequestArtifact)
+model_rebuild(PullRequestArtifactPropCreator)
+model_rebuild(PullRequestArtifactPropUpdatedByActor)
+model_rebuild(PullRequestArtifactVersion)
+model_rebuild(PullRequestArtifactVersionPropActor)
+
+__all__ = (
+    "PullRequestArtifact",
+    "PullRequestArtifactPropCreator",
+    "PullRequestArtifactPropUpdatedByActor",
+    "PullRequestArtifactVersion",
+    "PullRequestArtifactVersionPropActor",
+    "ReposOwnerRepoPullsPullNumberArtifactsIdentifierGetResponse200",
+)

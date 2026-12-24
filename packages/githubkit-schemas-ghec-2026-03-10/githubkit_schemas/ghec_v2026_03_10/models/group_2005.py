@@ -11,26 +11,54 @@ from __future__ import annotations
 
 from pydantic import Field
 
-from githubkit.compat import GitHubModel, model_rebuild
+from githubkit.compat import ExtraGitHubModel, GitHubModel, model_rebuild
 from githubkit.typing import Missing
 from githubkit.utils import UNSET
 
 
-class UserCodespacesCodespaceNamePatchBody(GitHubModel):
-    """UserCodespacesCodespaceNamePatchBody"""
+class ReposTemplateOwnerTemplateRepoGeneratePostBody(GitHubModel):
+    """ReposTemplateOwnerTemplateRepoGeneratePostBody"""
 
-    machine: Missing[str] = Field(
-        default=UNSET, description="A valid machine to transition this codespace to."
-    )
-    display_name: Missing[str] = Field(
-        default=UNSET, description="Display name for this codespace"
-    )
-    recent_folders: Missing[list[str]] = Field(
+    owner: Missing[str] = Field(
         default=UNSET,
-        description="Recently opened folders inside the codespace. It is currently used by the clients to determine the folder path to load the codespace in.",
+        description="The organization or person who will own the new repository. To create a new repository in an organization, the authenticated user must be a member of the specified organization.",
+    )
+    name: str = Field(description="The name of the new repository.")
+    description: Missing[str] = Field(
+        default=UNSET, description="A short description of the new repository."
+    )
+    include_all_branches: Missing[bool] = Field(
+        default=UNSET,
+        description="Set to `true` to include the directory structure and files from all branches in the template repository, and not just the default branch. Default: `false`.",
+    )
+    private: Missing[bool] = Field(
+        default=UNSET,
+        description="Either `true` to create a new private repository or `false` to create a new public one.",
+    )
+    custom_properties: Missing[
+        ReposTemplateOwnerTemplateRepoGeneratePostBodyPropCustomProperties
+    ] = Field(
+        default=UNSET,
+        description="The custom properties for the new repository. The keys are the custom property names, and the values are the corresponding custom property values.\nThis parameter is only supported for organization-owned repositories. Providing it when the owner is a user returns HTTP 422.",
     )
 
 
-model_rebuild(UserCodespacesCodespaceNamePatchBody)
+class ReposTemplateOwnerTemplateRepoGeneratePostBodyPropCustomProperties(
+    ExtraGitHubModel
+):
+    """ReposTemplateOwnerTemplateRepoGeneratePostBodyPropCustomProperties
 
-__all__ = ("UserCodespacesCodespaceNamePatchBody",)
+    The custom properties for the new repository. The keys are the custom property
+    names, and the values are the corresponding custom property values.
+    This parameter is only supported for organization-owned repositories. Providing
+    it when the owner is a user returns HTTP 422.
+    """
+
+
+model_rebuild(ReposTemplateOwnerTemplateRepoGeneratePostBody)
+model_rebuild(ReposTemplateOwnerTemplateRepoGeneratePostBodyPropCustomProperties)
+
+__all__ = (
+    "ReposTemplateOwnerTemplateRepoGeneratePostBody",
+    "ReposTemplateOwnerTemplateRepoGeneratePostBodyPropCustomProperties",
+)

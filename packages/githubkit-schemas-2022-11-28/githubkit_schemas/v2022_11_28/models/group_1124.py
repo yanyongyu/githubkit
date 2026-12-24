@@ -18,8 +18,8 @@ from githubkit.typing import Missing
 from githubkit.utils import UNSET
 
 
-class AgentsReposOwnerRepoAutomationsGetResponse408(GitHubModel):
-    """AgentsReposOwnerRepoAutomationsGetResponse408
+class AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse500(GitHubModel):
+    """AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse500
 
     Structured error response following GitHub REST API conventions.
     For 422 Unprocessable Entity the errors array contains validation
@@ -31,7 +31,7 @@ class AgentsReposOwnerRepoAutomationsGetResponse408(GitHubModel):
         description='Summary message (e.g. "Validation Failed", "Not Found")'
     )
     errors: Missing[
-        list[AgentsReposOwnerRepoAutomationsGetResponse408PropErrorsItems]
+        list[AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse500PropErrorsItems]
     ] = Field(
         default=UNSET,
         description="List of validation errors (present only for 422 responses)",
@@ -47,8 +47,10 @@ class AgentsReposOwnerRepoAutomationsGetResponse408(GitHubModel):
     )
 
 
-class AgentsReposOwnerRepoAutomationsGetResponse408PropErrorsItems(GitHubModel):
-    """AgentsReposOwnerRepoAutomationsGetResponse408PropErrorsItems
+class AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse500PropErrorsItems(
+    GitHubModel
+):
+    """AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse500PropErrorsItems
 
     A single validation error
     """
@@ -67,10 +69,10 @@ class AgentsReposOwnerRepoAutomationsGetResponse408PropErrorsItems(GitHubModel):
     )
 
 
-model_rebuild(AgentsReposOwnerRepoAutomationsGetResponse408)
-model_rebuild(AgentsReposOwnerRepoAutomationsGetResponse408PropErrorsItems)
+model_rebuild(AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse500)
+model_rebuild(AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse500PropErrorsItems)
 
 __all__ = (
-    "AgentsReposOwnerRepoAutomationsGetResponse408",
-    "AgentsReposOwnerRepoAutomationsGetResponse408PropErrorsItems",
+    "AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse500",
+    "AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse500PropErrorsItems",
 )

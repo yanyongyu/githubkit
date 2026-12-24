@@ -9,55 +9,29 @@ See https://github.com/github/rest-api-description for more information.
 
 from __future__ import annotations
 
-from typing import Any, TypeAlias
-from typing_extensions import NotRequired, TypedDict
+from typing import Literal
+from typing_extensions import TypedDict
 
 
-class ReposOwnerRepoTransferPostBodyType(TypedDict):
-    """ReposOwnerRepoTransferPostBody"""
+class ReposOwnerRepoSecretScanningCustomPatternsDryRunsDryRunIdDeleteResponse202Type(
+    TypedDict
+):
+    """ReposOwnerRepoSecretScanningCustomPatternsDryRunsDryRunIdDeleteResponse202"""
 
-    new_owner: str
-    new_name: NotRequired[str]
-    custom_properties: NotRequired[
-        ReposOwnerRepoTransferPostBodyPropCustomPropertiesType
-    ]
-    team_ids: NotRequired[list[int]]
+    dry_run_id: int
+    status: Literal["cancelling"]
 
 
-class ReposOwnerRepoTransferPostBodyTypeForResponse(TypedDict):
-    """ReposOwnerRepoTransferPostBody"""
+class ReposOwnerRepoSecretScanningCustomPatternsDryRunsDryRunIdDeleteResponse202TypeForResponse(
+    TypedDict
+):
+    """ReposOwnerRepoSecretScanningCustomPatternsDryRunsDryRunIdDeleteResponse202"""
 
-    new_owner: str
-    new_name: NotRequired[str]
-    custom_properties: NotRequired[
-        ReposOwnerRepoTransferPostBodyPropCustomPropertiesTypeForResponse
-    ]
-    team_ids: NotRequired[list[int]]
-
-
-ReposOwnerRepoTransferPostBodyPropCustomPropertiesType: TypeAlias = dict[str, Any]
-"""ReposOwnerRepoTransferPostBodyPropCustomProperties
-
-Custom property values to set when the transfer does not require approval from
-the new owner. The keys are custom property names, and the values are the
-corresponding custom property values.
-"""
-
-
-ReposOwnerRepoTransferPostBodyPropCustomPropertiesTypeForResponse: TypeAlias = dict[
-    str, Any
-]
-"""ReposOwnerRepoTransferPostBodyPropCustomProperties
-
-Custom property values to set when the transfer does not require approval from
-the new owner. The keys are custom property names, and the values are the
-corresponding custom property values.
-"""
+    dry_run_id: int
+    status: Literal["cancelling"]
 
 
 __all__ = (
-    "ReposOwnerRepoTransferPostBodyPropCustomPropertiesType",
-    "ReposOwnerRepoTransferPostBodyPropCustomPropertiesTypeForResponse",
-    "ReposOwnerRepoTransferPostBodyType",
-    "ReposOwnerRepoTransferPostBodyTypeForResponse",
+    "ReposOwnerRepoSecretScanningCustomPatternsDryRunsDryRunIdDeleteResponse202Type",
+    "ReposOwnerRepoSecretScanningCustomPatternsDryRunsDryRunIdDeleteResponse202TypeForResponse",
 )

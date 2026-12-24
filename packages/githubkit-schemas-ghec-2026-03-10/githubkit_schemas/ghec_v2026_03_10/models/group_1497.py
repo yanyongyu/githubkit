@@ -9,104 +9,151 @@ See https://github.com/github/rest-api-description for more information.
 
 from __future__ import annotations
 
-from typing import Literal, Union
+import datetime as _dt
 
 from pydantic import Field
 
-from githubkit.compat import GitHubModel, model_rebuild
+from githubkit.compat import PYDANTIC_V2, GitHubModel, model_rebuild
 from githubkit.typing import Missing
 from githubkit.utils import UNSET
 
-from .group_0147 import RepositoryRulesetBypassActor
-from .group_0150 import EnterpriseRulesetConditionsOneof0
-from .group_0151 import EnterpriseRulesetConditionsOneof1
-from .group_0152 import EnterpriseRulesetConditionsOneof2
-from .group_0153 import EnterpriseRulesetConditionsOneof3
-from .group_0154 import EnterpriseRulesetConditionsOneof4
-from .group_0155 import EnterpriseRulesetConditionsOneof5
-from .group_0156 import (
-    RepositoryRuleCreation,
-    RepositoryRuleDeletion,
-    RepositoryRuleNonFastForward,
-    RepositoryRuleRequiredSignatures,
+
+class EnterprisesEnterpriseInnersourceVulnerabilitiesSyncPostBody(GitHubModel):
+    """EnterprisesEnterpriseInnersourceVulnerabilitiesSyncPostBody"""
+
+    vulnerabilities: list[OsvVulnerability] = Field(
+        max_length=100 if PYDANTIC_V2 else None,
+        min_length=1 if PYDANTIC_V2 else None,
+        description="Array of vulnerabilities in OSV format to synchronize",
+    )
+
+
+class OsvVulnerability(GitHubModel):
+    """OSV Vulnerability
+
+    A vulnerability in OSV (Open Source Vulnerability) format
+    """
+
+    id: str = Field(
+        description="Unique identifier for the vulnerability from the external system"
+    )
+    schema_version: Missing[str] = Field(
+        default=UNSET, description="The OSV schema version"
+    )
+    summary: Missing[str] = Field(
+        default=UNSET, description="A short summary of the vulnerability"
+    )
+    details: Missing[str] = Field(
+        default=UNSET, description="Detailed description of the vulnerability"
+    )
+    aliases: Missing[list[str]] = Field(
+        default=UNSET,
+        description="IDs for the same vulnerability in other databases. Only CVE IDs are used (to populate the vulnerability's CVE identifier); other aliases are ignored.",
+    )
+    severity: Missing[list[OsvVulnerabilityPropSeverityItems]] = Field(
+        default=UNSET, description="Severity information for the vulnerability"
+    )
+    affected: Missing[list[OsvVulnerabilityPropAffectedItems]] = Field(
+        default=UNSET, description="Packages and versions affected by the vulnerability"
+    )
+    references: Missing[list[OsvVulnerabilityPropReferencesItems]] = Field(
+        default=UNSET, description="URLs for more information about the vulnerability"
+    )
+    published: Missing[_dt.datetime] = Field(
+        default=UNSET, description="When the vulnerability was first published"
+    )
+    modified: Missing[_dt.datetime] = Field(
+        default=UNSET, description="When the vulnerability was last modified"
+    )
+    withdrawn: Missing[_dt.datetime] = Field(
+        default=UNSET,
+        description="When the vulnerability was withdrawn. If present, the vulnerability will be marked as withdrawn.",
+    )
+
+
+class OsvVulnerabilityPropSeverityItems(GitHubModel):
+    """OsvVulnerabilityPropSeverityItems"""
+
+    type: Missing[str] = Field(
+        default=UNSET, description="The type of severity scoring (e.g., CVSS_V3)"
+    )
+    score: Missing[str] = Field(
+        default=UNSET, description="The severity score or vector string"
+    )
+
+
+class OsvVulnerabilityPropReferencesItems(GitHubModel):
+    """OsvVulnerabilityPropReferencesItems"""
+
+    type: Missing[str] = Field(
+        default=UNSET,
+        description="The type of reference. Supported values: PACKAGE, ADVISORY, WEB, FIX, ARTICLE, REPORT, EVIDENCE. References with other types are ignored.",
+    )
+    url: Missing[str] = Field(default=UNSET, description="The reference URL")
+
+
+class OsvVulnerabilityPropAffectedItems(GitHubModel):
+    """OsvVulnerabilityPropAffectedItems"""
+
+    package: Missing[OsvVulnerabilityPropAffectedItemsPropPackage] = Field(
+        default=UNSET
+    )
+    ranges: Missing[list[OsvVulnerabilityPropAffectedItemsPropRangesItems]] = Field(
+        default=UNSET
+    )
+
+
+class OsvVulnerabilityPropAffectedItemsPropPackage(GitHubModel):
+    """OsvVulnerabilityPropAffectedItemsPropPackage"""
+
+    ecosystem: Missing[str] = Field(
+        default=UNSET, description="The package ecosystem (e.g., npm, pip, maven)"
+    )
+    name: Missing[str] = Field(default=UNSET, description="The package name")
+
+
+class OsvVulnerabilityPropAffectedItemsPropRangesItems(GitHubModel):
+    """OsvVulnerabilityPropAffectedItemsPropRangesItems"""
+
+    type: Missing[str] = Field(default=UNSET)
+    events: Missing[
+        list[OsvVulnerabilityPropAffectedItemsPropRangesItemsPropEventsItems]
+    ] = Field(default=UNSET)
+
+
+class OsvVulnerabilityPropAffectedItemsPropRangesItemsPropEventsItems(GitHubModel):
+    """OsvVulnerabilityPropAffectedItemsPropRangesItemsPropEventsItems"""
+
+    introduced: Missing[str] = Field(
+        default=UNSET, description="The version that introduced the vulnerability"
+    )
+    fixed: Missing[str] = Field(
+        default=UNSET, description="The version that fixed the vulnerability"
+    )
+    last_affected: Missing[str] = Field(
+        default=UNSET, description="The last affected version"
+    )
+    limit: Missing[str] = Field(
+        default=UNSET, description="The upper limit of the affected range"
+    )
+
+
+model_rebuild(EnterprisesEnterpriseInnersourceVulnerabilitiesSyncPostBody)
+model_rebuild(OsvVulnerability)
+model_rebuild(OsvVulnerabilityPropSeverityItems)
+model_rebuild(OsvVulnerabilityPropReferencesItems)
+model_rebuild(OsvVulnerabilityPropAffectedItems)
+model_rebuild(OsvVulnerabilityPropAffectedItemsPropPackage)
+model_rebuild(OsvVulnerabilityPropAffectedItemsPropRangesItems)
+model_rebuild(OsvVulnerabilityPropAffectedItemsPropRangesItemsPropEventsItems)
+
+__all__ = (
+    "EnterprisesEnterpriseInnersourceVulnerabilitiesSyncPostBody",
+    "OsvVulnerability",
+    "OsvVulnerabilityPropAffectedItems",
+    "OsvVulnerabilityPropAffectedItemsPropPackage",
+    "OsvVulnerabilityPropAffectedItemsPropRangesItems",
+    "OsvVulnerabilityPropAffectedItemsPropRangesItemsPropEventsItems",
+    "OsvVulnerabilityPropReferencesItems",
+    "OsvVulnerabilityPropSeverityItems",
 )
-from .group_0157 import RepositoryRuleUpdate
-from .group_0159 import RepositoryRuleRequiredLinearHistory
-from .group_0160 import RepositoryRuleRequiredDeployments
-from .group_0163 import RepositoryRulePullRequest
-from .group_0165 import RepositoryRuleRequiredStatusChecks
-from .group_0167 import RepositoryRuleCommitMessagePattern
-from .group_0169 import RepositoryRuleCommitAuthorEmailPattern
-from .group_0171 import RepositoryRuleCommitterEmailPattern
-from .group_0173 import RepositoryRuleBranchNamePattern
-from .group_0175 import RepositoryRuleTagNamePattern
-from .group_0177 import RepositoryRuleFilePathRestriction
-from .group_0179 import RepositoryRuleMaxFilePathLength
-from .group_0181 import RepositoryRuleFileExtensionRestriction
-from .group_0183 import RepositoryRuleMaxFileSize
-from .group_0186 import RepositoryRuleWorkflows
-from .group_0188 import RepositoryRuleCodeScanning
-from .group_0190 import RepositoryRuleCopilotCodeReview
-
-
-class EnterprisesEnterpriseRulesetsRulesetIdPutBody(GitHubModel):
-    """EnterprisesEnterpriseRulesetsRulesetIdPutBody"""
-
-    name: Missing[str] = Field(default=UNSET, description="The name of the ruleset.")
-    target: Missing[Literal["branch", "tag", "push", "repository"]] = Field(
-        default=UNSET, description="The target of the ruleset"
-    )
-    enforcement: Missing[Literal["disabled", "active", "evaluate"]] = Field(
-        default=UNSET,
-        description="The enforcement level of the ruleset. `evaluate` allows admins to test rules before enforcing them. Admins can view insights on the Rule Insights page. `evaluate` is not available for the `repository` target.",
-    )
-    bypass_actors: Missing[list[RepositoryRulesetBypassActor]] = Field(
-        default=UNSET,
-        description="The actors that can bypass the rules in this ruleset",
-    )
-    conditions: Missing[
-        Union[
-            EnterpriseRulesetConditionsOneof0,
-            EnterpriseRulesetConditionsOneof1,
-            EnterpriseRulesetConditionsOneof2,
-            EnterpriseRulesetConditionsOneof3,
-            EnterpriseRulesetConditionsOneof4,
-            EnterpriseRulesetConditionsOneof5,
-        ]
-    ] = Field(
-        default=UNSET,
-        title="Enterprise ruleset conditions",
-        description="Conditions for an enterprise ruleset.\nThe `conditions` object supports either of the following combinations: - `organization_id` and `repository_name` - `organization_id` and `repository_property` - `organization_name` and `repository_name` - `organization_name` and `repository_property` - `organization_property` and `repository_name` - `organization_property` and `repository_property`\nFor branch and tag rulesets, the `conditions` object should also contain the `ref_name` property.",
-    )
-    rules: Missing[
-        list[
-            Union[
-                RepositoryRuleCreation,
-                RepositoryRuleUpdate,
-                RepositoryRuleDeletion,
-                RepositoryRuleRequiredLinearHistory,
-                RepositoryRuleRequiredDeployments,
-                RepositoryRuleRequiredSignatures,
-                RepositoryRulePullRequest,
-                RepositoryRuleRequiredStatusChecks,
-                RepositoryRuleNonFastForward,
-                RepositoryRuleCommitMessagePattern,
-                RepositoryRuleCommitAuthorEmailPattern,
-                RepositoryRuleCommitterEmailPattern,
-                RepositoryRuleBranchNamePattern,
-                RepositoryRuleTagNamePattern,
-                RepositoryRuleFilePathRestriction,
-                RepositoryRuleMaxFilePathLength,
-                RepositoryRuleFileExtensionRestriction,
-                RepositoryRuleMaxFileSize,
-                RepositoryRuleWorkflows,
-                RepositoryRuleCodeScanning,
-                RepositoryRuleCopilotCodeReview,
-            ]
-        ]
-    ] = Field(default=UNSET, description="An array of rules within the ruleset.")
-
-
-model_rebuild(EnterprisesEnterpriseRulesetsRulesetIdPutBody)
-
-__all__ = ("EnterprisesEnterpriseRulesetsRulesetIdPutBody",)

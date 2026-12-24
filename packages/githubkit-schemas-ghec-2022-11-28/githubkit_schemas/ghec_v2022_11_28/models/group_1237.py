@@ -18,8 +18,8 @@ from githubkit.typing import Missing
 from githubkit.utils import UNSET
 
 
-class AgentsReposOwnerRepoAutomationsPostResponse400(GitHubModel):
-    """AgentsReposOwnerRepoAutomationsPostResponse400
+class AgentsReposOwnerRepoAutomationsGetResponse404(GitHubModel):
+    """AgentsReposOwnerRepoAutomationsGetResponse404
 
     Structured error response following GitHub REST API conventions.
     For 422 Unprocessable Entity the errors array contains validation
@@ -31,7 +31,7 @@ class AgentsReposOwnerRepoAutomationsPostResponse400(GitHubModel):
         description='Summary message (e.g. "Validation Failed", "Not Found")'
     )
     errors: Missing[
-        list[AgentsReposOwnerRepoAutomationsPostResponse400PropErrorsItems]
+        list[AgentsReposOwnerRepoAutomationsGetResponse404PropErrorsItems]
     ] = Field(
         default=UNSET,
         description="List of validation errors (present only for 422 responses)",
@@ -47,8 +47,8 @@ class AgentsReposOwnerRepoAutomationsPostResponse400(GitHubModel):
     )
 
 
-class AgentsReposOwnerRepoAutomationsPostResponse400PropErrorsItems(GitHubModel):
-    """AgentsReposOwnerRepoAutomationsPostResponse400PropErrorsItems
+class AgentsReposOwnerRepoAutomationsGetResponse404PropErrorsItems(GitHubModel):
+    """AgentsReposOwnerRepoAutomationsGetResponse404PropErrorsItems
 
     A single validation error
     """
@@ -67,10 +67,10 @@ class AgentsReposOwnerRepoAutomationsPostResponse400PropErrorsItems(GitHubModel)
     )
 
 
-model_rebuild(AgentsReposOwnerRepoAutomationsPostResponse400)
-model_rebuild(AgentsReposOwnerRepoAutomationsPostResponse400PropErrorsItems)
+model_rebuild(AgentsReposOwnerRepoAutomationsGetResponse404)
+model_rebuild(AgentsReposOwnerRepoAutomationsGetResponse404PropErrorsItems)
 
 __all__ = (
-    "AgentsReposOwnerRepoAutomationsPostResponse400",
-    "AgentsReposOwnerRepoAutomationsPostResponse400PropErrorsItems",
+    "AgentsReposOwnerRepoAutomationsGetResponse404",
+    "AgentsReposOwnerRepoAutomationsGetResponse404PropErrorsItems",
 )

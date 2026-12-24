@@ -9,13 +9,24 @@ See https://github.com/github/rest-api-description for more information.
 
 from __future__ import annotations
 
+from typing import Literal
+
+from pydantic import Field
+
 from githubkit.compat import GitHubModel, model_rebuild
 
 
-class GistsGistIdStarGetResponse404(GitHubModel):
-    """GistsGistIdStarGetResponse404"""
+class EnterprisesEnterpriseCopilotPoliciesCopilotInTheCloudPutBody(GitHubModel):
+    """EnterprisesEnterpriseCopilotPoliciesCopilotInTheCloudPutBody"""
+
+    policy_state: Literal[
+        "enabled_for_all_orgs",
+        "disabled_for_all_orgs",
+        "configured_by_org_admins",
+        "enabled_for_selected_orgs",
+    ] = Field(description="The enterprise's Copilot in the cloud policy.")
 
 
-model_rebuild(GistsGistIdStarGetResponse404)
+model_rebuild(EnterprisesEnterpriseCopilotPoliciesCopilotInTheCloudPutBody)
 
-__all__ = ("GistsGistIdStarGetResponse404",)
+__all__ = ("EnterprisesEnterpriseCopilotPoliciesCopilotInTheCloudPutBody",)

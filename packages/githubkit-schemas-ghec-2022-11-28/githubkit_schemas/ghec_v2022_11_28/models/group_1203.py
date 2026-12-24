@@ -18,8 +18,8 @@ from githubkit.typing import Missing
 from githubkit.utils import UNSET
 
 
-class AgentsReposOwnerRepoAutomationTagsTagIdGetResponse503(GitHubModel):
-    """AgentsReposOwnerRepoAutomationTagsTagIdGetResponse503
+class AgentsReposOwnerRepoAutomationTagsTagIdGetResponse400(GitHubModel):
+    """AgentsReposOwnerRepoAutomationTagsTagIdGetResponse400
 
     Structured error response following GitHub REST API conventions.
     For 422 Unprocessable Entity the errors array contains validation
@@ -31,7 +31,7 @@ class AgentsReposOwnerRepoAutomationTagsTagIdGetResponse503(GitHubModel):
         description='Summary message (e.g. "Validation Failed", "Not Found")'
     )
     errors: Missing[
-        list[AgentsReposOwnerRepoAutomationTagsTagIdGetResponse503PropErrorsItems]
+        list[AgentsReposOwnerRepoAutomationTagsTagIdGetResponse400PropErrorsItems]
     ] = Field(
         default=UNSET,
         description="List of validation errors (present only for 422 responses)",
@@ -47,8 +47,8 @@ class AgentsReposOwnerRepoAutomationTagsTagIdGetResponse503(GitHubModel):
     )
 
 
-class AgentsReposOwnerRepoAutomationTagsTagIdGetResponse503PropErrorsItems(GitHubModel):
-    """AgentsReposOwnerRepoAutomationTagsTagIdGetResponse503PropErrorsItems
+class AgentsReposOwnerRepoAutomationTagsTagIdGetResponse400PropErrorsItems(GitHubModel):
+    """AgentsReposOwnerRepoAutomationTagsTagIdGetResponse400PropErrorsItems
 
     A single validation error
     """
@@ -67,10 +67,10 @@ class AgentsReposOwnerRepoAutomationTagsTagIdGetResponse503PropErrorsItems(GitHu
     )
 
 
-model_rebuild(AgentsReposOwnerRepoAutomationTagsTagIdGetResponse503)
-model_rebuild(AgentsReposOwnerRepoAutomationTagsTagIdGetResponse503PropErrorsItems)
+model_rebuild(AgentsReposOwnerRepoAutomationTagsTagIdGetResponse400)
+model_rebuild(AgentsReposOwnerRepoAutomationTagsTagIdGetResponse400PropErrorsItems)
 
 __all__ = (
-    "AgentsReposOwnerRepoAutomationTagsTagIdGetResponse503",
-    "AgentsReposOwnerRepoAutomationTagsTagIdGetResponse503PropErrorsItems",
+    "AgentsReposOwnerRepoAutomationTagsTagIdGetResponse400",
+    "AgentsReposOwnerRepoAutomationTagsTagIdGetResponse400PropErrorsItems",
 )

@@ -11,22 +11,25 @@ from __future__ import annotations
 
 from typing_extensions import TypedDict
 
+from .group_0145 import (
+    CustomPropertyBatchItemPayloadType,
+    CustomPropertyBatchItemPayloadTypeForResponse,
+)
 
-class OrgsOrgSecretScanningCustomPatternsDryRunsPostResponse202Type(TypedDict):
-    """OrgsOrgSecretScanningCustomPatternsDryRunsPostResponse202"""
 
-    dry_run_id: int
+class OrgsOrgPropertiesSchemaPatchBodyType(TypedDict):
+    """OrgsOrgPropertiesSchemaPatchBody"""
+
+    properties: list[CustomPropertyBatchItemPayloadType]
 
 
-class OrgsOrgSecretScanningCustomPatternsDryRunsPostResponse202TypeForResponse(
-    TypedDict
-):
-    """OrgsOrgSecretScanningCustomPatternsDryRunsPostResponse202"""
+class OrgsOrgPropertiesSchemaPatchBodyTypeForResponse(TypedDict):
+    """OrgsOrgPropertiesSchemaPatchBody"""
 
-    dry_run_id: int
+    properties: list[CustomPropertyBatchItemPayloadTypeForResponse]
 
 
 __all__ = (
-    "OrgsOrgSecretScanningCustomPatternsDryRunsPostResponse202Type",
-    "OrgsOrgSecretScanningCustomPatternsDryRunsPostResponse202TypeForResponse",
+    "OrgsOrgPropertiesSchemaPatchBodyType",
+    "OrgsOrgPropertiesSchemaPatchBodyTypeForResponse",
 )

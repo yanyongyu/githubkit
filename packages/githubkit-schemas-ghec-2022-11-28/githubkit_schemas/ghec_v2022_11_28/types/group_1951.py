@@ -9,28 +9,152 @@ See https://github.com/github/rest-api-description for more information.
 
 from __future__ import annotations
 
-from typing_extensions import NotRequired, TypedDict
+import datetime as _dt
+from typing import Union
+from typing_extensions import TypedDict
 
 
-class ReposOwnerRepoPullsPullNumberRequestedReviewersRerequestPostBodyAnyof1Type(
+class ReposOwnerRepoPullsPullNumberArtifactsIdentifierGetResponse200Type(TypedDict):
+    """ReposOwnerRepoPullsPullNumberArtifactsIdentifierGetResponse200"""
+
+    artifact: PullRequestArtifactType
+    versions: list[PullRequestArtifactVersionType]
+    has_next_page: bool
+
+
+class ReposOwnerRepoPullsPullNumberArtifactsIdentifierGetResponse200TypeForResponse(
     TypedDict
 ):
-    """ReposOwnerRepoPullsPullNumberRequestedReviewersRerequestPostBodyAnyof1"""
+    """ReposOwnerRepoPullsPullNumberArtifactsIdentifierGetResponse200"""
 
-    reviewers: NotRequired[list[str]]
-    team_reviewers: list[str]
+    artifact: PullRequestArtifactTypeForResponse
+    versions: list[PullRequestArtifactVersionTypeForResponse]
+    has_next_page: bool
 
 
-class ReposOwnerRepoPullsPullNumberRequestedReviewersRerequestPostBodyAnyof1TypeForResponse(
-    TypedDict
-):
-    """ReposOwnerRepoPullsPullNumberRequestedReviewersRerequestPostBodyAnyof1"""
+class PullRequestArtifactType(TypedDict):
+    """PullRequestArtifact"""
 
-    reviewers: NotRequired[list[str]]
-    team_reviewers: list[str]
+    id: int
+    number: int
+    name: str
+    type: str
+    body: str
+    creator: PullRequestArtifactPropCreatorType
+    updated_by_actor: Union[PullRequestArtifactPropUpdatedByActorType, None]
+    commit_oid: Union[str, None]
+    created_at: Union[_dt.datetime, None]
+    updated_at: Union[_dt.datetime, None]
+
+
+class PullRequestArtifactTypeForResponse(TypedDict):
+    """PullRequestArtifact"""
+
+    id: int
+    number: int
+    name: str
+    type: str
+    body: str
+    creator: PullRequestArtifactPropCreatorTypeForResponse
+    updated_by_actor: Union[PullRequestArtifactPropUpdatedByActorTypeForResponse, None]
+    commit_oid: Union[str, None]
+    created_at: Union[str, None]
+    updated_at: Union[str, None]
+
+
+class PullRequestArtifactPropCreatorType(TypedDict):
+    """PullRequestArtifactPropCreator
+
+    The user or integration that created the artifact.
+    """
+
+    login: str
+    id: int
+
+
+class PullRequestArtifactPropCreatorTypeForResponse(TypedDict):
+    """PullRequestArtifactPropCreator
+
+    The user or integration that created the artifact.
+    """
+
+    login: str
+    id: int
+
+
+class PullRequestArtifactPropUpdatedByActorType(TypedDict):
+    """PullRequestArtifactPropUpdatedByActor
+
+    The user or integration that wrote the returned version of the artifact.
+    """
+
+    login: str
+    id: int
+
+
+class PullRequestArtifactPropUpdatedByActorTypeForResponse(TypedDict):
+    """PullRequestArtifactPropUpdatedByActor
+
+    The user or integration that wrote the returned version of the artifact.
+    """
+
+    login: str
+    id: int
+
+
+class PullRequestArtifactVersionType(TypedDict):
+    """PullRequestArtifactVersion"""
+
+    version: int
+    name: str
+    body: str
+    commit_oid: Union[str, None]
+    actor: Union[PullRequestArtifactVersionPropActorType, None]
+    created_at: Union[_dt.datetime, None]
+
+
+class PullRequestArtifactVersionTypeForResponse(TypedDict):
+    """PullRequestArtifactVersion"""
+
+    version: int
+    name: str
+    body: str
+    commit_oid: Union[str, None]
+    actor: Union[PullRequestArtifactVersionPropActorTypeForResponse, None]
+    created_at: Union[str, None]
+
+
+class PullRequestArtifactVersionPropActorType(TypedDict):
+    """PullRequestArtifactVersionPropActor
+
+    The user or integration that wrote this version.
+    """
+
+    login: str
+    id: int
+
+
+class PullRequestArtifactVersionPropActorTypeForResponse(TypedDict):
+    """PullRequestArtifactVersionPropActor
+
+    The user or integration that wrote this version.
+    """
+
+    login: str
+    id: int
 
 
 __all__ = (
-    "ReposOwnerRepoPullsPullNumberRequestedReviewersRerequestPostBodyAnyof1Type",
-    "ReposOwnerRepoPullsPullNumberRequestedReviewersRerequestPostBodyAnyof1TypeForResponse",
+    "PullRequestArtifactPropCreatorType",
+    "PullRequestArtifactPropCreatorTypeForResponse",
+    "PullRequestArtifactPropUpdatedByActorType",
+    "PullRequestArtifactPropUpdatedByActorTypeForResponse",
+    "PullRequestArtifactType",
+    "PullRequestArtifactTypeForResponse",
+    "PullRequestArtifactVersionPropActorType",
+    "PullRequestArtifactVersionPropActorTypeForResponse",
+    "PullRequestArtifactVersionType",
+    "PullRequestArtifactVersionTypeForResponse",
+    "ReposOwnerRepoPullsPullNumberArtifactsIdentifierGetResponse200Type",
+    "ReposOwnerRepoPullsPullNumberArtifactsIdentifierGetResponse200TypeForResponse",
 )

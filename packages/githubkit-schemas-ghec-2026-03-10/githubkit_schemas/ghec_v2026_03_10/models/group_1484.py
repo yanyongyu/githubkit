@@ -14,36 +14,19 @@ from typing import Literal
 from pydantic import Field
 
 from githubkit.compat import GitHubModel, model_rebuild
-from githubkit.typing import Missing
-from githubkit.utils import UNSET
 
 
-class EnterprisesEnterpriseCredentialsExportsPostBody(GitHubModel):
-    """EnterprisesEnterpriseCredentialsExportsPostBody
+class EnterprisesEnterpriseCredentialAuthorizationsPostResponse201Oneof1(GitHubModel):
+    """EnterprisesEnterpriseCredentialAuthorizationsPostResponse201Oneof1"""
 
-    Optional filters that scope the export to a subset of the inventory.
-    """
-
-    token_types: Missing[list[str]] = Field(
-        default=UNSET, description="The credential types to include."
+    credential_id: int = Field()
+    credential_type: Literal["ssh_key"] = Field()
+    fingerprint: str = Field(
+        description="The SHA-256 fingerprint of the authorized SSH key."
     )
-    authorization_state: Missing[
-        Literal["currently_authorized", "member_owned_only"]
-    ] = Field(default=UNSET, description="Filter by enterprise-access status.")
-    owner: Missing[str] = Field(
-        default=UNSET,
-        description="Filter to credentials owned by this user, given as a login.",
-    )
-    organization: Missing[str] = Field(
-        default=UNSET,
-        description="Filter to credentials authorized to this organization in the enterprise, given as a login.",
-    )
-    application: Missing[str] = Field(
-        default=UNSET,
-        description="Filter to credentials for this application, given as a GitHub App slug or an OAuth App client id.",
-    )
+    organizations: list[str] = Field()
 
 
-model_rebuild(EnterprisesEnterpriseCredentialsExportsPostBody)
+model_rebuild(EnterprisesEnterpriseCredentialAuthorizationsPostResponse201Oneof1)
 
-__all__ = ("EnterprisesEnterpriseCredentialsExportsPostBody",)
+__all__ = ("EnterprisesEnterpriseCredentialAuthorizationsPostResponse201Oneof1",)

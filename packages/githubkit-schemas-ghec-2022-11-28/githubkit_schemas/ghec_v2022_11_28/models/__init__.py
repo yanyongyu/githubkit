@@ -294,6 +294,7 @@ if TYPE_CHECKING or is_lazy_disabled():
     from .group_0095 import (
         SecretScanningBypassRequest as SecretScanningBypassRequest,
         SecretScanningBypassRequestPropDataItems as SecretScanningBypassRequestPropDataItems,
+        SecretScanningBypassRequestPropDataItemsPropLocationsItems as SecretScanningBypassRequestPropDataItemsPropLocationsItems,
         SecretScanningBypassRequestPropOrganization as SecretScanningBypassRequestPropOrganization,
         SecretScanningBypassRequestPropRepository as SecretScanningBypassRequestPropRepository,
         SecretScanningBypassRequestPropRequester as SecretScanningBypassRequestPropRequester,
@@ -679,6 +680,7 @@ if TYPE_CHECKING or is_lazy_disabled():
     from .group_0227 import (
         Budget as Budget,
         BudgetPropBudgetAlerting as BudgetPropBudgetAlerting,
+        BudgetPropBudgetThresholds as BudgetPropBudgetThresholds,
         GetAllBudgets as GetAllBudgets,
         GetAllBudgetsPropEffectiveBudget as GetAllBudgetsPropEffectiveBudget,
     )
@@ -690,6 +692,7 @@ if TYPE_CHECKING or is_lazy_disabled():
     from .group_0229 import (
         GetBudget as GetBudget,
         GetBudgetPropBudgetAlerting as GetBudgetPropBudgetAlerting,
+        GetBudgetPropBudgetThresholds as GetBudgetPropBudgetThresholds,
     )
     from .group_0230 import (
         UpdateBudget as UpdateBudget,
@@ -1511,10 +1514,15 @@ if TYPE_CHECKING or is_lazy_disabled():
         DependabotRunnerSettingsUpdate as DependabotRunnerSettingsUpdate,
     )
     from .group_0487 import (
+        DependabotMultiEcosystemGroupUpdate as DependabotMultiEcosystemGroupUpdate,
+        DependabotUpdateJob as DependabotUpdateJob,
+        DependabotUpdateJobPropErrorsItems as DependabotUpdateJobPropErrorsItems,
+    )
+    from .group_0488 import (
         DependencyGraphDiffItems as DependencyGraphDiffItems,
         DependencyGraphDiffItemsPropVulnerabilitiesItems as DependencyGraphDiffItemsPropVulnerabilitiesItems,
     )
-    from .group_0488 import (
+    from .group_0489 import (
         DependencyGraphSpdxSbom as DependencyGraphSpdxSbom,
         DependencyGraphSpdxSbomPropSbom as DependencyGraphSpdxSbomPropSbom,
         DependencyGraphSpdxSbomPropSbomPropCreationInfo as DependencyGraphSpdxSbomPropSbomPropCreationInfo,
@@ -1522,49 +1530,49 @@ if TYPE_CHECKING or is_lazy_disabled():
         DependencyGraphSpdxSbomPropSbomPropPackagesItemsPropExternalRefsItems as DependencyGraphSpdxSbomPropSbomPropPackagesItemsPropExternalRefsItems,
         DependencyGraphSpdxSbomPropSbomPropRelationshipsItems as DependencyGraphSpdxSbomPropSbomPropRelationshipsItems,
     )
-    from .group_0489 import Metadata as Metadata
-    from .group_0490 import Dependency as Dependency
-    from .group_0491 import (
+    from .group_0490 import Metadata as Metadata
+    from .group_0491 import Dependency as Dependency
+    from .group_0492 import (
         Manifest as Manifest,
         ManifestPropFile as ManifestPropFile,
         ManifestPropResolved as ManifestPropResolved,
     )
-    from .group_0492 import (
+    from .group_0493 import (
         Snapshot as Snapshot,
         SnapshotPropDetector as SnapshotPropDetector,
         SnapshotPropJob as SnapshotPropJob,
         SnapshotPropManifests as SnapshotPropManifests,
     )
-    from .group_0493 import DeploymentStatus as DeploymentStatus
-    from .group_0494 import (
+    from .group_0494 import DeploymentStatus as DeploymentStatus
+    from .group_0495 import (
         DeploymentBranchPolicySettings as DeploymentBranchPolicySettings,
     )
-    from .group_0495 import (
+    from .group_0496 import (
         Environment as Environment,
         EnvironmentPropProtectionRulesItemsAnyof0 as EnvironmentPropProtectionRulesItemsAnyof0,
         EnvironmentPropProtectionRulesItemsAnyof2 as EnvironmentPropProtectionRulesItemsAnyof2,
         ReposOwnerRepoEnvironmentsGetResponse200 as ReposOwnerRepoEnvironmentsGetResponse200,
     )
-    from .group_0496 import (
+    from .group_0497 import (
         EnvironmentPropProtectionRulesItemsAnyof1 as EnvironmentPropProtectionRulesItemsAnyof1,
     )
-    from .group_0497 import (
+    from .group_0498 import (
         EnvironmentPropProtectionRulesItemsAnyof1PropReviewersItems as EnvironmentPropProtectionRulesItemsAnyof1PropReviewersItems,
     )
-    from .group_0498 import (
+    from .group_0499 import (
         DeploymentBranchPolicyNamePatternWithType as DeploymentBranchPolicyNamePatternWithType,
     )
-    from .group_0499 import (
+    from .group_0500 import (
         DeploymentBranchPolicyNamePattern as DeploymentBranchPolicyNamePattern,
     )
-    from .group_0500 import CustomDeploymentRuleApp as CustomDeploymentRuleApp
-    from .group_0501 import (
+    from .group_0501 import CustomDeploymentRuleApp as CustomDeploymentRuleApp
+    from .group_0502 import (
         DeploymentProtectionRule as DeploymentProtectionRule,
         ReposOwnerRepoEnvironmentsEnvironmentNameDeploymentProtectionRulesGetResponse200 as ReposOwnerRepoEnvironmentsEnvironmentNameDeploymentProtectionRulesGetResponse200,
     )
-    from .group_0502 import ShortBlob as ShortBlob
-    from .group_0503 import Blob as Blob
-    from .group_0504 import (
+    from .group_0503 import ShortBlob as ShortBlob
+    from .group_0504 import Blob as Blob
+    from .group_0505 import (
         GitCommit as GitCommit,
         GitCommitPropAuthor as GitCommitPropAuthor,
         GitCommitPropCommitter as GitCommitPropCommitter,
@@ -1572,36 +1580,36 @@ if TYPE_CHECKING or is_lazy_disabled():
         GitCommitPropTree as GitCommitPropTree,
         GitCommitPropVerification as GitCommitPropVerification,
     )
-    from .group_0505 import GitRef as GitRef, GitRefPropObject as GitRefPropObject
-    from .group_0506 import (
+    from .group_0506 import GitRef as GitRef, GitRefPropObject as GitRefPropObject
+    from .group_0507 import (
         GitTag as GitTag,
         GitTagPropObject as GitTagPropObject,
         GitTagPropTagger as GitTagPropTagger,
     )
-    from .group_0507 import (
+    from .group_0508 import (
         GitTree as GitTree,
         GitTreePropTreeItems as GitTreePropTreeItems,
     )
-    from .group_0508 import RepositoryHashAlgorithm as RepositoryHashAlgorithm
-    from .group_0509 import HookResponse as HookResponse
-    from .group_0510 import Hook as Hook
-    from .group_0511 import CheckImmutableReleases as CheckImmutableReleases
-    from .group_0512 import (
+    from .group_0509 import RepositoryHashAlgorithm as RepositoryHashAlgorithm
+    from .group_0510 import HookResponse as HookResponse
+    from .group_0511 import Hook as Hook
+    from .group_0512 import CheckImmutableReleases as CheckImmutableReleases
+    from .group_0513 import (
         Import as Import,
         ImportPropProjectChoicesItems as ImportPropProjectChoicesItems,
     )
-    from .group_0513 import PorterAuthor as PorterAuthor
-    from .group_0514 import PorterLargeFile as PorterLargeFile
-    from .group_0515 import (
+    from .group_0514 import PorterAuthor as PorterAuthor
+    from .group_0515 import PorterLargeFile as PorterLargeFile
+    from .group_0516 import (
         InteractionLimitPullRequestBypassList as InteractionLimitPullRequestBypassList,
     )
-    from .group_0516 import IssueTypeWebhook as IssueTypeWebhook
-    from .group_0517 import (
+    from .group_0517 import IssueTypeWebhook as IssueTypeWebhook
+    from .group_0518 import (
         IssueReference as IssueReference,
         IssueReferencePropIssueType as IssueReferencePropIssueType,
     )
-    from .group_0518 import IssueEventIntent as IssueEventIntent
-    from .group_0519 import (
+    from .group_0519 import IssueEventIntent as IssueEventIntent
+    from .group_0520 import (
         IssueEvent as IssueEvent,
         IssueEventDismissedReview as IssueEventDismissedReview,
         IssueEventLabel as IssueEventLabel,
@@ -1609,71 +1617,71 @@ if TYPE_CHECKING or is_lazy_disabled():
         IssueEventProjectCard as IssueEventProjectCard,
         IssueEventRename as IssueEventRename,
     )
-    from .group_0520 import (
+    from .group_0521 import (
         LabeledIssueEvent as LabeledIssueEvent,
         LabeledIssueEventPropLabel as LabeledIssueEventPropLabel,
     )
-    from .group_0521 import (
+    from .group_0522 import (
         UnlabeledIssueEvent as UnlabeledIssueEvent,
         UnlabeledIssueEventPropLabel as UnlabeledIssueEventPropLabel,
     )
-    from .group_0522 import AssignedIssueEvent as AssignedIssueEvent
-    from .group_0523 import UnassignedIssueEvent as UnassignedIssueEvent
-    from .group_0524 import (
+    from .group_0523 import AssignedIssueEvent as AssignedIssueEvent
+    from .group_0524 import UnassignedIssueEvent as UnassignedIssueEvent
+    from .group_0525 import (
         MilestonedIssueEvent as MilestonedIssueEvent,
         MilestonedIssueEventPropMilestone as MilestonedIssueEventPropMilestone,
     )
-    from .group_0525 import (
+    from .group_0526 import (
         DemilestonedIssueEvent as DemilestonedIssueEvent,
         DemilestonedIssueEventPropMilestone as DemilestonedIssueEventPropMilestone,
     )
-    from .group_0526 import (
+    from .group_0527 import (
         RenamedIssueEvent as RenamedIssueEvent,
         RenamedIssueEventPropRename as RenamedIssueEventPropRename,
     )
-    from .group_0527 import ReviewRequestedIssueEvent as ReviewRequestedIssueEvent
-    from .group_0528 import (
+    from .group_0528 import ReviewRequestedIssueEvent as ReviewRequestedIssueEvent
+    from .group_0529 import (
         ReviewRequestRemovedIssueEvent as ReviewRequestRemovedIssueEvent,
     )
-    from .group_0529 import (
+    from .group_0530 import (
         ReviewDismissedIssueEvent as ReviewDismissedIssueEvent,
         ReviewDismissedIssueEventPropDismissedReview as ReviewDismissedIssueEventPropDismissedReview,
     )
-    from .group_0530 import LockedIssueEvent as LockedIssueEvent
-    from .group_0531 import (
+    from .group_0531 import LockedIssueEvent as LockedIssueEvent
+    from .group_0532 import (
         AddedToProjectIssueEvent as AddedToProjectIssueEvent,
         AddedToProjectIssueEventPropProjectCard as AddedToProjectIssueEventPropProjectCard,
     )
-    from .group_0532 import (
+    from .group_0533 import (
         MovedColumnInProjectIssueEvent as MovedColumnInProjectIssueEvent,
         MovedColumnInProjectIssueEventPropProjectCard as MovedColumnInProjectIssueEventPropProjectCard,
     )
-    from .group_0533 import (
+    from .group_0534 import (
         RemovedFromProjectIssueEvent as RemovedFromProjectIssueEvent,
         RemovedFromProjectIssueEventPropProjectCard as RemovedFromProjectIssueEventPropProjectCard,
     )
-    from .group_0534 import (
+    from .group_0535 import (
         ConvertedNoteToIssueIssueEvent as ConvertedNoteToIssueIssueEvent,
         ConvertedNoteToIssueIssueEventPropProjectCard as ConvertedNoteToIssueIssueEventPropProjectCard,
     )
-    from .group_0535 import IssueTypeAddedIssueEvent as IssueTypeAddedIssueEvent
-    from .group_0536 import IssueTypeRemovedIssueEvent as IssueTypeRemovedIssueEvent
-    from .group_0537 import IssueTypeChangedIssueEvent as IssueTypeChangedIssueEvent
-    from .group_0538 import SubIssueAddedIssueEvent as SubIssueAddedIssueEvent
-    from .group_0539 import SubIssueRemovedIssueEvent as SubIssueRemovedIssueEvent
-    from .group_0540 import ParentIssueAddedIssueEvent as ParentIssueAddedIssueEvent
-    from .group_0541 import ParentIssueRemovedIssueEvent as ParentIssueRemovedIssueEvent
-    from .group_0542 import BlockedByAddedIssueEvent as BlockedByAddedIssueEvent
-    from .group_0543 import BlockedByRemovedIssueEvent as BlockedByRemovedIssueEvent
-    from .group_0544 import BlockingAddedIssueEvent as BlockingAddedIssueEvent
-    from .group_0545 import BlockingRemovedIssueEvent as BlockingRemovedIssueEvent
-    from .group_0546 import IssueSuggestion as IssueSuggestion
-    from .group_0547 import TimelineCommentEvent as TimelineCommentEvent
-    from .group_0548 import TimelineCrossReferencedEvent as TimelineCrossReferencedEvent
-    from .group_0549 import (
+    from .group_0536 import IssueTypeAddedIssueEvent as IssueTypeAddedIssueEvent
+    from .group_0537 import IssueTypeRemovedIssueEvent as IssueTypeRemovedIssueEvent
+    from .group_0538 import IssueTypeChangedIssueEvent as IssueTypeChangedIssueEvent
+    from .group_0539 import SubIssueAddedIssueEvent as SubIssueAddedIssueEvent
+    from .group_0540 import SubIssueRemovedIssueEvent as SubIssueRemovedIssueEvent
+    from .group_0541 import ParentIssueAddedIssueEvent as ParentIssueAddedIssueEvent
+    from .group_0542 import ParentIssueRemovedIssueEvent as ParentIssueRemovedIssueEvent
+    from .group_0543 import BlockedByAddedIssueEvent as BlockedByAddedIssueEvent
+    from .group_0544 import BlockedByRemovedIssueEvent as BlockedByRemovedIssueEvent
+    from .group_0545 import BlockingAddedIssueEvent as BlockingAddedIssueEvent
+    from .group_0546 import BlockingRemovedIssueEvent as BlockingRemovedIssueEvent
+    from .group_0547 import IssueSuggestion as IssueSuggestion
+    from .group_0548 import TimelineCommentEvent as TimelineCommentEvent
+    from .group_0549 import TimelineCrossReferencedEvent as TimelineCrossReferencedEvent
+    from .group_0550 import (
         TimelineCrossReferencedEventPropSource as TimelineCrossReferencedEventPropSource,
     )
-    from .group_0550 import (
+    from .group_0551 import (
         TimelineCommittedEvent as TimelineCommittedEvent,
         TimelineCommittedEventPropAuthor as TimelineCommittedEventPropAuthor,
         TimelineCommittedEventPropCommitter as TimelineCommittedEventPropCommitter,
@@ -1681,13 +1689,13 @@ if TYPE_CHECKING or is_lazy_disabled():
         TimelineCommittedEventPropTree as TimelineCommittedEventPropTree,
         TimelineCommittedEventPropVerification as TimelineCommittedEventPropVerification,
     )
-    from .group_0551 import (
+    from .group_0552 import (
         TimelineReviewedEvent as TimelineReviewedEvent,
         TimelineReviewedEventPropLinks as TimelineReviewedEventPropLinks,
         TimelineReviewedEventPropLinksPropHtml as TimelineReviewedEventPropLinksPropHtml,
         TimelineReviewedEventPropLinksPropPullRequest as TimelineReviewedEventPropLinksPropPullRequest,
     )
-    from .group_0552 import (
+    from .group_0553 import (
         PullRequestReviewComment as PullRequestReviewComment,
         PullRequestReviewCommentPropCopilotCodeReviewSourcesItems as PullRequestReviewCommentPropCopilotCodeReviewSourcesItems,
         PullRequestReviewCommentPropLinks as PullRequestReviewCommentPropLinks,
@@ -1696,241 +1704,241 @@ if TYPE_CHECKING or is_lazy_disabled():
         PullRequestReviewCommentPropLinksPropSelf as PullRequestReviewCommentPropLinksPropSelf,
         TimelineLineCommentedEvent as TimelineLineCommentedEvent,
     )
-    from .group_0553 import TimelineAssignedIssueEvent as TimelineAssignedIssueEvent
-    from .group_0554 import TimelineUnassignedIssueEvent as TimelineUnassignedIssueEvent
-    from .group_0555 import StateChangeIssueEvent as StateChangeIssueEvent
-    from .group_0556 import TimelineConnectedEvent as TimelineConnectedEvent
-    from .group_0557 import TimelineDisconnectedEvent as TimelineDisconnectedEvent
-    from .group_0558 import DeployKey as DeployKey
-    from .group_0559 import Language as Language
-    from .group_0560 import (
+    from .group_0554 import TimelineAssignedIssueEvent as TimelineAssignedIssueEvent
+    from .group_0555 import TimelineUnassignedIssueEvent as TimelineUnassignedIssueEvent
+    from .group_0556 import StateChangeIssueEvent as StateChangeIssueEvent
+    from .group_0557 import TimelineConnectedEvent as TimelineConnectedEvent
+    from .group_0558 import TimelineDisconnectedEvent as TimelineDisconnectedEvent
+    from .group_0559 import DeployKey as DeployKey
+    from .group_0560 import Language as Language
+    from .group_0561 import (
         LicenseContent as LicenseContent,
         LicenseContentPropLinks as LicenseContentPropLinks,
     )
-    from .group_0561 import MergedUpstream as MergedUpstream
-    from .group_0562 import (
+    from .group_0562 import MergedUpstream as MergedUpstream
+    from .group_0563 import (
         Page as Page,
         PagesHttpsCertificate as PagesHttpsCertificate,
         PagesSourceHash as PagesSourceHash,
     )
-    from .group_0563 import (
+    from .group_0564 import (
         PageBuild as PageBuild,
         PageBuildPropError as PageBuildPropError,
     )
-    from .group_0564 import PageBuildStatus as PageBuildStatus
-    from .group_0565 import PageDeployment as PageDeployment
-    from .group_0566 import PagesDeploymentStatus as PagesDeploymentStatus
-    from .group_0567 import (
+    from .group_0565 import PageBuildStatus as PageBuildStatus
+    from .group_0566 import PageDeployment as PageDeployment
+    from .group_0567 import PagesDeploymentStatus as PagesDeploymentStatus
+    from .group_0568 import (
         PagesHealthCheck as PagesHealthCheck,
         PagesHealthCheckPropAltDomain as PagesHealthCheckPropAltDomain,
         PagesHealthCheckPropDomain as PagesHealthCheckPropDomain,
     )
-    from .group_0568 import PlanningStatus as PlanningStatus
-    from .group_0569 import PullRequest as PullRequest
-    from .group_0570 import (
+    from .group_0569 import PlanningStatus as PlanningStatus
+    from .group_0570 import PullRequest as PullRequest
+    from .group_0571 import (
         PullRequestPropLabelsItems as PullRequestPropLabelsItems,
         PullRequestPropLabelsItemsPropArchivedBy as PullRequestPropLabelsItemsPropArchivedBy,
     )
-    from .group_0571 import (
+    from .group_0572 import (
         PullRequestPropBase as PullRequestPropBase,
         PullRequestPropHead as PullRequestPropHead,
     )
-    from .group_0572 import PullRequestPropLinks as PullRequestPropLinks
-    from .group_0573 import CopilotCodeReviewRequest as CopilotCodeReviewRequest
-    from .group_0574 import (
+    from .group_0573 import PullRequestPropLinks as PullRequestPropLinks
+    from .group_0574 import CopilotCodeReviewRequest as CopilotCodeReviewRequest
+    from .group_0575 import (
         CopilotCodeReviewRequestDenied as CopilotCodeReviewRequestDenied,
     )
-    from .group_0575 import (
+    from .group_0576 import (
         CopilotCodeReviewRequestDeniedAllof1 as CopilotCodeReviewRequestDeniedAllof1,
     )
-    from .group_0576 import PullRequestMergeResult as PullRequestMergeResult
-    from .group_0577 import (
+    from .group_0577 import PullRequestMergeResult as PullRequestMergeResult
+    from .group_0578 import (
         PullRequestMergeAsyncResult as PullRequestMergeAsyncResult,
         PullRequestMergeAsyncResultPropDetailsAnyof0 as PullRequestMergeAsyncResultPropDetailsAnyof0,
         PullRequestMergeAsyncResultPropDetailsAnyof1 as PullRequestMergeAsyncResultPropDetailsAnyof1,
         PullRequestMergeAsyncResultPropDetailsAnyof2 as PullRequestMergeAsyncResultPropDetailsAnyof2,
         PullRequestMergeAsyncResultPropDetailsAnyof3 as PullRequestMergeAsyncResultPropDetailsAnyof3,
     )
-    from .group_0578 import PullRequestReviewRequest as PullRequestReviewRequest
-    from .group_0579 import (
+    from .group_0579 import PullRequestReviewRequest as PullRequestReviewRequest
+    from .group_0580 import (
         PullRequestReview as PullRequestReview,
         PullRequestReviewPropLinks as PullRequestReviewPropLinks,
         PullRequestReviewPropLinksPropHtml as PullRequestReviewPropLinksPropHtml,
         PullRequestReviewPropLinksPropPullRequest as PullRequestReviewPropLinksPropPullRequest,
     )
-    from .group_0580 import (
+    from .group_0581 import (
         ReviewComment as ReviewComment,
         ReviewCommentPropCopilotCodeReviewSourcesItems as ReviewCommentPropCopilotCodeReviewSourcesItems,
     )
-    from .group_0581 import ReviewCommentPropLinks as ReviewCommentPropLinks
-    from .group_0582 import ReleaseNotesContent as ReleaseNotesContent
-    from .group_0583 import RepositoryRuleRulesetInfo as RepositoryRuleRulesetInfo
-    from .group_0584 import RepositoryRuleDetailedOneof0 as RepositoryRuleDetailedOneof0
-    from .group_0585 import RepositoryRuleDetailedOneof1 as RepositoryRuleDetailedOneof1
-    from .group_0586 import RepositoryRuleDetailedOneof2 as RepositoryRuleDetailedOneof2
-    from .group_0587 import RepositoryRuleDetailedOneof3 as RepositoryRuleDetailedOneof3
-    from .group_0588 import RepositoryRuleDetailedOneof4 as RepositoryRuleDetailedOneof4
-    from .group_0589 import RepositoryRuleDetailedOneof5 as RepositoryRuleDetailedOneof5
-    from .group_0590 import RepositoryRuleDetailedOneof6 as RepositoryRuleDetailedOneof6
-    from .group_0591 import RepositoryRuleDetailedOneof7 as RepositoryRuleDetailedOneof7
-    from .group_0592 import RepositoryRuleDetailedOneof8 as RepositoryRuleDetailedOneof8
-    from .group_0593 import RepositoryRuleDetailedOneof9 as RepositoryRuleDetailedOneof9
-    from .group_0594 import (
+    from .group_0582 import ReviewCommentPropLinks as ReviewCommentPropLinks
+    from .group_0583 import ReleaseNotesContent as ReleaseNotesContent
+    from .group_0584 import RepositoryRuleRulesetInfo as RepositoryRuleRulesetInfo
+    from .group_0585 import RepositoryRuleDetailedOneof0 as RepositoryRuleDetailedOneof0
+    from .group_0586 import RepositoryRuleDetailedOneof1 as RepositoryRuleDetailedOneof1
+    from .group_0587 import RepositoryRuleDetailedOneof2 as RepositoryRuleDetailedOneof2
+    from .group_0588 import RepositoryRuleDetailedOneof3 as RepositoryRuleDetailedOneof3
+    from .group_0589 import RepositoryRuleDetailedOneof4 as RepositoryRuleDetailedOneof4
+    from .group_0590 import RepositoryRuleDetailedOneof5 as RepositoryRuleDetailedOneof5
+    from .group_0591 import RepositoryRuleDetailedOneof6 as RepositoryRuleDetailedOneof6
+    from .group_0592 import RepositoryRuleDetailedOneof7 as RepositoryRuleDetailedOneof7
+    from .group_0593 import RepositoryRuleDetailedOneof8 as RepositoryRuleDetailedOneof8
+    from .group_0594 import RepositoryRuleDetailedOneof9 as RepositoryRuleDetailedOneof9
+    from .group_0595 import (
         RepositoryRuleDetailedOneof10 as RepositoryRuleDetailedOneof10,
     )
-    from .group_0595 import (
+    from .group_0596 import (
         RepositoryRuleDetailedOneof11 as RepositoryRuleDetailedOneof11,
     )
-    from .group_0596 import (
+    from .group_0597 import (
         RepositoryRuleDetailedOneof12 as RepositoryRuleDetailedOneof12,
     )
-    from .group_0597 import (
+    from .group_0598 import (
         RepositoryRuleDetailedOneof13 as RepositoryRuleDetailedOneof13,
     )
-    from .group_0598 import (
+    from .group_0599 import (
         RepositoryRuleDetailedOneof14 as RepositoryRuleDetailedOneof14,
     )
-    from .group_0599 import (
+    from .group_0600 import (
         RepositoryRuleDetailedOneof15 as RepositoryRuleDetailedOneof15,
     )
-    from .group_0600 import (
+    from .group_0601 import (
         RepositoryRuleDetailedOneof16 as RepositoryRuleDetailedOneof16,
     )
-    from .group_0601 import (
+    from .group_0602 import (
         RepositoryRuleDetailedOneof17 as RepositoryRuleDetailedOneof17,
     )
-    from .group_0602 import (
+    from .group_0603 import (
         RepositoryRuleDetailedOneof18 as RepositoryRuleDetailedOneof18,
     )
-    from .group_0603 import (
+    from .group_0604 import (
         RepositoryRuleDetailedOneof19 as RepositoryRuleDetailedOneof19,
     )
-    from .group_0604 import (
+    from .group_0605 import (
         RepositoryRuleDetailedOneof20 as RepositoryRuleDetailedOneof20,
     )
-    from .group_0605 import (
+    from .group_0606 import (
         RepositoryRuleDetailedOneof21 as RepositoryRuleDetailedOneof21,
     )
-    from .group_0606 import (
+    from .group_0607 import (
         RepositoryRuleDetailedOneof22 as RepositoryRuleDetailedOneof22,
     )
-    from .group_0607 import (
+    from .group_0608 import (
         RepositoryRuleDetailedOneof23 as RepositoryRuleDetailedOneof23,
     )
-    from .group_0608 import (
+    from .group_0609 import (
         RepositoryRuleDetailedOneof24 as RepositoryRuleDetailedOneof24,
     )
-    from .group_0609 import SecretScanningAlert as SecretScanningAlert
-    from .group_0610 import (
+    from .group_0610 import SecretScanningAlert as SecretScanningAlert
+    from .group_0611 import (
         SecretScanningAlertMetadataItems as SecretScanningAlertMetadataItems,
     )
-    from .group_0611 import (
+    from .group_0612 import (
         SecretScanningAlertWithMetadata as SecretScanningAlertWithMetadata,
     )
-    from .group_0612 import SecretScanningLocation as SecretScanningLocation
-    from .group_0613 import (
+    from .group_0613 import SecretScanningLocation as SecretScanningLocation
+    from .group_0614 import (
         SecretScanningPushProtectionBypass as SecretScanningPushProtectionBypass,
     )
-    from .group_0614 import (
+    from .group_0615 import (
         SecretScanningScan as SecretScanningScan,
         SecretScanningScanHistory as SecretScanningScanHistory,
         SecretScanningScanHistoryPropCustomPatternBackfillScansItems as SecretScanningScanHistoryPropCustomPatternBackfillScansItems,
     )
-    from .group_0615 import (
+    from .group_0616 import (
         SecretScanningScanHistoryPropCustomPatternBackfillScansItemsAllof1 as SecretScanningScanHistoryPropCustomPatternBackfillScansItemsAllof1,
     )
-    from .group_0616 import (
+    from .group_0617 import (
         RepositoryAdvisoryCreate as RepositoryAdvisoryCreate,
         RepositoryAdvisoryCreatePropCreditsItems as RepositoryAdvisoryCreatePropCreditsItems,
         RepositoryAdvisoryCreatePropVulnerabilitiesItems as RepositoryAdvisoryCreatePropVulnerabilitiesItems,
         RepositoryAdvisoryCreatePropVulnerabilitiesItemsPropPackage as RepositoryAdvisoryCreatePropVulnerabilitiesItemsPropPackage,
     )
-    from .group_0617 import (
+    from .group_0618 import (
         RepositoryAdvisoryDescriptionValidationError as RepositoryAdvisoryDescriptionValidationError,
         RepositoryAdvisoryDescriptionValidationErrorPropErrorsItems as RepositoryAdvisoryDescriptionValidationErrorPropErrorsItems,
     )
-    from .group_0618 import (
+    from .group_0619 import (
         PrivateVulnerabilityReportCreate as PrivateVulnerabilityReportCreate,
         PrivateVulnerabilityReportCreatePropVulnerabilitiesItems as PrivateVulnerabilityReportCreatePropVulnerabilitiesItems,
         PrivateVulnerabilityReportCreatePropVulnerabilitiesItemsPropPackage as PrivateVulnerabilityReportCreatePropVulnerabilitiesItemsPropPackage,
     )
-    from .group_0619 import (
+    from .group_0620 import (
         RepositoryAdvisoryUpdate as RepositoryAdvisoryUpdate,
         RepositoryAdvisoryUpdatePropCreditsItems as RepositoryAdvisoryUpdatePropCreditsItems,
         RepositoryAdvisoryUpdatePropVulnerabilitiesItems as RepositoryAdvisoryUpdatePropVulnerabilitiesItems,
         RepositoryAdvisoryUpdatePropVulnerabilitiesItemsPropPackage as RepositoryAdvisoryUpdatePropVulnerabilitiesItemsPropPackage,
     )
-    from .group_0620 import RepositoryAdvisoryComment as RepositoryAdvisoryComment
-    from .group_0621 import (
+    from .group_0621 import RepositoryAdvisoryComment as RepositoryAdvisoryComment
+    from .group_0622 import (
         PullRequestStackMinimal as PullRequestStackMinimal,
         PullRequestStackMinimalPropBase as PullRequestStackMinimalPropBase,
         PullRequestStackMinimalPropPullRequestsItems as PullRequestStackMinimalPropPullRequestsItems,
         PullRequestStackMinimalPropPullRequestsItemsPropHead as PullRequestStackMinimalPropPullRequestsItemsPropHead,
     )
-    from .group_0622 import PullRequestStackPullRequest as PullRequestStackPullRequest
-    from .group_0623 import (
+    from .group_0623 import PullRequestStackPullRequest as PullRequestStackPullRequest
+    from .group_0624 import (
         PullRequestStackPullRequestAllof1 as PullRequestStackPullRequestAllof1,
     )
-    from .group_0624 import Stargazer as Stargazer
-    from .group_0625 import StargazerHistory as StargazerHistory
-    from .group_0626 import CommitActivity as CommitActivity
-    from .group_0627 import (
+    from .group_0625 import Stargazer as Stargazer
+    from .group_0626 import StargazerHistory as StargazerHistory
+    from .group_0627 import CommitActivity as CommitActivity
+    from .group_0628 import (
         ContributorActivity as ContributorActivity,
         ContributorActivityPropWeeksItems as ContributorActivityPropWeeksItems,
     )
-    from .group_0628 import ParticipationStats as ParticipationStats
-    from .group_0629 import RepositorySubscription as RepositorySubscription
-    from .group_0630 import Tag as Tag, TagPropCommit as TagPropCommit
-    from .group_0631 import Topic as Topic
-    from .group_0632 import Traffic as Traffic
-    from .group_0633 import CloneTraffic as CloneTraffic
-    from .group_0634 import ContentTraffic as ContentTraffic
-    from .group_0635 import ReferrerTraffic as ReferrerTraffic
-    from .group_0636 import ViewTraffic as ViewTraffic
-    from .group_0637 import (
+    from .group_0629 import ParticipationStats as ParticipationStats
+    from .group_0630 import RepositorySubscription as RepositorySubscription
+    from .group_0631 import Tag as Tag, TagPropCommit as TagPropCommit
+    from .group_0632 import Topic as Topic
+    from .group_0633 import Traffic as Traffic
+    from .group_0634 import CloneTraffic as CloneTraffic
+    from .group_0635 import ContentTraffic as ContentTraffic
+    from .group_0636 import ReferrerTraffic as ReferrerTraffic
+    from .group_0637 import ViewTraffic as ViewTraffic
+    from .group_0638 import (
         GroupResponse as GroupResponse,
         GroupResponsePropMembersItems as GroupResponsePropMembersItems,
     )
-    from .group_0638 import Meta as Meta
-    from .group_0639 import (
+    from .group_0639 import Meta as Meta
+    from .group_0640 import (
         ScimEnterpriseGroupList as ScimEnterpriseGroupList,
         ScimEnterpriseGroupResponse as ScimEnterpriseGroupResponse,
         ScimEnterpriseGroupResponseMergedMembers as ScimEnterpriseGroupResponseMergedMembers,
     )
-    from .group_0640 import (
+    from .group_0641 import (
         ScimEnterpriseGroupResponseAllof1 as ScimEnterpriseGroupResponseAllof1,
         ScimEnterpriseGroupResponseAllof1PropMembersItems as ScimEnterpriseGroupResponseAllof1PropMembersItems,
     )
-    from .group_0641 import (
+    from .group_0642 import (
         Group as Group,
         GroupPropMembersItems as GroupPropMembersItems,
     )
-    from .group_0642 import (
+    from .group_0643 import (
         PatchSchema as PatchSchema,
         PatchSchemaPropOperationsItems as PatchSchemaPropOperationsItems,
     )
-    from .group_0643 import (
+    from .group_0644 import (
         UserEmailsResponseItems as UserEmailsResponseItems,
         UserNameResponse as UserNameResponse,
     )
-    from .group_0644 import UserRoleItems as UserRoleItems
-    from .group_0645 import UserResponse as UserResponse
-    from .group_0646 import (
+    from .group_0645 import UserRoleItems as UserRoleItems
+    from .group_0646 import UserResponse as UserResponse
+    from .group_0647 import (
         ScimEnterpriseUserList as ScimEnterpriseUserList,
         ScimEnterpriseUserResponse as ScimEnterpriseUserResponse,
     )
-    from .group_0647 import (
+    from .group_0648 import (
         ScimEnterpriseUserResponseAllof1 as ScimEnterpriseUserResponseAllof1,
     )
-    from .group_0648 import (
+    from .group_0649 import (
         ScimEnterpriseUserResponseAllof1PropGroupsItems as ScimEnterpriseUserResponseAllof1PropGroupsItems,
     )
-    from .group_0649 import (
+    from .group_0650 import (
         User as User,
         UserEmailsItems as UserEmailsItems,
         UserName as UserName,
     )
-    from .group_0650 import (
+    from .group_0651 import (
         ScimUser as ScimUser,
         ScimUserList as ScimUserList,
         ScimUserPropEmailsItems as ScimUserPropEmailsItems,
@@ -1941,25 +1949,25 @@ if TYPE_CHECKING or is_lazy_disabled():
         ScimUserPropOperationsItemsPropValueOneof1 as ScimUserPropOperationsItemsPropValueOneof1,
         ScimUserPropRolesItems as ScimUserPropRolesItems,
     )
-    from .group_0651 import (
+    from .group_0652 import (
         SearchResultTextMatchesItems as SearchResultTextMatchesItems,
         SearchResultTextMatchesItemsPropMatchesItems as SearchResultTextMatchesItemsPropMatchesItems,
     )
-    from .group_0652 import (
+    from .group_0653 import (
         CodeSearchResultItem as CodeSearchResultItem,
         SearchCodeGetResponse200 as SearchCodeGetResponse200,
     )
-    from .group_0653 import (
+    from .group_0654 import (
         CommitSearchResultItem as CommitSearchResultItem,
         CommitSearchResultItemPropParentsItems as CommitSearchResultItemPropParentsItems,
         SearchCommitsGetResponse200 as SearchCommitsGetResponse200,
     )
-    from .group_0654 import (
+    from .group_0655 import (
         CommitSearchResultItemPropCommit as CommitSearchResultItemPropCommit,
         CommitSearchResultItemPropCommitPropAuthor as CommitSearchResultItemPropCommitPropAuthor,
         CommitSearchResultItemPropCommitPropTree as CommitSearchResultItemPropCommitPropTree,
     )
-    from .group_0655 import (
+    from .group_0656 import (
         IssueSearchResultItem as IssueSearchResultItem,
         IssueSearchResultItemPropLabelsItems as IssueSearchResultItemPropLabelsItems,
         IssueSearchResultItemPropLabelsItemsPropArchivedBy as IssueSearchResultItemPropLabelsItemsPropArchivedBy,
@@ -1967,17 +1975,17 @@ if TYPE_CHECKING or is_lazy_disabled():
         IssueSearchResultItemPropStatus as IssueSearchResultItemPropStatus,
         SearchIssuesGetResponse200 as SearchIssuesGetResponse200,
     )
-    from .group_0656 import (
+    from .group_0657 import (
         LabelSearchResultItem as LabelSearchResultItem,
         LabelSearchResultItemPropArchivedBy as LabelSearchResultItemPropArchivedBy,
         SearchLabelsGetResponse200 as SearchLabelsGetResponse200,
     )
-    from .group_0657 import (
+    from .group_0658 import (
         RepoSearchResultItem as RepoSearchResultItem,
         RepoSearchResultItemPropPermissions as RepoSearchResultItemPropPermissions,
         SearchRepositoriesGetResponse200 as SearchRepositoriesGetResponse200,
     )
-    from .group_0658 import (
+    from .group_0659 import (
         SearchTopicsGetResponse200 as SearchTopicsGetResponse200,
         TopicSearchResultItem as TopicSearchResultItem,
         TopicSearchResultItemPropAliasesItems as TopicSearchResultItemPropAliasesItems,
@@ -1985,57 +1993,57 @@ if TYPE_CHECKING or is_lazy_disabled():
         TopicSearchResultItemPropRelatedItems as TopicSearchResultItemPropRelatedItems,
         TopicSearchResultItemPropRelatedItemsPropTopicRelation as TopicSearchResultItemPropRelatedItemsPropTopicRelation,
     )
-    from .group_0659 import (
+    from .group_0660 import (
         SearchUsersGetResponse200 as SearchUsersGetResponse200,
         UserSearchResultItem as UserSearchResultItem,
     )
-    from .group_0660 import (
+    from .group_0661 import (
         PrivateUser as PrivateUser,
         PrivateUserPropPlan as PrivateUserPropPlan,
     )
-    from .group_0661 import CodespacesUserPublicKey as CodespacesUserPublicKey
-    from .group_0662 import CodespaceExportDetails as CodespaceExportDetails
-    from .group_0663 import (
+    from .group_0662 import CodespacesUserPublicKey as CodespacesUserPublicKey
+    from .group_0663 import CodespaceExportDetails as CodespaceExportDetails
+    from .group_0664 import (
         CodespaceWithFullRepository as CodespaceWithFullRepository,
         CodespaceWithFullRepositoryPropGitStatus as CodespaceWithFullRepositoryPropGitStatus,
         CodespaceWithFullRepositoryPropRuntimeConstraints as CodespaceWithFullRepositoryPropRuntimeConstraints,
     )
-    from .group_0664 import Email as Email
-    from .group_0665 import (
+    from .group_0665 import Email as Email
+    from .group_0666 import (
         GpgKey as GpgKey,
         GpgKeyPropEmailsItems as GpgKeyPropEmailsItems,
         GpgKeyPropSubkeysItems as GpgKeyPropSubkeysItems,
         GpgKeyPropSubkeysItemsPropEmailsItems as GpgKeyPropSubkeysItemsPropEmailsItems,
     )
-    from .group_0666 import (
+    from .group_0667 import (
         UserIssueField as UserIssueField,
         UserIssueFieldPropOptionsItems as UserIssueFieldPropOptionsItems,
     )
-    from .group_0667 import (
+    from .group_0668 import (
         UserCreateIssueField as UserCreateIssueField,
         UserCreateIssueFieldPropOptionsItems as UserCreateIssueFieldPropOptionsItems,
     )
-    from .group_0668 import (
+    from .group_0669 import (
         UserUpdateIssueField as UserUpdateIssueField,
         UserUpdateIssueFieldPropOptionsItems as UserUpdateIssueFieldPropOptionsItems,
     )
-    from .group_0669 import Key as Key
-    from .group_0670 import (
+    from .group_0670 import Key as Key
+    from .group_0671 import (
         MarketplaceAccount as MarketplaceAccount,
         UserMarketplacePurchase as UserMarketplacePurchase,
     )
-    from .group_0671 import SocialAccount as SocialAccount
-    from .group_0672 import SshSigningKey as SshSigningKey
-    from .group_0673 import StarredRepository as StarredRepository
-    from .group_0674 import (
+    from .group_0672 import SocialAccount as SocialAccount
+    from .group_0673 import SshSigningKey as SshSigningKey
+    from .group_0674 import StarredRepository as StarredRepository
+    from .group_0675 import (
         Hovercard as Hovercard,
         HovercardPropContextsItems as HovercardPropContextsItems,
     )
-    from .group_0675 import KeySimple as KeySimple
-    from .group_0676 import EnterpriseWebhooks as EnterpriseWebhooks
-    from .group_0677 import SimpleInstallation as SimpleInstallation
-    from .group_0678 import OrganizationSimpleWebhooks as OrganizationSimpleWebhooks
-    from .group_0679 import (
+    from .group_0676 import KeySimple as KeySimple
+    from .group_0677 import EnterpriseWebhooks as EnterpriseWebhooks
+    from .group_0678 import SimpleInstallation as SimpleInstallation
+    from .group_0679 import OrganizationSimpleWebhooks as OrganizationSimpleWebhooks
+    from .group_0680 import (
         RepositoryWebhooks as RepositoryWebhooks,
         RepositoryWebhooksPropCustomProperties as RepositoryWebhooksPropCustomProperties,
         RepositoryWebhooksPropPermissions as RepositoryWebhooksPropPermissions,
@@ -2043,9 +2051,9 @@ if TYPE_CHECKING or is_lazy_disabled():
         RepositoryWebhooksPropTemplateRepositoryPropOwner as RepositoryWebhooksPropTemplateRepositoryPropOwner,
         RepositoryWebhooksPropTemplateRepositoryPropPermissions as RepositoryWebhooksPropTemplateRepositoryPropPermissions,
     )
-    from .group_0680 import WebhooksRule as WebhooksRule
-    from .group_0681 import ExemptionResponse as ExemptionResponse
-    from .group_0682 import (
+    from .group_0681 import WebhooksRule as WebhooksRule
+    from .group_0682 import ExemptionResponse as ExemptionResponse
+    from .group_0683 import (
         DismissalRequestCodeScanning as DismissalRequestCodeScanning,
         DismissalRequestCodeScanningMetadata as DismissalRequestCodeScanningMetadata,
         DismissalRequestCodeScanningPropDataItems as DismissalRequestCodeScanningPropDataItems,
@@ -2066,53 +2074,53 @@ if TYPE_CHECKING or is_lazy_disabled():
         ExemptionRequestSecretScanningPropDataItems as ExemptionRequestSecretScanningPropDataItems,
         ExemptionRequestSecretScanningPropDataItemsPropLocationsItems as ExemptionRequestSecretScanningPropDataItemsPropLocationsItems,
     )
-    from .group_0683 import SimpleCheckSuite as SimpleCheckSuite
-    from .group_0684 import (
+    from .group_0684 import SimpleCheckSuite as SimpleCheckSuite
+    from .group_0685 import (
         CheckRunWithSimpleCheckSuite as CheckRunWithSimpleCheckSuite,
         CheckRunWithSimpleCheckSuitePropOutput as CheckRunWithSimpleCheckSuitePropOutput,
     )
-    from .group_0685 import (
+    from .group_0686 import (
         DependabotAlertWithdrawnWebhook as DependabotAlertWithdrawnWebhook,
         DependabotAlertWithdrawnWebhookPropSecurityAdvisory as DependabotAlertWithdrawnWebhookPropSecurityAdvisory,
     )
-    from .group_0686 import (
+    from .group_0687 import (
         DependabotAlertWithdrawnWebhookPropDependency as DependabotAlertWithdrawnWebhookPropDependency,
     )
-    from .group_0687 import WebhooksDeployKey as WebhooksDeployKey
-    from .group_0688 import WebhooksWorkflow as WebhooksWorkflow
-    from .group_0689 import (
+    from .group_0688 import WebhooksDeployKey as WebhooksDeployKey
+    from .group_0689 import WebhooksWorkflow as WebhooksWorkflow
+    from .group_0690 import (
         WebhooksApprover as WebhooksApprover,
         WebhooksReviewersItems as WebhooksReviewersItems,
         WebhooksReviewersItemsPropReviewer as WebhooksReviewersItemsPropReviewer,
     )
-    from .group_0690 import WebhooksWorkflowJobRun as WebhooksWorkflowJobRun
-    from .group_0691 import WebhooksUser as WebhooksUser
-    from .group_0692 import (
+    from .group_0691 import WebhooksWorkflowJobRun as WebhooksWorkflowJobRun
+    from .group_0692 import WebhooksUser as WebhooksUser
+    from .group_0693 import (
         WebhooksAnswer as WebhooksAnswer,
         WebhooksAnswerPropReactions as WebhooksAnswerPropReactions,
         WebhooksAnswerPropUser as WebhooksAnswerPropUser,
     )
-    from .group_0693 import (
+    from .group_0694 import (
         WebhooksComment as WebhooksComment,
         WebhooksCommentPropReactions as WebhooksCommentPropReactions,
         WebhooksCommentPropUser as WebhooksCommentPropUser,
     )
-    from .group_0694 import WebhooksLabel as WebhooksLabel
-    from .group_0695 import WebhooksLabelPropArchivedBy as WebhooksLabelPropArchivedBy
-    from .group_0696 import WebhooksRepositoriesItems as WebhooksRepositoriesItems
-    from .group_0697 import (
+    from .group_0695 import WebhooksLabel as WebhooksLabel
+    from .group_0696 import WebhooksLabelPropArchivedBy as WebhooksLabelPropArchivedBy
+    from .group_0697 import WebhooksRepositoriesItems as WebhooksRepositoriesItems
+    from .group_0698 import (
         WebhooksRepositoriesAddedItems as WebhooksRepositoriesAddedItems,
     )
-    from .group_0698 import (
+    from .group_0699 import (
         WebhooksIssueComment as WebhooksIssueComment,
         WebhooksIssueCommentPropReactions as WebhooksIssueCommentPropReactions,
         WebhooksIssueCommentPropUser as WebhooksIssueCommentPropUser,
     )
-    from .group_0699 import (
+    from .group_0700 import (
         WebhooksChanges as WebhooksChanges,
         WebhooksChangesPropBody as WebhooksChangesPropBody,
     )
-    from .group_0700 import (
+    from .group_0701 import (
         WebhooksIssue as WebhooksIssue,
         WebhooksIssuePropAssignee as WebhooksIssuePropAssignee,
         WebhooksIssuePropAssigneesItems as WebhooksIssuePropAssigneesItems,
@@ -2126,11 +2134,11 @@ if TYPE_CHECKING or is_lazy_disabled():
         WebhooksIssuePropStatus as WebhooksIssuePropStatus,
         WebhooksIssuePropUser as WebhooksIssuePropUser,
     )
-    from .group_0701 import (
+    from .group_0702 import (
         WebhooksMilestone as WebhooksMilestone,
         WebhooksMilestonePropCreator as WebhooksMilestonePropCreator,
     )
-    from .group_0702 import (
+    from .group_0703 import (
         WebhooksIssue2 as WebhooksIssue2,
         WebhooksIssue2PropAssignee as WebhooksIssue2PropAssignee,
         WebhooksIssue2PropAssigneesItems as WebhooksIssue2PropAssigneesItems,
@@ -2144,41 +2152,41 @@ if TYPE_CHECKING or is_lazy_disabled():
         WebhooksIssue2PropStatus as WebhooksIssue2PropStatus,
         WebhooksIssue2PropUser as WebhooksIssue2PropUser,
     )
-    from .group_0703 import WebhooksUserMannequin as WebhooksUserMannequin
-    from .group_0704 import WebhooksLabelArchived as WebhooksLabelArchived
-    from .group_0705 import WebhooksLabelArchivedAllof1 as WebhooksLabelArchivedAllof1
-    from .group_0706 import (
+    from .group_0704 import WebhooksUserMannequin as WebhooksUserMannequin
+    from .group_0705 import WebhooksLabelArchived as WebhooksLabelArchived
+    from .group_0706 import WebhooksLabelArchivedAllof1 as WebhooksLabelArchivedAllof1
+    from .group_0707 import (
         WebhooksLabelArchivedAllof1PropArchivedBy as WebhooksLabelArchivedAllof1PropArchivedBy,
     )
-    from .group_0707 import WebhooksLabelUnarchived as WebhooksLabelUnarchived
-    from .group_0708 import (
+    from .group_0708 import WebhooksLabelUnarchived as WebhooksLabelUnarchived
+    from .group_0709 import (
         WebhooksLabelUnarchivedAllof1 as WebhooksLabelUnarchivedAllof1,
         WebhooksLabelUnarchivedAllof1PropArchivedBy as WebhooksLabelUnarchivedAllof1PropArchivedBy,
     )
-    from .group_0709 import (
+    from .group_0710 import (
         WebhooksMarketplacePurchase as WebhooksMarketplacePurchase,
         WebhooksMarketplacePurchasePropAccount as WebhooksMarketplacePurchasePropAccount,
         WebhooksMarketplacePurchasePropPlan as WebhooksMarketplacePurchasePropPlan,
     )
-    from .group_0710 import (
+    from .group_0711 import (
         WebhooksPreviousMarketplacePurchase as WebhooksPreviousMarketplacePurchase,
         WebhooksPreviousMarketplacePurchasePropAccount as WebhooksPreviousMarketplacePurchasePropAccount,
         WebhooksPreviousMarketplacePurchasePropPlan as WebhooksPreviousMarketplacePurchasePropPlan,
     )
-    from .group_0711 import (
+    from .group_0712 import (
         WebhooksTeam as WebhooksTeam,
         WebhooksTeamPropParent as WebhooksTeamPropParent,
     )
-    from .group_0712 import MergeGroup as MergeGroup
-    from .group_0713 import (
+    from .group_0713 import MergeGroup as MergeGroup
+    from .group_0714 import (
         WebhooksMilestone3 as WebhooksMilestone3,
         WebhooksMilestone3PropCreator as WebhooksMilestone3PropCreator,
     )
-    from .group_0714 import (
+    from .group_0715 import (
         WebhooksMembership as WebhooksMembership,
         WebhooksMembershipPropUser as WebhooksMembershipPropUser,
     )
-    from .group_0715 import (
+    from .group_0716 import (
         PersonalAccessTokenRequest as PersonalAccessTokenRequest,
         PersonalAccessTokenRequestPropPermissionsAdded as PersonalAccessTokenRequestPropPermissionsAdded,
         PersonalAccessTokenRequestPropPermissionsAddedPropOrganization as PersonalAccessTokenRequestPropPermissionsAddedPropOrganization,
@@ -2194,23 +2202,23 @@ if TYPE_CHECKING or is_lazy_disabled():
         PersonalAccessTokenRequestPropPermissionsUpgradedPropRepository as PersonalAccessTokenRequestPropPermissionsUpgradedPropRepository,
         PersonalAccessTokenRequestPropRepositoriesItems as PersonalAccessTokenRequestPropRepositoriesItems,
     )
-    from .group_0716 import (
+    from .group_0717 import (
         WebhooksProjectCard as WebhooksProjectCard,
         WebhooksProjectCardPropCreator as WebhooksProjectCardPropCreator,
     )
-    from .group_0717 import (
+    from .group_0718 import (
         WebhooksProject as WebhooksProject,
         WebhooksProjectPropCreator as WebhooksProjectPropCreator,
     )
-    from .group_0718 import WebhooksProjectColumn as WebhooksProjectColumn
-    from .group_0719 import (
+    from .group_0719 import WebhooksProjectColumn as WebhooksProjectColumn
+    from .group_0720 import (
         WebhooksProjectChanges as WebhooksProjectChanges,
         WebhooksProjectChangesPropArchivedAt as WebhooksProjectChangesPropArchivedAt,
     )
-    from .group_0720 import ProjectsV2Item as ProjectsV2Item
-    from .group_0721 import PullRequestWebhook as PullRequestWebhook
-    from .group_0722 import PullRequestWebhookAllof1 as PullRequestWebhookAllof1
-    from .group_0723 import (
+    from .group_0721 import ProjectsV2Item as ProjectsV2Item
+    from .group_0722 import PullRequestWebhook as PullRequestWebhook
+    from .group_0723 import PullRequestWebhookAllof1 as PullRequestWebhookAllof1
+    from .group_0724 import (
         WebhooksPullRequest5 as WebhooksPullRequest5,
         WebhooksPullRequest5PropAssignee as WebhooksPullRequest5PropAssignee,
         WebhooksPullRequest5PropAssigneesItems as WebhooksPullRequest5PropAssigneesItems,
@@ -2248,7 +2256,7 @@ if TYPE_CHECKING or is_lazy_disabled():
         WebhooksPullRequest5PropRequestedTeamsItemsPropParent as WebhooksPullRequest5PropRequestedTeamsItemsPropParent,
         WebhooksPullRequest5PropUser as WebhooksPullRequest5PropUser,
     )
-    from .group_0724 import (
+    from .group_0725 import (
         WebhooksReviewComment as WebhooksReviewComment,
         WebhooksReviewCommentPropLinks as WebhooksReviewCommentPropLinks,
         WebhooksReviewCommentPropLinksPropHtml as WebhooksReviewCommentPropLinksPropHtml,
@@ -2257,37 +2265,37 @@ if TYPE_CHECKING or is_lazy_disabled():
         WebhooksReviewCommentPropReactions as WebhooksReviewCommentPropReactions,
         WebhooksReviewCommentPropUser as WebhooksReviewCommentPropUser,
     )
-    from .group_0725 import (
+    from .group_0726 import (
         WebhooksReview as WebhooksReview,
         WebhooksReviewPropLinks as WebhooksReviewPropLinks,
         WebhooksReviewPropLinksPropHtml as WebhooksReviewPropLinksPropHtml,
         WebhooksReviewPropLinksPropPullRequest as WebhooksReviewPropLinksPropPullRequest,
         WebhooksReviewPropUser as WebhooksReviewPropUser,
     )
-    from .group_0726 import (
+    from .group_0727 import (
         WebhooksRelease as WebhooksRelease,
         WebhooksReleasePropAssetsItems as WebhooksReleasePropAssetsItems,
         WebhooksReleasePropAssetsItemsPropUploader as WebhooksReleasePropAssetsItemsPropUploader,
         WebhooksReleasePropAuthor as WebhooksReleasePropAuthor,
         WebhooksReleasePropReactions as WebhooksReleasePropReactions,
     )
-    from .group_0727 import (
+    from .group_0728 import (
         WebhooksRelease1 as WebhooksRelease1,
         WebhooksRelease1PropAssetsItems as WebhooksRelease1PropAssetsItems,
         WebhooksRelease1PropAssetsItemsPropUploader as WebhooksRelease1PropAssetsItemsPropUploader,
         WebhooksRelease1PropAuthor as WebhooksRelease1PropAuthor,
         WebhooksRelease1PropReactions as WebhooksRelease1PropReactions,
     )
-    from .group_0728 import (
+    from .group_0729 import (
         WebhooksAlert as WebhooksAlert,
         WebhooksAlertPropDismisser as WebhooksAlertPropDismisser,
     )
-    from .group_0729 import SecretScanningAlertWebhook as SecretScanningAlertWebhook
-    from .group_0730 import PublicMonitoringAlertWebhook as PublicMonitoringAlertWebhook
-    from .group_0731 import (
+    from .group_0730 import SecretScanningAlertWebhook as SecretScanningAlertWebhook
+    from .group_0731 import PublicMonitoringAlertWebhook as PublicMonitoringAlertWebhook
+    from .group_0732 import (
         PublicMonitoringAlertWebhookPropAttribution as PublicMonitoringAlertWebhookPropAttribution,
     )
-    from .group_0732 import (
+    from .group_0733 import (
         WebhooksSecurityAdvisory as WebhooksSecurityAdvisory,
         WebhooksSecurityAdvisoryPropCvss as WebhooksSecurityAdvisoryPropCvss,
         WebhooksSecurityAdvisoryPropCwesItems as WebhooksSecurityAdvisoryPropCwesItems,
@@ -2297,35 +2305,35 @@ if TYPE_CHECKING or is_lazy_disabled():
         WebhooksSecurityAdvisoryPropVulnerabilitiesItemsPropFirstPatchedVersion as WebhooksSecurityAdvisoryPropVulnerabilitiesItemsPropFirstPatchedVersion,
         WebhooksSecurityAdvisoryPropVulnerabilitiesItemsPropPackage as WebhooksSecurityAdvisoryPropVulnerabilitiesItemsPropPackage,
     )
-    from .group_0733 import (
+    from .group_0734 import (
         WebhooksSponsorship as WebhooksSponsorship,
         WebhooksSponsorshipPropMaintainer as WebhooksSponsorshipPropMaintainer,
         WebhooksSponsorshipPropSponsor as WebhooksSponsorshipPropSponsor,
         WebhooksSponsorshipPropSponsorable as WebhooksSponsorshipPropSponsorable,
         WebhooksSponsorshipPropTier as WebhooksSponsorshipPropTier,
     )
-    from .group_0734 import (
+    from .group_0735 import (
         WebhooksChanges8 as WebhooksChanges8,
         WebhooksChanges8PropTier as WebhooksChanges8PropTier,
         WebhooksChanges8PropTierPropFrom as WebhooksChanges8PropTierPropFrom,
     )
-    from .group_0735 import (
+    from .group_0736 import (
         WebhooksTeam1 as WebhooksTeam1,
         WebhooksTeam1PropParent as WebhooksTeam1PropParent,
     )
-    from .group_0736 import (
+    from .group_0737 import (
         WebhookBranchProtectionConfigurationDisabled as WebhookBranchProtectionConfigurationDisabled,
     )
-    from .group_0737 import (
+    from .group_0738 import (
         WebhookBranchProtectionConfigurationEnabled as WebhookBranchProtectionConfigurationEnabled,
     )
-    from .group_0738 import (
+    from .group_0739 import (
         WebhookBranchProtectionRuleCreated as WebhookBranchProtectionRuleCreated,
     )
-    from .group_0739 import (
+    from .group_0740 import (
         WebhookBranchProtectionRuleDeleted as WebhookBranchProtectionRuleDeleted,
     )
-    from .group_0740 import (
+    from .group_0741 import (
         WebhookBranchProtectionRuleEdited as WebhookBranchProtectionRuleEdited,
         WebhookBranchProtectionRuleEditedPropChanges as WebhookBranchProtectionRuleEditedPropChanges,
         WebhookBranchProtectionRuleEditedPropChangesPropAdminEnforced as WebhookBranchProtectionRuleEditedPropChangesPropAdminEnforced,
@@ -2340,41 +2348,41 @@ if TYPE_CHECKING or is_lazy_disabled():
         WebhookBranchProtectionRuleEditedPropChangesPropRequiredStatusChecksEnforcementLevel as WebhookBranchProtectionRuleEditedPropChangesPropRequiredStatusChecksEnforcementLevel,
         WebhookBranchProtectionRuleEditedPropChangesPropRequireLastPushApproval as WebhookBranchProtectionRuleEditedPropChangesPropRequireLastPushApproval,
     )
-    from .group_0741 import (
+    from .group_0742 import (
         WebhookExemptionRequestCancelled as WebhookExemptionRequestCancelled,
     )
-    from .group_0742 import (
+    from .group_0743 import (
         WebhookExemptionRequestCompleted as WebhookExemptionRequestCompleted,
     )
-    from .group_0743 import (
+    from .group_0744 import (
         WebhookExemptionRequestCreated as WebhookExemptionRequestCreated,
     )
-    from .group_0744 import (
+    from .group_0745 import (
         WebhookExemptionRequestResponseDismissed as WebhookExemptionRequestResponseDismissed,
     )
-    from .group_0745 import (
+    from .group_0746 import (
         WebhookExemptionRequestResponseSubmitted as WebhookExemptionRequestResponseSubmitted,
     )
-    from .group_0746 import WebhookCheckRunCompleted as WebhookCheckRunCompleted
-    from .group_0747 import (
+    from .group_0747 import WebhookCheckRunCompleted as WebhookCheckRunCompleted
+    from .group_0748 import (
         WebhookCheckRunCompletedFormEncoded as WebhookCheckRunCompletedFormEncoded,
     )
-    from .group_0748 import WebhookCheckRunCreated as WebhookCheckRunCreated
-    from .group_0749 import (
+    from .group_0749 import WebhookCheckRunCreated as WebhookCheckRunCreated
+    from .group_0750 import (
         WebhookCheckRunCreatedFormEncoded as WebhookCheckRunCreatedFormEncoded,
     )
-    from .group_0750 import (
+    from .group_0751 import (
         WebhookCheckRunRequestedAction as WebhookCheckRunRequestedAction,
         WebhookCheckRunRequestedActionPropRequestedAction as WebhookCheckRunRequestedActionPropRequestedAction,
     )
-    from .group_0751 import (
+    from .group_0752 import (
         WebhookCheckRunRequestedActionFormEncoded as WebhookCheckRunRequestedActionFormEncoded,
     )
-    from .group_0752 import WebhookCheckRunRerequested as WebhookCheckRunRerequested
-    from .group_0753 import (
+    from .group_0753 import WebhookCheckRunRerequested as WebhookCheckRunRerequested
+    from .group_0754 import (
         WebhookCheckRunRerequestedFormEncoded as WebhookCheckRunRerequestedFormEncoded,
     )
-    from .group_0754 import (
+    from .group_0755 import (
         WebhookCheckSuiteCompleted as WebhookCheckSuiteCompleted,
         WebhookCheckSuiteCompletedPropCheckSuite as WebhookCheckSuiteCompletedPropCheckSuite,
         WebhookCheckSuiteCompletedPropCheckSuitePropApp as WebhookCheckSuiteCompletedPropCheckSuitePropApp,
@@ -2389,7 +2397,7 @@ if TYPE_CHECKING or is_lazy_disabled():
         WebhookCheckSuiteCompletedPropCheckSuitePropPullRequestsItemsPropHead as WebhookCheckSuiteCompletedPropCheckSuitePropPullRequestsItemsPropHead,
         WebhookCheckSuiteCompletedPropCheckSuitePropPullRequestsItemsPropHeadPropRepo as WebhookCheckSuiteCompletedPropCheckSuitePropPullRequestsItemsPropHeadPropRepo,
     )
-    from .group_0755 import (
+    from .group_0756 import (
         WebhookCheckSuiteRequested as WebhookCheckSuiteRequested,
         WebhookCheckSuiteRequestedPropCheckSuite as WebhookCheckSuiteRequestedPropCheckSuite,
         WebhookCheckSuiteRequestedPropCheckSuitePropApp as WebhookCheckSuiteRequestedPropCheckSuitePropApp,
@@ -2404,7 +2412,7 @@ if TYPE_CHECKING or is_lazy_disabled():
         WebhookCheckSuiteRequestedPropCheckSuitePropPullRequestsItemsPropHead as WebhookCheckSuiteRequestedPropCheckSuitePropPullRequestsItemsPropHead,
         WebhookCheckSuiteRequestedPropCheckSuitePropPullRequestsItemsPropHeadPropRepo as WebhookCheckSuiteRequestedPropCheckSuitePropPullRequestsItemsPropHeadPropRepo,
     )
-    from .group_0756 import (
+    from .group_0757 import (
         WebhookCheckSuiteRerequested as WebhookCheckSuiteRerequested,
         WebhookCheckSuiteRerequestedPropCheckSuite as WebhookCheckSuiteRerequestedPropCheckSuite,
         WebhookCheckSuiteRerequestedPropCheckSuitePropApp as WebhookCheckSuiteRerequestedPropCheckSuitePropApp,
@@ -2419,10 +2427,10 @@ if TYPE_CHECKING or is_lazy_disabled():
         WebhookCheckSuiteRerequestedPropCheckSuitePropPullRequestsItemsPropHead as WebhookCheckSuiteRerequestedPropCheckSuitePropPullRequestsItemsPropHead,
         WebhookCheckSuiteRerequestedPropCheckSuitePropPullRequestsItemsPropHeadPropRepo as WebhookCheckSuiteRerequestedPropCheckSuitePropPullRequestsItemsPropHeadPropRepo,
     )
-    from .group_0757 import (
+    from .group_0758 import (
         WebhookCodeScanningAlertAppearedInBranch as WebhookCodeScanningAlertAppearedInBranch,
     )
-    from .group_0758 import (
+    from .group_0759 import (
         WebhookCodeScanningAlertAppearedInBranchPropAlert as WebhookCodeScanningAlertAppearedInBranchPropAlert,
         WebhookCodeScanningAlertAppearedInBranchPropAlertPropDismissedBy as WebhookCodeScanningAlertAppearedInBranchPropAlertPropDismissedBy,
         WebhookCodeScanningAlertAppearedInBranchPropAlertPropMostRecentInstance as WebhookCodeScanningAlertAppearedInBranchPropAlertPropMostRecentInstance,
@@ -2431,10 +2439,10 @@ if TYPE_CHECKING or is_lazy_disabled():
         WebhookCodeScanningAlertAppearedInBranchPropAlertPropRule as WebhookCodeScanningAlertAppearedInBranchPropAlertPropRule,
         WebhookCodeScanningAlertAppearedInBranchPropAlertPropTool as WebhookCodeScanningAlertAppearedInBranchPropAlertPropTool,
     )
-    from .group_0759 import (
+    from .group_0760 import (
         WebhookCodeScanningAlertClosedByUser as WebhookCodeScanningAlertClosedByUser,
     )
-    from .group_0760 import (
+    from .group_0761 import (
         WebhookCodeScanningAlertClosedByUserPropAlert as WebhookCodeScanningAlertClosedByUserPropAlert,
         WebhookCodeScanningAlertClosedByUserPropAlertPropDismissalApprovedBy as WebhookCodeScanningAlertClosedByUserPropAlertPropDismissalApprovedBy,
         WebhookCodeScanningAlertClosedByUserPropAlertPropDismissedBy as WebhookCodeScanningAlertClosedByUserPropAlertPropDismissedBy,
@@ -2444,10 +2452,10 @@ if TYPE_CHECKING or is_lazy_disabled():
         WebhookCodeScanningAlertClosedByUserPropAlertPropRule as WebhookCodeScanningAlertClosedByUserPropAlertPropRule,
         WebhookCodeScanningAlertClosedByUserPropAlertPropTool as WebhookCodeScanningAlertClosedByUserPropAlertPropTool,
     )
-    from .group_0761 import (
+    from .group_0762 import (
         WebhookCodeScanningAlertCreated as WebhookCodeScanningAlertCreated,
     )
-    from .group_0762 import (
+    from .group_0763 import (
         WebhookCodeScanningAlertCreatedPropAlert as WebhookCodeScanningAlertCreatedPropAlert,
         WebhookCodeScanningAlertCreatedPropAlertPropMostRecentInstance as WebhookCodeScanningAlertCreatedPropAlertPropMostRecentInstance,
         WebhookCodeScanningAlertCreatedPropAlertPropMostRecentInstancePropLocation as WebhookCodeScanningAlertCreatedPropAlertPropMostRecentInstancePropLocation,
@@ -2455,10 +2463,10 @@ if TYPE_CHECKING or is_lazy_disabled():
         WebhookCodeScanningAlertCreatedPropAlertPropRule as WebhookCodeScanningAlertCreatedPropAlertPropRule,
         WebhookCodeScanningAlertCreatedPropAlertPropTool as WebhookCodeScanningAlertCreatedPropAlertPropTool,
     )
-    from .group_0763 import (
+    from .group_0764 import (
         WebhookCodeScanningAlertFixed as WebhookCodeScanningAlertFixed,
     )
-    from .group_0764 import (
+    from .group_0765 import (
         WebhookCodeScanningAlertFixedPropAlert as WebhookCodeScanningAlertFixedPropAlert,
         WebhookCodeScanningAlertFixedPropAlertPropDismissedBy as WebhookCodeScanningAlertFixedPropAlertPropDismissedBy,
         WebhookCodeScanningAlertFixedPropAlertPropMostRecentInstance as WebhookCodeScanningAlertFixedPropAlertPropMostRecentInstance,
@@ -2467,10 +2475,10 @@ if TYPE_CHECKING or is_lazy_disabled():
         WebhookCodeScanningAlertFixedPropAlertPropRule as WebhookCodeScanningAlertFixedPropAlertPropRule,
         WebhookCodeScanningAlertFixedPropAlertPropTool as WebhookCodeScanningAlertFixedPropAlertPropTool,
     )
-    from .group_0765 import (
+    from .group_0766 import (
         WebhookCodeScanningAlertReopened as WebhookCodeScanningAlertReopened,
     )
-    from .group_0766 import (
+    from .group_0767 import (
         WebhookCodeScanningAlertReopenedPropAlert as WebhookCodeScanningAlertReopenedPropAlert,
         WebhookCodeScanningAlertReopenedPropAlertPropDismissedBy as WebhookCodeScanningAlertReopenedPropAlertPropDismissedBy,
         WebhookCodeScanningAlertReopenedPropAlertPropMostRecentInstance as WebhookCodeScanningAlertReopenedPropAlertPropMostRecentInstance,
@@ -2479,10 +2487,10 @@ if TYPE_CHECKING or is_lazy_disabled():
         WebhookCodeScanningAlertReopenedPropAlertPropRule as WebhookCodeScanningAlertReopenedPropAlertPropRule,
         WebhookCodeScanningAlertReopenedPropAlertPropTool as WebhookCodeScanningAlertReopenedPropAlertPropTool,
     )
-    from .group_0767 import (
+    from .group_0768 import (
         WebhookCodeScanningAlertReopenedByUser as WebhookCodeScanningAlertReopenedByUser,
     )
-    from .group_0768 import (
+    from .group_0769 import (
         WebhookCodeScanningAlertReopenedByUserPropAlert as WebhookCodeScanningAlertReopenedByUserPropAlert,
         WebhookCodeScanningAlertReopenedByUserPropAlertPropMostRecentInstance as WebhookCodeScanningAlertReopenedByUserPropAlertPropMostRecentInstance,
         WebhookCodeScanningAlertReopenedByUserPropAlertPropMostRecentInstancePropLocation as WebhookCodeScanningAlertReopenedByUserPropAlertPropMostRecentInstancePropLocation,
@@ -2490,10 +2498,10 @@ if TYPE_CHECKING or is_lazy_disabled():
         WebhookCodeScanningAlertReopenedByUserPropAlertPropRule as WebhookCodeScanningAlertReopenedByUserPropAlertPropRule,
         WebhookCodeScanningAlertReopenedByUserPropAlertPropTool as WebhookCodeScanningAlertReopenedByUserPropAlertPropTool,
     )
-    from .group_0769 import (
+    from .group_0770 import (
         WebhookCodeScanningAlertUpdatedAssignment as WebhookCodeScanningAlertUpdatedAssignment,
     )
-    from .group_0770 import (
+    from .group_0771 import (
         WebhookCodeScanningAlertUpdatedAssignmentPropAlert as WebhookCodeScanningAlertUpdatedAssignmentPropAlert,
         WebhookCodeScanningAlertUpdatedAssignmentPropAlertPropDismissedBy as WebhookCodeScanningAlertUpdatedAssignmentPropAlertPropDismissedBy,
         WebhookCodeScanningAlertUpdatedAssignmentPropAlertPropMostRecentInstance as WebhookCodeScanningAlertUpdatedAssignmentPropAlertPropMostRecentInstance,
@@ -2502,54 +2510,74 @@ if TYPE_CHECKING or is_lazy_disabled():
         WebhookCodeScanningAlertUpdatedAssignmentPropAlertPropRule as WebhookCodeScanningAlertUpdatedAssignmentPropAlertPropRule,
         WebhookCodeScanningAlertUpdatedAssignmentPropAlertPropTool as WebhookCodeScanningAlertUpdatedAssignmentPropAlertPropTool,
     )
-    from .group_0771 import (
+    from .group_0772 import (
+        WebhookCodeScanningAnalysisCompleted as WebhookCodeScanningAnalysisCompleted,
+    )
+    from .group_0773 import (
+        WebhookCodeScanningAnalysisCompletedPropCodeScanningAnalysis as WebhookCodeScanningAnalysisCompletedPropCodeScanningAnalysis,
+    )
+    from .group_0774 import (
+        WebhookCodeScanningAnalysisCompletedPropCodeScanningAnalysisAllof0 as WebhookCodeScanningAnalysisCompletedPropCodeScanningAnalysisAllof0,
+    )
+    from .group_0775 import (
+        WebhookCodeScanningAnalysisCompletedPropCodeScanningAnalysisAllof0PropToolsItems as WebhookCodeScanningAnalysisCompletedPropCodeScanningAnalysisAllof0PropToolsItems,
+        WebhookCodeScanningAnalysisCompletedPropCodeScanningAnalysisAllof0PropWorkflowRun as WebhookCodeScanningAnalysisCompletedPropCodeScanningAnalysisAllof0PropWorkflowRun,
+    )
+    from .group_0776 import (
+        WebhookCodeScanningAnalysisCompletedPropCodeScanningAnalysisAllof1Oneof0 as WebhookCodeScanningAnalysisCompletedPropCodeScanningAnalysisAllof1Oneof0,
+    )
+    from .group_0777 import (
+        WebhookCodeScanningAnalysisCompletedPropCodeScanningAnalysisAllof1Oneof1 as WebhookCodeScanningAnalysisCompletedPropCodeScanningAnalysisAllof1Oneof1,
+        WebhookCodeScanningAnalysisCompletedPropCodeScanningAnalysisAllof1Oneof1PropFailure as WebhookCodeScanningAnalysisCompletedPropCodeScanningAnalysisAllof1Oneof1PropFailure,
+    )
+    from .group_0778 import (
         WebhookCommitCommentCreated as WebhookCommitCommentCreated,
         WebhookCommitCommentCreatedPropComment as WebhookCommitCommentCreatedPropComment,
         WebhookCommitCommentCreatedPropCommentPropReactions as WebhookCommitCommentCreatedPropCommentPropReactions,
         WebhookCommitCommentCreatedPropCommentPropUser as WebhookCommitCommentCreatedPropCommentPropUser,
     )
-    from .group_0772 import WebhookCreate as WebhookCreate
-    from .group_0773 import WebhookCustomPropertyCreated as WebhookCustomPropertyCreated
-    from .group_0774 import (
+    from .group_0779 import WebhookCreate as WebhookCreate
+    from .group_0780 import WebhookCustomPropertyCreated as WebhookCustomPropertyCreated
+    from .group_0781 import (
         WebhookCustomPropertyDeleted as WebhookCustomPropertyDeleted,
         WebhookCustomPropertyDeletedPropDefinition as WebhookCustomPropertyDeletedPropDefinition,
     )
-    from .group_0775 import (
+    from .group_0782 import (
         WebhookCustomPropertyPromotedToEnterprise as WebhookCustomPropertyPromotedToEnterprise,
     )
-    from .group_0776 import WebhookCustomPropertyUpdated as WebhookCustomPropertyUpdated
-    from .group_0777 import (
+    from .group_0783 import WebhookCustomPropertyUpdated as WebhookCustomPropertyUpdated
+    from .group_0784 import (
         WebhookCustomPropertyValuesUpdated as WebhookCustomPropertyValuesUpdated,
     )
-    from .group_0778 import WebhookDelete as WebhookDelete
-    from .group_0779 import (
+    from .group_0785 import WebhookDelete as WebhookDelete
+    from .group_0786 import (
         WebhookDependabotAlertAssigneesChanged as WebhookDependabotAlertAssigneesChanged,
     )
-    from .group_0780 import (
+    from .group_0787 import (
         WebhookDependabotAlertAutoDismissed as WebhookDependabotAlertAutoDismissed,
     )
-    from .group_0781 import (
+    from .group_0788 import (
         WebhookDependabotAlertAutoReopened as WebhookDependabotAlertAutoReopened,
     )
-    from .group_0782 import (
+    from .group_0789 import (
         WebhookDependabotAlertCreated as WebhookDependabotAlertCreated,
     )
-    from .group_0783 import (
+    from .group_0790 import (
         WebhookDependabotAlertDismissed as WebhookDependabotAlertDismissed,
     )
-    from .group_0784 import WebhookDependabotAlertFixed as WebhookDependabotAlertFixed
-    from .group_0785 import (
+    from .group_0791 import WebhookDependabotAlertFixed as WebhookDependabotAlertFixed
+    from .group_0792 import (
         WebhookDependabotAlertReintroduced as WebhookDependabotAlertReintroduced,
     )
-    from .group_0786 import (
+    from .group_0793 import (
         WebhookDependabotAlertReopened as WebhookDependabotAlertReopened,
     )
-    from .group_0787 import (
+    from .group_0794 import (
         WebhookDependabotAlertWithdrawn as WebhookDependabotAlertWithdrawn,
     )
-    from .group_0788 import WebhookDeployKeyCreated as WebhookDeployKeyCreated
-    from .group_0789 import WebhookDeployKeyDeleted as WebhookDeployKeyDeleted
-    from .group_0790 import (
+    from .group_0795 import WebhookDeployKeyCreated as WebhookDeployKeyCreated
+    from .group_0796 import WebhookDeployKeyDeleted as WebhookDeployKeyDeleted
+    from .group_0797 import (
         WebhookDeploymentCreated as WebhookDeploymentCreated,
         WebhookDeploymentCreatedPropDeployment as WebhookDeploymentCreatedPropDeployment,
         WebhookDeploymentCreatedPropDeploymentPropCreator as WebhookDeploymentCreatedPropDeploymentPropCreator,
@@ -2571,10 +2599,10 @@ if TYPE_CHECKING or is_lazy_disabled():
         WebhookDeploymentCreatedPropWorkflowRunPropRepositoryPropOwner as WebhookDeploymentCreatedPropWorkflowRunPropRepositoryPropOwner,
         WebhookDeploymentCreatedPropWorkflowRunPropTriggeringActor as WebhookDeploymentCreatedPropWorkflowRunPropTriggeringActor,
     )
-    from .group_0791 import (
+    from .group_0798 import (
         WebhookDeploymentProtectionRuleRequested as WebhookDeploymentProtectionRuleRequested,
     )
-    from .group_0792 import (
+    from .group_0799 import (
         WebhookDeploymentReviewApproved as WebhookDeploymentReviewApproved,
         WebhookDeploymentReviewApprovedPropWorkflowJobRunsItems as WebhookDeploymentReviewApprovedPropWorkflowJobRunsItems,
         WebhookDeploymentReviewApprovedPropWorkflowRun as WebhookDeploymentReviewApprovedPropWorkflowRun,
@@ -2592,7 +2620,7 @@ if TYPE_CHECKING or is_lazy_disabled():
         WebhookDeploymentReviewApprovedPropWorkflowRunPropRepositoryPropOwner as WebhookDeploymentReviewApprovedPropWorkflowRunPropRepositoryPropOwner,
         WebhookDeploymentReviewApprovedPropWorkflowRunPropTriggeringActor as WebhookDeploymentReviewApprovedPropWorkflowRunPropTriggeringActor,
     )
-    from .group_0793 import (
+    from .group_0800 import (
         WebhookDeploymentReviewRejected as WebhookDeploymentReviewRejected,
         WebhookDeploymentReviewRejectedPropWorkflowJobRunsItems as WebhookDeploymentReviewRejectedPropWorkflowJobRunsItems,
         WebhookDeploymentReviewRejectedPropWorkflowRun as WebhookDeploymentReviewRejectedPropWorkflowRun,
@@ -2610,7 +2638,7 @@ if TYPE_CHECKING or is_lazy_disabled():
         WebhookDeploymentReviewRejectedPropWorkflowRunPropRepositoryPropOwner as WebhookDeploymentReviewRejectedPropWorkflowRunPropRepositoryPropOwner,
         WebhookDeploymentReviewRejectedPropWorkflowRunPropTriggeringActor as WebhookDeploymentReviewRejectedPropWorkflowRunPropTriggeringActor,
     )
-    from .group_0794 import (
+    from .group_0801 import (
         WebhookDeploymentReviewRequested as WebhookDeploymentReviewRequested,
         WebhookDeploymentReviewRequestedPropReviewersItems as WebhookDeploymentReviewRequestedPropReviewersItems,
         WebhookDeploymentReviewRequestedPropReviewersItemsPropReviewer as WebhookDeploymentReviewRequestedPropReviewersItemsPropReviewer,
@@ -2630,7 +2658,7 @@ if TYPE_CHECKING or is_lazy_disabled():
         WebhookDeploymentReviewRequestedPropWorkflowRunPropRepositoryPropOwner as WebhookDeploymentReviewRequestedPropWorkflowRunPropRepositoryPropOwner,
         WebhookDeploymentReviewRequestedPropWorkflowRunPropTriggeringActor as WebhookDeploymentReviewRequestedPropWorkflowRunPropTriggeringActor,
     )
-    from .group_0795 import (
+    from .group_0802 import (
         WebhookDeploymentStatusCreated as WebhookDeploymentStatusCreated,
         WebhookDeploymentStatusCreatedPropCheckRun as WebhookDeploymentStatusCreatedPropCheckRun,
         WebhookDeploymentStatusCreatedPropDeployment as WebhookDeploymentStatusCreatedPropDeployment,
@@ -2658,130 +2686,130 @@ if TYPE_CHECKING or is_lazy_disabled():
         WebhookDeploymentStatusCreatedPropWorkflowRunPropRepositoryPropOwner as WebhookDeploymentStatusCreatedPropWorkflowRunPropRepositoryPropOwner,
         WebhookDeploymentStatusCreatedPropWorkflowRunPropTriggeringActor as WebhookDeploymentStatusCreatedPropWorkflowRunPropTriggeringActor,
     )
-    from .group_0796 import WebhookDiscussionAnswered as WebhookDiscussionAnswered
-    from .group_0797 import (
+    from .group_0803 import WebhookDiscussionAnswered as WebhookDiscussionAnswered
+    from .group_0804 import (
         WebhookDiscussionCategoryChanged as WebhookDiscussionCategoryChanged,
         WebhookDiscussionCategoryChangedPropChanges as WebhookDiscussionCategoryChangedPropChanges,
         WebhookDiscussionCategoryChangedPropChangesPropCategory as WebhookDiscussionCategoryChangedPropChangesPropCategory,
         WebhookDiscussionCategoryChangedPropChangesPropCategoryPropFrom as WebhookDiscussionCategoryChangedPropChangesPropCategoryPropFrom,
     )
-    from .group_0798 import WebhookDiscussionClosed as WebhookDiscussionClosed
-    from .group_0799 import (
+    from .group_0805 import WebhookDiscussionClosed as WebhookDiscussionClosed
+    from .group_0806 import (
         WebhookDiscussionCommentCreated as WebhookDiscussionCommentCreated,
     )
-    from .group_0800 import (
+    from .group_0807 import (
         WebhookDiscussionCommentDeleted as WebhookDiscussionCommentDeleted,
     )
-    from .group_0801 import (
+    from .group_0808 import (
         WebhookDiscussionCommentEdited as WebhookDiscussionCommentEdited,
         WebhookDiscussionCommentEditedPropChanges as WebhookDiscussionCommentEditedPropChanges,
         WebhookDiscussionCommentEditedPropChangesPropBody as WebhookDiscussionCommentEditedPropChangesPropBody,
     )
-    from .group_0802 import WebhookDiscussionCreated as WebhookDiscussionCreated
-    from .group_0803 import WebhookDiscussionDeleted as WebhookDiscussionDeleted
-    from .group_0804 import (
+    from .group_0809 import WebhookDiscussionCreated as WebhookDiscussionCreated
+    from .group_0810 import WebhookDiscussionDeleted as WebhookDiscussionDeleted
+    from .group_0811 import (
         WebhookDiscussionEdited as WebhookDiscussionEdited,
         WebhookDiscussionEditedPropChanges as WebhookDiscussionEditedPropChanges,
         WebhookDiscussionEditedPropChangesPropBody as WebhookDiscussionEditedPropChangesPropBody,
         WebhookDiscussionEditedPropChangesPropTitle as WebhookDiscussionEditedPropChangesPropTitle,
     )
-    from .group_0805 import WebhookDiscussionLabeled as WebhookDiscussionLabeled
-    from .group_0806 import WebhookDiscussionLocked as WebhookDiscussionLocked
-    from .group_0807 import WebhookDiscussionPinned as WebhookDiscussionPinned
-    from .group_0808 import WebhookDiscussionReopened as WebhookDiscussionReopened
-    from .group_0809 import WebhookDiscussionTransferred as WebhookDiscussionTransferred
-    from .group_0810 import (
+    from .group_0812 import WebhookDiscussionLabeled as WebhookDiscussionLabeled
+    from .group_0813 import WebhookDiscussionLocked as WebhookDiscussionLocked
+    from .group_0814 import WebhookDiscussionPinned as WebhookDiscussionPinned
+    from .group_0815 import WebhookDiscussionReopened as WebhookDiscussionReopened
+    from .group_0816 import WebhookDiscussionTransferred as WebhookDiscussionTransferred
+    from .group_0817 import (
         WebhookDiscussionTransferredPropChanges as WebhookDiscussionTransferredPropChanges,
     )
-    from .group_0811 import WebhookDiscussionUnanswered as WebhookDiscussionUnanswered
-    from .group_0812 import WebhookDiscussionUnlabeled as WebhookDiscussionUnlabeled
-    from .group_0813 import WebhookDiscussionUnlocked as WebhookDiscussionUnlocked
-    from .group_0814 import WebhookDiscussionUnpinned as WebhookDiscussionUnpinned
-    from .group_0815 import WebhookFork as WebhookFork
-    from .group_0816 import (
+    from .group_0818 import WebhookDiscussionUnanswered as WebhookDiscussionUnanswered
+    from .group_0819 import WebhookDiscussionUnlabeled as WebhookDiscussionUnlabeled
+    from .group_0820 import WebhookDiscussionUnlocked as WebhookDiscussionUnlocked
+    from .group_0821 import WebhookDiscussionUnpinned as WebhookDiscussionUnpinned
+    from .group_0822 import WebhookFork as WebhookFork
+    from .group_0823 import (
         WebhookForkPropForkee as WebhookForkPropForkee,
         WebhookForkPropForkeeMergedLicense as WebhookForkPropForkeeMergedLicense,
         WebhookForkPropForkeeMergedOwner as WebhookForkPropForkeeMergedOwner,
     )
-    from .group_0817 import (
+    from .group_0824 import (
         WebhookForkPropForkeeAllof0 as WebhookForkPropForkeeAllof0,
         WebhookForkPropForkeeAllof0PropLicense as WebhookForkPropForkeeAllof0PropLicense,
         WebhookForkPropForkeeAllof0PropOwner as WebhookForkPropForkeeAllof0PropOwner,
     )
-    from .group_0818 import (
+    from .group_0825 import (
         WebhookForkPropForkeeAllof0PropPermissions as WebhookForkPropForkeeAllof0PropPermissions,
     )
-    from .group_0819 import (
+    from .group_0826 import (
         WebhookForkPropForkeeAllof1 as WebhookForkPropForkeeAllof1,
         WebhookForkPropForkeeAllof1PropLicense as WebhookForkPropForkeeAllof1PropLicense,
         WebhookForkPropForkeeAllof1PropOwner as WebhookForkPropForkeeAllof1PropOwner,
     )
-    from .group_0820 import (
+    from .group_0827 import (
         WebhookGithubAppAuthorizationRevoked as WebhookGithubAppAuthorizationRevoked,
     )
-    from .group_0821 import (
+    from .group_0828 import (
         WebhookGollum as WebhookGollum,
         WebhookGollumPropPagesItems as WebhookGollumPropPagesItems,
     )
-    from .group_0822 import WebhookInstallationCreated as WebhookInstallationCreated
-    from .group_0823 import WebhookInstallationDeleted as WebhookInstallationDeleted
-    from .group_0824 import (
+    from .group_0829 import WebhookInstallationCreated as WebhookInstallationCreated
+    from .group_0830 import WebhookInstallationDeleted as WebhookInstallationDeleted
+    from .group_0831 import (
         WebhookInstallationNewPermissionsAccepted as WebhookInstallationNewPermissionsAccepted,
     )
-    from .group_0825 import (
+    from .group_0832 import (
         WebhookInstallationRepositoriesAdded as WebhookInstallationRepositoriesAdded,
         WebhookInstallationRepositoriesAddedPropRepositoriesRemovedItems as WebhookInstallationRepositoriesAddedPropRepositoriesRemovedItems,
     )
-    from .group_0826 import (
+    from .group_0833 import (
         WebhookInstallationRepositoriesRemoved as WebhookInstallationRepositoriesRemoved,
         WebhookInstallationRepositoriesRemovedPropRepositoriesRemovedItems as WebhookInstallationRepositoriesRemovedPropRepositoriesRemovedItems,
     )
-    from .group_0827 import WebhookInstallationSuspend as WebhookInstallationSuspend
-    from .group_0828 import (
+    from .group_0834 import WebhookInstallationSuspend as WebhookInstallationSuspend
+    from .group_0835 import (
         WebhookInstallationTargetRenamed as WebhookInstallationTargetRenamed,
         WebhookInstallationTargetRenamedPropAccount as WebhookInstallationTargetRenamedPropAccount,
         WebhookInstallationTargetRenamedPropChanges as WebhookInstallationTargetRenamedPropChanges,
         WebhookInstallationTargetRenamedPropChangesPropLogin as WebhookInstallationTargetRenamedPropChangesPropLogin,
         WebhookInstallationTargetRenamedPropChangesPropSlug as WebhookInstallationTargetRenamedPropChangesPropSlug,
     )
-    from .group_0829 import WebhookInstallationUnsuspend as WebhookInstallationUnsuspend
-    from .group_0830 import WebhookIssueCommentCreated as WebhookIssueCommentCreated
-    from .group_0831 import (
+    from .group_0836 import WebhookInstallationUnsuspend as WebhookInstallationUnsuspend
+    from .group_0837 import WebhookIssueCommentCreated as WebhookIssueCommentCreated
+    from .group_0838 import (
         WebhookIssueCommentCreatedPropComment as WebhookIssueCommentCreatedPropComment,
         WebhookIssueCommentCreatedPropCommentPropReactions as WebhookIssueCommentCreatedPropCommentPropReactions,
         WebhookIssueCommentCreatedPropCommentPropUser as WebhookIssueCommentCreatedPropCommentPropUser,
     )
-    from .group_0832 import (
+    from .group_0839 import (
         WebhookIssueCommentCreatedPropIssue as WebhookIssueCommentCreatedPropIssue,
         WebhookIssueCommentCreatedPropIssueMergedAssignees as WebhookIssueCommentCreatedPropIssueMergedAssignees,
         WebhookIssueCommentCreatedPropIssueMergedReactions as WebhookIssueCommentCreatedPropIssueMergedReactions,
         WebhookIssueCommentCreatedPropIssueMergedUser as WebhookIssueCommentCreatedPropIssueMergedUser,
     )
-    from .group_0833 import (
+    from .group_0840 import (
         WebhookIssueCommentCreatedPropIssueAllof0 as WebhookIssueCommentCreatedPropIssueAllof0,
         WebhookIssueCommentCreatedPropIssueAllof0PropAssigneesItems as WebhookIssueCommentCreatedPropIssueAllof0PropAssigneesItems,
         WebhookIssueCommentCreatedPropIssueAllof0PropReactions as WebhookIssueCommentCreatedPropIssueAllof0PropReactions,
         WebhookIssueCommentCreatedPropIssueAllof0PropUser as WebhookIssueCommentCreatedPropIssueAllof0PropUser,
     )
-    from .group_0834 import (
+    from .group_0841 import (
         WebhookIssueCommentCreatedPropIssueAllof0PropAssignee as WebhookIssueCommentCreatedPropIssueAllof0PropAssignee,
         WebhookIssueCommentCreatedPropIssueAllof0PropLabelsItems as WebhookIssueCommentCreatedPropIssueAllof0PropLabelsItems,
         WebhookIssueCommentCreatedPropIssueAllof0PropPullRequest as WebhookIssueCommentCreatedPropIssueAllof0PropPullRequest,
     )
-    from .group_0835 import (
+    from .group_0842 import (
         WebhookIssueCommentCreatedPropIssueAllof0PropMilestonePropCreator as WebhookIssueCommentCreatedPropIssueAllof0PropMilestonePropCreator,
     )
-    from .group_0836 import (
+    from .group_0843 import (
         WebhookIssueCommentCreatedPropIssueAllof0PropMilestone as WebhookIssueCommentCreatedPropIssueAllof0PropMilestone,
     )
-    from .group_0837 import (
+    from .group_0844 import (
         WebhookIssueCommentCreatedPropIssueAllof0PropPerformedViaGithubAppPropOwner as WebhookIssueCommentCreatedPropIssueAllof0PropPerformedViaGithubAppPropOwner,
         WebhookIssueCommentCreatedPropIssueAllof0PropPerformedViaGithubAppPropPermissions as WebhookIssueCommentCreatedPropIssueAllof0PropPerformedViaGithubAppPropPermissions,
     )
-    from .group_0838 import (
+    from .group_0845 import (
         WebhookIssueCommentCreatedPropIssueAllof0PropPerformedViaGithubApp as WebhookIssueCommentCreatedPropIssueAllof0PropPerformedViaGithubApp,
     )
-    from .group_0839 import (
+    from .group_0846 import (
         WebhookIssueCommentCreatedPropIssueAllof1 as WebhookIssueCommentCreatedPropIssueAllof1,
         WebhookIssueCommentCreatedPropIssueAllof1PropAssignee as WebhookIssueCommentCreatedPropIssueAllof1PropAssignee,
         WebhookIssueCommentCreatedPropIssueAllof1PropAssigneesItems as WebhookIssueCommentCreatedPropIssueAllof1PropAssigneesItems,
@@ -2791,44 +2819,44 @@ if TYPE_CHECKING or is_lazy_disabled():
         WebhookIssueCommentCreatedPropIssueAllof1PropReactions as WebhookIssueCommentCreatedPropIssueAllof1PropReactions,
         WebhookIssueCommentCreatedPropIssueAllof1PropUser as WebhookIssueCommentCreatedPropIssueAllof1PropUser,
     )
-    from .group_0840 import (
+    from .group_0847 import (
         WebhookIssueCommentCreatedPropIssueMergedMilestone as WebhookIssueCommentCreatedPropIssueMergedMilestone,
     )
-    from .group_0841 import (
+    from .group_0848 import (
         WebhookIssueCommentCreatedPropIssueMergedPerformedViaGithubApp as WebhookIssueCommentCreatedPropIssueMergedPerformedViaGithubApp,
     )
-    from .group_0842 import WebhookIssueCommentDeleted as WebhookIssueCommentDeleted
-    from .group_0843 import (
+    from .group_0849 import WebhookIssueCommentDeleted as WebhookIssueCommentDeleted
+    from .group_0850 import (
         WebhookIssueCommentDeletedPropIssue as WebhookIssueCommentDeletedPropIssue,
         WebhookIssueCommentDeletedPropIssueMergedAssignees as WebhookIssueCommentDeletedPropIssueMergedAssignees,
         WebhookIssueCommentDeletedPropIssueMergedReactions as WebhookIssueCommentDeletedPropIssueMergedReactions,
         WebhookIssueCommentDeletedPropIssueMergedUser as WebhookIssueCommentDeletedPropIssueMergedUser,
     )
-    from .group_0844 import (
+    from .group_0851 import (
         WebhookIssueCommentDeletedPropIssueAllof0 as WebhookIssueCommentDeletedPropIssueAllof0,
         WebhookIssueCommentDeletedPropIssueAllof0PropAssigneesItems as WebhookIssueCommentDeletedPropIssueAllof0PropAssigneesItems,
         WebhookIssueCommentDeletedPropIssueAllof0PropReactions as WebhookIssueCommentDeletedPropIssueAllof0PropReactions,
         WebhookIssueCommentDeletedPropIssueAllof0PropUser as WebhookIssueCommentDeletedPropIssueAllof0PropUser,
     )
-    from .group_0845 import (
+    from .group_0852 import (
         WebhookIssueCommentDeletedPropIssueAllof0PropAssignee as WebhookIssueCommentDeletedPropIssueAllof0PropAssignee,
         WebhookIssueCommentDeletedPropIssueAllof0PropLabelsItems as WebhookIssueCommentDeletedPropIssueAllof0PropLabelsItems,
         WebhookIssueCommentDeletedPropIssueAllof0PropPullRequest as WebhookIssueCommentDeletedPropIssueAllof0PropPullRequest,
     )
-    from .group_0846 import (
+    from .group_0853 import (
         WebhookIssueCommentDeletedPropIssueAllof0PropMilestonePropCreator as WebhookIssueCommentDeletedPropIssueAllof0PropMilestonePropCreator,
     )
-    from .group_0847 import (
+    from .group_0854 import (
         WebhookIssueCommentDeletedPropIssueAllof0PropMilestone as WebhookIssueCommentDeletedPropIssueAllof0PropMilestone,
     )
-    from .group_0848 import (
+    from .group_0855 import (
         WebhookIssueCommentDeletedPropIssueAllof0PropPerformedViaGithubAppPropOwner as WebhookIssueCommentDeletedPropIssueAllof0PropPerformedViaGithubAppPropOwner,
         WebhookIssueCommentDeletedPropIssueAllof0PropPerformedViaGithubAppPropPermissions as WebhookIssueCommentDeletedPropIssueAllof0PropPerformedViaGithubAppPropPermissions,
     )
-    from .group_0849 import (
+    from .group_0856 import (
         WebhookIssueCommentDeletedPropIssueAllof0PropPerformedViaGithubApp as WebhookIssueCommentDeletedPropIssueAllof0PropPerformedViaGithubApp,
     )
-    from .group_0850 import (
+    from .group_0857 import (
         WebhookIssueCommentDeletedPropIssueAllof1 as WebhookIssueCommentDeletedPropIssueAllof1,
         WebhookIssueCommentDeletedPropIssueAllof1PropAssignee as WebhookIssueCommentDeletedPropIssueAllof1PropAssignee,
         WebhookIssueCommentDeletedPropIssueAllof1PropAssigneesItems as WebhookIssueCommentDeletedPropIssueAllof1PropAssigneesItems,
@@ -2838,44 +2866,44 @@ if TYPE_CHECKING or is_lazy_disabled():
         WebhookIssueCommentDeletedPropIssueAllof1PropReactions as WebhookIssueCommentDeletedPropIssueAllof1PropReactions,
         WebhookIssueCommentDeletedPropIssueAllof1PropUser as WebhookIssueCommentDeletedPropIssueAllof1PropUser,
     )
-    from .group_0851 import (
+    from .group_0858 import (
         WebhookIssueCommentDeletedPropIssueMergedMilestone as WebhookIssueCommentDeletedPropIssueMergedMilestone,
     )
-    from .group_0852 import (
+    from .group_0859 import (
         WebhookIssueCommentDeletedPropIssueMergedPerformedViaGithubApp as WebhookIssueCommentDeletedPropIssueMergedPerformedViaGithubApp,
     )
-    from .group_0853 import WebhookIssueCommentEdited as WebhookIssueCommentEdited
-    from .group_0854 import (
+    from .group_0860 import WebhookIssueCommentEdited as WebhookIssueCommentEdited
+    from .group_0861 import (
         WebhookIssueCommentEditedPropIssue as WebhookIssueCommentEditedPropIssue,
         WebhookIssueCommentEditedPropIssueMergedAssignees as WebhookIssueCommentEditedPropIssueMergedAssignees,
         WebhookIssueCommentEditedPropIssueMergedReactions as WebhookIssueCommentEditedPropIssueMergedReactions,
         WebhookIssueCommentEditedPropIssueMergedUser as WebhookIssueCommentEditedPropIssueMergedUser,
     )
-    from .group_0855 import (
+    from .group_0862 import (
         WebhookIssueCommentEditedPropIssueAllof0 as WebhookIssueCommentEditedPropIssueAllof0,
         WebhookIssueCommentEditedPropIssueAllof0PropAssigneesItems as WebhookIssueCommentEditedPropIssueAllof0PropAssigneesItems,
         WebhookIssueCommentEditedPropIssueAllof0PropReactions as WebhookIssueCommentEditedPropIssueAllof0PropReactions,
         WebhookIssueCommentEditedPropIssueAllof0PropUser as WebhookIssueCommentEditedPropIssueAllof0PropUser,
     )
-    from .group_0856 import (
+    from .group_0863 import (
         WebhookIssueCommentEditedPropIssueAllof0PropAssignee as WebhookIssueCommentEditedPropIssueAllof0PropAssignee,
         WebhookIssueCommentEditedPropIssueAllof0PropLabelsItems as WebhookIssueCommentEditedPropIssueAllof0PropLabelsItems,
         WebhookIssueCommentEditedPropIssueAllof0PropPullRequest as WebhookIssueCommentEditedPropIssueAllof0PropPullRequest,
     )
-    from .group_0857 import (
+    from .group_0864 import (
         WebhookIssueCommentEditedPropIssueAllof0PropMilestonePropCreator as WebhookIssueCommentEditedPropIssueAllof0PropMilestonePropCreator,
     )
-    from .group_0858 import (
+    from .group_0865 import (
         WebhookIssueCommentEditedPropIssueAllof0PropMilestone as WebhookIssueCommentEditedPropIssueAllof0PropMilestone,
     )
-    from .group_0859 import (
+    from .group_0866 import (
         WebhookIssueCommentEditedPropIssueAllof0PropPerformedViaGithubAppPropOwner as WebhookIssueCommentEditedPropIssueAllof0PropPerformedViaGithubAppPropOwner,
         WebhookIssueCommentEditedPropIssueAllof0PropPerformedViaGithubAppPropPermissions as WebhookIssueCommentEditedPropIssueAllof0PropPerformedViaGithubAppPropPermissions,
     )
-    from .group_0860 import (
+    from .group_0867 import (
         WebhookIssueCommentEditedPropIssueAllof0PropPerformedViaGithubApp as WebhookIssueCommentEditedPropIssueAllof0PropPerformedViaGithubApp,
     )
-    from .group_0861 import (
+    from .group_0868 import (
         WebhookIssueCommentEditedPropIssueAllof1 as WebhookIssueCommentEditedPropIssueAllof1,
         WebhookIssueCommentEditedPropIssueAllof1PropAssignee as WebhookIssueCommentEditedPropIssueAllof1PropAssignee,
         WebhookIssueCommentEditedPropIssueAllof1PropAssigneesItems as WebhookIssueCommentEditedPropIssueAllof1PropAssigneesItems,
@@ -2885,44 +2913,44 @@ if TYPE_CHECKING or is_lazy_disabled():
         WebhookIssueCommentEditedPropIssueAllof1PropReactions as WebhookIssueCommentEditedPropIssueAllof1PropReactions,
         WebhookIssueCommentEditedPropIssueAllof1PropUser as WebhookIssueCommentEditedPropIssueAllof1PropUser,
     )
-    from .group_0862 import (
+    from .group_0869 import (
         WebhookIssueCommentEditedPropIssueMergedMilestone as WebhookIssueCommentEditedPropIssueMergedMilestone,
     )
-    from .group_0863 import (
+    from .group_0870 import (
         WebhookIssueCommentEditedPropIssueMergedPerformedViaGithubApp as WebhookIssueCommentEditedPropIssueMergedPerformedViaGithubApp,
     )
-    from .group_0864 import WebhookIssueCommentPinned as WebhookIssueCommentPinned
-    from .group_0865 import (
+    from .group_0871 import WebhookIssueCommentPinned as WebhookIssueCommentPinned
+    from .group_0872 import (
         WebhookIssueCommentPinnedPropIssue as WebhookIssueCommentPinnedPropIssue,
         WebhookIssueCommentPinnedPropIssueMergedAssignees as WebhookIssueCommentPinnedPropIssueMergedAssignees,
         WebhookIssueCommentPinnedPropIssueMergedReactions as WebhookIssueCommentPinnedPropIssueMergedReactions,
         WebhookIssueCommentPinnedPropIssueMergedUser as WebhookIssueCommentPinnedPropIssueMergedUser,
     )
-    from .group_0866 import (
+    from .group_0873 import (
         WebhookIssueCommentPinnedPropIssueAllof0 as WebhookIssueCommentPinnedPropIssueAllof0,
         WebhookIssueCommentPinnedPropIssueAllof0PropAssigneesItems as WebhookIssueCommentPinnedPropIssueAllof0PropAssigneesItems,
         WebhookIssueCommentPinnedPropIssueAllof0PropReactions as WebhookIssueCommentPinnedPropIssueAllof0PropReactions,
         WebhookIssueCommentPinnedPropIssueAllof0PropUser as WebhookIssueCommentPinnedPropIssueAllof0PropUser,
     )
-    from .group_0867 import (
+    from .group_0874 import (
         WebhookIssueCommentPinnedPropIssueAllof0PropAssignee as WebhookIssueCommentPinnedPropIssueAllof0PropAssignee,
         WebhookIssueCommentPinnedPropIssueAllof0PropLabelsItems as WebhookIssueCommentPinnedPropIssueAllof0PropLabelsItems,
         WebhookIssueCommentPinnedPropIssueAllof0PropPullRequest as WebhookIssueCommentPinnedPropIssueAllof0PropPullRequest,
     )
-    from .group_0868 import (
+    from .group_0875 import (
         WebhookIssueCommentPinnedPropIssueAllof0PropMilestonePropCreator as WebhookIssueCommentPinnedPropIssueAllof0PropMilestonePropCreator,
     )
-    from .group_0869 import (
+    from .group_0876 import (
         WebhookIssueCommentPinnedPropIssueAllof0PropMilestone as WebhookIssueCommentPinnedPropIssueAllof0PropMilestone,
     )
-    from .group_0870 import (
+    from .group_0877 import (
         WebhookIssueCommentPinnedPropIssueAllof0PropPerformedViaGithubAppPropOwner as WebhookIssueCommentPinnedPropIssueAllof0PropPerformedViaGithubAppPropOwner,
         WebhookIssueCommentPinnedPropIssueAllof0PropPerformedViaGithubAppPropPermissions as WebhookIssueCommentPinnedPropIssueAllof0PropPerformedViaGithubAppPropPermissions,
     )
-    from .group_0871 import (
+    from .group_0878 import (
         WebhookIssueCommentPinnedPropIssueAllof0PropPerformedViaGithubApp as WebhookIssueCommentPinnedPropIssueAllof0PropPerformedViaGithubApp,
     )
-    from .group_0872 import (
+    from .group_0879 import (
         WebhookIssueCommentPinnedPropIssueAllof1 as WebhookIssueCommentPinnedPropIssueAllof1,
         WebhookIssueCommentPinnedPropIssueAllof1PropAssignee as WebhookIssueCommentPinnedPropIssueAllof1PropAssignee,
         WebhookIssueCommentPinnedPropIssueAllof1PropAssigneesItems as WebhookIssueCommentPinnedPropIssueAllof1PropAssigneesItems,
@@ -2932,44 +2960,44 @@ if TYPE_CHECKING or is_lazy_disabled():
         WebhookIssueCommentPinnedPropIssueAllof1PropReactions as WebhookIssueCommentPinnedPropIssueAllof1PropReactions,
         WebhookIssueCommentPinnedPropIssueAllof1PropUser as WebhookIssueCommentPinnedPropIssueAllof1PropUser,
     )
-    from .group_0873 import (
+    from .group_0880 import (
         WebhookIssueCommentPinnedPropIssueMergedMilestone as WebhookIssueCommentPinnedPropIssueMergedMilestone,
     )
-    from .group_0874 import (
+    from .group_0881 import (
         WebhookIssueCommentPinnedPropIssueMergedPerformedViaGithubApp as WebhookIssueCommentPinnedPropIssueMergedPerformedViaGithubApp,
     )
-    from .group_0875 import WebhookIssueCommentUnpinned as WebhookIssueCommentUnpinned
-    from .group_0876 import (
+    from .group_0882 import WebhookIssueCommentUnpinned as WebhookIssueCommentUnpinned
+    from .group_0883 import (
         WebhookIssueCommentUnpinnedPropIssue as WebhookIssueCommentUnpinnedPropIssue,
         WebhookIssueCommentUnpinnedPropIssueMergedAssignees as WebhookIssueCommentUnpinnedPropIssueMergedAssignees,
         WebhookIssueCommentUnpinnedPropIssueMergedReactions as WebhookIssueCommentUnpinnedPropIssueMergedReactions,
         WebhookIssueCommentUnpinnedPropIssueMergedUser as WebhookIssueCommentUnpinnedPropIssueMergedUser,
     )
-    from .group_0877 import (
+    from .group_0884 import (
         WebhookIssueCommentUnpinnedPropIssueAllof0 as WebhookIssueCommentUnpinnedPropIssueAllof0,
         WebhookIssueCommentUnpinnedPropIssueAllof0PropAssigneesItems as WebhookIssueCommentUnpinnedPropIssueAllof0PropAssigneesItems,
         WebhookIssueCommentUnpinnedPropIssueAllof0PropReactions as WebhookIssueCommentUnpinnedPropIssueAllof0PropReactions,
         WebhookIssueCommentUnpinnedPropIssueAllof0PropUser as WebhookIssueCommentUnpinnedPropIssueAllof0PropUser,
     )
-    from .group_0878 import (
+    from .group_0885 import (
         WebhookIssueCommentUnpinnedPropIssueAllof0PropAssignee as WebhookIssueCommentUnpinnedPropIssueAllof0PropAssignee,
         WebhookIssueCommentUnpinnedPropIssueAllof0PropLabelsItems as WebhookIssueCommentUnpinnedPropIssueAllof0PropLabelsItems,
         WebhookIssueCommentUnpinnedPropIssueAllof0PropPullRequest as WebhookIssueCommentUnpinnedPropIssueAllof0PropPullRequest,
     )
-    from .group_0879 import (
+    from .group_0886 import (
         WebhookIssueCommentUnpinnedPropIssueAllof0PropMilestonePropCreator as WebhookIssueCommentUnpinnedPropIssueAllof0PropMilestonePropCreator,
     )
-    from .group_0880 import (
+    from .group_0887 import (
         WebhookIssueCommentUnpinnedPropIssueAllof0PropMilestone as WebhookIssueCommentUnpinnedPropIssueAllof0PropMilestone,
     )
-    from .group_0881 import (
+    from .group_0888 import (
         WebhookIssueCommentUnpinnedPropIssueAllof0PropPerformedViaGithubAppPropOwner as WebhookIssueCommentUnpinnedPropIssueAllof0PropPerformedViaGithubAppPropOwner,
         WebhookIssueCommentUnpinnedPropIssueAllof0PropPerformedViaGithubAppPropPermissions as WebhookIssueCommentUnpinnedPropIssueAllof0PropPerformedViaGithubAppPropPermissions,
     )
-    from .group_0882 import (
+    from .group_0889 import (
         WebhookIssueCommentUnpinnedPropIssueAllof0PropPerformedViaGithubApp as WebhookIssueCommentUnpinnedPropIssueAllof0PropPerformedViaGithubApp,
     )
-    from .group_0883 import (
+    from .group_0890 import (
         WebhookIssueCommentUnpinnedPropIssueAllof1 as WebhookIssueCommentUnpinnedPropIssueAllof1,
         WebhookIssueCommentUnpinnedPropIssueAllof1PropAssignee as WebhookIssueCommentUnpinnedPropIssueAllof1PropAssignee,
         WebhookIssueCommentUnpinnedPropIssueAllof1PropAssigneesItems as WebhookIssueCommentUnpinnedPropIssueAllof1PropAssigneesItems,
@@ -2979,60 +3007,60 @@ if TYPE_CHECKING or is_lazy_disabled():
         WebhookIssueCommentUnpinnedPropIssueAllof1PropReactions as WebhookIssueCommentUnpinnedPropIssueAllof1PropReactions,
         WebhookIssueCommentUnpinnedPropIssueAllof1PropUser as WebhookIssueCommentUnpinnedPropIssueAllof1PropUser,
     )
-    from .group_0884 import (
+    from .group_0891 import (
         WebhookIssueCommentUnpinnedPropIssueMergedMilestone as WebhookIssueCommentUnpinnedPropIssueMergedMilestone,
     )
-    from .group_0885 import (
+    from .group_0892 import (
         WebhookIssueCommentUnpinnedPropIssueMergedPerformedViaGithubApp as WebhookIssueCommentUnpinnedPropIssueMergedPerformedViaGithubApp,
     )
-    from .group_0886 import (
+    from .group_0893 import (
         WebhookIssueDependenciesBlockedByAdded as WebhookIssueDependenciesBlockedByAdded,
     )
-    from .group_0887 import (
+    from .group_0894 import (
         WebhookIssueDependenciesBlockedByRemoved as WebhookIssueDependenciesBlockedByRemoved,
     )
-    from .group_0888 import (
+    from .group_0895 import (
         WebhookIssueDependenciesBlockingAdded as WebhookIssueDependenciesBlockingAdded,
     )
-    from .group_0889 import (
+    from .group_0896 import (
         WebhookIssueDependenciesBlockingRemoved as WebhookIssueDependenciesBlockingRemoved,
     )
-    from .group_0890 import WebhookIssueRelatesToAdded as WebhookIssueRelatesToAdded
-    from .group_0891 import WebhookIssueRelatesToRemoved as WebhookIssueRelatesToRemoved
-    from .group_0892 import WebhookIssuesAssigned as WebhookIssuesAssigned
-    from .group_0893 import WebhookIssuesClosed as WebhookIssuesClosed
-    from .group_0894 import (
+    from .group_0897 import WebhookIssueRelatesToAdded as WebhookIssueRelatesToAdded
+    from .group_0898 import WebhookIssueRelatesToRemoved as WebhookIssueRelatesToRemoved
+    from .group_0899 import WebhookIssuesAssigned as WebhookIssuesAssigned
+    from .group_0900 import WebhookIssuesClosed as WebhookIssuesClosed
+    from .group_0901 import (
         WebhookIssuesClosedPropIssue as WebhookIssuesClosedPropIssue,
         WebhookIssuesClosedPropIssueMergedAssignee as WebhookIssuesClosedPropIssueMergedAssignee,
         WebhookIssuesClosedPropIssueMergedAssignees as WebhookIssuesClosedPropIssueMergedAssignees,
         WebhookIssuesClosedPropIssueMergedReactions as WebhookIssuesClosedPropIssueMergedReactions,
         WebhookIssuesClosedPropIssueMergedUser as WebhookIssuesClosedPropIssueMergedUser,
     )
-    from .group_0895 import (
+    from .group_0902 import (
         WebhookIssuesClosedPropIssueAllof0 as WebhookIssuesClosedPropIssueAllof0,
         WebhookIssuesClosedPropIssueAllof0PropAssignee as WebhookIssuesClosedPropIssueAllof0PropAssignee,
         WebhookIssuesClosedPropIssueAllof0PropAssigneesItems as WebhookIssuesClosedPropIssueAllof0PropAssigneesItems,
         WebhookIssuesClosedPropIssueAllof0PropReactions as WebhookIssuesClosedPropIssueAllof0PropReactions,
         WebhookIssuesClosedPropIssueAllof0PropUser as WebhookIssuesClosedPropIssueAllof0PropUser,
     )
-    from .group_0896 import (
+    from .group_0903 import (
         WebhookIssuesClosedPropIssueAllof0PropMilestonePropCreator as WebhookIssuesClosedPropIssueAllof0PropMilestonePropCreator,
     )
-    from .group_0897 import (
+    from .group_0904 import (
         WebhookIssuesClosedPropIssueAllof0PropMilestone as WebhookIssuesClosedPropIssueAllof0PropMilestone,
     )
-    from .group_0898 import (
+    from .group_0905 import (
         WebhookIssuesClosedPropIssueAllof0PropPerformedViaGithubAppPropOwner as WebhookIssuesClosedPropIssueAllof0PropPerformedViaGithubAppPropOwner,
         WebhookIssuesClosedPropIssueAllof0PropPerformedViaGithubAppPropPermissions as WebhookIssuesClosedPropIssueAllof0PropPerformedViaGithubAppPropPermissions,
     )
-    from .group_0899 import (
+    from .group_0906 import (
         WebhookIssuesClosedPropIssueAllof0PropPerformedViaGithubApp as WebhookIssuesClosedPropIssueAllof0PropPerformedViaGithubApp,
     )
-    from .group_0900 import (
+    from .group_0907 import (
         WebhookIssuesClosedPropIssueAllof0PropPullRequest as WebhookIssuesClosedPropIssueAllof0PropPullRequest,
         WebhookIssuesClosedPropIssueAllof0PropStatus as WebhookIssuesClosedPropIssueAllof0PropStatus,
     )
-    from .group_0901 import (
+    from .group_0908 import (
         WebhookIssuesClosedPropIssueAllof1 as WebhookIssuesClosedPropIssueAllof1,
         WebhookIssuesClosedPropIssueAllof1PropAssignee as WebhookIssuesClosedPropIssueAllof1PropAssignee,
         WebhookIssuesClosedPropIssueAllof1PropAssigneesItems as WebhookIssuesClosedPropIssueAllof1PropAssigneesItems,
@@ -3042,14 +3070,14 @@ if TYPE_CHECKING or is_lazy_disabled():
         WebhookIssuesClosedPropIssueAllof1PropReactions as WebhookIssuesClosedPropIssueAllof1PropReactions,
         WebhookIssuesClosedPropIssueAllof1PropUser as WebhookIssuesClosedPropIssueAllof1PropUser,
     )
-    from .group_0902 import (
+    from .group_0909 import (
         WebhookIssuesClosedPropIssueMergedMilestone as WebhookIssuesClosedPropIssueMergedMilestone,
     )
-    from .group_0903 import (
+    from .group_0910 import (
         WebhookIssuesClosedPropIssueMergedPerformedViaGithubApp as WebhookIssuesClosedPropIssueMergedPerformedViaGithubApp,
     )
-    from .group_0904 import WebhookIssuesDeleted as WebhookIssuesDeleted
-    from .group_0905 import (
+    from .group_0911 import WebhookIssuesDeleted as WebhookIssuesDeleted
+    from .group_0912 import (
         WebhookIssuesDeletedPropIssue as WebhookIssuesDeletedPropIssue,
         WebhookIssuesDeletedPropIssuePropAssignee as WebhookIssuesDeletedPropIssuePropAssignee,
         WebhookIssuesDeletedPropIssuePropAssigneesItems as WebhookIssuesDeletedPropIssuePropAssigneesItems,
@@ -3064,8 +3092,8 @@ if TYPE_CHECKING or is_lazy_disabled():
         WebhookIssuesDeletedPropIssuePropStatus as WebhookIssuesDeletedPropIssuePropStatus,
         WebhookIssuesDeletedPropIssuePropUser as WebhookIssuesDeletedPropIssuePropUser,
     )
-    from .group_0906 import WebhookIssuesDemilestoned as WebhookIssuesDemilestoned
-    from .group_0907 import (
+    from .group_0913 import WebhookIssuesDemilestoned as WebhookIssuesDemilestoned
+    from .group_0914 import (
         WebhookIssuesDemilestonedPropIssue as WebhookIssuesDemilestonedPropIssue,
         WebhookIssuesDemilestonedPropIssuePropAssignee as WebhookIssuesDemilestonedPropIssuePropAssignee,
         WebhookIssuesDemilestonedPropIssuePropAssigneesItems as WebhookIssuesDemilestonedPropIssuePropAssigneesItems,
@@ -3080,13 +3108,13 @@ if TYPE_CHECKING or is_lazy_disabled():
         WebhookIssuesDemilestonedPropIssuePropStatus as WebhookIssuesDemilestonedPropIssuePropStatus,
         WebhookIssuesDemilestonedPropIssuePropUser as WebhookIssuesDemilestonedPropIssuePropUser,
     )
-    from .group_0908 import (
+    from .group_0915 import (
         WebhookIssuesEdited as WebhookIssuesEdited,
         WebhookIssuesEditedPropChanges as WebhookIssuesEditedPropChanges,
         WebhookIssuesEditedPropChangesPropBody as WebhookIssuesEditedPropChangesPropBody,
         WebhookIssuesEditedPropChangesPropTitle as WebhookIssuesEditedPropChangesPropTitle,
     )
-    from .group_0909 import (
+    from .group_0916 import (
         WebhookIssuesEditedPropIssue as WebhookIssuesEditedPropIssue,
         WebhookIssuesEditedPropIssuePropAssignee as WebhookIssuesEditedPropIssuePropAssignee,
         WebhookIssuesEditedPropIssuePropAssigneesItems as WebhookIssuesEditedPropIssuePropAssigneesItems,
@@ -3100,7 +3128,7 @@ if TYPE_CHECKING or is_lazy_disabled():
         WebhookIssuesEditedPropIssuePropStatus as WebhookIssuesEditedPropIssuePropStatus,
         WebhookIssuesEditedPropIssuePropUser as WebhookIssuesEditedPropIssuePropUser,
     )
-    from .group_0910 import (
+    from .group_0917 import (
         WebhookIssuesFieldAdded as WebhookIssuesFieldAdded,
         WebhookIssuesFieldAddedPropChanges as WebhookIssuesFieldAddedPropChanges,
         WebhookIssuesFieldAddedPropChangesPropIssueFieldValue as WebhookIssuesFieldAddedPropChangesPropIssueFieldValue,
@@ -3112,15 +3140,15 @@ if TYPE_CHECKING or is_lazy_disabled():
         WebhookIssuesFieldAddedPropIssueFieldValuePropOption as WebhookIssuesFieldAddedPropIssueFieldValuePropOption,
         WebhookIssuesFieldAddedPropIssueFieldValuePropOptionsItems as WebhookIssuesFieldAddedPropIssueFieldValuePropOptionsItems,
     )
-    from .group_0911 import (
+    from .group_0918 import (
         WebhookIssuesFieldRemoved as WebhookIssuesFieldRemoved,
         WebhookIssuesFieldRemovedPropIssueField as WebhookIssuesFieldRemovedPropIssueField,
         WebhookIssuesFieldRemovedPropIssueFieldValue as WebhookIssuesFieldRemovedPropIssueFieldValue,
         WebhookIssuesFieldRemovedPropIssueFieldValuePropOption as WebhookIssuesFieldRemovedPropIssueFieldValuePropOption,
         WebhookIssuesFieldRemovedPropIssueFieldValuePropOptionsItems as WebhookIssuesFieldRemovedPropIssueFieldValuePropOptionsItems,
     )
-    from .group_0912 import WebhookIssuesLabeled as WebhookIssuesLabeled
-    from .group_0913 import (
+    from .group_0919 import WebhookIssuesLabeled as WebhookIssuesLabeled
+    from .group_0920 import (
         WebhookIssuesLabeledPropIssue as WebhookIssuesLabeledPropIssue,
         WebhookIssuesLabeledPropIssuePropAssignee as WebhookIssuesLabeledPropIssuePropAssignee,
         WebhookIssuesLabeledPropIssuePropAssigneesItems as WebhookIssuesLabeledPropIssuePropAssigneesItems,
@@ -3136,8 +3164,8 @@ if TYPE_CHECKING or is_lazy_disabled():
         WebhookIssuesLabeledPropIssuePropStatus as WebhookIssuesLabeledPropIssuePropStatus,
         WebhookIssuesLabeledPropIssuePropUser as WebhookIssuesLabeledPropIssuePropUser,
     )
-    from .group_0914 import WebhookIssuesLocked as WebhookIssuesLocked
-    from .group_0915 import (
+    from .group_0921 import WebhookIssuesLocked as WebhookIssuesLocked
+    from .group_0922 import (
         WebhookIssuesLockedPropIssue as WebhookIssuesLockedPropIssue,
         WebhookIssuesLockedPropIssuePropAssignee as WebhookIssuesLockedPropIssuePropAssignee,
         WebhookIssuesLockedPropIssuePropAssigneesItems as WebhookIssuesLockedPropIssuePropAssigneesItems,
@@ -3152,8 +3180,8 @@ if TYPE_CHECKING or is_lazy_disabled():
         WebhookIssuesLockedPropIssuePropStatus as WebhookIssuesLockedPropIssuePropStatus,
         WebhookIssuesLockedPropIssuePropUser as WebhookIssuesLockedPropIssuePropUser,
     )
-    from .group_0916 import WebhookIssuesMilestoned as WebhookIssuesMilestoned
-    from .group_0917 import (
+    from .group_0923 import WebhookIssuesMilestoned as WebhookIssuesMilestoned
+    from .group_0924 import (
         WebhookIssuesMilestonedPropIssue as WebhookIssuesMilestonedPropIssue,
         WebhookIssuesMilestonedPropIssuePropAssignee as WebhookIssuesMilestonedPropIssuePropAssignee,
         WebhookIssuesMilestonedPropIssuePropAssigneesItems as WebhookIssuesMilestonedPropIssuePropAssigneesItems,
@@ -3168,8 +3196,8 @@ if TYPE_CHECKING or is_lazy_disabled():
         WebhookIssuesMilestonedPropIssuePropStatus as WebhookIssuesMilestonedPropIssuePropStatus,
         WebhookIssuesMilestonedPropIssuePropUser as WebhookIssuesMilestonedPropIssuePropUser,
     )
-    from .group_0918 import WebhookIssuesOpened as WebhookIssuesOpened
-    from .group_0919 import (
+    from .group_0925 import WebhookIssuesOpened as WebhookIssuesOpened
+    from .group_0926 import (
         WebhookIssuesOpenedPropChanges as WebhookIssuesOpenedPropChanges,
         WebhookIssuesOpenedPropChangesPropOldRepository as WebhookIssuesOpenedPropChangesPropOldRepository,
         WebhookIssuesOpenedPropChangesPropOldRepositoryPropCustomProperties as WebhookIssuesOpenedPropChangesPropOldRepositoryPropCustomProperties,
@@ -3177,7 +3205,7 @@ if TYPE_CHECKING or is_lazy_disabled():
         WebhookIssuesOpenedPropChangesPropOldRepositoryPropOwner as WebhookIssuesOpenedPropChangesPropOldRepositoryPropOwner,
         WebhookIssuesOpenedPropChangesPropOldRepositoryPropPermissions as WebhookIssuesOpenedPropChangesPropOldRepositoryPropPermissions,
     )
-    from .group_0920 import (
+    from .group_0927 import (
         WebhookIssuesOpenedPropChangesPropOldIssue as WebhookIssuesOpenedPropChangesPropOldIssue,
         WebhookIssuesOpenedPropChangesPropOldIssuePropAssignee as WebhookIssuesOpenedPropChangesPropOldIssuePropAssignee,
         WebhookIssuesOpenedPropChangesPropOldIssuePropAssigneesItems as WebhookIssuesOpenedPropChangesPropOldIssuePropAssigneesItems,
@@ -3192,7 +3220,7 @@ if TYPE_CHECKING or is_lazy_disabled():
         WebhookIssuesOpenedPropChangesPropOldIssuePropStatus as WebhookIssuesOpenedPropChangesPropOldIssuePropStatus,
         WebhookIssuesOpenedPropChangesPropOldIssuePropUser as WebhookIssuesOpenedPropChangesPropOldIssuePropUser,
     )
-    from .group_0921 import (
+    from .group_0928 import (
         WebhookIssuesOpenedPropIssue as WebhookIssuesOpenedPropIssue,
         WebhookIssuesOpenedPropIssuePropAssignee as WebhookIssuesOpenedPropIssuePropAssignee,
         WebhookIssuesOpenedPropIssuePropAssigneesItems as WebhookIssuesOpenedPropIssuePropAssigneesItems,
@@ -3207,9 +3235,9 @@ if TYPE_CHECKING or is_lazy_disabled():
         WebhookIssuesOpenedPropIssuePropStatus as WebhookIssuesOpenedPropIssuePropStatus,
         WebhookIssuesOpenedPropIssuePropUser as WebhookIssuesOpenedPropIssuePropUser,
     )
-    from .group_0922 import WebhookIssuesPinned as WebhookIssuesPinned
-    from .group_0923 import WebhookIssuesReopened as WebhookIssuesReopened
-    from .group_0924 import (
+    from .group_0929 import WebhookIssuesPinned as WebhookIssuesPinned
+    from .group_0930 import WebhookIssuesReopened as WebhookIssuesReopened
+    from .group_0931 import (
         WebhookIssuesReopenedPropIssue as WebhookIssuesReopenedPropIssue,
         WebhookIssuesReopenedPropIssuePropAssignee as WebhookIssuesReopenedPropIssuePropAssignee,
         WebhookIssuesReopenedPropIssuePropAssigneesItems as WebhookIssuesReopenedPropIssuePropAssigneesItems,
@@ -3225,7 +3253,7 @@ if TYPE_CHECKING or is_lazy_disabled():
         WebhookIssuesReopenedPropIssuePropStatus as WebhookIssuesReopenedPropIssuePropStatus,
         WebhookIssuesReopenedPropIssuePropUser as WebhookIssuesReopenedPropIssuePropUser,
     )
-    from .group_0925 import (
+    from .group_0932 import (
         WebhookIssuesStatusChanged as WebhookIssuesStatusChanged,
         WebhookIssuesStatusChangedPropChanges as WebhookIssuesStatusChangedPropChanges,
         WebhookIssuesStatusChangedPropChangesPropState as WebhookIssuesStatusChangedPropChangesPropState,
@@ -3234,8 +3262,8 @@ if TYPE_CHECKING or is_lazy_disabled():
         WebhookIssuesStatusChangedPropChangesPropStatusPropFrom as WebhookIssuesStatusChangedPropChangesPropStatusPropFrom,
         WebhookIssuesStatusChangedPropStatus as WebhookIssuesStatusChangedPropStatus,
     )
-    from .group_0926 import WebhookIssuesTransferred as WebhookIssuesTransferred
-    from .group_0927 import (
+    from .group_0933 import WebhookIssuesTransferred as WebhookIssuesTransferred
+    from .group_0934 import (
         WebhookIssuesTransferredPropChanges as WebhookIssuesTransferredPropChanges,
         WebhookIssuesTransferredPropChangesPropNewRepository as WebhookIssuesTransferredPropChangesPropNewRepository,
         WebhookIssuesTransferredPropChangesPropNewRepositoryPropCustomProperties as WebhookIssuesTransferredPropChangesPropNewRepositoryPropCustomProperties,
@@ -3243,7 +3271,7 @@ if TYPE_CHECKING or is_lazy_disabled():
         WebhookIssuesTransferredPropChangesPropNewRepositoryPropOwner as WebhookIssuesTransferredPropChangesPropNewRepositoryPropOwner,
         WebhookIssuesTransferredPropChangesPropNewRepositoryPropPermissions as WebhookIssuesTransferredPropChangesPropNewRepositoryPropPermissions,
     )
-    from .group_0928 import (
+    from .group_0935 import (
         WebhookIssuesTransferredPropChangesPropNewIssue as WebhookIssuesTransferredPropChangesPropNewIssue,
         WebhookIssuesTransferredPropChangesPropNewIssuePropAssignee as WebhookIssuesTransferredPropChangesPropNewIssuePropAssignee,
         WebhookIssuesTransferredPropChangesPropNewIssuePropAssigneesItems as WebhookIssuesTransferredPropChangesPropNewIssuePropAssigneesItems,
@@ -3258,11 +3286,11 @@ if TYPE_CHECKING or is_lazy_disabled():
         WebhookIssuesTransferredPropChangesPropNewIssuePropStatus as WebhookIssuesTransferredPropChangesPropNewIssuePropStatus,
         WebhookIssuesTransferredPropChangesPropNewIssuePropUser as WebhookIssuesTransferredPropChangesPropNewIssuePropUser,
     )
-    from .group_0929 import WebhookIssuesTyped as WebhookIssuesTyped
-    from .group_0930 import WebhookIssuesUnassigned as WebhookIssuesUnassigned
-    from .group_0931 import WebhookIssuesUnlabeled as WebhookIssuesUnlabeled
-    from .group_0932 import WebhookIssuesUnlocked as WebhookIssuesUnlocked
-    from .group_0933 import (
+    from .group_0936 import WebhookIssuesTyped as WebhookIssuesTyped
+    from .group_0937 import WebhookIssuesUnassigned as WebhookIssuesUnassigned
+    from .group_0938 import WebhookIssuesUnlabeled as WebhookIssuesUnlabeled
+    from .group_0939 import WebhookIssuesUnlocked as WebhookIssuesUnlocked
+    from .group_0940 import (
         WebhookIssuesUnlockedPropIssue as WebhookIssuesUnlockedPropIssue,
         WebhookIssuesUnlockedPropIssuePropAssignee as WebhookIssuesUnlockedPropIssuePropAssignee,
         WebhookIssuesUnlockedPropIssuePropAssigneesItems as WebhookIssuesUnlockedPropIssuePropAssigneesItems,
@@ -3277,129 +3305,129 @@ if TYPE_CHECKING or is_lazy_disabled():
         WebhookIssuesUnlockedPropIssuePropStatus as WebhookIssuesUnlockedPropIssuePropStatus,
         WebhookIssuesUnlockedPropIssuePropUser as WebhookIssuesUnlockedPropIssuePropUser,
     )
-    from .group_0934 import WebhookIssuesUnpinned as WebhookIssuesUnpinned
-    from .group_0935 import WebhookIssuesUntyped as WebhookIssuesUntyped
-    from .group_0936 import WebhookLabelArchived as WebhookLabelArchived
-    from .group_0937 import WebhookLabelCreated as WebhookLabelCreated
-    from .group_0938 import WebhookLabelDeleted as WebhookLabelDeleted
-    from .group_0939 import (
+    from .group_0941 import WebhookIssuesUnpinned as WebhookIssuesUnpinned
+    from .group_0942 import WebhookIssuesUntyped as WebhookIssuesUntyped
+    from .group_0943 import WebhookLabelArchived as WebhookLabelArchived
+    from .group_0944 import WebhookLabelCreated as WebhookLabelCreated
+    from .group_0945 import WebhookLabelDeleted as WebhookLabelDeleted
+    from .group_0946 import (
         WebhookLabelEdited as WebhookLabelEdited,
         WebhookLabelEditedPropChanges as WebhookLabelEditedPropChanges,
         WebhookLabelEditedPropChangesPropColor as WebhookLabelEditedPropChangesPropColor,
         WebhookLabelEditedPropChangesPropDescription as WebhookLabelEditedPropChangesPropDescription,
         WebhookLabelEditedPropChangesPropName as WebhookLabelEditedPropChangesPropName,
     )
-    from .group_0940 import WebhookLabelUnarchived as WebhookLabelUnarchived
-    from .group_0941 import (
+    from .group_0947 import WebhookLabelUnarchived as WebhookLabelUnarchived
+    from .group_0948 import (
         WebhookMarketplacePurchaseCancelled as WebhookMarketplacePurchaseCancelled,
     )
-    from .group_0942 import (
+    from .group_0949 import (
         WebhookMarketplacePurchaseChanged as WebhookMarketplacePurchaseChanged,
         WebhookMarketplacePurchaseChangedPropPreviousMarketplacePurchase as WebhookMarketplacePurchaseChangedPropPreviousMarketplacePurchase,
         WebhookMarketplacePurchaseChangedPropPreviousMarketplacePurchasePropAccount as WebhookMarketplacePurchaseChangedPropPreviousMarketplacePurchasePropAccount,
         WebhookMarketplacePurchaseChangedPropPreviousMarketplacePurchasePropPlan as WebhookMarketplacePurchaseChangedPropPreviousMarketplacePurchasePropPlan,
     )
-    from .group_0943 import (
+    from .group_0950 import (
         WebhookMarketplacePurchasePendingChange as WebhookMarketplacePurchasePendingChange,
         WebhookMarketplacePurchasePendingChangePropPreviousMarketplacePurchase as WebhookMarketplacePurchasePendingChangePropPreviousMarketplacePurchase,
         WebhookMarketplacePurchasePendingChangePropPreviousMarketplacePurchasePropAccount as WebhookMarketplacePurchasePendingChangePropPreviousMarketplacePurchasePropAccount,
         WebhookMarketplacePurchasePendingChangePropPreviousMarketplacePurchasePropPlan as WebhookMarketplacePurchasePendingChangePropPreviousMarketplacePurchasePropPlan,
     )
-    from .group_0944 import (
+    from .group_0951 import (
         WebhookMarketplacePurchasePendingChangeCancelled as WebhookMarketplacePurchasePendingChangeCancelled,
         WebhookMarketplacePurchasePendingChangeCancelledPropMarketplacePurchase as WebhookMarketplacePurchasePendingChangeCancelledPropMarketplacePurchase,
         WebhookMarketplacePurchasePendingChangeCancelledPropMarketplacePurchasePropAccount as WebhookMarketplacePurchasePendingChangeCancelledPropMarketplacePurchasePropAccount,
         WebhookMarketplacePurchasePendingChangeCancelledPropMarketplacePurchasePropPlan as WebhookMarketplacePurchasePendingChangeCancelledPropMarketplacePurchasePropPlan,
     )
-    from .group_0945 import (
+    from .group_0952 import (
         WebhookMarketplacePurchasePurchased as WebhookMarketplacePurchasePurchased,
     )
-    from .group_0946 import (
+    from .group_0953 import (
         WebhookMemberAdded as WebhookMemberAdded,
         WebhookMemberAddedPropChanges as WebhookMemberAddedPropChanges,
         WebhookMemberAddedPropChangesPropPermission as WebhookMemberAddedPropChangesPropPermission,
         WebhookMemberAddedPropChangesPropRoleName as WebhookMemberAddedPropChangesPropRoleName,
     )
-    from .group_0947 import (
+    from .group_0954 import (
         WebhookMemberEdited as WebhookMemberEdited,
         WebhookMemberEditedPropChanges as WebhookMemberEditedPropChanges,
         WebhookMemberEditedPropChangesPropOldPermission as WebhookMemberEditedPropChangesPropOldPermission,
         WebhookMemberEditedPropChangesPropPermission as WebhookMemberEditedPropChangesPropPermission,
     )
-    from .group_0948 import WebhookMemberRemoved as WebhookMemberRemoved
-    from .group_0949 import (
+    from .group_0955 import WebhookMemberRemoved as WebhookMemberRemoved
+    from .group_0956 import (
         WebhookMembershipAdded as WebhookMembershipAdded,
         WebhookMembershipAddedPropSender as WebhookMembershipAddedPropSender,
     )
-    from .group_0950 import (
+    from .group_0957 import (
         WebhookMembershipRemoved as WebhookMembershipRemoved,
         WebhookMembershipRemovedPropSender as WebhookMembershipRemovedPropSender,
     )
-    from .group_0951 import (
+    from .group_0958 import (
         WebhookMergeGroupChecksRequested as WebhookMergeGroupChecksRequested,
     )
-    from .group_0952 import WebhookMergeGroupDestroyed as WebhookMergeGroupDestroyed
-    from .group_0953 import (
+    from .group_0959 import WebhookMergeGroupDestroyed as WebhookMergeGroupDestroyed
+    from .group_0960 import (
         WebhookMetaDeleted as WebhookMetaDeleted,
         WebhookMetaDeletedPropHook as WebhookMetaDeletedPropHook,
         WebhookMetaDeletedPropHookPropConfig as WebhookMetaDeletedPropHookPropConfig,
     )
-    from .group_0954 import WebhookMilestoneClosed as WebhookMilestoneClosed
-    from .group_0955 import WebhookMilestoneCreated as WebhookMilestoneCreated
-    from .group_0956 import WebhookMilestoneDeleted as WebhookMilestoneDeleted
-    from .group_0957 import (
+    from .group_0961 import WebhookMilestoneClosed as WebhookMilestoneClosed
+    from .group_0962 import WebhookMilestoneCreated as WebhookMilestoneCreated
+    from .group_0963 import WebhookMilestoneDeleted as WebhookMilestoneDeleted
+    from .group_0964 import (
         WebhookMilestoneEdited as WebhookMilestoneEdited,
         WebhookMilestoneEditedPropChanges as WebhookMilestoneEditedPropChanges,
         WebhookMilestoneEditedPropChangesPropDescription as WebhookMilestoneEditedPropChangesPropDescription,
         WebhookMilestoneEditedPropChangesPropDueOn as WebhookMilestoneEditedPropChangesPropDueOn,
         WebhookMilestoneEditedPropChangesPropTitle as WebhookMilestoneEditedPropChangesPropTitle,
     )
-    from .group_0958 import WebhookMilestoneOpened as WebhookMilestoneOpened
-    from .group_0959 import WebhookOrgBlockBlocked as WebhookOrgBlockBlocked
-    from .group_0960 import WebhookOrgBlockUnblocked as WebhookOrgBlockUnblocked
-    from .group_0961 import (
+    from .group_0965 import WebhookMilestoneOpened as WebhookMilestoneOpened
+    from .group_0966 import WebhookOrgBlockBlocked as WebhookOrgBlockBlocked
+    from .group_0967 import WebhookOrgBlockUnblocked as WebhookOrgBlockUnblocked
+    from .group_0968 import (
         WebhookOrganizationCustomPropertyCreated as WebhookOrganizationCustomPropertyCreated,
     )
-    from .group_0962 import (
+    from .group_0969 import (
         WebhookOrganizationCustomPropertyDeleted as WebhookOrganizationCustomPropertyDeleted,
         WebhookOrganizationCustomPropertyDeletedPropDefinition as WebhookOrganizationCustomPropertyDeletedPropDefinition,
     )
-    from .group_0963 import (
+    from .group_0970 import (
         WebhookOrganizationCustomPropertyUpdated as WebhookOrganizationCustomPropertyUpdated,
     )
-    from .group_0964 import (
+    from .group_0971 import (
         WebhookOrganizationCustomPropertyValuesUpdated as WebhookOrganizationCustomPropertyValuesUpdated,
     )
-    from .group_0965 import WebhookOrganizationDeleted as WebhookOrganizationDeleted
-    from .group_0966 import (
+    from .group_0972 import WebhookOrganizationDeleted as WebhookOrganizationDeleted
+    from .group_0973 import (
         WebhookOrganizationMemberAdded as WebhookOrganizationMemberAdded,
     )
-    from .group_0967 import (
+    from .group_0974 import (
         WebhookOrganizationMemberInvited as WebhookOrganizationMemberInvited,
         WebhookOrganizationMemberInvitedPropInvitation as WebhookOrganizationMemberInvitedPropInvitation,
         WebhookOrganizationMemberInvitedPropInvitationPropInviter as WebhookOrganizationMemberInvitedPropInvitationPropInviter,
     )
-    from .group_0968 import (
+    from .group_0975 import (
         WebhookOrganizationMemberRemoved as WebhookOrganizationMemberRemoved,
     )
-    from .group_0969 import (
+    from .group_0976 import (
         WebhookOrganizationRenamed as WebhookOrganizationRenamed,
         WebhookOrganizationRenamedPropChanges as WebhookOrganizationRenamedPropChanges,
         WebhookOrganizationRenamedPropChangesPropLogin as WebhookOrganizationRenamedPropChangesPropLogin,
     )
-    from .group_0970 import (
+    from .group_0977 import (
         WebhookRubygemsMetadata as WebhookRubygemsMetadata,
         WebhookRubygemsMetadataPropDependenciesItems as WebhookRubygemsMetadataPropDependenciesItems,
         WebhookRubygemsMetadataPropMetadata as WebhookRubygemsMetadataPropMetadata,
         WebhookRubygemsMetadataPropVersionInfo as WebhookRubygemsMetadataPropVersionInfo,
     )
-    from .group_0971 import WebhookPackagePublished as WebhookPackagePublished
-    from .group_0972 import (
+    from .group_0978 import WebhookPackagePublished as WebhookPackagePublished
+    from .group_0979 import (
         WebhookPackagePublishedPropPackage as WebhookPackagePublishedPropPackage,
         WebhookPackagePublishedPropPackagePropOwner as WebhookPackagePublishedPropPackagePropOwner,
         WebhookPackagePublishedPropPackagePropRegistry as WebhookPackagePublishedPropPackagePropRegistry,
     )
-    from .group_0973 import (
+    from .group_0980 import (
         WebhookPackagePublishedPropPackagePropPackageVersion as WebhookPackagePublishedPropPackagePropPackageVersion,
         WebhookPackagePublishedPropPackagePropPackageVersionPropAuthor as WebhookPackagePublishedPropPackagePropPackageVersionPropAuthor,
         WebhookPackagePublishedPropPackagePropPackageVersionPropBodyOneof1 as WebhookPackagePublishedPropPackagePropPackageVersionPropBodyOneof1,
@@ -3431,13 +3459,13 @@ if TYPE_CHECKING or is_lazy_disabled():
         WebhookPackagePublishedPropPackagePropPackageVersionPropRelease as WebhookPackagePublishedPropPackagePropPackageVersionPropRelease,
         WebhookPackagePublishedPropPackagePropPackageVersionPropReleasePropAuthor as WebhookPackagePublishedPropPackagePropPackageVersionPropReleasePropAuthor,
     )
-    from .group_0974 import WebhookPackageUpdated as WebhookPackageUpdated
-    from .group_0975 import (
+    from .group_0981 import WebhookPackageUpdated as WebhookPackageUpdated
+    from .group_0982 import (
         WebhookPackageUpdatedPropPackage as WebhookPackageUpdatedPropPackage,
         WebhookPackageUpdatedPropPackagePropOwner as WebhookPackageUpdatedPropPackagePropOwner,
         WebhookPackageUpdatedPropPackagePropRegistry as WebhookPackageUpdatedPropPackagePropRegistry,
     )
-    from .group_0976 import (
+    from .group_0983 import (
         WebhookPackageUpdatedPropPackagePropPackageVersion as WebhookPackageUpdatedPropPackagePropPackageVersion,
         WebhookPackageUpdatedPropPackagePropPackageVersionPropAuthor as WebhookPackageUpdatedPropPackagePropPackageVersionPropAuthor,
         WebhookPackageUpdatedPropPackagePropPackageVersionPropDockerMetadataItems as WebhookPackageUpdatedPropPackagePropPackageVersionPropDockerMetadataItems,
@@ -3446,89 +3474,89 @@ if TYPE_CHECKING or is_lazy_disabled():
         WebhookPackageUpdatedPropPackagePropPackageVersionPropRelease as WebhookPackageUpdatedPropPackagePropPackageVersionPropRelease,
         WebhookPackageUpdatedPropPackagePropPackageVersionPropReleasePropAuthor as WebhookPackageUpdatedPropPackagePropPackageVersionPropReleasePropAuthor,
     )
-    from .group_0977 import (
+    from .group_0984 import (
         WebhookPageBuild as WebhookPageBuild,
         WebhookPageBuildPropBuild as WebhookPageBuildPropBuild,
         WebhookPageBuildPropBuildPropError as WebhookPageBuildPropBuildPropError,
         WebhookPageBuildPropBuildPropPusher as WebhookPageBuildPropBuildPropPusher,
     )
-    from .group_0978 import (
+    from .group_0985 import (
         WebhookPersonalAccessTokenRequestApproved as WebhookPersonalAccessTokenRequestApproved,
     )
-    from .group_0979 import (
+    from .group_0986 import (
         WebhookPersonalAccessTokenRequestCancelled as WebhookPersonalAccessTokenRequestCancelled,
     )
-    from .group_0980 import (
+    from .group_0987 import (
         WebhookPersonalAccessTokenRequestCreated as WebhookPersonalAccessTokenRequestCreated,
     )
-    from .group_0981 import (
+    from .group_0988 import (
         WebhookPersonalAccessTokenRequestDenied as WebhookPersonalAccessTokenRequestDenied,
     )
-    from .group_0982 import WebhookPing as WebhookPing
-    from .group_0983 import (
+    from .group_0989 import WebhookPing as WebhookPing
+    from .group_0990 import (
         WebhookPingPropHook as WebhookPingPropHook,
         WebhookPingPropHookPropConfig as WebhookPingPropHookPropConfig,
     )
-    from .group_0984 import WebhookPingFormEncoded as WebhookPingFormEncoded
-    from .group_0985 import (
+    from .group_0991 import WebhookPingFormEncoded as WebhookPingFormEncoded
+    from .group_0992 import (
         WebhookProjectCardConverted as WebhookProjectCardConverted,
         WebhookProjectCardConvertedPropChanges as WebhookProjectCardConvertedPropChanges,
         WebhookProjectCardConvertedPropChangesPropNote as WebhookProjectCardConvertedPropChangesPropNote,
     )
-    from .group_0986 import WebhookProjectCardCreated as WebhookProjectCardCreated
-    from .group_0987 import (
+    from .group_0993 import WebhookProjectCardCreated as WebhookProjectCardCreated
+    from .group_0994 import (
         WebhookProjectCardDeleted as WebhookProjectCardDeleted,
         WebhookProjectCardDeletedPropProjectCard as WebhookProjectCardDeletedPropProjectCard,
         WebhookProjectCardDeletedPropProjectCardPropCreator as WebhookProjectCardDeletedPropProjectCardPropCreator,
     )
-    from .group_0988 import (
+    from .group_0995 import (
         WebhookProjectCardEdited as WebhookProjectCardEdited,
         WebhookProjectCardEditedPropChanges as WebhookProjectCardEditedPropChanges,
         WebhookProjectCardEditedPropChangesPropNote as WebhookProjectCardEditedPropChangesPropNote,
     )
-    from .group_0989 import (
+    from .group_0996 import (
         WebhookProjectCardMoved as WebhookProjectCardMoved,
         WebhookProjectCardMovedPropChanges as WebhookProjectCardMovedPropChanges,
         WebhookProjectCardMovedPropChangesPropColumnId as WebhookProjectCardMovedPropChangesPropColumnId,
         WebhookProjectCardMovedPropProjectCard as WebhookProjectCardMovedPropProjectCard,
         WebhookProjectCardMovedPropProjectCardMergedCreator as WebhookProjectCardMovedPropProjectCardMergedCreator,
     )
-    from .group_0990 import (
+    from .group_0997 import (
         WebhookProjectCardMovedPropProjectCardAllof0 as WebhookProjectCardMovedPropProjectCardAllof0,
         WebhookProjectCardMovedPropProjectCardAllof0PropCreator as WebhookProjectCardMovedPropProjectCardAllof0PropCreator,
     )
-    from .group_0991 import (
+    from .group_0998 import (
         WebhookProjectCardMovedPropProjectCardAllof1 as WebhookProjectCardMovedPropProjectCardAllof1,
         WebhookProjectCardMovedPropProjectCardAllof1PropCreator as WebhookProjectCardMovedPropProjectCardAllof1PropCreator,
     )
-    from .group_0992 import WebhookProjectClosed as WebhookProjectClosed
-    from .group_0993 import WebhookProjectColumnCreated as WebhookProjectColumnCreated
-    from .group_0994 import WebhookProjectColumnDeleted as WebhookProjectColumnDeleted
-    from .group_0995 import (
+    from .group_0999 import WebhookProjectClosed as WebhookProjectClosed
+    from .group_1000 import WebhookProjectColumnCreated as WebhookProjectColumnCreated
+    from .group_1001 import WebhookProjectColumnDeleted as WebhookProjectColumnDeleted
+    from .group_1002 import (
         WebhookProjectColumnEdited as WebhookProjectColumnEdited,
         WebhookProjectColumnEditedPropChanges as WebhookProjectColumnEditedPropChanges,
         WebhookProjectColumnEditedPropChangesPropName as WebhookProjectColumnEditedPropChangesPropName,
     )
-    from .group_0996 import WebhookProjectColumnMoved as WebhookProjectColumnMoved
-    from .group_0997 import WebhookProjectCreated as WebhookProjectCreated
-    from .group_0998 import WebhookProjectDeleted as WebhookProjectDeleted
-    from .group_0999 import (
+    from .group_1003 import WebhookProjectColumnMoved as WebhookProjectColumnMoved
+    from .group_1004 import WebhookProjectCreated as WebhookProjectCreated
+    from .group_1005 import WebhookProjectDeleted as WebhookProjectDeleted
+    from .group_1006 import (
         WebhookProjectEdited as WebhookProjectEdited,
         WebhookProjectEditedPropChanges as WebhookProjectEditedPropChanges,
         WebhookProjectEditedPropChangesPropBody as WebhookProjectEditedPropChangesPropBody,
         WebhookProjectEditedPropChangesPropName as WebhookProjectEditedPropChangesPropName,
     )
-    from .group_1000 import WebhookProjectReopened as WebhookProjectReopened
-    from .group_1001 import (
+    from .group_1007 import WebhookProjectReopened as WebhookProjectReopened
+    from .group_1008 import (
         WebhookProjectsV2ProjectClosed as WebhookProjectsV2ProjectClosed,
     )
-    from .group_1002 import (
+    from .group_1009 import (
         WebhookProjectsV2ProjectCreated as WebhookProjectsV2ProjectCreated,
     )
-    from .group_1003 import (
+    from .group_1010 import (
         WebhookProjectsV2ProjectDeleted as WebhookProjectsV2ProjectDeleted,
     )
-    from .group_1004 import (
+    from .group_1011 import (
         WebhookProjectsV2ProjectEdited as WebhookProjectsV2ProjectEdited,
         WebhookProjectsV2ProjectEditedPropChanges as WebhookProjectsV2ProjectEditedPropChanges,
         WebhookProjectsV2ProjectEditedPropChangesPropDescription as WebhookProjectsV2ProjectEditedPropChangesPropDescription,
@@ -3536,17 +3564,17 @@ if TYPE_CHECKING or is_lazy_disabled():
         WebhookProjectsV2ProjectEditedPropChangesPropShortDescription as WebhookProjectsV2ProjectEditedPropChangesPropShortDescription,
         WebhookProjectsV2ProjectEditedPropChangesPropTitle as WebhookProjectsV2ProjectEditedPropChangesPropTitle,
     )
-    from .group_1005 import (
+    from .group_1012 import (
         WebhookProjectsV2ItemArchived as WebhookProjectsV2ItemArchived,
     )
-    from .group_1006 import (
+    from .group_1013 import (
         WebhookProjectsV2ItemConverted as WebhookProjectsV2ItemConverted,
         WebhookProjectsV2ItemConvertedPropChanges as WebhookProjectsV2ItemConvertedPropChanges,
         WebhookProjectsV2ItemConvertedPropChangesPropContentType as WebhookProjectsV2ItemConvertedPropChangesPropContentType,
     )
-    from .group_1007 import WebhookProjectsV2ItemCreated as WebhookProjectsV2ItemCreated
-    from .group_1008 import WebhookProjectsV2ItemDeleted as WebhookProjectsV2ItemDeleted
-    from .group_1009 import (
+    from .group_1014 import WebhookProjectsV2ItemCreated as WebhookProjectsV2ItemCreated
+    from .group_1015 import WebhookProjectsV2ItemDeleted as WebhookProjectsV2ItemDeleted
+    from .group_1016 import (
         ProjectsV2IterationSetting as ProjectsV2IterationSetting,
         ProjectsV2SingleSelectOption as ProjectsV2SingleSelectOption,
         WebhookProjectsV2ItemEdited as WebhookProjectsV2ItemEdited,
@@ -3555,24 +3583,24 @@ if TYPE_CHECKING or is_lazy_disabled():
         WebhookProjectsV2ItemEditedPropChangesOneof1 as WebhookProjectsV2ItemEditedPropChangesOneof1,
         WebhookProjectsV2ItemEditedPropChangesOneof1PropBody as WebhookProjectsV2ItemEditedPropChangesOneof1PropBody,
     )
-    from .group_1010 import (
+    from .group_1017 import (
         WebhookProjectsV2ItemReordered as WebhookProjectsV2ItemReordered,
         WebhookProjectsV2ItemReorderedPropChanges as WebhookProjectsV2ItemReorderedPropChanges,
         WebhookProjectsV2ItemReorderedPropChangesPropPreviousProjectsV2ItemNodeId as WebhookProjectsV2ItemReorderedPropChangesPropPreviousProjectsV2ItemNodeId,
     )
-    from .group_1011 import (
+    from .group_1018 import (
         WebhookProjectsV2ItemRestored as WebhookProjectsV2ItemRestored,
     )
-    from .group_1012 import (
+    from .group_1019 import (
         WebhookProjectsV2ProjectReopened as WebhookProjectsV2ProjectReopened,
     )
-    from .group_1013 import (
+    from .group_1020 import (
         WebhookProjectsV2StatusUpdateCreated as WebhookProjectsV2StatusUpdateCreated,
     )
-    from .group_1014 import (
+    from .group_1021 import (
         WebhookProjectsV2StatusUpdateDeleted as WebhookProjectsV2StatusUpdateDeleted,
     )
-    from .group_1015 import (
+    from .group_1022 import (
         WebhookProjectsV2StatusUpdateEdited as WebhookProjectsV2StatusUpdateEdited,
         WebhookProjectsV2StatusUpdateEditedPropChanges as WebhookProjectsV2StatusUpdateEditedPropChanges,
         WebhookProjectsV2StatusUpdateEditedPropChangesPropBody as WebhookProjectsV2StatusUpdateEditedPropChangesPropBody,
@@ -3580,9 +3608,9 @@ if TYPE_CHECKING or is_lazy_disabled():
         WebhookProjectsV2StatusUpdateEditedPropChangesPropStatus as WebhookProjectsV2StatusUpdateEditedPropChangesPropStatus,
         WebhookProjectsV2StatusUpdateEditedPropChangesPropTargetDate as WebhookProjectsV2StatusUpdateEditedPropChangesPropTargetDate,
     )
-    from .group_1016 import WebhookPublic as WebhookPublic
-    from .group_1017 import WebhookPullRequestAssigned as WebhookPullRequestAssigned
-    from .group_1018 import (
+    from .group_1023 import WebhookPublic as WebhookPublic
+    from .group_1024 import WebhookPullRequestAssigned as WebhookPullRequestAssigned
+    from .group_1025 import (
         WebhookPullRequestAssignedPropPullRequest as WebhookPullRequestAssignedPropPullRequest,
         WebhookPullRequestAssignedPropPullRequestPropAssignee as WebhookPullRequestAssignedPropPullRequestPropAssignee,
         WebhookPullRequestAssignedPropPullRequestPropAssigneesItems as WebhookPullRequestAssignedPropPullRequestPropAssigneesItems,
@@ -3620,10 +3648,10 @@ if TYPE_CHECKING or is_lazy_disabled():
         WebhookPullRequestAssignedPropPullRequestPropRequestedTeamsItemsPropParent as WebhookPullRequestAssignedPropPullRequestPropRequestedTeamsItemsPropParent,
         WebhookPullRequestAssignedPropPullRequestPropUser as WebhookPullRequestAssignedPropPullRequestPropUser,
     )
-    from .group_1019 import (
+    from .group_1026 import (
         WebhookPullRequestAutoMergeDisabled as WebhookPullRequestAutoMergeDisabled,
     )
-    from .group_1020 import (
+    from .group_1027 import (
         WebhookPullRequestAutoMergeDisabledPropPullRequest as WebhookPullRequestAutoMergeDisabledPropPullRequest,
         WebhookPullRequestAutoMergeDisabledPropPullRequestPropAssignee as WebhookPullRequestAutoMergeDisabledPropPullRequestPropAssignee,
         WebhookPullRequestAutoMergeDisabledPropPullRequestPropAssigneesItems as WebhookPullRequestAutoMergeDisabledPropPullRequestPropAssigneesItems,
@@ -3661,10 +3689,10 @@ if TYPE_CHECKING or is_lazy_disabled():
         WebhookPullRequestAutoMergeDisabledPropPullRequestPropRequestedTeamsItemsPropParent as WebhookPullRequestAutoMergeDisabledPropPullRequestPropRequestedTeamsItemsPropParent,
         WebhookPullRequestAutoMergeDisabledPropPullRequestPropUser as WebhookPullRequestAutoMergeDisabledPropPullRequestPropUser,
     )
-    from .group_1021 import (
+    from .group_1028 import (
         WebhookPullRequestAutoMergeEnabled as WebhookPullRequestAutoMergeEnabled,
     )
-    from .group_1022 import (
+    from .group_1029 import (
         WebhookPullRequestAutoMergeEnabledPropPullRequest as WebhookPullRequestAutoMergeEnabledPropPullRequest,
         WebhookPullRequestAutoMergeEnabledPropPullRequestPropAssignee as WebhookPullRequestAutoMergeEnabledPropPullRequestPropAssignee,
         WebhookPullRequestAutoMergeEnabledPropPullRequestPropAssigneesItems as WebhookPullRequestAutoMergeEnabledPropPullRequestPropAssigneesItems,
@@ -3702,15 +3730,15 @@ if TYPE_CHECKING or is_lazy_disabled():
         WebhookPullRequestAutoMergeEnabledPropPullRequestPropRequestedTeamsItemsPropParent as WebhookPullRequestAutoMergeEnabledPropPullRequestPropRequestedTeamsItemsPropParent,
         WebhookPullRequestAutoMergeEnabledPropPullRequestPropUser as WebhookPullRequestAutoMergeEnabledPropPullRequestPropUser,
     )
-    from .group_1023 import WebhookPullRequestClosed as WebhookPullRequestClosed
-    from .group_1024 import (
+    from .group_1030 import WebhookPullRequestClosed as WebhookPullRequestClosed
+    from .group_1031 import (
         WebhookPullRequestConvertedToDraft as WebhookPullRequestConvertedToDraft,
     )
-    from .group_1025 import (
+    from .group_1032 import (
         WebhookPullRequestDemilestoned as WebhookPullRequestDemilestoned,
     )
-    from .group_1026 import WebhookPullRequestDequeued as WebhookPullRequestDequeued
-    from .group_1027 import (
+    from .group_1033 import WebhookPullRequestDequeued as WebhookPullRequestDequeued
+    from .group_1034 import (
         WebhookPullRequestDequeuedPropPullRequest as WebhookPullRequestDequeuedPropPullRequest,
         WebhookPullRequestDequeuedPropPullRequestPropAssignee as WebhookPullRequestDequeuedPropPullRequestPropAssignee,
         WebhookPullRequestDequeuedPropPullRequestPropAssigneesItems as WebhookPullRequestDequeuedPropPullRequestPropAssigneesItems,
@@ -3748,7 +3776,7 @@ if TYPE_CHECKING or is_lazy_disabled():
         WebhookPullRequestDequeuedPropPullRequestPropRequestedTeamsItemsPropParent as WebhookPullRequestDequeuedPropPullRequestPropRequestedTeamsItemsPropParent,
         WebhookPullRequestDequeuedPropPullRequestPropUser as WebhookPullRequestDequeuedPropPullRequestPropUser,
     )
-    from .group_1028 import (
+    from .group_1035 import (
         WebhookPullRequestEdited as WebhookPullRequestEdited,
         WebhookPullRequestEditedPropChanges as WebhookPullRequestEditedPropChanges,
         WebhookPullRequestEditedPropChangesPropBase as WebhookPullRequestEditedPropChangesPropBase,
@@ -3757,8 +3785,8 @@ if TYPE_CHECKING or is_lazy_disabled():
         WebhookPullRequestEditedPropChangesPropBody as WebhookPullRequestEditedPropChangesPropBody,
         WebhookPullRequestEditedPropChangesPropTitle as WebhookPullRequestEditedPropChangesPropTitle,
     )
-    from .group_1029 import WebhookPullRequestEnqueued as WebhookPullRequestEnqueued
-    from .group_1030 import (
+    from .group_1036 import WebhookPullRequestEnqueued as WebhookPullRequestEnqueued
+    from .group_1037 import (
         WebhookPullRequestEnqueuedPropPullRequest as WebhookPullRequestEnqueuedPropPullRequest,
         WebhookPullRequestEnqueuedPropPullRequestPropAssignee as WebhookPullRequestEnqueuedPropPullRequestPropAssignee,
         WebhookPullRequestEnqueuedPropPullRequestPropAssigneesItems as WebhookPullRequestEnqueuedPropPullRequestPropAssigneesItems,
@@ -3796,8 +3824,8 @@ if TYPE_CHECKING or is_lazy_disabled():
         WebhookPullRequestEnqueuedPropPullRequestPropRequestedTeamsItemsPropParent as WebhookPullRequestEnqueuedPropPullRequestPropRequestedTeamsItemsPropParent,
         WebhookPullRequestEnqueuedPropPullRequestPropUser as WebhookPullRequestEnqueuedPropPullRequestPropUser,
     )
-    from .group_1031 import WebhookPullRequestLabeled as WebhookPullRequestLabeled
-    from .group_1032 import (
+    from .group_1038 import WebhookPullRequestLabeled as WebhookPullRequestLabeled
+    from .group_1039 import (
         WebhookPullRequestLabeledPropPullRequest as WebhookPullRequestLabeledPropPullRequest,
         WebhookPullRequestLabeledPropPullRequestPropAssignee as WebhookPullRequestLabeledPropPullRequestPropAssignee,
         WebhookPullRequestLabeledPropPullRequestPropAssigneesItems as WebhookPullRequestLabeledPropPullRequestPropAssigneesItems,
@@ -3836,8 +3864,8 @@ if TYPE_CHECKING or is_lazy_disabled():
         WebhookPullRequestLabeledPropPullRequestPropRequestedTeamsItemsPropParent as WebhookPullRequestLabeledPropPullRequestPropRequestedTeamsItemsPropParent,
         WebhookPullRequestLabeledPropPullRequestPropUser as WebhookPullRequestLabeledPropPullRequestPropUser,
     )
-    from .group_1033 import WebhookPullRequestLocked as WebhookPullRequestLocked
-    from .group_1034 import (
+    from .group_1040 import WebhookPullRequestLocked as WebhookPullRequestLocked
+    from .group_1041 import (
         WebhookPullRequestLockedPropPullRequest as WebhookPullRequestLockedPropPullRequest,
         WebhookPullRequestLockedPropPullRequestPropAssignee as WebhookPullRequestLockedPropPullRequestPropAssignee,
         WebhookPullRequestLockedPropPullRequestPropAssigneesItems as WebhookPullRequestLockedPropPullRequestPropAssigneesItems,
@@ -3875,13 +3903,13 @@ if TYPE_CHECKING or is_lazy_disabled():
         WebhookPullRequestLockedPropPullRequestPropRequestedTeamsItemsPropParent as WebhookPullRequestLockedPropPullRequestPropRequestedTeamsItemsPropParent,
         WebhookPullRequestLockedPropPullRequestPropUser as WebhookPullRequestLockedPropPullRequestPropUser,
     )
-    from .group_1035 import WebhookPullRequestMilestoned as WebhookPullRequestMilestoned
-    from .group_1036 import WebhookPullRequestOpened as WebhookPullRequestOpened
-    from .group_1037 import (
+    from .group_1042 import WebhookPullRequestMilestoned as WebhookPullRequestMilestoned
+    from .group_1043 import WebhookPullRequestOpened as WebhookPullRequestOpened
+    from .group_1044 import (
         WebhookPullRequestReadyForReview as WebhookPullRequestReadyForReview,
     )
-    from .group_1038 import WebhookPullRequestReopened as WebhookPullRequestReopened
-    from .group_1039 import (
+    from .group_1045 import WebhookPullRequestReopened as WebhookPullRequestReopened
+    from .group_1046 import (
         WebhookPullRequestReviewCommentCreated as WebhookPullRequestReviewCommentCreated,
         WebhookPullRequestReviewCommentCreatedPropComment as WebhookPullRequestReviewCommentCreatedPropComment,
         WebhookPullRequestReviewCommentCreatedPropCommentPropLinks as WebhookPullRequestReviewCommentCreatedPropCommentPropLinks,
@@ -3891,7 +3919,7 @@ if TYPE_CHECKING or is_lazy_disabled():
         WebhookPullRequestReviewCommentCreatedPropCommentPropReactions as WebhookPullRequestReviewCommentCreatedPropCommentPropReactions,
         WebhookPullRequestReviewCommentCreatedPropCommentPropUser as WebhookPullRequestReviewCommentCreatedPropCommentPropUser,
     )
-    from .group_1040 import (
+    from .group_1047 import (
         WebhookPullRequestReviewCommentCreatedPropPullRequest as WebhookPullRequestReviewCommentCreatedPropPullRequest,
         WebhookPullRequestReviewCommentCreatedPropPullRequestPropAssignee as WebhookPullRequestReviewCommentCreatedPropPullRequestPropAssignee,
         WebhookPullRequestReviewCommentCreatedPropPullRequestPropAssigneesItems as WebhookPullRequestReviewCommentCreatedPropPullRequestPropAssigneesItems,
@@ -3928,10 +3956,10 @@ if TYPE_CHECKING or is_lazy_disabled():
         WebhookPullRequestReviewCommentCreatedPropPullRequestPropRequestedTeamsItemsPropParent as WebhookPullRequestReviewCommentCreatedPropPullRequestPropRequestedTeamsItemsPropParent,
         WebhookPullRequestReviewCommentCreatedPropPullRequestPropUser as WebhookPullRequestReviewCommentCreatedPropPullRequestPropUser,
     )
-    from .group_1041 import (
+    from .group_1048 import (
         WebhookPullRequestReviewCommentDeleted as WebhookPullRequestReviewCommentDeleted,
     )
-    from .group_1042 import (
+    from .group_1049 import (
         WebhookPullRequestReviewCommentDeletedPropPullRequest as WebhookPullRequestReviewCommentDeletedPropPullRequest,
         WebhookPullRequestReviewCommentDeletedPropPullRequestPropAssignee as WebhookPullRequestReviewCommentDeletedPropPullRequestPropAssignee,
         WebhookPullRequestReviewCommentDeletedPropPullRequestPropAssigneesItems as WebhookPullRequestReviewCommentDeletedPropPullRequestPropAssigneesItems,
@@ -3968,10 +3996,10 @@ if TYPE_CHECKING or is_lazy_disabled():
         WebhookPullRequestReviewCommentDeletedPropPullRequestPropRequestedTeamsItemsPropParent as WebhookPullRequestReviewCommentDeletedPropPullRequestPropRequestedTeamsItemsPropParent,
         WebhookPullRequestReviewCommentDeletedPropPullRequestPropUser as WebhookPullRequestReviewCommentDeletedPropPullRequestPropUser,
     )
-    from .group_1043 import (
+    from .group_1050 import (
         WebhookPullRequestReviewCommentEdited as WebhookPullRequestReviewCommentEdited,
     )
-    from .group_1044 import (
+    from .group_1051 import (
         WebhookPullRequestReviewCommentEditedPropPullRequest as WebhookPullRequestReviewCommentEditedPropPullRequest,
         WebhookPullRequestReviewCommentEditedPropPullRequestPropAssignee as WebhookPullRequestReviewCommentEditedPropPullRequestPropAssignee,
         WebhookPullRequestReviewCommentEditedPropPullRequestPropAssigneesItems as WebhookPullRequestReviewCommentEditedPropPullRequestPropAssigneesItems,
@@ -4008,7 +4036,7 @@ if TYPE_CHECKING or is_lazy_disabled():
         WebhookPullRequestReviewCommentEditedPropPullRequestPropRequestedTeamsItemsPropParent as WebhookPullRequestReviewCommentEditedPropPullRequestPropRequestedTeamsItemsPropParent,
         WebhookPullRequestReviewCommentEditedPropPullRequestPropUser as WebhookPullRequestReviewCommentEditedPropPullRequestPropUser,
     )
-    from .group_1045 import (
+    from .group_1052 import (
         WebhookPullRequestReviewDismissed as WebhookPullRequestReviewDismissed,
         WebhookPullRequestReviewDismissedPropReview as WebhookPullRequestReviewDismissedPropReview,
         WebhookPullRequestReviewDismissedPropReviewPropLinks as WebhookPullRequestReviewDismissedPropReviewPropLinks,
@@ -4016,7 +4044,7 @@ if TYPE_CHECKING or is_lazy_disabled():
         WebhookPullRequestReviewDismissedPropReviewPropLinksPropPullRequest as WebhookPullRequestReviewDismissedPropReviewPropLinksPropPullRequest,
         WebhookPullRequestReviewDismissedPropReviewPropUser as WebhookPullRequestReviewDismissedPropReviewPropUser,
     )
-    from .group_1046 import (
+    from .group_1053 import (
         WebhookPullRequestReviewDismissedPropPullRequest as WebhookPullRequestReviewDismissedPropPullRequest,
         WebhookPullRequestReviewDismissedPropPullRequestPropAssignee as WebhookPullRequestReviewDismissedPropPullRequestPropAssignee,
         WebhookPullRequestReviewDismissedPropPullRequestPropAssigneesItems as WebhookPullRequestReviewDismissedPropPullRequestPropAssigneesItems,
@@ -4053,7 +4081,7 @@ if TYPE_CHECKING or is_lazy_disabled():
         WebhookPullRequestReviewDismissedPropPullRequestPropRequestedTeamsItemsPropParent as WebhookPullRequestReviewDismissedPropPullRequestPropRequestedTeamsItemsPropParent,
         WebhookPullRequestReviewDismissedPropPullRequestPropUser as WebhookPullRequestReviewDismissedPropPullRequestPropUser,
     )
-    from .group_1047 import (
+    from .group_1054 import (
         WebhookPullRequestReviewEdited as WebhookPullRequestReviewEdited,
         WebhookPullRequestReviewEditedPropChanges as WebhookPullRequestReviewEditedPropChanges,
         WebhookPullRequestReviewEditedPropChangesPropBody as WebhookPullRequestReviewEditedPropChangesPropBody,
@@ -4093,11 +4121,11 @@ if TYPE_CHECKING or is_lazy_disabled():
         WebhookPullRequestReviewEditedPropPullRequestPropRequestedTeamsItemsPropParent as WebhookPullRequestReviewEditedPropPullRequestPropRequestedTeamsItemsPropParent,
         WebhookPullRequestReviewEditedPropPullRequestPropUser as WebhookPullRequestReviewEditedPropPullRequestPropUser,
     )
-    from .group_1048 import (
+    from .group_1055 import (
         WebhookPullRequestReviewRequestRemovedOneof0 as WebhookPullRequestReviewRequestRemovedOneof0,
         WebhookPullRequestReviewRequestRemovedOneof0PropRequestedReviewer as WebhookPullRequestReviewRequestRemovedOneof0PropRequestedReviewer,
     )
-    from .group_1049 import (
+    from .group_1056 import (
         WebhookPullRequestReviewRequestRemovedOneof0PropPullRequest as WebhookPullRequestReviewRequestRemovedOneof0PropPullRequest,
         WebhookPullRequestReviewRequestRemovedOneof0PropPullRequestPropAssignee as WebhookPullRequestReviewRequestRemovedOneof0PropPullRequestPropAssignee,
         WebhookPullRequestReviewRequestRemovedOneof0PropPullRequestPropAssigneesItems as WebhookPullRequestReviewRequestRemovedOneof0PropPullRequestPropAssigneesItems,
@@ -4135,12 +4163,12 @@ if TYPE_CHECKING or is_lazy_disabled():
         WebhookPullRequestReviewRequestRemovedOneof0PropPullRequestPropRequestedTeamsItemsPropParent as WebhookPullRequestReviewRequestRemovedOneof0PropPullRequestPropRequestedTeamsItemsPropParent,
         WebhookPullRequestReviewRequestRemovedOneof0PropPullRequestPropUser as WebhookPullRequestReviewRequestRemovedOneof0PropPullRequestPropUser,
     )
-    from .group_1050 import (
+    from .group_1057 import (
         WebhookPullRequestReviewRequestRemovedOneof1 as WebhookPullRequestReviewRequestRemovedOneof1,
         WebhookPullRequestReviewRequestRemovedOneof1PropRequestedTeam as WebhookPullRequestReviewRequestRemovedOneof1PropRequestedTeam,
         WebhookPullRequestReviewRequestRemovedOneof1PropRequestedTeamPropParent as WebhookPullRequestReviewRequestRemovedOneof1PropRequestedTeamPropParent,
     )
-    from .group_1051 import (
+    from .group_1058 import (
         WebhookPullRequestReviewRequestRemovedOneof1PropPullRequest as WebhookPullRequestReviewRequestRemovedOneof1PropPullRequest,
         WebhookPullRequestReviewRequestRemovedOneof1PropPullRequestPropAssignee as WebhookPullRequestReviewRequestRemovedOneof1PropPullRequestPropAssignee,
         WebhookPullRequestReviewRequestRemovedOneof1PropPullRequestPropAssigneesItems as WebhookPullRequestReviewRequestRemovedOneof1PropPullRequestPropAssigneesItems,
@@ -4178,11 +4206,11 @@ if TYPE_CHECKING or is_lazy_disabled():
         WebhookPullRequestReviewRequestRemovedOneof1PropPullRequestPropRequestedTeamsItemsPropParent as WebhookPullRequestReviewRequestRemovedOneof1PropPullRequestPropRequestedTeamsItemsPropParent,
         WebhookPullRequestReviewRequestRemovedOneof1PropPullRequestPropUser as WebhookPullRequestReviewRequestRemovedOneof1PropPullRequestPropUser,
     )
-    from .group_1052 import (
+    from .group_1059 import (
         WebhookPullRequestReviewRequestedOneof0 as WebhookPullRequestReviewRequestedOneof0,
         WebhookPullRequestReviewRequestedOneof0PropRequestedReviewer as WebhookPullRequestReviewRequestedOneof0PropRequestedReviewer,
     )
-    from .group_1053 import (
+    from .group_1060 import (
         WebhookPullRequestReviewRequestedOneof0PropPullRequest as WebhookPullRequestReviewRequestedOneof0PropPullRequest,
         WebhookPullRequestReviewRequestedOneof0PropPullRequestPropAssignee as WebhookPullRequestReviewRequestedOneof0PropPullRequestPropAssignee,
         WebhookPullRequestReviewRequestedOneof0PropPullRequestPropAssigneesItems as WebhookPullRequestReviewRequestedOneof0PropPullRequestPropAssigneesItems,
@@ -4220,12 +4248,12 @@ if TYPE_CHECKING or is_lazy_disabled():
         WebhookPullRequestReviewRequestedOneof0PropPullRequestPropRequestedTeamsItemsPropParent as WebhookPullRequestReviewRequestedOneof0PropPullRequestPropRequestedTeamsItemsPropParent,
         WebhookPullRequestReviewRequestedOneof0PropPullRequestPropUser as WebhookPullRequestReviewRequestedOneof0PropPullRequestPropUser,
     )
-    from .group_1054 import (
+    from .group_1061 import (
         WebhookPullRequestReviewRequestedOneof1 as WebhookPullRequestReviewRequestedOneof1,
         WebhookPullRequestReviewRequestedOneof1PropRequestedTeam as WebhookPullRequestReviewRequestedOneof1PropRequestedTeam,
         WebhookPullRequestReviewRequestedOneof1PropRequestedTeamPropParent as WebhookPullRequestReviewRequestedOneof1PropRequestedTeamPropParent,
     )
-    from .group_1055 import (
+    from .group_1062 import (
         WebhookPullRequestReviewRequestedOneof1PropPullRequest as WebhookPullRequestReviewRequestedOneof1PropPullRequest,
         WebhookPullRequestReviewRequestedOneof1PropPullRequestPropAssignee as WebhookPullRequestReviewRequestedOneof1PropPullRequestPropAssignee,
         WebhookPullRequestReviewRequestedOneof1PropPullRequestPropAssigneesItems as WebhookPullRequestReviewRequestedOneof1PropPullRequestPropAssigneesItems,
@@ -4263,10 +4291,10 @@ if TYPE_CHECKING or is_lazy_disabled():
         WebhookPullRequestReviewRequestedOneof1PropPullRequestPropRequestedTeamsItemsPropParent as WebhookPullRequestReviewRequestedOneof1PropPullRequestPropRequestedTeamsItemsPropParent,
         WebhookPullRequestReviewRequestedOneof1PropPullRequestPropUser as WebhookPullRequestReviewRequestedOneof1PropPullRequestPropUser,
     )
-    from .group_1056 import (
+    from .group_1063 import (
         WebhookPullRequestReviewSubmitted as WebhookPullRequestReviewSubmitted,
     )
-    from .group_1057 import (
+    from .group_1064 import (
         WebhookPullRequestReviewSubmittedPropPullRequest as WebhookPullRequestReviewSubmittedPropPullRequest,
         WebhookPullRequestReviewSubmittedPropPullRequestPropAssignee as WebhookPullRequestReviewSubmittedPropPullRequestPropAssignee,
         WebhookPullRequestReviewSubmittedPropPullRequestPropAssigneesItems as WebhookPullRequestReviewSubmittedPropPullRequestPropAssigneesItems,
@@ -4303,7 +4331,7 @@ if TYPE_CHECKING or is_lazy_disabled():
         WebhookPullRequestReviewSubmittedPropPullRequestPropRequestedTeamsItemsPropParent as WebhookPullRequestReviewSubmittedPropPullRequestPropRequestedTeamsItemsPropParent,
         WebhookPullRequestReviewSubmittedPropPullRequestPropUser as WebhookPullRequestReviewSubmittedPropPullRequestPropUser,
     )
-    from .group_1058 import (
+    from .group_1065 import (
         WebhookPullRequestReviewThreadResolved as WebhookPullRequestReviewThreadResolved,
         WebhookPullRequestReviewThreadResolvedPropThread as WebhookPullRequestReviewThreadResolvedPropThread,
         WebhookPullRequestReviewThreadResolvedPropThreadPropCommentsItems as WebhookPullRequestReviewThreadResolvedPropThreadPropCommentsItems,
@@ -4314,7 +4342,7 @@ if TYPE_CHECKING or is_lazy_disabled():
         WebhookPullRequestReviewThreadResolvedPropThreadPropCommentsItemsPropReactions as WebhookPullRequestReviewThreadResolvedPropThreadPropCommentsItemsPropReactions,
         WebhookPullRequestReviewThreadResolvedPropThreadPropCommentsItemsPropUser as WebhookPullRequestReviewThreadResolvedPropThreadPropCommentsItemsPropUser,
     )
-    from .group_1059 import (
+    from .group_1066 import (
         WebhookPullRequestReviewThreadResolvedPropPullRequest as WebhookPullRequestReviewThreadResolvedPropPullRequest,
         WebhookPullRequestReviewThreadResolvedPropPullRequestPropAssignee as WebhookPullRequestReviewThreadResolvedPropPullRequestPropAssignee,
         WebhookPullRequestReviewThreadResolvedPropPullRequestPropAssigneesItems as WebhookPullRequestReviewThreadResolvedPropPullRequestPropAssigneesItems,
@@ -4351,7 +4379,7 @@ if TYPE_CHECKING or is_lazy_disabled():
         WebhookPullRequestReviewThreadResolvedPropPullRequestPropRequestedTeamsItemsPropParent as WebhookPullRequestReviewThreadResolvedPropPullRequestPropRequestedTeamsItemsPropParent,
         WebhookPullRequestReviewThreadResolvedPropPullRequestPropUser as WebhookPullRequestReviewThreadResolvedPropPullRequestPropUser,
     )
-    from .group_1060 import (
+    from .group_1067 import (
         WebhookPullRequestReviewThreadUnresolved as WebhookPullRequestReviewThreadUnresolved,
         WebhookPullRequestReviewThreadUnresolvedPropThread as WebhookPullRequestReviewThreadUnresolvedPropThread,
         WebhookPullRequestReviewThreadUnresolvedPropThreadPropCommentsItems as WebhookPullRequestReviewThreadUnresolvedPropThreadPropCommentsItems,
@@ -4362,7 +4390,7 @@ if TYPE_CHECKING or is_lazy_disabled():
         WebhookPullRequestReviewThreadUnresolvedPropThreadPropCommentsItemsPropReactions as WebhookPullRequestReviewThreadUnresolvedPropThreadPropCommentsItemsPropReactions,
         WebhookPullRequestReviewThreadUnresolvedPropThreadPropCommentsItemsPropUser as WebhookPullRequestReviewThreadUnresolvedPropThreadPropCommentsItemsPropUser,
     )
-    from .group_1061 import (
+    from .group_1068 import (
         WebhookPullRequestReviewThreadUnresolvedPropPullRequest as WebhookPullRequestReviewThreadUnresolvedPropPullRequest,
         WebhookPullRequestReviewThreadUnresolvedPropPullRequestPropAssignee as WebhookPullRequestReviewThreadUnresolvedPropPullRequestPropAssignee,
         WebhookPullRequestReviewThreadUnresolvedPropPullRequestPropAssigneesItems as WebhookPullRequestReviewThreadUnresolvedPropPullRequestPropAssigneesItems,
@@ -4399,8 +4427,8 @@ if TYPE_CHECKING or is_lazy_disabled():
         WebhookPullRequestReviewThreadUnresolvedPropPullRequestPropRequestedTeamsItemsPropParent as WebhookPullRequestReviewThreadUnresolvedPropPullRequestPropRequestedTeamsItemsPropParent,
         WebhookPullRequestReviewThreadUnresolvedPropPullRequestPropUser as WebhookPullRequestReviewThreadUnresolvedPropPullRequestPropUser,
     )
-    from .group_1062 import WebhookPullRequestStacked as WebhookPullRequestStacked
-    from .group_1063 import (
+    from .group_1069 import WebhookPullRequestStacked as WebhookPullRequestStacked
+    from .group_1070 import (
         WebhookPullRequestStackedPropPullRequest as WebhookPullRequestStackedPropPullRequest,
         WebhookPullRequestStackedPropPullRequestPropAssignee as WebhookPullRequestStackedPropPullRequestPropAssignee,
         WebhookPullRequestStackedPropPullRequestPropAssigneesItems as WebhookPullRequestStackedPropPullRequestPropAssigneesItems,
@@ -4438,10 +4466,10 @@ if TYPE_CHECKING or is_lazy_disabled():
         WebhookPullRequestStackedPropPullRequestPropRequestedTeamsItemsPropParent as WebhookPullRequestStackedPropPullRequestPropRequestedTeamsItemsPropParent,
         WebhookPullRequestStackedPropPullRequestPropUser as WebhookPullRequestStackedPropPullRequestPropUser,
     )
-    from .group_1064 import (
+    from .group_1071 import (
         WebhookPullRequestSynchronize as WebhookPullRequestSynchronize,
     )
-    from .group_1065 import (
+    from .group_1072 import (
         WebhookPullRequestSynchronizePropPullRequest as WebhookPullRequestSynchronizePropPullRequest,
         WebhookPullRequestSynchronizePropPullRequestPropAssignee as WebhookPullRequestSynchronizePropPullRequestPropAssignee,
         WebhookPullRequestSynchronizePropPullRequestPropAssigneesItems as WebhookPullRequestSynchronizePropPullRequestPropAssigneesItems,
@@ -4479,8 +4507,8 @@ if TYPE_CHECKING or is_lazy_disabled():
         WebhookPullRequestSynchronizePropPullRequestPropRequestedTeamsItemsPropParent as WebhookPullRequestSynchronizePropPullRequestPropRequestedTeamsItemsPropParent,
         WebhookPullRequestSynchronizePropPullRequestPropUser as WebhookPullRequestSynchronizePropPullRequestPropUser,
     )
-    from .group_1066 import WebhookPullRequestUnassigned as WebhookPullRequestUnassigned
-    from .group_1067 import (
+    from .group_1073 import WebhookPullRequestUnassigned as WebhookPullRequestUnassigned
+    from .group_1074 import (
         WebhookPullRequestUnassignedPropPullRequest as WebhookPullRequestUnassignedPropPullRequest,
         WebhookPullRequestUnassignedPropPullRequestPropAssignee as WebhookPullRequestUnassignedPropPullRequestPropAssignee,
         WebhookPullRequestUnassignedPropPullRequestPropAssigneesItems as WebhookPullRequestUnassignedPropPullRequestPropAssigneesItems,
@@ -4518,8 +4546,8 @@ if TYPE_CHECKING or is_lazy_disabled():
         WebhookPullRequestUnassignedPropPullRequestPropRequestedTeamsItemsPropParent as WebhookPullRequestUnassignedPropPullRequestPropRequestedTeamsItemsPropParent,
         WebhookPullRequestUnassignedPropPullRequestPropUser as WebhookPullRequestUnassignedPropPullRequestPropUser,
     )
-    from .group_1068 import WebhookPullRequestUnlabeled as WebhookPullRequestUnlabeled
-    from .group_1069 import (
+    from .group_1075 import WebhookPullRequestUnlabeled as WebhookPullRequestUnlabeled
+    from .group_1076 import (
         WebhookPullRequestUnlabeledPropPullRequest as WebhookPullRequestUnlabeledPropPullRequest,
         WebhookPullRequestUnlabeledPropPullRequestPropAssignee as WebhookPullRequestUnlabeledPropPullRequestPropAssignee,
         WebhookPullRequestUnlabeledPropPullRequestPropAssigneesItems as WebhookPullRequestUnlabeledPropPullRequestPropAssigneesItems,
@@ -4557,8 +4585,8 @@ if TYPE_CHECKING or is_lazy_disabled():
         WebhookPullRequestUnlabeledPropPullRequestPropRequestedTeamsItemsPropParent as WebhookPullRequestUnlabeledPropPullRequestPropRequestedTeamsItemsPropParent,
         WebhookPullRequestUnlabeledPropPullRequestPropUser as WebhookPullRequestUnlabeledPropPullRequestPropUser,
     )
-    from .group_1070 import WebhookPullRequestUnlocked as WebhookPullRequestUnlocked
-    from .group_1071 import (
+    from .group_1077 import WebhookPullRequestUnlocked as WebhookPullRequestUnlocked
+    from .group_1078 import (
         WebhookPullRequestUnlockedPropPullRequest as WebhookPullRequestUnlockedPropPullRequest,
         WebhookPullRequestUnlockedPropPullRequestPropAssignee as WebhookPullRequestUnlockedPropPullRequestPropAssignee,
         WebhookPullRequestUnlockedPropPullRequestPropAssigneesItems as WebhookPullRequestUnlockedPropPullRequestPropAssigneesItems,
@@ -4596,7 +4624,7 @@ if TYPE_CHECKING or is_lazy_disabled():
         WebhookPullRequestUnlockedPropPullRequestPropRequestedTeamsItemsPropParent as WebhookPullRequestUnlockedPropPullRequestPropRequestedTeamsItemsPropParent,
         WebhookPullRequestUnlockedPropPullRequestPropUser as WebhookPullRequestUnlockedPropPullRequestPropUser,
     )
-    from .group_1072 import (
+    from .group_1079 import (
         WebhookPush as WebhookPush,
         WebhookPushPropCommitsItems as WebhookPushPropCommitsItems,
         WebhookPushPropCommitsItemsPropAuthor as WebhookPushPropCommitsItemsPropAuthor,
@@ -4611,15 +4639,15 @@ if TYPE_CHECKING or is_lazy_disabled():
         WebhookPushPropRepositoryPropOwner as WebhookPushPropRepositoryPropOwner,
         WebhookPushPropRepositoryPropPermissions as WebhookPushPropRepositoryPropPermissions,
     )
-    from .group_1073 import (
+    from .group_1080 import (
         WebhookRegistryPackagePublished as WebhookRegistryPackagePublished,
     )
-    from .group_1074 import (
+    from .group_1081 import (
         WebhookRegistryPackagePublishedPropRegistryPackage as WebhookRegistryPackagePublishedPropRegistryPackage,
         WebhookRegistryPackagePublishedPropRegistryPackagePropOwner as WebhookRegistryPackagePublishedPropRegistryPackagePropOwner,
         WebhookRegistryPackagePublishedPropRegistryPackagePropRegistry as WebhookRegistryPackagePublishedPropRegistryPackagePropRegistry,
     )
-    from .group_1075 import (
+    from .group_1082 import (
         WebhookRegistryPackagePublishedPropRegistryPackagePropPackageVersion as WebhookRegistryPackagePublishedPropRegistryPackagePropPackageVersion,
         WebhookRegistryPackagePublishedPropRegistryPackagePropPackageVersionPropAuthor as WebhookRegistryPackagePublishedPropRegistryPackagePropPackageVersionPropAuthor,
         WebhookRegistryPackagePublishedPropRegistryPackagePropPackageVersionPropBodyOneof1 as WebhookRegistryPackagePublishedPropRegistryPackagePropPackageVersionPropBodyOneof1,
@@ -4650,15 +4678,15 @@ if TYPE_CHECKING or is_lazy_disabled():
         WebhookRegistryPackagePublishedPropRegistryPackagePropPackageVersionPropRelease as WebhookRegistryPackagePublishedPropRegistryPackagePropPackageVersionPropRelease,
         WebhookRegistryPackagePublishedPropRegistryPackagePropPackageVersionPropReleasePropAuthor as WebhookRegistryPackagePublishedPropRegistryPackagePropPackageVersionPropReleasePropAuthor,
     )
-    from .group_1076 import (
+    from .group_1083 import (
         WebhookRegistryPackageUpdated as WebhookRegistryPackageUpdated,
     )
-    from .group_1077 import (
+    from .group_1084 import (
         WebhookRegistryPackageUpdatedPropRegistryPackage as WebhookRegistryPackageUpdatedPropRegistryPackage,
         WebhookRegistryPackageUpdatedPropRegistryPackagePropOwner as WebhookRegistryPackageUpdatedPropRegistryPackagePropOwner,
         WebhookRegistryPackageUpdatedPropRegistryPackagePropRegistry as WebhookRegistryPackageUpdatedPropRegistryPackagePropRegistry,
     )
-    from .group_1078 import (
+    from .group_1085 import (
         WebhookRegistryPackageUpdatedPropRegistryPackagePropPackageVersion as WebhookRegistryPackageUpdatedPropRegistryPackagePropPackageVersion,
         WebhookRegistryPackageUpdatedPropRegistryPackagePropPackageVersionPropAuthor as WebhookRegistryPackageUpdatedPropRegistryPackagePropPackageVersionPropAuthor,
         WebhookRegistryPackageUpdatedPropRegistryPackagePropPackageVersionPropDockerMetadataItems as WebhookRegistryPackageUpdatedPropRegistryPackagePropPackageVersionPropDockerMetadataItems,
@@ -4667,9 +4695,9 @@ if TYPE_CHECKING or is_lazy_disabled():
         WebhookRegistryPackageUpdatedPropRegistryPackagePropPackageVersionPropRelease as WebhookRegistryPackageUpdatedPropRegistryPackagePropPackageVersionPropRelease,
         WebhookRegistryPackageUpdatedPropRegistryPackagePropPackageVersionPropReleasePropAuthor as WebhookRegistryPackageUpdatedPropRegistryPackagePropPackageVersionPropReleasePropAuthor,
     )
-    from .group_1079 import WebhookReleaseCreated as WebhookReleaseCreated
-    from .group_1080 import WebhookReleaseDeleted as WebhookReleaseDeleted
-    from .group_1081 import (
+    from .group_1086 import WebhookReleaseCreated as WebhookReleaseCreated
+    from .group_1087 import WebhookReleaseDeleted as WebhookReleaseDeleted
+    from .group_1088 import (
         WebhookReleaseEdited as WebhookReleaseEdited,
         WebhookReleaseEditedPropChanges as WebhookReleaseEditedPropChanges,
         WebhookReleaseEditedPropChangesPropBody as WebhookReleaseEditedPropChangesPropBody,
@@ -4677,7 +4705,7 @@ if TYPE_CHECKING or is_lazy_disabled():
         WebhookReleaseEditedPropChangesPropName as WebhookReleaseEditedPropChangesPropName,
         WebhookReleaseEditedPropChangesPropTagName as WebhookReleaseEditedPropChangesPropTagName,
     )
-    from .group_1082 import (
+    from .group_1089 import (
         WebhookReleasePrereleased as WebhookReleasePrereleased,
         WebhookReleasePrereleasedPropRelease as WebhookReleasePrereleasedPropRelease,
         WebhookReleasePrereleasedPropReleasePropAssetsItems as WebhookReleasePrereleasedPropReleasePropAssetsItems,
@@ -4685,23 +4713,23 @@ if TYPE_CHECKING or is_lazy_disabled():
         WebhookReleasePrereleasedPropReleasePropAuthor as WebhookReleasePrereleasedPropReleasePropAuthor,
         WebhookReleasePrereleasedPropReleasePropReactions as WebhookReleasePrereleasedPropReleasePropReactions,
     )
-    from .group_1083 import WebhookReleasePublished as WebhookReleasePublished
-    from .group_1084 import WebhookReleaseReleased as WebhookReleaseReleased
-    from .group_1085 import WebhookReleaseUnpublished as WebhookReleaseUnpublished
-    from .group_1086 import (
+    from .group_1090 import WebhookReleasePublished as WebhookReleasePublished
+    from .group_1091 import WebhookReleaseReleased as WebhookReleaseReleased
+    from .group_1092 import WebhookReleaseUnpublished as WebhookReleaseUnpublished
+    from .group_1093 import (
         WebhookRepositoryAdvisoryPublished as WebhookRepositoryAdvisoryPublished,
     )
-    from .group_1087 import (
+    from .group_1094 import (
         WebhookRepositoryAdvisoryReported as WebhookRepositoryAdvisoryReported,
     )
-    from .group_1088 import WebhookRepositoryArchived as WebhookRepositoryArchived
-    from .group_1089 import WebhookRepositoryCreated as WebhookRepositoryCreated
-    from .group_1090 import WebhookRepositoryDeleted as WebhookRepositoryDeleted
-    from .group_1091 import (
+    from .group_1095 import WebhookRepositoryArchived as WebhookRepositoryArchived
+    from .group_1096 import WebhookRepositoryCreated as WebhookRepositoryCreated
+    from .group_1097 import WebhookRepositoryDeleted as WebhookRepositoryDeleted
+    from .group_1098 import (
         WebhookRepositoryDispatchSample as WebhookRepositoryDispatchSample,
         WebhookRepositoryDispatchSamplePropClientPayload as WebhookRepositoryDispatchSamplePropClientPayload,
     )
-    from .group_1092 import (
+    from .group_1099 import (
         WebhookRepositoryEdited as WebhookRepositoryEdited,
         WebhookRepositoryEditedPropChanges as WebhookRepositoryEditedPropChanges,
         WebhookRepositoryEditedPropChangesPropDefaultBranch as WebhookRepositoryEditedPropChangesPropDefaultBranch,
@@ -4709,33 +4737,33 @@ if TYPE_CHECKING or is_lazy_disabled():
         WebhookRepositoryEditedPropChangesPropHomepage as WebhookRepositoryEditedPropChangesPropHomepage,
         WebhookRepositoryEditedPropChangesPropTopics as WebhookRepositoryEditedPropChangesPropTopics,
     )
-    from .group_1093 import WebhookRepositoryImport as WebhookRepositoryImport
-    from .group_1094 import WebhookRepositoryPrivatized as WebhookRepositoryPrivatized
-    from .group_1095 import WebhookRepositoryPublicized as WebhookRepositoryPublicized
-    from .group_1096 import (
+    from .group_1100 import WebhookRepositoryImport as WebhookRepositoryImport
+    from .group_1101 import WebhookRepositoryPrivatized as WebhookRepositoryPrivatized
+    from .group_1102 import WebhookRepositoryPublicized as WebhookRepositoryPublicized
+    from .group_1103 import (
         WebhookRepositoryRenamed as WebhookRepositoryRenamed,
         WebhookRepositoryRenamedPropChanges as WebhookRepositoryRenamedPropChanges,
         WebhookRepositoryRenamedPropChangesPropRepository as WebhookRepositoryRenamedPropChangesPropRepository,
         WebhookRepositoryRenamedPropChangesPropRepositoryPropName as WebhookRepositoryRenamedPropChangesPropRepositoryPropName,
     )
-    from .group_1097 import (
+    from .group_1104 import (
         WebhookRepositoryRulesetCreated as WebhookRepositoryRulesetCreated,
     )
-    from .group_1098 import (
+    from .group_1105 import (
         WebhookRepositoryRulesetDeleted as WebhookRepositoryRulesetDeleted,
     )
-    from .group_1099 import (
+    from .group_1106 import (
         WebhookRepositoryRulesetEdited as WebhookRepositoryRulesetEdited,
     )
-    from .group_1100 import (
+    from .group_1107 import (
         WebhookRepositoryRulesetEditedPropChanges as WebhookRepositoryRulesetEditedPropChanges,
         WebhookRepositoryRulesetEditedPropChangesPropEnforcement as WebhookRepositoryRulesetEditedPropChangesPropEnforcement,
         WebhookRepositoryRulesetEditedPropChangesPropName as WebhookRepositoryRulesetEditedPropChangesPropName,
     )
-    from .group_1101 import (
+    from .group_1108 import (
         WebhookRepositoryRulesetEditedPropChangesPropConditions as WebhookRepositoryRulesetEditedPropChangesPropConditions,
     )
-    from .group_1102 import (
+    from .group_1109 import (
         WebhookRepositoryRulesetEditedPropChangesPropConditionsPropUpdatedItems as WebhookRepositoryRulesetEditedPropChangesPropConditionsPropUpdatedItems,
         WebhookRepositoryRulesetEditedPropChangesPropConditionsPropUpdatedItemsPropChanges as WebhookRepositoryRulesetEditedPropChangesPropConditionsPropUpdatedItemsPropChanges,
         WebhookRepositoryRulesetEditedPropChangesPropConditionsPropUpdatedItemsPropChangesPropConditionType as WebhookRepositoryRulesetEditedPropChangesPropConditionsPropUpdatedItemsPropChangesPropConditionType,
@@ -4743,17 +4771,17 @@ if TYPE_CHECKING or is_lazy_disabled():
         WebhookRepositoryRulesetEditedPropChangesPropConditionsPropUpdatedItemsPropChangesPropInclude as WebhookRepositoryRulesetEditedPropChangesPropConditionsPropUpdatedItemsPropChangesPropInclude,
         WebhookRepositoryRulesetEditedPropChangesPropConditionsPropUpdatedItemsPropChangesPropTarget as WebhookRepositoryRulesetEditedPropChangesPropConditionsPropUpdatedItemsPropChangesPropTarget,
     )
-    from .group_1103 import (
+    from .group_1110 import (
         WebhookRepositoryRulesetEditedPropChangesPropRules as WebhookRepositoryRulesetEditedPropChangesPropRules,
     )
-    from .group_1104 import (
+    from .group_1111 import (
         WebhookRepositoryRulesetEditedPropChangesPropRulesPropUpdatedItems as WebhookRepositoryRulesetEditedPropChangesPropRulesPropUpdatedItems,
         WebhookRepositoryRulesetEditedPropChangesPropRulesPropUpdatedItemsPropChanges as WebhookRepositoryRulesetEditedPropChangesPropRulesPropUpdatedItemsPropChanges,
         WebhookRepositoryRulesetEditedPropChangesPropRulesPropUpdatedItemsPropChangesPropConfiguration as WebhookRepositoryRulesetEditedPropChangesPropRulesPropUpdatedItemsPropChangesPropConfiguration,
         WebhookRepositoryRulesetEditedPropChangesPropRulesPropUpdatedItemsPropChangesPropPattern as WebhookRepositoryRulesetEditedPropChangesPropRulesPropUpdatedItemsPropChangesPropPattern,
         WebhookRepositoryRulesetEditedPropChangesPropRulesPropUpdatedItemsPropChangesPropRuleType as WebhookRepositoryRulesetEditedPropChangesPropRulesPropUpdatedItemsPropChangesPropRuleType,
     )
-    from .group_1105 import (
+    from .group_1112 import (
         WebhookRepositoryTransferred as WebhookRepositoryTransferred,
         WebhookRepositoryTransferredPropChanges as WebhookRepositoryTransferredPropChanges,
         WebhookRepositoryTransferredPropChangesPropOwner as WebhookRepositoryTransferredPropChangesPropOwner,
@@ -4761,86 +4789,86 @@ if TYPE_CHECKING or is_lazy_disabled():
         WebhookRepositoryTransferredPropChangesPropOwnerPropFromPropOrganization as WebhookRepositoryTransferredPropChangesPropOwnerPropFromPropOrganization,
         WebhookRepositoryTransferredPropChangesPropOwnerPropFromPropUser as WebhookRepositoryTransferredPropChangesPropOwnerPropFromPropUser,
     )
-    from .group_1106 import WebhookRepositoryUnarchived as WebhookRepositoryUnarchived
-    from .group_1107 import (
+    from .group_1113 import WebhookRepositoryUnarchived as WebhookRepositoryUnarchived
+    from .group_1114 import (
         WebhookRepositoryVulnerabilityAlertCreate as WebhookRepositoryVulnerabilityAlertCreate,
     )
-    from .group_1108 import (
+    from .group_1115 import (
         WebhookRepositoryVulnerabilityAlertDismiss as WebhookRepositoryVulnerabilityAlertDismiss,
         WebhookRepositoryVulnerabilityAlertDismissPropAlert as WebhookRepositoryVulnerabilityAlertDismissPropAlert,
         WebhookRepositoryVulnerabilityAlertDismissPropAlertPropDismisser as WebhookRepositoryVulnerabilityAlertDismissPropAlertPropDismisser,
     )
-    from .group_1109 import (
+    from .group_1116 import (
         WebhookRepositoryVulnerabilityAlertReopen as WebhookRepositoryVulnerabilityAlertReopen,
     )
-    from .group_1110 import (
+    from .group_1117 import (
         WebhookRepositoryVulnerabilityAlertResolve as WebhookRepositoryVulnerabilityAlertResolve,
         WebhookRepositoryVulnerabilityAlertResolvePropAlert as WebhookRepositoryVulnerabilityAlertResolvePropAlert,
         WebhookRepositoryVulnerabilityAlertResolvePropAlertPropDismisser as WebhookRepositoryVulnerabilityAlertResolvePropAlertPropDismisser,
     )
-    from .group_1111 import (
+    from .group_1118 import (
         WebhookSecretScanningAlertAssigned as WebhookSecretScanningAlertAssigned,
     )
-    from .group_1112 import (
+    from .group_1119 import (
         WebhookSecretScanningAlertCreated as WebhookSecretScanningAlertCreated,
     )
-    from .group_1113 import (
+    from .group_1120 import (
         WebhookSecretScanningAlertLocationCreated as WebhookSecretScanningAlertLocationCreated,
     )
-    from .group_1114 import (
+    from .group_1121 import (
         WebhookSecretScanningAlertLocationCreatedFormEncoded as WebhookSecretScanningAlertLocationCreatedFormEncoded,
     )
-    from .group_1115 import (
+    from .group_1122 import (
         WebhookSecretScanningAlertMetadataCreated as WebhookSecretScanningAlertMetadataCreated,
     )
-    from .group_1116 import (
+    from .group_1123 import (
         WebhookSecretScanningAlertMetadataRemoved as WebhookSecretScanningAlertMetadataRemoved,
     )
-    from .group_1117 import (
+    from .group_1124 import (
         WebhookSecretScanningAlertPubliclyLeaked as WebhookSecretScanningAlertPubliclyLeaked,
     )
-    from .group_1118 import (
+    from .group_1125 import (
         WebhookSecretScanningAlertReopened as WebhookSecretScanningAlertReopened,
     )
-    from .group_1119 import (
+    from .group_1126 import (
         WebhookSecretScanningAlertResolved as WebhookSecretScanningAlertResolved,
     )
-    from .group_1120 import (
+    from .group_1127 import (
         WebhookSecretScanningAlertUnassigned as WebhookSecretScanningAlertUnassigned,
     )
-    from .group_1121 import (
+    from .group_1128 import (
         WebhookSecretScanningAlertValidated as WebhookSecretScanningAlertValidated,
     )
-    from .group_1122 import (
+    from .group_1129 import (
         SecretScanningCustomPatternBulkDryRunStatus as SecretScanningCustomPatternBulkDryRunStatus,
         SecretScanningCustomPatternDryRunResult as SecretScanningCustomPatternDryRunResult,
         WebhookSecretScanningCustomPatternBulkDryRunCompleted as WebhookSecretScanningCustomPatternBulkDryRunCompleted,
     )
-    from .group_1123 import (
+    from .group_1130 import (
         WebhookSecretScanningPublicMonitoringAlertCreated as WebhookSecretScanningPublicMonitoringAlertCreated,
     )
-    from .group_1124 import (
+    from .group_1131 import (
         WebhookSecretScanningPublicMonitoringAlertDismissed as WebhookSecretScanningPublicMonitoringAlertDismissed,
     )
-    from .group_1125 import (
+    from .group_1132 import (
         WebhookSecretScanningPublicMonitoringAlertReopened as WebhookSecretScanningPublicMonitoringAlertReopened,
     )
-    from .group_1126 import (
+    from .group_1133 import (
         WebhookSecretScanningPublicMonitoringAlertValidated as WebhookSecretScanningPublicMonitoringAlertValidated,
     )
-    from .group_1127 import (
+    from .group_1134 import (
         WebhookSecretScanningScanCompleted as WebhookSecretScanningScanCompleted,
     )
-    from .group_1128 import (
+    from .group_1135 import (
         WebhookSecurityAdvisoryPublished as WebhookSecurityAdvisoryPublished,
     )
-    from .group_1129 import (
+    from .group_1136 import (
         WebhookSecurityAdvisoryUpdated as WebhookSecurityAdvisoryUpdated,
     )
-    from .group_1130 import (
+    from .group_1137 import (
         WebhookSecurityAdvisoryWithdrawn as WebhookSecurityAdvisoryWithdrawn,
     )
-    from .group_1131 import (
+    from .group_1138 import (
         WebhookSecurityAdvisoryWithdrawnPropSecurityAdvisory as WebhookSecurityAdvisoryWithdrawnPropSecurityAdvisory,
         WebhookSecurityAdvisoryWithdrawnPropSecurityAdvisoryPropCvss as WebhookSecurityAdvisoryWithdrawnPropSecurityAdvisoryPropCvss,
         WebhookSecurityAdvisoryWithdrawnPropSecurityAdvisoryPropCwesItems as WebhookSecurityAdvisoryWithdrawnPropSecurityAdvisoryPropCwesItems,
@@ -4850,32 +4878,32 @@ if TYPE_CHECKING or is_lazy_disabled():
         WebhookSecurityAdvisoryWithdrawnPropSecurityAdvisoryPropVulnerabilitiesItemsPropFirstPatchedVersion as WebhookSecurityAdvisoryWithdrawnPropSecurityAdvisoryPropVulnerabilitiesItemsPropFirstPatchedVersion,
         WebhookSecurityAdvisoryWithdrawnPropSecurityAdvisoryPropVulnerabilitiesItemsPropPackage as WebhookSecurityAdvisoryWithdrawnPropSecurityAdvisoryPropVulnerabilitiesItemsPropPackage,
     )
-    from .group_1132 import WebhookSecurityAndAnalysis as WebhookSecurityAndAnalysis
-    from .group_1133 import (
+    from .group_1139 import WebhookSecurityAndAnalysis as WebhookSecurityAndAnalysis
+    from .group_1140 import (
         WebhookSecurityAndAnalysisPropChanges as WebhookSecurityAndAnalysisPropChanges,
     )
-    from .group_1134 import (
+    from .group_1141 import (
         WebhookSecurityAndAnalysisPropChangesPropFrom as WebhookSecurityAndAnalysisPropChangesPropFrom,
     )
-    from .group_1135 import WebhookSponsorshipCancelled as WebhookSponsorshipCancelled
-    from .group_1136 import WebhookSponsorshipCreated as WebhookSponsorshipCreated
-    from .group_1137 import (
+    from .group_1142 import WebhookSponsorshipCancelled as WebhookSponsorshipCancelled
+    from .group_1143 import WebhookSponsorshipCreated as WebhookSponsorshipCreated
+    from .group_1144 import (
         WebhookSponsorshipEdited as WebhookSponsorshipEdited,
         WebhookSponsorshipEditedPropChanges as WebhookSponsorshipEditedPropChanges,
         WebhookSponsorshipEditedPropChangesPropPrivacyLevel as WebhookSponsorshipEditedPropChangesPropPrivacyLevel,
     )
-    from .group_1138 import (
+    from .group_1145 import (
         WebhookSponsorshipPendingCancellation as WebhookSponsorshipPendingCancellation,
     )
-    from .group_1139 import (
+    from .group_1146 import (
         WebhookSponsorshipPendingTierChange as WebhookSponsorshipPendingTierChange,
     )
-    from .group_1140 import (
+    from .group_1147 import (
         WebhookSponsorshipTierChanged as WebhookSponsorshipTierChanged,
     )
-    from .group_1141 import WebhookStarCreated as WebhookStarCreated
-    from .group_1142 import WebhookStarDeleted as WebhookStarDeleted
-    from .group_1143 import (
+    from .group_1148 import WebhookStarCreated as WebhookStarCreated
+    from .group_1149 import WebhookStarDeleted as WebhookStarDeleted
+    from .group_1150 import (
         WebhookStatus as WebhookStatus,
         WebhookStatusPropBranchesItems as WebhookStatusPropBranchesItems,
         WebhookStatusPropBranchesItemsPropCommit as WebhookStatusPropBranchesItemsPropCommit,
@@ -4889,32 +4917,32 @@ if TYPE_CHECKING or is_lazy_disabled():
         WebhookStatusPropCommitPropCommitter as WebhookStatusPropCommitPropCommitter,
         WebhookStatusPropCommitPropParentsItems as WebhookStatusPropCommitPropParentsItems,
     )
-    from .group_1144 import (
+    from .group_1151 import (
         WebhookStatusPropCommitPropCommitPropAuthorAllof0 as WebhookStatusPropCommitPropCommitPropAuthorAllof0,
     )
-    from .group_1145 import (
+    from .group_1152 import (
         WebhookStatusPropCommitPropCommitPropAuthorAllof1 as WebhookStatusPropCommitPropCommitPropAuthorAllof1,
     )
-    from .group_1146 import (
+    from .group_1153 import (
         WebhookStatusPropCommitPropCommitPropCommitterAllof0 as WebhookStatusPropCommitPropCommitPropCommitterAllof0,
     )
-    from .group_1147 import (
+    from .group_1154 import (
         WebhookStatusPropCommitPropCommitPropCommitterAllof1 as WebhookStatusPropCommitPropCommitPropCommitterAllof1,
     )
-    from .group_1148 import (
+    from .group_1155 import (
         WebhookSubIssuesParentIssueAdded as WebhookSubIssuesParentIssueAdded,
     )
-    from .group_1149 import (
+    from .group_1156 import (
         WebhookSubIssuesParentIssueRemoved as WebhookSubIssuesParentIssueRemoved,
     )
-    from .group_1150 import (
+    from .group_1157 import (
         WebhookSubIssuesSubIssueAdded as WebhookSubIssuesSubIssueAdded,
     )
-    from .group_1151 import (
+    from .group_1158 import (
         WebhookSubIssuesSubIssueRemoved as WebhookSubIssuesSubIssueRemoved,
     )
-    from .group_1152 import WebhookTeamAdd as WebhookTeamAdd
-    from .group_1153 import (
+    from .group_1159 import WebhookTeamAdd as WebhookTeamAdd
+    from .group_1160 import (
         WebhookTeamAddedToRepository as WebhookTeamAddedToRepository,
         WebhookTeamAddedToRepositoryPropRepository as WebhookTeamAddedToRepositoryPropRepository,
         WebhookTeamAddedToRepositoryPropRepositoryPropCustomProperties as WebhookTeamAddedToRepositoryPropRepositoryPropCustomProperties,
@@ -4922,7 +4950,7 @@ if TYPE_CHECKING or is_lazy_disabled():
         WebhookTeamAddedToRepositoryPropRepositoryPropOwner as WebhookTeamAddedToRepositoryPropRepositoryPropOwner,
         WebhookTeamAddedToRepositoryPropRepositoryPropPermissions as WebhookTeamAddedToRepositoryPropRepositoryPropPermissions,
     )
-    from .group_1154 import (
+    from .group_1161 import (
         WebhookTeamCreated as WebhookTeamCreated,
         WebhookTeamCreatedPropRepository as WebhookTeamCreatedPropRepository,
         WebhookTeamCreatedPropRepositoryPropCustomProperties as WebhookTeamCreatedPropRepositoryPropCustomProperties,
@@ -4930,7 +4958,7 @@ if TYPE_CHECKING or is_lazy_disabled():
         WebhookTeamCreatedPropRepositoryPropOwner as WebhookTeamCreatedPropRepositoryPropOwner,
         WebhookTeamCreatedPropRepositoryPropPermissions as WebhookTeamCreatedPropRepositoryPropPermissions,
     )
-    from .group_1155 import (
+    from .group_1162 import (
         WebhookTeamDeleted as WebhookTeamDeleted,
         WebhookTeamDeletedPropRepository as WebhookTeamDeletedPropRepository,
         WebhookTeamDeletedPropRepositoryPropCustomProperties as WebhookTeamDeletedPropRepositoryPropCustomProperties,
@@ -4938,7 +4966,7 @@ if TYPE_CHECKING or is_lazy_disabled():
         WebhookTeamDeletedPropRepositoryPropOwner as WebhookTeamDeletedPropRepositoryPropOwner,
         WebhookTeamDeletedPropRepositoryPropPermissions as WebhookTeamDeletedPropRepositoryPropPermissions,
     )
-    from .group_1156 import (
+    from .group_1163 import (
         WebhookTeamEdited as WebhookTeamEdited,
         WebhookTeamEditedPropChanges as WebhookTeamEditedPropChanges,
         WebhookTeamEditedPropChangesPropDescription as WebhookTeamEditedPropChangesPropDescription,
@@ -4954,7 +4982,7 @@ if TYPE_CHECKING or is_lazy_disabled():
         WebhookTeamEditedPropRepositoryPropOwner as WebhookTeamEditedPropRepositoryPropOwner,
         WebhookTeamEditedPropRepositoryPropPermissions as WebhookTeamEditedPropRepositoryPropPermissions,
     )
-    from .group_1157 import (
+    from .group_1164 import (
         WebhookTeamRemovedFromRepository as WebhookTeamRemovedFromRepository,
         WebhookTeamRemovedFromRepositoryPropRepository as WebhookTeamRemovedFromRepositoryPropRepository,
         WebhookTeamRemovedFromRepositoryPropRepositoryPropCustomProperties as WebhookTeamRemovedFromRepositoryPropRepositoryPropCustomProperties,
@@ -4962,48 +4990,48 @@ if TYPE_CHECKING or is_lazy_disabled():
         WebhookTeamRemovedFromRepositoryPropRepositoryPropOwner as WebhookTeamRemovedFromRepositoryPropRepositoryPropOwner,
         WebhookTeamRemovedFromRepositoryPropRepositoryPropPermissions as WebhookTeamRemovedFromRepositoryPropRepositoryPropPermissions,
     )
-    from .group_1158 import WebhookWatchStarted as WebhookWatchStarted
-    from .group_1159 import (
+    from .group_1165 import WebhookWatchStarted as WebhookWatchStarted
+    from .group_1166 import (
         WebhookWorkflowDispatch as WebhookWorkflowDispatch,
         WebhookWorkflowDispatchPropInputs as WebhookWorkflowDispatchPropInputs,
     )
-    from .group_1160 import (
+    from .group_1167 import (
         WebhookWorkflowJobCompleted as WebhookWorkflowJobCompleted,
         WebhookWorkflowJobCompletedPropWorkflowJob as WebhookWorkflowJobCompletedPropWorkflowJob,
         WebhookWorkflowJobCompletedPropWorkflowJobMergedSteps as WebhookWorkflowJobCompletedPropWorkflowJobMergedSteps,
     )
-    from .group_1161 import (
+    from .group_1168 import (
         WebhookWorkflowJobCompletedPropWorkflowJobAllof0 as WebhookWorkflowJobCompletedPropWorkflowJobAllof0,
         WebhookWorkflowJobCompletedPropWorkflowJobAllof0PropStepsItems as WebhookWorkflowJobCompletedPropWorkflowJobAllof0PropStepsItems,
     )
-    from .group_1162 import (
+    from .group_1169 import (
         WebhookWorkflowJobCompletedPropWorkflowJobAllof1 as WebhookWorkflowJobCompletedPropWorkflowJobAllof1,
         WebhookWorkflowJobCompletedPropWorkflowJobAllof1PropStepsItems as WebhookWorkflowJobCompletedPropWorkflowJobAllof1PropStepsItems,
     )
-    from .group_1163 import (
+    from .group_1170 import (
         WebhookWorkflowJobInProgress as WebhookWorkflowJobInProgress,
         WebhookWorkflowJobInProgressPropWorkflowJob as WebhookWorkflowJobInProgressPropWorkflowJob,
         WebhookWorkflowJobInProgressPropWorkflowJobMergedSteps as WebhookWorkflowJobInProgressPropWorkflowJobMergedSteps,
     )
-    from .group_1164 import (
+    from .group_1171 import (
         WebhookWorkflowJobInProgressPropWorkflowJobAllof0 as WebhookWorkflowJobInProgressPropWorkflowJobAllof0,
         WebhookWorkflowJobInProgressPropWorkflowJobAllof0PropStepsItems as WebhookWorkflowJobInProgressPropWorkflowJobAllof0PropStepsItems,
     )
-    from .group_1165 import (
+    from .group_1172 import (
         WebhookWorkflowJobInProgressPropWorkflowJobAllof1 as WebhookWorkflowJobInProgressPropWorkflowJobAllof1,
         WebhookWorkflowJobInProgressPropWorkflowJobAllof1PropStepsItems as WebhookWorkflowJobInProgressPropWorkflowJobAllof1PropStepsItems,
     )
-    from .group_1166 import (
+    from .group_1173 import (
         WebhookWorkflowJobQueued as WebhookWorkflowJobQueued,
         WebhookWorkflowJobQueuedPropWorkflowJob as WebhookWorkflowJobQueuedPropWorkflowJob,
         WebhookWorkflowJobQueuedPropWorkflowJobPropStepsItems as WebhookWorkflowJobQueuedPropWorkflowJobPropStepsItems,
     )
-    from .group_1167 import (
+    from .group_1174 import (
         WebhookWorkflowJobWaiting as WebhookWorkflowJobWaiting,
         WebhookWorkflowJobWaitingPropWorkflowJob as WebhookWorkflowJobWaitingPropWorkflowJob,
         WebhookWorkflowJobWaitingPropWorkflowJobPropStepsItems as WebhookWorkflowJobWaitingPropWorkflowJobPropStepsItems,
     )
-    from .group_1168 import (
+    from .group_1175 import (
         WebhookWorkflowRunCompleted as WebhookWorkflowRunCompleted,
         WebhookWorkflowRunCompletedPropWorkflowRun as WebhookWorkflowRunCompletedPropWorkflowRun,
         WebhookWorkflowRunCompletedPropWorkflowRunPropActor as WebhookWorkflowRunCompletedPropWorkflowRunPropActor,
@@ -5022,7 +5050,7 @@ if TYPE_CHECKING or is_lazy_disabled():
         WebhookWorkflowRunCompletedPropWorkflowRunPropRepositoryPropOwner as WebhookWorkflowRunCompletedPropWorkflowRunPropRepositoryPropOwner,
         WebhookWorkflowRunCompletedPropWorkflowRunPropTriggeringActor as WebhookWorkflowRunCompletedPropWorkflowRunPropTriggeringActor,
     )
-    from .group_1169 import (
+    from .group_1176 import (
         WebhookWorkflowRunInProgress as WebhookWorkflowRunInProgress,
         WebhookWorkflowRunInProgressPropWorkflowRun as WebhookWorkflowRunInProgressPropWorkflowRun,
         WebhookWorkflowRunInProgressPropWorkflowRunPropActor as WebhookWorkflowRunInProgressPropWorkflowRunPropActor,
@@ -5041,7 +5069,7 @@ if TYPE_CHECKING or is_lazy_disabled():
         WebhookWorkflowRunInProgressPropWorkflowRunPropRepositoryPropOwner as WebhookWorkflowRunInProgressPropWorkflowRunPropRepositoryPropOwner,
         WebhookWorkflowRunInProgressPropWorkflowRunPropTriggeringActor as WebhookWorkflowRunInProgressPropWorkflowRunPropTriggeringActor,
     )
-    from .group_1170 import (
+    from .group_1177 import (
         WebhookWorkflowRunRequested as WebhookWorkflowRunRequested,
         WebhookWorkflowRunRequestedPropWorkflowRun as WebhookWorkflowRunRequestedPropWorkflowRun,
         WebhookWorkflowRunRequestedPropWorkflowRunPropActor as WebhookWorkflowRunRequestedPropWorkflowRunPropActor,
@@ -5060,7 +5088,7 @@ if TYPE_CHECKING or is_lazy_disabled():
         WebhookWorkflowRunRequestedPropWorkflowRunPropRepositoryPropOwner as WebhookWorkflowRunRequestedPropWorkflowRunPropRepositoryPropOwner,
         WebhookWorkflowRunRequestedPropWorkflowRunPropTriggeringActor as WebhookWorkflowRunRequestedPropWorkflowRunPropTriggeringActor,
     )
-    from .group_1171 import (
+    from .group_1178 import (
         AgentsAutomationsGetResponse200Items as AgentsAutomationsGetResponse200Items,
         AgentsAutomationsGetResponse200ItemsPropCreatedBy as AgentsAutomationsGetResponse200ItemsPropCreatedBy,
         AgentsAutomationsGetResponse200ItemsPropRepository as AgentsAutomationsGetResponse200ItemsPropRepository,
@@ -5099,215 +5127,215 @@ if TYPE_CHECKING or is_lazy_disabled():
         AgentsAutomationsGetResponse200ItemsPropTriggersPropSubIssueAdded as AgentsAutomationsGetResponse200ItemsPropTriggersPropSubIssueAdded,
         AgentsAutomationsGetResponse200ItemsPropTriggersPropWorkflowRun as AgentsAutomationsGetResponse200ItemsPropTriggersPropWorkflowRun,
     )
-    from .group_1172 import (
+    from .group_1179 import (
         AgentsAutomationsGetResponse400 as AgentsAutomationsGetResponse400,
         AgentsAutomationsGetResponse400PropErrorsItems as AgentsAutomationsGetResponse400PropErrorsItems,
     )
-    from .group_1173 import (
+    from .group_1180 import (
         AgentsAutomationsGetResponse401 as AgentsAutomationsGetResponse401,
         AgentsAutomationsGetResponse401PropErrorsItems as AgentsAutomationsGetResponse401PropErrorsItems,
     )
-    from .group_1174 import (
+    from .group_1181 import (
         AgentsReposOwnerRepoAutomationTagsGetResponse200 as AgentsReposOwnerRepoAutomationTagsGetResponse200,
         AgentsReposOwnerRepoAutomationTagsGetResponse200PropTagsItems as AgentsReposOwnerRepoAutomationTagsGetResponse200PropTagsItems,
     )
-    from .group_1175 import (
+    from .group_1182 import (
         AgentsReposOwnerRepoAutomationTagsGetResponse400 as AgentsReposOwnerRepoAutomationTagsGetResponse400,
         AgentsReposOwnerRepoAutomationTagsGetResponse400PropErrorsItems as AgentsReposOwnerRepoAutomationTagsGetResponse400PropErrorsItems,
     )
-    from .group_1176 import (
+    from .group_1183 import (
         AgentsReposOwnerRepoAutomationTagsGetResponse401 as AgentsReposOwnerRepoAutomationTagsGetResponse401,
         AgentsReposOwnerRepoAutomationTagsGetResponse401PropErrorsItems as AgentsReposOwnerRepoAutomationTagsGetResponse401PropErrorsItems,
     )
-    from .group_1177 import (
+    from .group_1184 import (
         AgentsReposOwnerRepoAutomationTagsGetResponse403 as AgentsReposOwnerRepoAutomationTagsGetResponse403,
         AgentsReposOwnerRepoAutomationTagsGetResponse403PropErrorsItems as AgentsReposOwnerRepoAutomationTagsGetResponse403PropErrorsItems,
     )
-    from .group_1178 import (
+    from .group_1185 import (
         AgentsReposOwnerRepoAutomationTagsGetResponse404 as AgentsReposOwnerRepoAutomationTagsGetResponse404,
         AgentsReposOwnerRepoAutomationTagsGetResponse404PropErrorsItems as AgentsReposOwnerRepoAutomationTagsGetResponse404PropErrorsItems,
     )
-    from .group_1179 import (
+    from .group_1186 import (
         AgentsReposOwnerRepoAutomationTagsGetResponse408 as AgentsReposOwnerRepoAutomationTagsGetResponse408,
         AgentsReposOwnerRepoAutomationTagsGetResponse408PropErrorsItems as AgentsReposOwnerRepoAutomationTagsGetResponse408PropErrorsItems,
     )
-    from .group_1180 import (
+    from .group_1187 import (
         AgentsReposOwnerRepoAutomationTagsGetResponse422 as AgentsReposOwnerRepoAutomationTagsGetResponse422,
         AgentsReposOwnerRepoAutomationTagsGetResponse422PropErrorsItems as AgentsReposOwnerRepoAutomationTagsGetResponse422PropErrorsItems,
     )
-    from .group_1181 import (
+    from .group_1188 import (
         AgentsReposOwnerRepoAutomationTagsGetResponse429 as AgentsReposOwnerRepoAutomationTagsGetResponse429,
         AgentsReposOwnerRepoAutomationTagsGetResponse429PropErrorsItems as AgentsReposOwnerRepoAutomationTagsGetResponse429PropErrorsItems,
     )
-    from .group_1182 import (
+    from .group_1189 import (
         AgentsReposOwnerRepoAutomationTagsGetResponse503 as AgentsReposOwnerRepoAutomationTagsGetResponse503,
         AgentsReposOwnerRepoAutomationTagsGetResponse503PropErrorsItems as AgentsReposOwnerRepoAutomationTagsGetResponse503PropErrorsItems,
     )
-    from .group_1183 import (
+    from .group_1190 import (
         AgentsReposOwnerRepoAutomationTagsPostBody as AgentsReposOwnerRepoAutomationTagsPostBody,
     )
-    from .group_1184 import (
+    from .group_1191 import (
         AgentsReposOwnerRepoAutomationTagsPostResponse201 as AgentsReposOwnerRepoAutomationTagsPostResponse201,
     )
-    from .group_1185 import (
+    from .group_1192 import (
         AgentsReposOwnerRepoAutomationTagsPostResponse400 as AgentsReposOwnerRepoAutomationTagsPostResponse400,
         AgentsReposOwnerRepoAutomationTagsPostResponse400PropErrorsItems as AgentsReposOwnerRepoAutomationTagsPostResponse400PropErrorsItems,
     )
-    from .group_1186 import (
+    from .group_1193 import (
         AgentsReposOwnerRepoAutomationTagsPostResponse401 as AgentsReposOwnerRepoAutomationTagsPostResponse401,
         AgentsReposOwnerRepoAutomationTagsPostResponse401PropErrorsItems as AgentsReposOwnerRepoAutomationTagsPostResponse401PropErrorsItems,
     )
-    from .group_1187 import (
+    from .group_1194 import (
         AgentsReposOwnerRepoAutomationTagsPostResponse403 as AgentsReposOwnerRepoAutomationTagsPostResponse403,
         AgentsReposOwnerRepoAutomationTagsPostResponse403PropErrorsItems as AgentsReposOwnerRepoAutomationTagsPostResponse403PropErrorsItems,
     )
-    from .group_1188 import (
+    from .group_1195 import (
         AgentsReposOwnerRepoAutomationTagsPostResponse404 as AgentsReposOwnerRepoAutomationTagsPostResponse404,
         AgentsReposOwnerRepoAutomationTagsPostResponse404PropErrorsItems as AgentsReposOwnerRepoAutomationTagsPostResponse404PropErrorsItems,
     )
-    from .group_1189 import (
+    from .group_1196 import (
         AgentsReposOwnerRepoAutomationTagsPostResponse408 as AgentsReposOwnerRepoAutomationTagsPostResponse408,
         AgentsReposOwnerRepoAutomationTagsPostResponse408PropErrorsItems as AgentsReposOwnerRepoAutomationTagsPostResponse408PropErrorsItems,
     )
-    from .group_1190 import (
+    from .group_1197 import (
         AgentsReposOwnerRepoAutomationTagsPostResponse409 as AgentsReposOwnerRepoAutomationTagsPostResponse409,
     )
-    from .group_1191 import (
+    from .group_1198 import (
         AgentsReposOwnerRepoAutomationTagsPostResponse422 as AgentsReposOwnerRepoAutomationTagsPostResponse422,
         AgentsReposOwnerRepoAutomationTagsPostResponse422PropErrorsItems as AgentsReposOwnerRepoAutomationTagsPostResponse422PropErrorsItems,
     )
-    from .group_1192 import (
+    from .group_1199 import (
         AgentsReposOwnerRepoAutomationTagsPostResponse429 as AgentsReposOwnerRepoAutomationTagsPostResponse429,
         AgentsReposOwnerRepoAutomationTagsPostResponse429PropErrorsItems as AgentsReposOwnerRepoAutomationTagsPostResponse429PropErrorsItems,
     )
-    from .group_1193 import (
+    from .group_1200 import (
         AgentsReposOwnerRepoAutomationTagsPostResponse500 as AgentsReposOwnerRepoAutomationTagsPostResponse500,
         AgentsReposOwnerRepoAutomationTagsPostResponse500PropErrorsItems as AgentsReposOwnerRepoAutomationTagsPostResponse500PropErrorsItems,
     )
-    from .group_1194 import (
+    from .group_1201 import (
         AgentsReposOwnerRepoAutomationTagsPostResponse503 as AgentsReposOwnerRepoAutomationTagsPostResponse503,
         AgentsReposOwnerRepoAutomationTagsPostResponse503PropErrorsItems as AgentsReposOwnerRepoAutomationTagsPostResponse503PropErrorsItems,
     )
-    from .group_1195 import (
+    from .group_1202 import (
         AgentsReposOwnerRepoAutomationTagsTagIdGetResponse200 as AgentsReposOwnerRepoAutomationTagsTagIdGetResponse200,
     )
-    from .group_1196 import (
+    from .group_1203 import (
         AgentsReposOwnerRepoAutomationTagsTagIdGetResponse400 as AgentsReposOwnerRepoAutomationTagsTagIdGetResponse400,
         AgentsReposOwnerRepoAutomationTagsTagIdGetResponse400PropErrorsItems as AgentsReposOwnerRepoAutomationTagsTagIdGetResponse400PropErrorsItems,
     )
-    from .group_1197 import (
+    from .group_1204 import (
         AgentsReposOwnerRepoAutomationTagsTagIdGetResponse401 as AgentsReposOwnerRepoAutomationTagsTagIdGetResponse401,
         AgentsReposOwnerRepoAutomationTagsTagIdGetResponse401PropErrorsItems as AgentsReposOwnerRepoAutomationTagsTagIdGetResponse401PropErrorsItems,
     )
-    from .group_1198 import (
+    from .group_1205 import (
         AgentsReposOwnerRepoAutomationTagsTagIdGetResponse403 as AgentsReposOwnerRepoAutomationTagsTagIdGetResponse403,
         AgentsReposOwnerRepoAutomationTagsTagIdGetResponse403PropErrorsItems as AgentsReposOwnerRepoAutomationTagsTagIdGetResponse403PropErrorsItems,
     )
-    from .group_1199 import (
+    from .group_1206 import (
         AgentsReposOwnerRepoAutomationTagsTagIdGetResponse404 as AgentsReposOwnerRepoAutomationTagsTagIdGetResponse404,
         AgentsReposOwnerRepoAutomationTagsTagIdGetResponse404PropErrorsItems as AgentsReposOwnerRepoAutomationTagsTagIdGetResponse404PropErrorsItems,
     )
-    from .group_1200 import (
+    from .group_1207 import (
         AgentsReposOwnerRepoAutomationTagsTagIdGetResponse408 as AgentsReposOwnerRepoAutomationTagsTagIdGetResponse408,
         AgentsReposOwnerRepoAutomationTagsTagIdGetResponse408PropErrorsItems as AgentsReposOwnerRepoAutomationTagsTagIdGetResponse408PropErrorsItems,
     )
-    from .group_1201 import (
+    from .group_1208 import (
         AgentsReposOwnerRepoAutomationTagsTagIdGetResponse422 as AgentsReposOwnerRepoAutomationTagsTagIdGetResponse422,
         AgentsReposOwnerRepoAutomationTagsTagIdGetResponse422PropErrorsItems as AgentsReposOwnerRepoAutomationTagsTagIdGetResponse422PropErrorsItems,
     )
-    from .group_1202 import (
+    from .group_1209 import (
         AgentsReposOwnerRepoAutomationTagsTagIdGetResponse429 as AgentsReposOwnerRepoAutomationTagsTagIdGetResponse429,
         AgentsReposOwnerRepoAutomationTagsTagIdGetResponse429PropErrorsItems as AgentsReposOwnerRepoAutomationTagsTagIdGetResponse429PropErrorsItems,
     )
-    from .group_1203 import (
+    from .group_1210 import (
         AgentsReposOwnerRepoAutomationTagsTagIdGetResponse503 as AgentsReposOwnerRepoAutomationTagsTagIdGetResponse503,
         AgentsReposOwnerRepoAutomationTagsTagIdGetResponse503PropErrorsItems as AgentsReposOwnerRepoAutomationTagsTagIdGetResponse503PropErrorsItems,
     )
-    from .group_1204 import (
+    from .group_1211 import (
         AgentsReposOwnerRepoAutomationTagsTagIdDeleteResponse400 as AgentsReposOwnerRepoAutomationTagsTagIdDeleteResponse400,
         AgentsReposOwnerRepoAutomationTagsTagIdDeleteResponse400PropErrorsItems as AgentsReposOwnerRepoAutomationTagsTagIdDeleteResponse400PropErrorsItems,
     )
-    from .group_1205 import (
+    from .group_1212 import (
         AgentsReposOwnerRepoAutomationTagsTagIdDeleteResponse401 as AgentsReposOwnerRepoAutomationTagsTagIdDeleteResponse401,
         AgentsReposOwnerRepoAutomationTagsTagIdDeleteResponse401PropErrorsItems as AgentsReposOwnerRepoAutomationTagsTagIdDeleteResponse401PropErrorsItems,
     )
-    from .group_1206 import (
+    from .group_1213 import (
         AgentsReposOwnerRepoAutomationTagsTagIdDeleteResponse403 as AgentsReposOwnerRepoAutomationTagsTagIdDeleteResponse403,
         AgentsReposOwnerRepoAutomationTagsTagIdDeleteResponse403PropErrorsItems as AgentsReposOwnerRepoAutomationTagsTagIdDeleteResponse403PropErrorsItems,
     )
-    from .group_1207 import (
+    from .group_1214 import (
         AgentsReposOwnerRepoAutomationTagsTagIdDeleteResponse404 as AgentsReposOwnerRepoAutomationTagsTagIdDeleteResponse404,
         AgentsReposOwnerRepoAutomationTagsTagIdDeleteResponse404PropErrorsItems as AgentsReposOwnerRepoAutomationTagsTagIdDeleteResponse404PropErrorsItems,
     )
-    from .group_1208 import (
+    from .group_1215 import (
         AgentsReposOwnerRepoAutomationTagsTagIdDeleteResponse408 as AgentsReposOwnerRepoAutomationTagsTagIdDeleteResponse408,
         AgentsReposOwnerRepoAutomationTagsTagIdDeleteResponse408PropErrorsItems as AgentsReposOwnerRepoAutomationTagsTagIdDeleteResponse408PropErrorsItems,
     )
-    from .group_1209 import (
+    from .group_1216 import (
         AgentsReposOwnerRepoAutomationTagsTagIdDeleteResponse409 as AgentsReposOwnerRepoAutomationTagsTagIdDeleteResponse409,
     )
-    from .group_1210 import (
+    from .group_1217 import (
         AgentsReposOwnerRepoAutomationTagsTagIdDeleteResponse422 as AgentsReposOwnerRepoAutomationTagsTagIdDeleteResponse422,
         AgentsReposOwnerRepoAutomationTagsTagIdDeleteResponse422PropErrorsItems as AgentsReposOwnerRepoAutomationTagsTagIdDeleteResponse422PropErrorsItems,
     )
-    from .group_1211 import (
+    from .group_1218 import (
         AgentsReposOwnerRepoAutomationTagsTagIdDeleteResponse429 as AgentsReposOwnerRepoAutomationTagsTagIdDeleteResponse429,
         AgentsReposOwnerRepoAutomationTagsTagIdDeleteResponse429PropErrorsItems as AgentsReposOwnerRepoAutomationTagsTagIdDeleteResponse429PropErrorsItems,
     )
-    from .group_1212 import (
+    from .group_1219 import (
         AgentsReposOwnerRepoAutomationTagsTagIdDeleteResponse500 as AgentsReposOwnerRepoAutomationTagsTagIdDeleteResponse500,
         AgentsReposOwnerRepoAutomationTagsTagIdDeleteResponse500PropErrorsItems as AgentsReposOwnerRepoAutomationTagsTagIdDeleteResponse500PropErrorsItems,
     )
-    from .group_1213 import (
+    from .group_1220 import (
         AgentsReposOwnerRepoAutomationTagsTagIdDeleteResponse503 as AgentsReposOwnerRepoAutomationTagsTagIdDeleteResponse503,
         AgentsReposOwnerRepoAutomationTagsTagIdDeleteResponse503PropErrorsItems as AgentsReposOwnerRepoAutomationTagsTagIdDeleteResponse503PropErrorsItems,
     )
-    from .group_1214 import (
+    from .group_1221 import (
         AgentsReposOwnerRepoAutomationTagsTagIdPatchBody as AgentsReposOwnerRepoAutomationTagsTagIdPatchBody,
     )
-    from .group_1215 import (
+    from .group_1222 import (
         AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse200 as AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse200,
     )
-    from .group_1216 import (
+    from .group_1223 import (
         AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse400 as AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse400,
         AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse400PropErrorsItems as AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse400PropErrorsItems,
     )
-    from .group_1217 import (
+    from .group_1224 import (
         AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse401 as AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse401,
         AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse401PropErrorsItems as AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse401PropErrorsItems,
     )
-    from .group_1218 import (
+    from .group_1225 import (
         AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse403 as AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse403,
         AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse403PropErrorsItems as AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse403PropErrorsItems,
     )
-    from .group_1219 import (
+    from .group_1226 import (
         AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse404 as AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse404,
         AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse404PropErrorsItems as AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse404PropErrorsItems,
     )
-    from .group_1220 import (
+    from .group_1227 import (
         AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse408 as AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse408,
         AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse408PropErrorsItems as AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse408PropErrorsItems,
     )
-    from .group_1221 import (
+    from .group_1228 import (
         AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse409 as AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse409,
     )
-    from .group_1222 import (
+    from .group_1229 import (
         AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse422 as AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse422,
         AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse422PropErrorsItems as AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse422PropErrorsItems,
     )
-    from .group_1223 import (
+    from .group_1230 import (
         AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse429 as AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse429,
         AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse429PropErrorsItems as AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse429PropErrorsItems,
     )
-    from .group_1224 import (
+    from .group_1231 import (
         AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse500 as AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse500,
         AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse500PropErrorsItems as AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse500PropErrorsItems,
     )
-    from .group_1225 import (
+    from .group_1232 import (
         AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse503 as AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse503,
         AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse503PropErrorsItems as AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse503PropErrorsItems,
     )
-    from .group_1226 import (
+    from .group_1233 import (
         AgentsReposOwnerRepoAutomationsGetResponse200 as AgentsReposOwnerRepoAutomationsGetResponse200,
         AgentsReposOwnerRepoAutomationsGetResponse200PropAutomationsItems as AgentsReposOwnerRepoAutomationsGetResponse200PropAutomationsItems,
         AgentsReposOwnerRepoAutomationsGetResponse200PropAutomationsItemsPropCreatedBy as AgentsReposOwnerRepoAutomationsGetResponse200PropAutomationsItemsPropCreatedBy,
@@ -5346,39 +5374,39 @@ if TYPE_CHECKING or is_lazy_disabled():
         AgentsReposOwnerRepoAutomationsGetResponse200PropAutomationsItemsPropTriggersPropSubIssueAdded as AgentsReposOwnerRepoAutomationsGetResponse200PropAutomationsItemsPropTriggersPropSubIssueAdded,
         AgentsReposOwnerRepoAutomationsGetResponse200PropAutomationsItemsPropTriggersPropWorkflowRun as AgentsReposOwnerRepoAutomationsGetResponse200PropAutomationsItemsPropTriggersPropWorkflowRun,
     )
-    from .group_1227 import (
+    from .group_1234 import (
         AgentsReposOwnerRepoAutomationsGetResponse400 as AgentsReposOwnerRepoAutomationsGetResponse400,
         AgentsReposOwnerRepoAutomationsGetResponse400PropErrorsItems as AgentsReposOwnerRepoAutomationsGetResponse400PropErrorsItems,
     )
-    from .group_1228 import (
+    from .group_1235 import (
         AgentsReposOwnerRepoAutomationsGetResponse401 as AgentsReposOwnerRepoAutomationsGetResponse401,
         AgentsReposOwnerRepoAutomationsGetResponse401PropErrorsItems as AgentsReposOwnerRepoAutomationsGetResponse401PropErrorsItems,
     )
-    from .group_1229 import (
+    from .group_1236 import (
         AgentsReposOwnerRepoAutomationsGetResponse403 as AgentsReposOwnerRepoAutomationsGetResponse403,
         AgentsReposOwnerRepoAutomationsGetResponse403PropErrorsItems as AgentsReposOwnerRepoAutomationsGetResponse403PropErrorsItems,
     )
-    from .group_1230 import (
+    from .group_1237 import (
         AgentsReposOwnerRepoAutomationsGetResponse404 as AgentsReposOwnerRepoAutomationsGetResponse404,
         AgentsReposOwnerRepoAutomationsGetResponse404PropErrorsItems as AgentsReposOwnerRepoAutomationsGetResponse404PropErrorsItems,
     )
-    from .group_1231 import (
+    from .group_1238 import (
         AgentsReposOwnerRepoAutomationsGetResponse408 as AgentsReposOwnerRepoAutomationsGetResponse408,
         AgentsReposOwnerRepoAutomationsGetResponse408PropErrorsItems as AgentsReposOwnerRepoAutomationsGetResponse408PropErrorsItems,
     )
-    from .group_1232 import (
+    from .group_1239 import (
         AgentsReposOwnerRepoAutomationsGetResponse422 as AgentsReposOwnerRepoAutomationsGetResponse422,
         AgentsReposOwnerRepoAutomationsGetResponse422PropErrorsItems as AgentsReposOwnerRepoAutomationsGetResponse422PropErrorsItems,
     )
-    from .group_1233 import (
+    from .group_1240 import (
         AgentsReposOwnerRepoAutomationsGetResponse429 as AgentsReposOwnerRepoAutomationsGetResponse429,
         AgentsReposOwnerRepoAutomationsGetResponse429PropErrorsItems as AgentsReposOwnerRepoAutomationsGetResponse429PropErrorsItems,
     )
-    from .group_1234 import (
+    from .group_1241 import (
         AgentsReposOwnerRepoAutomationsGetResponse503 as AgentsReposOwnerRepoAutomationsGetResponse503,
         AgentsReposOwnerRepoAutomationsGetResponse503PropErrorsItems as AgentsReposOwnerRepoAutomationsGetResponse503PropErrorsItems,
     )
-    from .group_1235 import (
+    from .group_1242 import (
         AgentsReposOwnerRepoAutomationsPostBody as AgentsReposOwnerRepoAutomationsPostBody,
         AgentsReposOwnerRepoAutomationsPostBodyPropTriggers as AgentsReposOwnerRepoAutomationsPostBodyPropTriggers,
         AgentsReposOwnerRepoAutomationsPostBodyPropTriggersPropAutomationCompleted as AgentsReposOwnerRepoAutomationsPostBodyPropTriggersPropAutomationCompleted,
@@ -5415,7 +5443,7 @@ if TYPE_CHECKING or is_lazy_disabled():
         AgentsReposOwnerRepoAutomationsPostBodyPropTriggersPropSubIssueAdded as AgentsReposOwnerRepoAutomationsPostBodyPropTriggersPropSubIssueAdded,
         AgentsReposOwnerRepoAutomationsPostBodyPropTriggersPropWorkflowRun as AgentsReposOwnerRepoAutomationsPostBodyPropTriggersPropWorkflowRun,
     )
-    from .group_1236 import (
+    from .group_1243 import (
         AgentsReposOwnerRepoAutomationsPostResponse201 as AgentsReposOwnerRepoAutomationsPostResponse201,
         AgentsReposOwnerRepoAutomationsPostResponse201PropCreatedBy as AgentsReposOwnerRepoAutomationsPostResponse201PropCreatedBy,
         AgentsReposOwnerRepoAutomationsPostResponse201PropTriggers as AgentsReposOwnerRepoAutomationsPostResponse201PropTriggers,
@@ -5453,42 +5481,42 @@ if TYPE_CHECKING or is_lazy_disabled():
         AgentsReposOwnerRepoAutomationsPostResponse201PropTriggersPropSubIssueAdded as AgentsReposOwnerRepoAutomationsPostResponse201PropTriggersPropSubIssueAdded,
         AgentsReposOwnerRepoAutomationsPostResponse201PropTriggersPropWorkflowRun as AgentsReposOwnerRepoAutomationsPostResponse201PropTriggersPropWorkflowRun,
     )
-    from .group_1237 import (
+    from .group_1244 import (
         AgentsReposOwnerRepoAutomationsPostResponse400 as AgentsReposOwnerRepoAutomationsPostResponse400,
         AgentsReposOwnerRepoAutomationsPostResponse400PropErrorsItems as AgentsReposOwnerRepoAutomationsPostResponse400PropErrorsItems,
     )
-    from .group_1238 import (
+    from .group_1245 import (
         AgentsReposOwnerRepoAutomationsPostResponse401 as AgentsReposOwnerRepoAutomationsPostResponse401,
         AgentsReposOwnerRepoAutomationsPostResponse401PropErrorsItems as AgentsReposOwnerRepoAutomationsPostResponse401PropErrorsItems,
     )
-    from .group_1239 import (
+    from .group_1246 import (
         AgentsReposOwnerRepoAutomationsPostResponse403 as AgentsReposOwnerRepoAutomationsPostResponse403,
         AgentsReposOwnerRepoAutomationsPostResponse403PropErrorsItems as AgentsReposOwnerRepoAutomationsPostResponse403PropErrorsItems,
     )
-    from .group_1240 import (
+    from .group_1247 import (
         AgentsReposOwnerRepoAutomationsPostResponse404 as AgentsReposOwnerRepoAutomationsPostResponse404,
         AgentsReposOwnerRepoAutomationsPostResponse404PropErrorsItems as AgentsReposOwnerRepoAutomationsPostResponse404PropErrorsItems,
     )
-    from .group_1241 import (
+    from .group_1248 import (
         AgentsReposOwnerRepoAutomationsPostResponse422 as AgentsReposOwnerRepoAutomationsPostResponse422,
         AgentsReposOwnerRepoAutomationsPostResponse422PropErrorsItems as AgentsReposOwnerRepoAutomationsPostResponse422PropErrorsItems,
     )
-    from .group_1242 import (
+    from .group_1249 import (
         AgentsReposOwnerRepoAutomationsAvailableToolsGetResponse200 as AgentsReposOwnerRepoAutomationsAvailableToolsGetResponse200,
         AgentsReposOwnerRepoAutomationsAvailableToolsGetResponse200PropMcpServersItems as AgentsReposOwnerRepoAutomationsAvailableToolsGetResponse200PropMcpServersItems,
         AgentsReposOwnerRepoAutomationsAvailableToolsGetResponse200PropMcpServersItemsPropToolsItems as AgentsReposOwnerRepoAutomationsAvailableToolsGetResponse200PropMcpServersItemsPropToolsItems,
         AgentsReposOwnerRepoAutomationsAvailableToolsGetResponse200PropToolGroupsItems as AgentsReposOwnerRepoAutomationsAvailableToolsGetResponse200PropToolGroupsItems,
         AgentsReposOwnerRepoAutomationsAvailableToolsGetResponse200PropToolGroupsItemsPropToolsItems as AgentsReposOwnerRepoAutomationsAvailableToolsGetResponse200PropToolGroupsItemsPropToolsItems,
     )
-    from .group_1243 import (
+    from .group_1250 import (
         AgentsReposOwnerRepoAutomationsAvailableToolsGetResponse401 as AgentsReposOwnerRepoAutomationsAvailableToolsGetResponse401,
         AgentsReposOwnerRepoAutomationsAvailableToolsGetResponse401PropErrorsItems as AgentsReposOwnerRepoAutomationsAvailableToolsGetResponse401PropErrorsItems,
     )
-    from .group_1244 import (
+    from .group_1251 import (
         AgentsReposOwnerRepoAutomationsAvailableToolsGetResponse404 as AgentsReposOwnerRepoAutomationsAvailableToolsGetResponse404,
         AgentsReposOwnerRepoAutomationsAvailableToolsGetResponse404PropErrorsItems as AgentsReposOwnerRepoAutomationsAvailableToolsGetResponse404PropErrorsItems,
     )
-    from .group_1245 import (
+    from .group_1252 import (
         AgentsReposOwnerRepoAutomationsAvailableTriggersGetResponse200Items as AgentsReposOwnerRepoAutomationsAvailableTriggersGetResponse200Items,
         AgentsReposOwnerRepoAutomationsAvailableTriggersGetResponse200ItemsPropFieldsItems as AgentsReposOwnerRepoAutomationsAvailableTriggersGetResponse200ItemsPropFieldsItems,
         AgentsReposOwnerRepoAutomationsAvailableTriggersGetResponse200ItemsPropFieldsItemsPropSchemaOneof0 as AgentsReposOwnerRepoAutomationsAvailableTriggersGetResponse200ItemsPropFieldsItemsPropSchemaOneof0,
@@ -5496,30 +5524,30 @@ if TYPE_CHECKING or is_lazy_disabled():
         AgentsReposOwnerRepoAutomationsAvailableTriggersGetResponse200ItemsPropFieldsItemsPropSchemaOneof1PropItems as AgentsReposOwnerRepoAutomationsAvailableTriggersGetResponse200ItemsPropFieldsItemsPropSchemaOneof1PropItems,
         AgentsReposOwnerRepoAutomationsAvailableTriggersGetResponse200ItemsPropFieldsItemsPropSchemaOneof2 as AgentsReposOwnerRepoAutomationsAvailableTriggersGetResponse200ItemsPropFieldsItemsPropSchemaOneof2,
     )
-    from .group_1246 import (
+    from .group_1253 import (
         AgentsReposOwnerRepoAutomationsAvailableTriggersGetResponse401 as AgentsReposOwnerRepoAutomationsAvailableTriggersGetResponse401,
         AgentsReposOwnerRepoAutomationsAvailableTriggersGetResponse401PropErrorsItems as AgentsReposOwnerRepoAutomationsAvailableTriggersGetResponse401PropErrorsItems,
     )
-    from .group_1247 import (
+    from .group_1254 import (
         AgentsReposOwnerRepoAutomationsAvailableTriggersGetResponse404 as AgentsReposOwnerRepoAutomationsAvailableTriggersGetResponse404,
         AgentsReposOwnerRepoAutomationsAvailableTriggersGetResponse404PropErrorsItems as AgentsReposOwnerRepoAutomationsAvailableTriggersGetResponse404PropErrorsItems,
     )
-    from .group_1248 import (
+    from .group_1255 import (
         AgentsReposOwnerRepoAutomationsConfigurationGetResponse200 as AgentsReposOwnerRepoAutomationsConfigurationGetResponse200,
     )
-    from .group_1249 import (
+    from .group_1256 import (
         AgentsReposOwnerRepoAutomationsConfigurationGetResponse401 as AgentsReposOwnerRepoAutomationsConfigurationGetResponse401,
         AgentsReposOwnerRepoAutomationsConfigurationGetResponse401PropErrorsItems as AgentsReposOwnerRepoAutomationsConfigurationGetResponse401PropErrorsItems,
     )
-    from .group_1250 import (
+    from .group_1257 import (
         AgentsReposOwnerRepoAutomationsConfigurationGetResponse404 as AgentsReposOwnerRepoAutomationsConfigurationGetResponse404,
         AgentsReposOwnerRepoAutomationsConfigurationGetResponse404PropErrorsItems as AgentsReposOwnerRepoAutomationsConfigurationGetResponse404PropErrorsItems,
     )
-    from .group_1251 import (
+    from .group_1258 import (
         AgentsReposOwnerRepoAutomationsConfigurationGetResponse503 as AgentsReposOwnerRepoAutomationsConfigurationGetResponse503,
         AgentsReposOwnerRepoAutomationsConfigurationGetResponse503PropErrorsItems as AgentsReposOwnerRepoAutomationsConfigurationGetResponse503PropErrorsItems,
     )
-    from .group_1252 import (
+    from .group_1259 import (
         AgentsReposOwnerRepoAutomationsAutomationIdGetResponse200 as AgentsReposOwnerRepoAutomationsAutomationIdGetResponse200,
         AgentsReposOwnerRepoAutomationsAutomationIdGetResponse200PropCreatedBy as AgentsReposOwnerRepoAutomationsAutomationIdGetResponse200PropCreatedBy,
         AgentsReposOwnerRepoAutomationsAutomationIdGetResponse200PropTriggers as AgentsReposOwnerRepoAutomationsAutomationIdGetResponse200PropTriggers,
@@ -5557,55 +5585,55 @@ if TYPE_CHECKING or is_lazy_disabled():
         AgentsReposOwnerRepoAutomationsAutomationIdGetResponse200PropTriggersPropSubIssueAdded as AgentsReposOwnerRepoAutomationsAutomationIdGetResponse200PropTriggersPropSubIssueAdded,
         AgentsReposOwnerRepoAutomationsAutomationIdGetResponse200PropTriggersPropWorkflowRun as AgentsReposOwnerRepoAutomationsAutomationIdGetResponse200PropTriggersPropWorkflowRun,
     )
-    from .group_1253 import (
+    from .group_1260 import (
         AgentsReposOwnerRepoAutomationsAutomationIdGetResponse400 as AgentsReposOwnerRepoAutomationsAutomationIdGetResponse400,
         AgentsReposOwnerRepoAutomationsAutomationIdGetResponse400PropErrorsItems as AgentsReposOwnerRepoAutomationsAutomationIdGetResponse400PropErrorsItems,
     )
-    from .group_1254 import (
+    from .group_1261 import (
         AgentsReposOwnerRepoAutomationsAutomationIdGetResponse401 as AgentsReposOwnerRepoAutomationsAutomationIdGetResponse401,
         AgentsReposOwnerRepoAutomationsAutomationIdGetResponse401PropErrorsItems as AgentsReposOwnerRepoAutomationsAutomationIdGetResponse401PropErrorsItems,
     )
-    from .group_1255 import (
+    from .group_1262 import (
         AgentsReposOwnerRepoAutomationsAutomationIdGetResponse403 as AgentsReposOwnerRepoAutomationsAutomationIdGetResponse403,
         AgentsReposOwnerRepoAutomationsAutomationIdGetResponse403PropErrorsItems as AgentsReposOwnerRepoAutomationsAutomationIdGetResponse403PropErrorsItems,
     )
-    from .group_1256 import (
+    from .group_1263 import (
         AgentsReposOwnerRepoAutomationsAutomationIdGetResponse404 as AgentsReposOwnerRepoAutomationsAutomationIdGetResponse404,
         AgentsReposOwnerRepoAutomationsAutomationIdGetResponse404PropErrorsItems as AgentsReposOwnerRepoAutomationsAutomationIdGetResponse404PropErrorsItems,
     )
-    from .group_1257 import (
+    from .group_1264 import (
         AgentsReposOwnerRepoAutomationsAutomationIdGetResponse408 as AgentsReposOwnerRepoAutomationsAutomationIdGetResponse408,
         AgentsReposOwnerRepoAutomationsAutomationIdGetResponse408PropErrorsItems as AgentsReposOwnerRepoAutomationsAutomationIdGetResponse408PropErrorsItems,
     )
-    from .group_1258 import (
+    from .group_1265 import (
         AgentsReposOwnerRepoAutomationsAutomationIdGetResponse422 as AgentsReposOwnerRepoAutomationsAutomationIdGetResponse422,
         AgentsReposOwnerRepoAutomationsAutomationIdGetResponse422PropErrorsItems as AgentsReposOwnerRepoAutomationsAutomationIdGetResponse422PropErrorsItems,
     )
-    from .group_1259 import (
+    from .group_1266 import (
         AgentsReposOwnerRepoAutomationsAutomationIdGetResponse429 as AgentsReposOwnerRepoAutomationsAutomationIdGetResponse429,
         AgentsReposOwnerRepoAutomationsAutomationIdGetResponse429PropErrorsItems as AgentsReposOwnerRepoAutomationsAutomationIdGetResponse429PropErrorsItems,
     )
-    from .group_1260 import (
+    from .group_1267 import (
         AgentsReposOwnerRepoAutomationsAutomationIdGetResponse503 as AgentsReposOwnerRepoAutomationsAutomationIdGetResponse503,
         AgentsReposOwnerRepoAutomationsAutomationIdGetResponse503PropErrorsItems as AgentsReposOwnerRepoAutomationsAutomationIdGetResponse503PropErrorsItems,
     )
-    from .group_1261 import (
+    from .group_1268 import (
         AgentsReposOwnerRepoAutomationsAutomationIdDeleteResponse400 as AgentsReposOwnerRepoAutomationsAutomationIdDeleteResponse400,
         AgentsReposOwnerRepoAutomationsAutomationIdDeleteResponse400PropErrorsItems as AgentsReposOwnerRepoAutomationsAutomationIdDeleteResponse400PropErrorsItems,
     )
-    from .group_1262 import (
+    from .group_1269 import (
         AgentsReposOwnerRepoAutomationsAutomationIdDeleteResponse401 as AgentsReposOwnerRepoAutomationsAutomationIdDeleteResponse401,
         AgentsReposOwnerRepoAutomationsAutomationIdDeleteResponse401PropErrorsItems as AgentsReposOwnerRepoAutomationsAutomationIdDeleteResponse401PropErrorsItems,
     )
-    from .group_1263 import (
+    from .group_1270 import (
         AgentsReposOwnerRepoAutomationsAutomationIdDeleteResponse404 as AgentsReposOwnerRepoAutomationsAutomationIdDeleteResponse404,
         AgentsReposOwnerRepoAutomationsAutomationIdDeleteResponse404PropErrorsItems as AgentsReposOwnerRepoAutomationsAutomationIdDeleteResponse404PropErrorsItems,
     )
-    from .group_1264 import (
+    from .group_1271 import (
         AgentsReposOwnerRepoAutomationsAutomationIdDeleteResponse503 as AgentsReposOwnerRepoAutomationsAutomationIdDeleteResponse503,
         AgentsReposOwnerRepoAutomationsAutomationIdDeleteResponse503PropErrorsItems as AgentsReposOwnerRepoAutomationsAutomationIdDeleteResponse503PropErrorsItems,
     )
-    from .group_1265 import (
+    from .group_1272 import (
         AgentsReposOwnerRepoAutomationsAutomationIdPatchBody as AgentsReposOwnerRepoAutomationsAutomationIdPatchBody,
         AgentsReposOwnerRepoAutomationsAutomationIdPatchBodyPropTriggers as AgentsReposOwnerRepoAutomationsAutomationIdPatchBodyPropTriggers,
         AgentsReposOwnerRepoAutomationsAutomationIdPatchBodyPropTriggersPropAutomationCompleted as AgentsReposOwnerRepoAutomationsAutomationIdPatchBodyPropTriggersPropAutomationCompleted,
@@ -5642,7 +5670,7 @@ if TYPE_CHECKING or is_lazy_disabled():
         AgentsReposOwnerRepoAutomationsAutomationIdPatchBodyPropTriggersPropSubIssueAdded as AgentsReposOwnerRepoAutomationsAutomationIdPatchBodyPropTriggersPropSubIssueAdded,
         AgentsReposOwnerRepoAutomationsAutomationIdPatchBodyPropTriggersPropWorkflowRun as AgentsReposOwnerRepoAutomationsAutomationIdPatchBodyPropTriggersPropWorkflowRun,
     )
-    from .group_1266 import (
+    from .group_1273 import (
         AgentsReposOwnerRepoAutomationsAutomationIdPatchResponse200 as AgentsReposOwnerRepoAutomationsAutomationIdPatchResponse200,
         AgentsReposOwnerRepoAutomationsAutomationIdPatchResponse200PropCreatedBy as AgentsReposOwnerRepoAutomationsAutomationIdPatchResponse200PropCreatedBy,
         AgentsReposOwnerRepoAutomationsAutomationIdPatchResponse200PropTriggers as AgentsReposOwnerRepoAutomationsAutomationIdPatchResponse200PropTriggers,
@@ -5680,23 +5708,23 @@ if TYPE_CHECKING or is_lazy_disabled():
         AgentsReposOwnerRepoAutomationsAutomationIdPatchResponse200PropTriggersPropSubIssueAdded as AgentsReposOwnerRepoAutomationsAutomationIdPatchResponse200PropTriggersPropSubIssueAdded,
         AgentsReposOwnerRepoAutomationsAutomationIdPatchResponse200PropTriggersPropWorkflowRun as AgentsReposOwnerRepoAutomationsAutomationIdPatchResponse200PropTriggersPropWorkflowRun,
     )
-    from .group_1267 import (
+    from .group_1274 import (
         AgentsReposOwnerRepoAutomationsAutomationIdPatchResponse400 as AgentsReposOwnerRepoAutomationsAutomationIdPatchResponse400,
         AgentsReposOwnerRepoAutomationsAutomationIdPatchResponse400PropErrorsItems as AgentsReposOwnerRepoAutomationsAutomationIdPatchResponse400PropErrorsItems,
     )
-    from .group_1268 import (
+    from .group_1275 import (
         AgentsReposOwnerRepoAutomationsAutomationIdPatchResponse401 as AgentsReposOwnerRepoAutomationsAutomationIdPatchResponse401,
         AgentsReposOwnerRepoAutomationsAutomationIdPatchResponse401PropErrorsItems as AgentsReposOwnerRepoAutomationsAutomationIdPatchResponse401PropErrorsItems,
     )
-    from .group_1269 import (
+    from .group_1276 import (
         AgentsReposOwnerRepoAutomationsAutomationIdPatchResponse404 as AgentsReposOwnerRepoAutomationsAutomationIdPatchResponse404,
         AgentsReposOwnerRepoAutomationsAutomationIdPatchResponse404PropErrorsItems as AgentsReposOwnerRepoAutomationsAutomationIdPatchResponse404PropErrorsItems,
     )
-    from .group_1270 import (
+    from .group_1277 import (
         AgentsReposOwnerRepoAutomationsAutomationIdPatchResponse422 as AgentsReposOwnerRepoAutomationsAutomationIdPatchResponse422,
         AgentsReposOwnerRepoAutomationsAutomationIdPatchResponse422PropErrorsItems as AgentsReposOwnerRepoAutomationsAutomationIdPatchResponse422PropErrorsItems,
     )
-    from .group_1271 import (
+    from .group_1278 import (
         AgentsReposOwnerRepoAutomationsAutomationIdRevisionsGetResponse200 as AgentsReposOwnerRepoAutomationsAutomationIdRevisionsGetResponse200,
         AgentsReposOwnerRepoAutomationsAutomationIdRevisionsGetResponse200PropRevisionsItems as AgentsReposOwnerRepoAutomationsAutomationIdRevisionsGetResponse200PropRevisionsItems,
         AgentsReposOwnerRepoAutomationsAutomationIdRevisionsGetResponse200PropRevisionsItemsPropCreator as AgentsReposOwnerRepoAutomationsAutomationIdRevisionsGetResponse200PropRevisionsItemsPropCreator,
@@ -5738,25 +5766,25 @@ if TYPE_CHECKING or is_lazy_disabled():
         AgentsReposOwnerRepoAutomationsAutomationIdRevisionsGetResponse200PropRevisionsItemsPropSnapshotPropTriggersPropSubIssueAdded as AgentsReposOwnerRepoAutomationsAutomationIdRevisionsGetResponse200PropRevisionsItemsPropSnapshotPropTriggersPropSubIssueAdded,
         AgentsReposOwnerRepoAutomationsAutomationIdRevisionsGetResponse200PropRevisionsItemsPropSnapshotPropTriggersPropWorkflowRun as AgentsReposOwnerRepoAutomationsAutomationIdRevisionsGetResponse200PropRevisionsItemsPropSnapshotPropTriggersPropWorkflowRun,
     )
-    from .group_1272 import (
+    from .group_1279 import (
         AgentsReposOwnerRepoAutomationsAutomationIdRevisionsGetResponse200PropRevisionsItemsPropCreatorAllof0 as AgentsReposOwnerRepoAutomationsAutomationIdRevisionsGetResponse200PropRevisionsItemsPropCreatorAllof0,
     )
-    from .group_1273 import (
+    from .group_1280 import (
         AgentsReposOwnerRepoAutomationsAutomationIdRevisionsGetResponse200PropRevisionsItemsPropEditorAllof0 as AgentsReposOwnerRepoAutomationsAutomationIdRevisionsGetResponse200PropRevisionsItemsPropEditorAllof0,
     )
-    from .group_1274 import (
+    from .group_1281 import (
         AgentsReposOwnerRepoAutomationsAutomationIdRevisionsGetResponse400 as AgentsReposOwnerRepoAutomationsAutomationIdRevisionsGetResponse400,
         AgentsReposOwnerRepoAutomationsAutomationIdRevisionsGetResponse400PropErrorsItems as AgentsReposOwnerRepoAutomationsAutomationIdRevisionsGetResponse400PropErrorsItems,
     )
-    from .group_1275 import (
+    from .group_1282 import (
         AgentsReposOwnerRepoAutomationsAutomationIdRevisionsGetResponse401 as AgentsReposOwnerRepoAutomationsAutomationIdRevisionsGetResponse401,
         AgentsReposOwnerRepoAutomationsAutomationIdRevisionsGetResponse401PropErrorsItems as AgentsReposOwnerRepoAutomationsAutomationIdRevisionsGetResponse401PropErrorsItems,
     )
-    from .group_1276 import (
+    from .group_1283 import (
         AgentsReposOwnerRepoAutomationsAutomationIdRevisionsGetResponse404 as AgentsReposOwnerRepoAutomationsAutomationIdRevisionsGetResponse404,
         AgentsReposOwnerRepoAutomationsAutomationIdRevisionsGetResponse404PropErrorsItems as AgentsReposOwnerRepoAutomationsAutomationIdRevisionsGetResponse404PropErrorsItems,
     )
-    from .group_1277 import (
+    from .group_1284 import (
         AgentsReposOwnerRepoAutomationsAutomationIdRevisionsRevisionIdGetResponse200 as AgentsReposOwnerRepoAutomationsAutomationIdRevisionsRevisionIdGetResponse200,
         AgentsReposOwnerRepoAutomationsAutomationIdRevisionsRevisionIdGetResponse200PropCreator as AgentsReposOwnerRepoAutomationsAutomationIdRevisionsRevisionIdGetResponse200PropCreator,
         AgentsReposOwnerRepoAutomationsAutomationIdRevisionsRevisionIdGetResponse200PropEditor as AgentsReposOwnerRepoAutomationsAutomationIdRevisionsRevisionIdGetResponse200PropEditor,
@@ -5797,100 +5825,100 @@ if TYPE_CHECKING or is_lazy_disabled():
         AgentsReposOwnerRepoAutomationsAutomationIdRevisionsRevisionIdGetResponse200PropSnapshotPropTriggersPropSubIssueAdded as AgentsReposOwnerRepoAutomationsAutomationIdRevisionsRevisionIdGetResponse200PropSnapshotPropTriggersPropSubIssueAdded,
         AgentsReposOwnerRepoAutomationsAutomationIdRevisionsRevisionIdGetResponse200PropSnapshotPropTriggersPropWorkflowRun as AgentsReposOwnerRepoAutomationsAutomationIdRevisionsRevisionIdGetResponse200PropSnapshotPropTriggersPropWorkflowRun,
     )
-    from .group_1278 import (
+    from .group_1285 import (
         AgentsReposOwnerRepoAutomationsAutomationIdRevisionsRevisionIdGetResponse200PropCreatorAllof0 as AgentsReposOwnerRepoAutomationsAutomationIdRevisionsRevisionIdGetResponse200PropCreatorAllof0,
     )
-    from .group_1279 import (
+    from .group_1286 import (
         AgentsReposOwnerRepoAutomationsAutomationIdRevisionsRevisionIdGetResponse200PropEditorAllof0 as AgentsReposOwnerRepoAutomationsAutomationIdRevisionsRevisionIdGetResponse200PropEditorAllof0,
     )
-    from .group_1280 import (
+    from .group_1287 import (
         AgentsReposOwnerRepoAutomationsAutomationIdRevisionsRevisionIdGetResponse401 as AgentsReposOwnerRepoAutomationsAutomationIdRevisionsRevisionIdGetResponse401,
         AgentsReposOwnerRepoAutomationsAutomationIdRevisionsRevisionIdGetResponse401PropErrorsItems as AgentsReposOwnerRepoAutomationsAutomationIdRevisionsRevisionIdGetResponse401PropErrorsItems,
     )
-    from .group_1281 import (
+    from .group_1288 import (
         AgentsReposOwnerRepoAutomationsAutomationIdRevisionsRevisionIdGetResponse404 as AgentsReposOwnerRepoAutomationsAutomationIdRevisionsRevisionIdGetResponse404,
         AgentsReposOwnerRepoAutomationsAutomationIdRevisionsRevisionIdGetResponse404PropErrorsItems as AgentsReposOwnerRepoAutomationsAutomationIdRevisionsRevisionIdGetResponse404PropErrorsItems,
     )
-    from .group_1282 import (
+    from .group_1289 import (
         AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdPutBody as AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdPutBody,
     )
-    from .group_1283 import (
+    from .group_1290 import (
         AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdPutResponse200 as AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdPutResponse200,
     )
-    from .group_1284 import (
+    from .group_1291 import (
         AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdPutResponse400 as AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdPutResponse400,
         AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdPutResponse400PropErrorsItems as AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdPutResponse400PropErrorsItems,
     )
-    from .group_1285 import (
+    from .group_1292 import (
         AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdPutResponse401 as AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdPutResponse401,
         AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdPutResponse401PropErrorsItems as AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdPutResponse401PropErrorsItems,
     )
-    from .group_1286 import (
+    from .group_1293 import (
         AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdPutResponse403 as AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdPutResponse403,
         AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdPutResponse403PropErrorsItems as AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdPutResponse403PropErrorsItems,
     )
-    from .group_1287 import (
+    from .group_1294 import (
         AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdPutResponse404 as AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdPutResponse404,
         AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdPutResponse404PropErrorsItems as AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdPutResponse404PropErrorsItems,
     )
-    from .group_1288 import (
+    from .group_1295 import (
         AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdPutResponse408 as AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdPutResponse408,
         AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdPutResponse408PropErrorsItems as AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdPutResponse408PropErrorsItems,
     )
-    from .group_1289 import (
+    from .group_1296 import (
         AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdPutResponse409 as AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdPutResponse409,
     )
-    from .group_1290 import (
+    from .group_1297 import (
         AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdPutResponse422 as AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdPutResponse422,
         AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdPutResponse422PropErrorsItems as AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdPutResponse422PropErrorsItems,
     )
-    from .group_1291 import (
+    from .group_1298 import (
         AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdPutResponse429 as AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdPutResponse429,
         AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdPutResponse429PropErrorsItems as AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdPutResponse429PropErrorsItems,
     )
-    from .group_1292 import (
+    from .group_1299 import (
         AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdPutResponse500 as AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdPutResponse500,
         AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdPutResponse500PropErrorsItems as AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdPutResponse500PropErrorsItems,
     )
-    from .group_1293 import (
+    from .group_1300 import (
         AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdDeleteResponse200 as AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdDeleteResponse200,
     )
-    from .group_1294 import (
+    from .group_1301 import (
         AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdDeleteResponse400 as AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdDeleteResponse400,
         AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdDeleteResponse400PropErrorsItems as AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdDeleteResponse400PropErrorsItems,
     )
-    from .group_1295 import (
+    from .group_1302 import (
         AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdDeleteResponse401 as AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdDeleteResponse401,
         AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdDeleteResponse401PropErrorsItems as AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdDeleteResponse401PropErrorsItems,
     )
-    from .group_1296 import (
+    from .group_1303 import (
         AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdDeleteResponse403 as AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdDeleteResponse403,
         AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdDeleteResponse403PropErrorsItems as AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdDeleteResponse403PropErrorsItems,
     )
-    from .group_1297 import (
+    from .group_1304 import (
         AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdDeleteResponse404 as AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdDeleteResponse404,
         AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdDeleteResponse404PropErrorsItems as AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdDeleteResponse404PropErrorsItems,
     )
-    from .group_1298 import (
+    from .group_1305 import (
         AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdDeleteResponse408 as AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdDeleteResponse408,
         AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdDeleteResponse408PropErrorsItems as AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdDeleteResponse408PropErrorsItems,
     )
-    from .group_1299 import (
+    from .group_1306 import (
         AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdDeleteResponse409 as AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdDeleteResponse409,
     )
-    from .group_1300 import (
+    from .group_1307 import (
         AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdDeleteResponse422 as AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdDeleteResponse422,
         AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdDeleteResponse422PropErrorsItems as AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdDeleteResponse422PropErrorsItems,
     )
-    from .group_1301 import (
+    from .group_1308 import (
         AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdDeleteResponse429 as AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdDeleteResponse429,
         AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdDeleteResponse429PropErrorsItems as AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdDeleteResponse429PropErrorsItems,
     )
-    from .group_1302 import (
+    from .group_1309 import (
         AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdDeleteResponse500 as AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdDeleteResponse500,
         AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdDeleteResponse500PropErrorsItems as AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdDeleteResponse500PropErrorsItems,
     )
-    from .group_1303 import (
+    from .group_1310 import (
         AgentsReposOwnerRepoAutomationsAutomationIdTasksGetResponse200 as AgentsReposOwnerRepoAutomationsAutomationIdTasksGetResponse200,
         AgentsReposOwnerRepoAutomationsAutomationIdTasksGetResponse200PropTasksItems as AgentsReposOwnerRepoAutomationsAutomationIdTasksGetResponse200PropTasksItems,
         AgentsReposOwnerRepoAutomationsAutomationIdTasksGetResponse200PropTasksItemsPropArtifactsItems as AgentsReposOwnerRepoAutomationsAutomationIdTasksGetResponse200PropTasksItemsPropArtifactsItems,
@@ -5903,152 +5931,152 @@ if TYPE_CHECKING or is_lazy_disabled():
         AgentsReposOwnerRepoAutomationsAutomationIdTasksGetResponse200PropTasksItemsPropRepository as AgentsReposOwnerRepoAutomationsAutomationIdTasksGetResponse200PropTasksItemsPropRepository,
         AgentsReposOwnerRepoAutomationsAutomationIdTasksGetResponse200PropTasksItemsPropUserCollaboratorsItems as AgentsReposOwnerRepoAutomationsAutomationIdTasksGetResponse200PropTasksItemsPropUserCollaboratorsItems,
     )
-    from .group_1304 import (
+    from .group_1311 import (
         AgentsReposOwnerRepoAutomationsAutomationIdTasksGetResponse401 as AgentsReposOwnerRepoAutomationsAutomationIdTasksGetResponse401,
         AgentsReposOwnerRepoAutomationsAutomationIdTasksGetResponse401PropErrorsItems as AgentsReposOwnerRepoAutomationsAutomationIdTasksGetResponse401PropErrorsItems,
     )
-    from .group_1305 import (
+    from .group_1312 import (
         AgentsReposOwnerRepoAutomationsAutomationIdTasksGetResponse404 as AgentsReposOwnerRepoAutomationsAutomationIdTasksGetResponse404,
         AgentsReposOwnerRepoAutomationsAutomationIdTasksGetResponse404PropErrorsItems as AgentsReposOwnerRepoAutomationsAutomationIdTasksGetResponse404PropErrorsItems,
     )
-    from .group_1306 import (
+    from .group_1313 import (
         AgentsReposOwnerRepoAutomationsAutomationIdTasksGetResponse422 as AgentsReposOwnerRepoAutomationsAutomationIdTasksGetResponse422,
         AgentsReposOwnerRepoAutomationsAutomationIdTasksGetResponse422PropErrorsItems as AgentsReposOwnerRepoAutomationsAutomationIdTasksGetResponse422PropErrorsItems,
     )
-    from .group_1307 import (
+    from .group_1314 import (
         AgentsReposOwnerRepoAutomationsAutomationIdTasksPostBody as AgentsReposOwnerRepoAutomationsAutomationIdTasksPostBody,
     )
-    from .group_1308 import (
+    from .group_1315 import (
         AgentsReposOwnerRepoAutomationsAutomationIdTasksPostResponse202 as AgentsReposOwnerRepoAutomationsAutomationIdTasksPostResponse202,
     )
-    from .group_1309 import (
+    from .group_1316 import (
         AgentsReposOwnerRepoAutomationsAutomationIdTasksPostResponse400 as AgentsReposOwnerRepoAutomationsAutomationIdTasksPostResponse400,
         AgentsReposOwnerRepoAutomationsAutomationIdTasksPostResponse400PropErrorsItems as AgentsReposOwnerRepoAutomationsAutomationIdTasksPostResponse400PropErrorsItems,
     )
-    from .group_1310 import (
+    from .group_1317 import (
         AgentsReposOwnerRepoAutomationsAutomationIdTasksPostResponse401 as AgentsReposOwnerRepoAutomationsAutomationIdTasksPostResponse401,
         AgentsReposOwnerRepoAutomationsAutomationIdTasksPostResponse401PropErrorsItems as AgentsReposOwnerRepoAutomationsAutomationIdTasksPostResponse401PropErrorsItems,
     )
-    from .group_1311 import (
+    from .group_1318 import (
         AgentsReposOwnerRepoAutomationsAutomationIdTasksPostResponse403 as AgentsReposOwnerRepoAutomationsAutomationIdTasksPostResponse403,
         AgentsReposOwnerRepoAutomationsAutomationIdTasksPostResponse403PropErrorsItems as AgentsReposOwnerRepoAutomationsAutomationIdTasksPostResponse403PropErrorsItems,
     )
-    from .group_1312 import (
+    from .group_1319 import (
         AgentsReposOwnerRepoAutomationsAutomationIdTasksPostResponse404 as AgentsReposOwnerRepoAutomationsAutomationIdTasksPostResponse404,
         AgentsReposOwnerRepoAutomationsAutomationIdTasksPostResponse404PropErrorsItems as AgentsReposOwnerRepoAutomationsAutomationIdTasksPostResponse404PropErrorsItems,
     )
-    from .group_1313 import (
+    from .group_1320 import (
         AgentsReposOwnerRepoAutomationsAutomationIdTasksPostResponse409 as AgentsReposOwnerRepoAutomationsAutomationIdTasksPostResponse409,
         AgentsReposOwnerRepoAutomationsAutomationIdTasksPostResponse409PropErrorsItems as AgentsReposOwnerRepoAutomationsAutomationIdTasksPostResponse409PropErrorsItems,
     )
-    from .group_1314 import (
+    from .group_1321 import (
         AgentsReposOwnerRepoAutomationsAutomationIdTasksPostResponse422 as AgentsReposOwnerRepoAutomationsAutomationIdTasksPostResponse422,
         AgentsReposOwnerRepoAutomationsAutomationIdTasksPostResponse422PropErrorsItems as AgentsReposOwnerRepoAutomationsAutomationIdTasksPostResponse422PropErrorsItems,
     )
-    from .group_1315 import (
+    from .group_1322 import (
         AgentsReposOwnerRepoAutomationsAutomationIdTasksPostResponse503 as AgentsReposOwnerRepoAutomationsAutomationIdTasksPostResponse503,
         AgentsReposOwnerRepoAutomationsAutomationIdTasksPostResponse503PropErrorsItems as AgentsReposOwnerRepoAutomationsAutomationIdTasksPostResponse503PropErrorsItems,
     )
-    from .group_1316 import (
+    from .group_1323 import (
         AgentsReposOwnerRepoPullsPullNumberAgentMergeGetResponse200 as AgentsReposOwnerRepoPullsPullNumberAgentMergeGetResponse200,
         AgentsReposOwnerRepoPullsPullNumberAgentMergeGetResponse200PropUser as AgentsReposOwnerRepoPullsPullNumberAgentMergeGetResponse200PropUser,
     )
-    from .group_1317 import (
+    from .group_1324 import (
         AgentsReposOwnerRepoPullsPullNumberAgentMergeGetResponse401 as AgentsReposOwnerRepoPullsPullNumberAgentMergeGetResponse401,
         AgentsReposOwnerRepoPullsPullNumberAgentMergeGetResponse401PropErrorsItems as AgentsReposOwnerRepoPullsPullNumberAgentMergeGetResponse401PropErrorsItems,
     )
-    from .group_1318 import (
+    from .group_1325 import (
         AgentsReposOwnerRepoPullsPullNumberAgentMergeGetResponse403 as AgentsReposOwnerRepoPullsPullNumberAgentMergeGetResponse403,
         AgentsReposOwnerRepoPullsPullNumberAgentMergeGetResponse403PropErrorsItems as AgentsReposOwnerRepoPullsPullNumberAgentMergeGetResponse403PropErrorsItems,
     )
-    from .group_1319 import (
+    from .group_1326 import (
         AgentsReposOwnerRepoPullsPullNumberAgentMergeGetResponse404 as AgentsReposOwnerRepoPullsPullNumberAgentMergeGetResponse404,
         AgentsReposOwnerRepoPullsPullNumberAgentMergeGetResponse404PropErrorsItems as AgentsReposOwnerRepoPullsPullNumberAgentMergeGetResponse404PropErrorsItems,
     )
-    from .group_1320 import (
+    from .group_1327 import (
         AgentsReposOwnerRepoPullsPullNumberAgentMergeGetResponse422 as AgentsReposOwnerRepoPullsPullNumberAgentMergeGetResponse422,
         AgentsReposOwnerRepoPullsPullNumberAgentMergeGetResponse422PropErrorsItems as AgentsReposOwnerRepoPullsPullNumberAgentMergeGetResponse422PropErrorsItems,
     )
-    from .group_1321 import (
+    from .group_1328 import (
         AgentsReposOwnerRepoPullsPullNumberAgentMergeGetResponse429 as AgentsReposOwnerRepoPullsPullNumberAgentMergeGetResponse429,
         AgentsReposOwnerRepoPullsPullNumberAgentMergeGetResponse429PropErrorsItems as AgentsReposOwnerRepoPullsPullNumberAgentMergeGetResponse429PropErrorsItems,
     )
-    from .group_1322 import (
+    from .group_1329 import (
         AgentsReposOwnerRepoPullsPullNumberAgentMergeGetResponse503 as AgentsReposOwnerRepoPullsPullNumberAgentMergeGetResponse503,
         AgentsReposOwnerRepoPullsPullNumberAgentMergeGetResponse503PropErrorsItems as AgentsReposOwnerRepoPullsPullNumberAgentMergeGetResponse503PropErrorsItems,
     )
-    from .group_1323 import (
+    from .group_1330 import (
         AgentsReposOwnerRepoPullsPullNumberAgentMergePutBody as AgentsReposOwnerRepoPullsPullNumberAgentMergePutBody,
     )
-    from .group_1324 import (
+    from .group_1331 import (
         AgentsReposOwnerRepoPullsPullNumberAgentMergePutResponse200 as AgentsReposOwnerRepoPullsPullNumberAgentMergePutResponse200,
         AgentsReposOwnerRepoPullsPullNumberAgentMergePutResponse200PropUser as AgentsReposOwnerRepoPullsPullNumberAgentMergePutResponse200PropUser,
     )
-    from .group_1325 import (
+    from .group_1332 import (
         AgentsReposOwnerRepoPullsPullNumberAgentMergePutResponse201 as AgentsReposOwnerRepoPullsPullNumberAgentMergePutResponse201,
         AgentsReposOwnerRepoPullsPullNumberAgentMergePutResponse201PropUser as AgentsReposOwnerRepoPullsPullNumberAgentMergePutResponse201PropUser,
     )
-    from .group_1326 import (
+    from .group_1333 import (
         AgentsReposOwnerRepoPullsPullNumberAgentMergePutResponse400 as AgentsReposOwnerRepoPullsPullNumberAgentMergePutResponse400,
         AgentsReposOwnerRepoPullsPullNumberAgentMergePutResponse400PropErrorsItems as AgentsReposOwnerRepoPullsPullNumberAgentMergePutResponse400PropErrorsItems,
     )
-    from .group_1327 import (
+    from .group_1334 import (
         AgentsReposOwnerRepoPullsPullNumberAgentMergePutResponse401 as AgentsReposOwnerRepoPullsPullNumberAgentMergePutResponse401,
         AgentsReposOwnerRepoPullsPullNumberAgentMergePutResponse401PropErrorsItems as AgentsReposOwnerRepoPullsPullNumberAgentMergePutResponse401PropErrorsItems,
     )
-    from .group_1328 import (
+    from .group_1335 import (
         AgentsReposOwnerRepoPullsPullNumberAgentMergePutResponse403 as AgentsReposOwnerRepoPullsPullNumberAgentMergePutResponse403,
         AgentsReposOwnerRepoPullsPullNumberAgentMergePutResponse403PropErrorsItems as AgentsReposOwnerRepoPullsPullNumberAgentMergePutResponse403PropErrorsItems,
     )
-    from .group_1329 import (
+    from .group_1336 import (
         AgentsReposOwnerRepoPullsPullNumberAgentMergePutResponse404 as AgentsReposOwnerRepoPullsPullNumberAgentMergePutResponse404,
         AgentsReposOwnerRepoPullsPullNumberAgentMergePutResponse404PropErrorsItems as AgentsReposOwnerRepoPullsPullNumberAgentMergePutResponse404PropErrorsItems,
     )
-    from .group_1330 import (
+    from .group_1337 import (
         AgentsReposOwnerRepoPullsPullNumberAgentMergePutResponse409 as AgentsReposOwnerRepoPullsPullNumberAgentMergePutResponse409,
         AgentsReposOwnerRepoPullsPullNumberAgentMergePutResponse409PropErrorsItems as AgentsReposOwnerRepoPullsPullNumberAgentMergePutResponse409PropErrorsItems,
     )
-    from .group_1331 import (
+    from .group_1338 import (
         AgentsReposOwnerRepoPullsPullNumberAgentMergePutResponse422 as AgentsReposOwnerRepoPullsPullNumberAgentMergePutResponse422,
         AgentsReposOwnerRepoPullsPullNumberAgentMergePutResponse422PropErrorsItems as AgentsReposOwnerRepoPullsPullNumberAgentMergePutResponse422PropErrorsItems,
     )
-    from .group_1332 import (
+    from .group_1339 import (
         AgentsReposOwnerRepoPullsPullNumberAgentMergePutResponse429 as AgentsReposOwnerRepoPullsPullNumberAgentMergePutResponse429,
         AgentsReposOwnerRepoPullsPullNumberAgentMergePutResponse429PropErrorsItems as AgentsReposOwnerRepoPullsPullNumberAgentMergePutResponse429PropErrorsItems,
     )
-    from .group_1333 import (
+    from .group_1340 import (
         AgentsReposOwnerRepoPullsPullNumberAgentMergePutResponse503 as AgentsReposOwnerRepoPullsPullNumberAgentMergePutResponse503,
         AgentsReposOwnerRepoPullsPullNumberAgentMergePutResponse503PropErrorsItems as AgentsReposOwnerRepoPullsPullNumberAgentMergePutResponse503PropErrorsItems,
     )
-    from .group_1334 import (
+    from .group_1341 import (
         AgentsReposOwnerRepoPullsPullNumberAgentMergeDeleteResponse401 as AgentsReposOwnerRepoPullsPullNumberAgentMergeDeleteResponse401,
         AgentsReposOwnerRepoPullsPullNumberAgentMergeDeleteResponse401PropErrorsItems as AgentsReposOwnerRepoPullsPullNumberAgentMergeDeleteResponse401PropErrorsItems,
     )
-    from .group_1335 import (
+    from .group_1342 import (
         AgentsReposOwnerRepoPullsPullNumberAgentMergeDeleteResponse403 as AgentsReposOwnerRepoPullsPullNumberAgentMergeDeleteResponse403,
         AgentsReposOwnerRepoPullsPullNumberAgentMergeDeleteResponse403PropErrorsItems as AgentsReposOwnerRepoPullsPullNumberAgentMergeDeleteResponse403PropErrorsItems,
     )
-    from .group_1336 import (
+    from .group_1343 import (
         AgentsReposOwnerRepoPullsPullNumberAgentMergeDeleteResponse404 as AgentsReposOwnerRepoPullsPullNumberAgentMergeDeleteResponse404,
         AgentsReposOwnerRepoPullsPullNumberAgentMergeDeleteResponse404PropErrorsItems as AgentsReposOwnerRepoPullsPullNumberAgentMergeDeleteResponse404PropErrorsItems,
     )
-    from .group_1337 import (
+    from .group_1344 import (
         AgentsReposOwnerRepoPullsPullNumberAgentMergeDeleteResponse409 as AgentsReposOwnerRepoPullsPullNumberAgentMergeDeleteResponse409,
         AgentsReposOwnerRepoPullsPullNumberAgentMergeDeleteResponse409PropErrorsItems as AgentsReposOwnerRepoPullsPullNumberAgentMergeDeleteResponse409PropErrorsItems,
     )
-    from .group_1338 import (
+    from .group_1345 import (
         AgentsReposOwnerRepoPullsPullNumberAgentMergeDeleteResponse422 as AgentsReposOwnerRepoPullsPullNumberAgentMergeDeleteResponse422,
         AgentsReposOwnerRepoPullsPullNumberAgentMergeDeleteResponse422PropErrorsItems as AgentsReposOwnerRepoPullsPullNumberAgentMergeDeleteResponse422PropErrorsItems,
     )
-    from .group_1339 import (
+    from .group_1346 import (
         AgentsReposOwnerRepoPullsPullNumberAgentMergeDeleteResponse429 as AgentsReposOwnerRepoPullsPullNumberAgentMergeDeleteResponse429,
         AgentsReposOwnerRepoPullsPullNumberAgentMergeDeleteResponse429PropErrorsItems as AgentsReposOwnerRepoPullsPullNumberAgentMergeDeleteResponse429PropErrorsItems,
     )
-    from .group_1340 import (
+    from .group_1347 import (
         AgentsReposOwnerRepoPullsPullNumberAgentMergeDeleteResponse503 as AgentsReposOwnerRepoPullsPullNumberAgentMergeDeleteResponse503,
         AgentsReposOwnerRepoPullsPullNumberAgentMergeDeleteResponse503PropErrorsItems as AgentsReposOwnerRepoPullsPullNumberAgentMergeDeleteResponse503PropErrorsItems,
     )
-    from .group_1341 import (
+    from .group_1348 import (
         AgentsReposOwnerRepoTasksGetResponse200 as AgentsReposOwnerRepoTasksGetResponse200,
         AgentsReposOwnerRepoTasksGetResponse200PropTasksItems as AgentsReposOwnerRepoTasksGetResponse200PropTasksItems,
         AgentsReposOwnerRepoTasksGetResponse200PropTasksItemsPropArtifactsItems as AgentsReposOwnerRepoTasksGetResponse200PropTasksItemsPropArtifactsItems,
@@ -6060,30 +6088,30 @@ if TYPE_CHECKING or is_lazy_disabled():
         AgentsReposOwnerRepoTasksGetResponse200PropTasksItemsPropRepository as AgentsReposOwnerRepoTasksGetResponse200PropTasksItemsPropRepository,
         AgentsReposOwnerRepoTasksGetResponse200PropTasksItemsPropUserCollaboratorsItems as AgentsReposOwnerRepoTasksGetResponse200PropTasksItemsPropUserCollaboratorsItems,
     )
-    from .group_1342 import (
+    from .group_1349 import (
         AgentsReposOwnerRepoTasksGetResponse400 as AgentsReposOwnerRepoTasksGetResponse400,
         AgentsReposOwnerRepoTasksGetResponse400PropErrorsItems as AgentsReposOwnerRepoTasksGetResponse400PropErrorsItems,
     )
-    from .group_1343 import (
+    from .group_1350 import (
         AgentsReposOwnerRepoTasksGetResponse401 as AgentsReposOwnerRepoTasksGetResponse401,
         AgentsReposOwnerRepoTasksGetResponse401PropErrorsItems as AgentsReposOwnerRepoTasksGetResponse401PropErrorsItems,
     )
-    from .group_1344 import (
+    from .group_1351 import (
         AgentsReposOwnerRepoTasksGetResponse403 as AgentsReposOwnerRepoTasksGetResponse403,
         AgentsReposOwnerRepoTasksGetResponse403PropErrorsItems as AgentsReposOwnerRepoTasksGetResponse403PropErrorsItems,
     )
-    from .group_1345 import (
+    from .group_1352 import (
         AgentsReposOwnerRepoTasksGetResponse404 as AgentsReposOwnerRepoTasksGetResponse404,
         AgentsReposOwnerRepoTasksGetResponse404PropErrorsItems as AgentsReposOwnerRepoTasksGetResponse404PropErrorsItems,
     )
-    from .group_1346 import (
+    from .group_1353 import (
         AgentsReposOwnerRepoTasksGetResponse422 as AgentsReposOwnerRepoTasksGetResponse422,
         AgentsReposOwnerRepoTasksGetResponse422PropErrorsItems as AgentsReposOwnerRepoTasksGetResponse422PropErrorsItems,
     )
-    from .group_1347 import (
+    from .group_1354 import (
         AgentsReposOwnerRepoTasksPostBody as AgentsReposOwnerRepoTasksPostBody,
     )
-    from .group_1348 import (
+    from .group_1355 import (
         AgentsReposOwnerRepoTasksPostResponse201 as AgentsReposOwnerRepoTasksPostResponse201,
         AgentsReposOwnerRepoTasksPostResponse201PropArtifactsItems as AgentsReposOwnerRepoTasksPostResponse201PropArtifactsItems,
         AgentsReposOwnerRepoTasksPostResponse201PropArtifactsItemsPropDataOneof0 as AgentsReposOwnerRepoTasksPostResponse201PropArtifactsItemsPropDataOneof0,
@@ -6094,44 +6122,44 @@ if TYPE_CHECKING or is_lazy_disabled():
         AgentsReposOwnerRepoTasksPostResponse201PropRepository as AgentsReposOwnerRepoTasksPostResponse201PropRepository,
         AgentsReposOwnerRepoTasksPostResponse201PropUserCollaboratorsItems as AgentsReposOwnerRepoTasksPostResponse201PropUserCollaboratorsItems,
     )
-    from .group_1349 import (
+    from .group_1356 import (
         AgentsReposOwnerRepoTasksPostResponse400 as AgentsReposOwnerRepoTasksPostResponse400,
         AgentsReposOwnerRepoTasksPostResponse400PropErrorsItems as AgentsReposOwnerRepoTasksPostResponse400PropErrorsItems,
     )
-    from .group_1350 import (
+    from .group_1357 import (
         AgentsReposOwnerRepoTasksPostResponse401 as AgentsReposOwnerRepoTasksPostResponse401,
         AgentsReposOwnerRepoTasksPostResponse401PropErrorsItems as AgentsReposOwnerRepoTasksPostResponse401PropErrorsItems,
     )
-    from .group_1351 import (
+    from .group_1358 import (
         AgentsReposOwnerRepoTasksPostResponse403 as AgentsReposOwnerRepoTasksPostResponse403,
         AgentsReposOwnerRepoTasksPostResponse403PropErrorsItems as AgentsReposOwnerRepoTasksPostResponse403PropErrorsItems,
     )
-    from .group_1352 import (
+    from .group_1359 import (
         AgentsReposOwnerRepoTasksPostResponse422 as AgentsReposOwnerRepoTasksPostResponse422,
         AgentsReposOwnerRepoTasksPostResponse422PropErrorsItems as AgentsReposOwnerRepoTasksPostResponse422PropErrorsItems,
     )
-    from .group_1353 import (
+    from .group_1360 import (
         AgentsReposOwnerRepoTasksTaskIdGetResponse200 as AgentsReposOwnerRepoTasksTaskIdGetResponse200,
     )
-    from .group_1354 import (
+    from .group_1361 import (
         AgentsReposOwnerRepoTasksTaskIdGetResponse200Allof0 as AgentsReposOwnerRepoTasksTaskIdGetResponse200Allof0,
     )
-    from .group_1355 import (
+    from .group_1362 import (
         AgentsReposOwnerRepoTasksTaskIdGetResponse200Allof0PropCreatorOneof0 as AgentsReposOwnerRepoTasksTaskIdGetResponse200Allof0PropCreatorOneof0,
         AgentsReposOwnerRepoTasksTaskIdGetResponse200Allof0PropCustomAgent as AgentsReposOwnerRepoTasksTaskIdGetResponse200Allof0PropCustomAgent,
         AgentsReposOwnerRepoTasksTaskIdGetResponse200Allof0PropRepository as AgentsReposOwnerRepoTasksTaskIdGetResponse200Allof0PropRepository,
         AgentsReposOwnerRepoTasksTaskIdGetResponse200Allof0PropUserCollaboratorsItems as AgentsReposOwnerRepoTasksTaskIdGetResponse200Allof0PropUserCollaboratorsItems,
     )
-    from .group_1356 import (
+    from .group_1363 import (
         AgentsReposOwnerRepoTasksTaskIdGetResponse200Allof0PropArtifactsItems as AgentsReposOwnerRepoTasksTaskIdGetResponse200Allof0PropArtifactsItems,
         AgentsReposOwnerRepoTasksTaskIdGetResponse200Allof0PropArtifactsItemsPropDataOneof0 as AgentsReposOwnerRepoTasksTaskIdGetResponse200Allof0PropArtifactsItemsPropDataOneof0,
         AgentsReposOwnerRepoTasksTaskIdGetResponse200Allof0PropArtifactsItemsPropDataOneof1 as AgentsReposOwnerRepoTasksTaskIdGetResponse200Allof0PropArtifactsItemsPropDataOneof1,
         AgentsReposOwnerRepoTasksTaskIdGetResponse200Allof0PropOwner as AgentsReposOwnerRepoTasksTaskIdGetResponse200Allof0PropOwner,
     )
-    from .group_1357 import (
+    from .group_1364 import (
         AgentsReposOwnerRepoTasksTaskIdGetResponse200Allof1 as AgentsReposOwnerRepoTasksTaskIdGetResponse200Allof1,
     )
-    from .group_1358 import (
+    from .group_1365 import (
         AgentsReposOwnerRepoTasksTaskIdGetResponse200Allof1PropSessionsItems as AgentsReposOwnerRepoTasksTaskIdGetResponse200Allof1PropSessionsItems,
         AgentsReposOwnerRepoTasksTaskIdGetResponse200Allof1PropSessionsItemsPropError as AgentsReposOwnerRepoTasksTaskIdGetResponse200Allof1PropSessionsItemsPropError,
         AgentsReposOwnerRepoTasksTaskIdGetResponse200Allof1PropSessionsItemsPropOwner as AgentsReposOwnerRepoTasksTaskIdGetResponse200Allof1PropSessionsItemsPropOwner,
@@ -6139,27 +6167,27 @@ if TYPE_CHECKING or is_lazy_disabled():
         AgentsReposOwnerRepoTasksTaskIdGetResponse200Allof1PropSessionsItemsPropUsage as AgentsReposOwnerRepoTasksTaskIdGetResponse200Allof1PropSessionsItemsPropUsage,
         AgentsReposOwnerRepoTasksTaskIdGetResponse200Allof1PropSessionsItemsPropUser as AgentsReposOwnerRepoTasksTaskIdGetResponse200Allof1PropSessionsItemsPropUser,
     )
-    from .group_1359 import (
+    from .group_1366 import (
         AgentsReposOwnerRepoTasksTaskIdGetResponse400 as AgentsReposOwnerRepoTasksTaskIdGetResponse400,
         AgentsReposOwnerRepoTasksTaskIdGetResponse400PropErrorsItems as AgentsReposOwnerRepoTasksTaskIdGetResponse400PropErrorsItems,
     )
-    from .group_1360 import (
+    from .group_1367 import (
         AgentsReposOwnerRepoTasksTaskIdGetResponse401 as AgentsReposOwnerRepoTasksTaskIdGetResponse401,
         AgentsReposOwnerRepoTasksTaskIdGetResponse401PropErrorsItems as AgentsReposOwnerRepoTasksTaskIdGetResponse401PropErrorsItems,
     )
-    from .group_1361 import (
+    from .group_1368 import (
         AgentsReposOwnerRepoTasksTaskIdGetResponse403 as AgentsReposOwnerRepoTasksTaskIdGetResponse403,
         AgentsReposOwnerRepoTasksTaskIdGetResponse403PropErrorsItems as AgentsReposOwnerRepoTasksTaskIdGetResponse403PropErrorsItems,
     )
-    from .group_1362 import (
+    from .group_1369 import (
         AgentsReposOwnerRepoTasksTaskIdGetResponse404 as AgentsReposOwnerRepoTasksTaskIdGetResponse404,
         AgentsReposOwnerRepoTasksTaskIdGetResponse404PropErrorsItems as AgentsReposOwnerRepoTasksTaskIdGetResponse404PropErrorsItems,
     )
-    from .group_1363 import (
+    from .group_1370 import (
         AgentsReposOwnerRepoTasksTaskIdGetResponse422 as AgentsReposOwnerRepoTasksTaskIdGetResponse422,
         AgentsReposOwnerRepoTasksTaskIdGetResponse422PropErrorsItems as AgentsReposOwnerRepoTasksTaskIdGetResponse422PropErrorsItems,
     )
-    from .group_1364 import (
+    from .group_1371 import (
         AgentsTasksGetResponse200 as AgentsTasksGetResponse200,
         AgentsTasksGetResponse200PropTasksItems as AgentsTasksGetResponse200PropTasksItems,
         AgentsTasksGetResponse200PropTasksItemsPropArtifactsItems as AgentsTasksGetResponse200PropTasksItemsPropArtifactsItems,
@@ -6171,44 +6199,44 @@ if TYPE_CHECKING or is_lazy_disabled():
         AgentsTasksGetResponse200PropTasksItemsPropRepository as AgentsTasksGetResponse200PropTasksItemsPropRepository,
         AgentsTasksGetResponse200PropTasksItemsPropUserCollaboratorsItems as AgentsTasksGetResponse200PropTasksItemsPropUserCollaboratorsItems,
     )
-    from .group_1365 import (
+    from .group_1372 import (
         AgentsTasksGetResponse400 as AgentsTasksGetResponse400,
         AgentsTasksGetResponse400PropErrorsItems as AgentsTasksGetResponse400PropErrorsItems,
     )
-    from .group_1366 import (
+    from .group_1373 import (
         AgentsTasksGetResponse401 as AgentsTasksGetResponse401,
         AgentsTasksGetResponse401PropErrorsItems as AgentsTasksGetResponse401PropErrorsItems,
     )
-    from .group_1367 import (
+    from .group_1374 import (
         AgentsTasksGetResponse403 as AgentsTasksGetResponse403,
         AgentsTasksGetResponse403PropErrorsItems as AgentsTasksGetResponse403PropErrorsItems,
     )
-    from .group_1368 import (
+    from .group_1375 import (
         AgentsTasksGetResponse422 as AgentsTasksGetResponse422,
         AgentsTasksGetResponse422PropErrorsItems as AgentsTasksGetResponse422PropErrorsItems,
     )
-    from .group_1369 import (
+    from .group_1376 import (
         AgentsTasksTaskIdGetResponse200 as AgentsTasksTaskIdGetResponse200,
     )
-    from .group_1370 import (
+    from .group_1377 import (
         AgentsTasksTaskIdGetResponse200Allof0 as AgentsTasksTaskIdGetResponse200Allof0,
     )
-    from .group_1371 import (
+    from .group_1378 import (
         AgentsTasksTaskIdGetResponse200Allof0PropCreatorOneof0 as AgentsTasksTaskIdGetResponse200Allof0PropCreatorOneof0,
         AgentsTasksTaskIdGetResponse200Allof0PropCustomAgent as AgentsTasksTaskIdGetResponse200Allof0PropCustomAgent,
         AgentsTasksTaskIdGetResponse200Allof0PropRepository as AgentsTasksTaskIdGetResponse200Allof0PropRepository,
         AgentsTasksTaskIdGetResponse200Allof0PropUserCollaboratorsItems as AgentsTasksTaskIdGetResponse200Allof0PropUserCollaboratorsItems,
     )
-    from .group_1372 import (
+    from .group_1379 import (
         AgentsTasksTaskIdGetResponse200Allof0PropArtifactsItems as AgentsTasksTaskIdGetResponse200Allof0PropArtifactsItems,
         AgentsTasksTaskIdGetResponse200Allof0PropArtifactsItemsPropDataOneof0 as AgentsTasksTaskIdGetResponse200Allof0PropArtifactsItemsPropDataOneof0,
         AgentsTasksTaskIdGetResponse200Allof0PropArtifactsItemsPropDataOneof1 as AgentsTasksTaskIdGetResponse200Allof0PropArtifactsItemsPropDataOneof1,
         AgentsTasksTaskIdGetResponse200Allof0PropOwner as AgentsTasksTaskIdGetResponse200Allof0PropOwner,
     )
-    from .group_1373 import (
+    from .group_1380 import (
         AgentsTasksTaskIdGetResponse200Allof1 as AgentsTasksTaskIdGetResponse200Allof1,
     )
-    from .group_1374 import (
+    from .group_1381 import (
         AgentsTasksTaskIdGetResponse200Allof1PropSessionsItems as AgentsTasksTaskIdGetResponse200Allof1PropSessionsItems,
         AgentsTasksTaskIdGetResponse200Allof1PropSessionsItemsPropError as AgentsTasksTaskIdGetResponse200Allof1PropSessionsItemsPropError,
         AgentsTasksTaskIdGetResponse200Allof1PropSessionsItemsPropOwner as AgentsTasksTaskIdGetResponse200Allof1PropSessionsItemsPropOwner,
@@ -6216,373 +6244,382 @@ if TYPE_CHECKING or is_lazy_disabled():
         AgentsTasksTaskIdGetResponse200Allof1PropSessionsItemsPropUsage as AgentsTasksTaskIdGetResponse200Allof1PropSessionsItemsPropUsage,
         AgentsTasksTaskIdGetResponse200Allof1PropSessionsItemsPropUser as AgentsTasksTaskIdGetResponse200Allof1PropSessionsItemsPropUser,
     )
-    from .group_1375 import (
+    from .group_1382 import (
         AgentsTasksTaskIdGetResponse400 as AgentsTasksTaskIdGetResponse400,
         AgentsTasksTaskIdGetResponse400PropErrorsItems as AgentsTasksTaskIdGetResponse400PropErrorsItems,
     )
-    from .group_1376 import (
+    from .group_1383 import (
         AgentsTasksTaskIdGetResponse401 as AgentsTasksTaskIdGetResponse401,
         AgentsTasksTaskIdGetResponse401PropErrorsItems as AgentsTasksTaskIdGetResponse401PropErrorsItems,
     )
-    from .group_1377 import (
+    from .group_1384 import (
         AgentsTasksTaskIdGetResponse403 as AgentsTasksTaskIdGetResponse403,
         AgentsTasksTaskIdGetResponse403PropErrorsItems as AgentsTasksTaskIdGetResponse403PropErrorsItems,
     )
-    from .group_1378 import (
+    from .group_1385 import (
         AgentsTasksTaskIdGetResponse404 as AgentsTasksTaskIdGetResponse404,
         AgentsTasksTaskIdGetResponse404PropErrorsItems as AgentsTasksTaskIdGetResponse404PropErrorsItems,
     )
-    from .group_1379 import (
+    from .group_1386 import (
         AgentsTasksTaskIdGetResponse422 as AgentsTasksTaskIdGetResponse422,
         AgentsTasksTaskIdGetResponse422PropErrorsItems as AgentsTasksTaskIdGetResponse422PropErrorsItems,
     )
-    from .group_1380 import (
+    from .group_1387 import AppGetResponse503 as AppGetResponse503
+    from .group_1388 import (
         AppManifestsCodeConversionsPostResponse201 as AppManifestsCodeConversionsPostResponse201,
     )
-    from .group_1381 import (
+    from .group_1389 import (
         AppManifestsCodeConversionsPostResponse201Allof1 as AppManifestsCodeConversionsPostResponse201Allof1,
     )
-    from .group_1382 import AppHookConfigPatchBody as AppHookConfigPatchBody
-    from .group_1383 import (
+    from .group_1390 import AppHookConfigPatchBody as AppHookConfigPatchBody
+    from .group_1391 import (
         AppHookDeliveriesDeliveryIdAttemptsPostResponse202 as AppHookDeliveriesDeliveryIdAttemptsPostResponse202,
     )
-    from .group_1384 import (
+    from .group_1392 import (
         AppInstallationsInstallationIdAccessTokensPostBody as AppInstallationsInstallationIdAccessTokensPostBody,
     )
-    from .group_1385 import (
+    from .group_1393 import (
         ApplicationsClientIdGrantDeleteBody as ApplicationsClientIdGrantDeleteBody,
     )
-    from .group_1386 import (
+    from .group_1394 import (
         ApplicationsClientIdTokenPostBody as ApplicationsClientIdTokenPostBody,
     )
-    from .group_1387 import (
+    from .group_1395 import (
         ApplicationsClientIdTokenDeleteBody as ApplicationsClientIdTokenDeleteBody,
     )
-    from .group_1388 import (
+    from .group_1396 import (
         ApplicationsClientIdTokenPatchBody as ApplicationsClientIdTokenPatchBody,
     )
-    from .group_1389 import (
+    from .group_1397 import (
         ApplicationsClientIdTokenScopedPostBody as ApplicationsClientIdTokenScopedPostBody,
     )
-    from .group_1390 import CredentialsRevokePostBody as CredentialsRevokePostBody
-    from .group_1391 import EmojisGetResponse200 as EmojisGetResponse200
-    from .group_1392 import (
+    from .group_1398 import CredentialsRevokePostBody as CredentialsRevokePostBody
+    from .group_1399 import EmojisGetResponse200 as EmojisGetResponse200
+    from .group_1400 import (
         EnterprisesEnterpriseActionsHostedRunnersGetResponse200 as EnterprisesEnterpriseActionsHostedRunnersGetResponse200,
     )
-    from .group_1393 import (
+    from .group_1401 import (
         EnterprisesEnterpriseActionsHostedRunnersPostBody as EnterprisesEnterpriseActionsHostedRunnersPostBody,
         EnterprisesEnterpriseActionsHostedRunnersPostBodyPropImage as EnterprisesEnterpriseActionsHostedRunnersPostBodyPropImage,
     )
-    from .group_1394 import (
+    from .group_1402 import (
         EnterprisesEnterpriseActionsHostedRunnersImagesCustomGetResponse200 as EnterprisesEnterpriseActionsHostedRunnersImagesCustomGetResponse200,
     )
-    from .group_1395 import (
+    from .group_1403 import (
         EnterprisesEnterpriseActionsHostedRunnersImagesCustomImageDefinitionIdVersionsGetResponse200 as EnterprisesEnterpriseActionsHostedRunnersImagesCustomImageDefinitionIdVersionsGetResponse200,
     )
-    from .group_1396 import (
+    from .group_1404 import (
         EnterprisesEnterpriseActionsHostedRunnersImagesGithubOwnedGetResponse200 as EnterprisesEnterpriseActionsHostedRunnersImagesGithubOwnedGetResponse200,
     )
-    from .group_1397 import (
+    from .group_1405 import (
         EnterprisesEnterpriseActionsHostedRunnersImagesPartnerGetResponse200 as EnterprisesEnterpriseActionsHostedRunnersImagesPartnerGetResponse200,
     )
-    from .group_1398 import (
+    from .group_1406 import (
         EnterprisesEnterpriseActionsHostedRunnersMachineSizesGetResponse200 as EnterprisesEnterpriseActionsHostedRunnersMachineSizesGetResponse200,
     )
-    from .group_1399 import (
+    from .group_1407 import (
         EnterprisesEnterpriseActionsHostedRunnersPlatformsGetResponse200 as EnterprisesEnterpriseActionsHostedRunnersPlatformsGetResponse200,
     )
-    from .group_1400 import (
+    from .group_1408 import (
         EnterprisesEnterpriseActionsHostedRunnersHostedRunnerIdPatchBody as EnterprisesEnterpriseActionsHostedRunnersHostedRunnerIdPatchBody,
     )
-    from .group_1401 import (
+    from .group_1409 import (
         EnterprisesEnterpriseActionsPermissionsPutBody as EnterprisesEnterpriseActionsPermissionsPutBody,
     )
-    from .group_1402 import (
+    from .group_1410 import (
         EnterprisesEnterpriseActionsPermissionsOrganizationsGetResponse200 as EnterprisesEnterpriseActionsPermissionsOrganizationsGetResponse200,
     )
-    from .group_1403 import (
+    from .group_1411 import (
         EnterprisesEnterpriseActionsPermissionsOrganizationsPutBody as EnterprisesEnterpriseActionsPermissionsOrganizationsPutBody,
     )
-    from .group_1404 import (
+    from .group_1412 import (
         EnterprisesEnterpriseActionsPermissionsSelfHostedRunnersGetResponse200 as EnterprisesEnterpriseActionsPermissionsSelfHostedRunnersGetResponse200,
     )
-    from .group_1405 import (
+    from .group_1413 import (
         EnterprisesEnterpriseActionsPermissionsSelfHostedRunnersPutBody as EnterprisesEnterpriseActionsPermissionsSelfHostedRunnersPutBody,
     )
-    from .group_1406 import (
+    from .group_1414 import (
         EnterprisesEnterpriseActionsPoliciesGetResponse200 as EnterprisesEnterpriseActionsPoliciesGetResponse200,
     )
-    from .group_1407 import (
+    from .group_1415 import (
         EnterprisesEnterpriseActionsPoliciesPostBody as EnterprisesEnterpriseActionsPoliciesPostBody,
     )
-    from .group_1408 import (
+    from .group_1416 import (
         EnterprisesEnterpriseActionsPoliciesPolicyIdPutBody as EnterprisesEnterpriseActionsPoliciesPolicyIdPutBody,
     )
-    from .group_1409 import (
+    from .group_1417 import (
         EnterprisesEnterpriseActionsRunnerGroupsGetResponse200 as EnterprisesEnterpriseActionsRunnerGroupsGetResponse200,
         RunnerGroupsEnterprise as RunnerGroupsEnterprise,
     )
-    from .group_1410 import (
+    from .group_1418 import (
         EnterprisesEnterpriseActionsRunnerGroupsPostBody as EnterprisesEnterpriseActionsRunnerGroupsPostBody,
     )
-    from .group_1411 import (
+    from .group_1419 import (
         EnterprisesEnterpriseActionsRunnerGroupsRunnerGroupIdPatchBody as EnterprisesEnterpriseActionsRunnerGroupsRunnerGroupIdPatchBody,
     )
-    from .group_1412 import (
+    from .group_1420 import (
         EnterprisesEnterpriseActionsRunnerGroupsRunnerGroupIdOrganizationsGetResponse200 as EnterprisesEnterpriseActionsRunnerGroupsRunnerGroupIdOrganizationsGetResponse200,
     )
-    from .group_1413 import (
+    from .group_1421 import (
         EnterprisesEnterpriseActionsRunnerGroupsRunnerGroupIdOrganizationsPutBody as EnterprisesEnterpriseActionsRunnerGroupsRunnerGroupIdOrganizationsPutBody,
     )
-    from .group_1414 import (
+    from .group_1422 import (
         EnterprisesEnterpriseActionsRunnerGroupsRunnerGroupIdRunnersGetResponse200 as EnterprisesEnterpriseActionsRunnerGroupsRunnerGroupIdRunnersGetResponse200,
     )
-    from .group_1415 import (
+    from .group_1423 import (
         EnterprisesEnterpriseActionsRunnerGroupsRunnerGroupIdRunnersPutBody as EnterprisesEnterpriseActionsRunnerGroupsRunnerGroupIdRunnersPutBody,
     )
-    from .group_1416 import (
+    from .group_1424 import (
         EnterprisesEnterpriseActionsRunnersGetResponse200 as EnterprisesEnterpriseActionsRunnersGetResponse200,
     )
-    from .group_1417 import (
+    from .group_1425 import (
         EnterprisesEnterpriseActionsRunnersDeprecationsVersionGetResponse200 as EnterprisesEnterpriseActionsRunnersDeprecationsVersionGetResponse200,
     )
-    from .group_1418 import (
+    from .group_1426 import (
         EnterprisesEnterpriseActionsRunnersGenerateJitconfigPostBody as EnterprisesEnterpriseActionsRunnersGenerateJitconfigPostBody,
     )
-    from .group_1419 import (
+    from .group_1427 import (
         EnterprisesEnterpriseActionsRunnersGenerateJitconfigPostResponse201 as EnterprisesEnterpriseActionsRunnersGenerateJitconfigPostResponse201,
     )
-    from .group_1420 import (
+    from .group_1428 import (
         EnterprisesEnterpriseActionsRunnersRunnerIdLabelsGetResponse200 as EnterprisesEnterpriseActionsRunnersRunnerIdLabelsGetResponse200,
     )
-    from .group_1421 import (
+    from .group_1429 import (
         EnterprisesEnterpriseActionsRunnersRunnerIdLabelsPutBody as EnterprisesEnterpriseActionsRunnersRunnerIdLabelsPutBody,
     )
-    from .group_1422 import (
+    from .group_1430 import (
         EnterprisesEnterpriseActionsRunnersRunnerIdLabelsPostBody as EnterprisesEnterpriseActionsRunnersRunnerIdLabelsPostBody,
     )
-    from .group_1423 import (
+    from .group_1431 import (
         EnterprisesEnterpriseActionsRunnersRunnerIdLabelsDeleteResponse200 as EnterprisesEnterpriseActionsRunnersRunnerIdLabelsDeleteResponse200,
     )
-    from .group_1424 import (
+    from .group_1432 import (
         EnterprisesEnterpriseAppsOrganizationsOrgInstallationsPostBody as EnterprisesEnterpriseAppsOrganizationsOrgInstallationsPostBody,
     )
-    from .group_1425 import (
+    from .group_1433 import (
         EnterprisesEnterpriseAppsOrganizationsOrgInstallationsInstallationIdRepositoriesPatchBody as EnterprisesEnterpriseAppsOrganizationsOrgInstallationsInstallationIdRepositoriesPatchBody,
     )
-    from .group_1426 import (
+    from .group_1434 import (
         EnterprisesEnterpriseAppsOrganizationsOrgInstallationsInstallationIdRepositoriesAddPatchBody as EnterprisesEnterpriseAppsOrganizationsOrgInstallationsInstallationIdRepositoriesAddPatchBody,
     )
-    from .group_1427 import (
+    from .group_1435 import (
         EnterprisesEnterpriseAppsOrganizationsOrgInstallationsInstallationIdRepositoriesRemovePatchBody as EnterprisesEnterpriseAppsOrganizationsOrgInstallationsInstallationIdRepositoriesRemovePatchBody,
     )
-    from .group_1428 import (
+    from .group_1436 import (
         EnterprisesEnterpriseAuditLogStreamsPostBody as EnterprisesEnterpriseAuditLogStreamsPostBody,
     )
-    from .group_1429 import (
+    from .group_1437 import (
         EnterprisesEnterpriseAuditLogStreamsStreamIdPutBody as EnterprisesEnterpriseAuditLogStreamsStreamIdPutBody,
         EnterprisesEnterpriseAuditLogStreamsStreamIdPutBodyPropVendorSpecificOneof8 as EnterprisesEnterpriseAuditLogStreamsStreamIdPutBodyPropVendorSpecificOneof8,
     )
-    from .group_1430 import (
+    from .group_1438 import (
         EnterprisesEnterpriseAuditLogStreamsStreamIdPutResponse422 as EnterprisesEnterpriseAuditLogStreamsStreamIdPutResponse422,
     )
-    from .group_1431 import (
-        EnterprisesEnterpriseCodeScanningAlertsGetResponse503 as EnterprisesEnterpriseCodeScanningAlertsGetResponse503,
-    )
-    from .group_1432 import (
+    from .group_1439 import (
         EnterprisesEnterpriseCodeSecurityConfigurationsPostBody as EnterprisesEnterpriseCodeSecurityConfigurationsPostBody,
         EnterprisesEnterpriseCodeSecurityConfigurationsPostBodyPropDependencyGraphAutosubmitActionOptions as EnterprisesEnterpriseCodeSecurityConfigurationsPostBodyPropDependencyGraphAutosubmitActionOptions,
     )
-    from .group_1433 import (
+    from .group_1440 import (
         EnterprisesEnterpriseCodeSecurityConfigurationsConfigurationIdPatchBody as EnterprisesEnterpriseCodeSecurityConfigurationsConfigurationIdPatchBody,
         EnterprisesEnterpriseCodeSecurityConfigurationsConfigurationIdPatchBodyPropDependencyGraphAutosubmitActionOptions as EnterprisesEnterpriseCodeSecurityConfigurationsConfigurationIdPatchBodyPropDependencyGraphAutosubmitActionOptions,
     )
-    from .group_1434 import (
+    from .group_1441 import (
         EnterprisesEnterpriseCodeSecurityConfigurationsConfigurationIdAttachPostBody as EnterprisesEnterpriseCodeSecurityConfigurationsConfigurationIdAttachPostBody,
     )
-    from .group_1435 import (
+    from .group_1442 import (
         EnterprisesEnterpriseCodeSecurityConfigurationsConfigurationIdDefaultsPutBody as EnterprisesEnterpriseCodeSecurityConfigurationsConfigurationIdDefaultsPutBody,
     )
-    from .group_1436 import (
+    from .group_1443 import (
         EnterprisesEnterpriseCodeSecurityConfigurationsConfigurationIdDefaultsPutResponse200 as EnterprisesEnterpriseCodeSecurityConfigurationsConfigurationIdDefaultsPutResponse200,
     )
-    from .group_1437 import (
+    from .group_1444 import (
         EnterprisesEnterpriseCodeSecurityAndAnalysisPatchBody as EnterprisesEnterpriseCodeSecurityAndAnalysisPatchBody,
     )
-    from .group_1438 import (
+    from .group_1445 import (
         EnterprisesEnterpriseCopilotAppsModelPoliciesGetResponse200 as EnterprisesEnterpriseCopilotAppsModelPoliciesGetResponse200,
         EnterprisesEnterpriseCopilotAppsModelPoliciesGetResponse200PropModelsItems as EnterprisesEnterpriseCopilotAppsModelPoliciesGetResponse200PropModelsItems,
     )
-    from .group_1439 import (
+    from .group_1446 import (
         EnterprisesEnterpriseCopilotAppsModelPoliciesPatchBody as EnterprisesEnterpriseCopilotAppsModelPoliciesPatchBody,
         EnterprisesEnterpriseCopilotAppsModelPoliciesPatchBodyPropModelsItems as EnterprisesEnterpriseCopilotAppsModelPoliciesPatchBodyPropModelsItems,
     )
-    from .group_1440 import (
+    from .group_1447 import (
         EnterprisesEnterpriseCopilotAppsModelPoliciesPatchResponse200 as EnterprisesEnterpriseCopilotAppsModelPoliciesPatchResponse200,
         EnterprisesEnterpriseCopilotAppsModelPoliciesPatchResponse200PropModelsItems as EnterprisesEnterpriseCopilotAppsModelPoliciesPatchResponse200PropModelsItems,
     )
-    from .group_1441 import (
+    from .group_1448 import (
         EnterprisesEnterpriseCopilotBillingSeatsGetResponse200 as EnterprisesEnterpriseCopilotBillingSeatsGetResponse200,
     )
-    from .group_1442 import (
+    from .group_1449 import (
         EnterprisesEnterpriseCopilotBillingSelectedEnterpriseTeamsPostBody as EnterprisesEnterpriseCopilotBillingSelectedEnterpriseTeamsPostBody,
     )
-    from .group_1443 import (
+    from .group_1450 import (
         EnterprisesEnterpriseCopilotBillingSelectedEnterpriseTeamsPostResponse201 as EnterprisesEnterpriseCopilotBillingSelectedEnterpriseTeamsPostResponse201,
     )
-    from .group_1444 import (
+    from .group_1451 import (
         EnterprisesEnterpriseCopilotBillingSelectedEnterpriseTeamsDeleteBody as EnterprisesEnterpriseCopilotBillingSelectedEnterpriseTeamsDeleteBody,
     )
-    from .group_1445 import (
+    from .group_1452 import (
         EnterprisesEnterpriseCopilotBillingSelectedEnterpriseTeamsDeleteResponse200 as EnterprisesEnterpriseCopilotBillingSelectedEnterpriseTeamsDeleteResponse200,
     )
-    from .group_1446 import (
+    from .group_1453 import (
         EnterprisesEnterpriseCopilotBillingSelectedEnterpriseTeamsDeleteResponse202 as EnterprisesEnterpriseCopilotBillingSelectedEnterpriseTeamsDeleteResponse202,
     )
-    from .group_1447 import (
+    from .group_1454 import (
         EnterprisesEnterpriseCopilotBillingSelectedUsersPostBody as EnterprisesEnterpriseCopilotBillingSelectedUsersPostBody,
     )
-    from .group_1448 import (
+    from .group_1455 import (
         EnterprisesEnterpriseCopilotBillingSelectedUsersPostResponse201 as EnterprisesEnterpriseCopilotBillingSelectedUsersPostResponse201,
     )
-    from .group_1449 import (
+    from .group_1456 import (
         EnterprisesEnterpriseCopilotBillingSelectedUsersDeleteBody as EnterprisesEnterpriseCopilotBillingSelectedUsersDeleteBody,
     )
-    from .group_1450 import (
+    from .group_1457 import (
         EnterprisesEnterpriseCopilotBillingSelectedUsersDeleteResponse200 as EnterprisesEnterpriseCopilotBillingSelectedUsersDeleteResponse200,
     )
-    from .group_1451 import (
+    from .group_1458 import (
         EnterprisesEnterpriseCopilotContentExclusionPutBody as EnterprisesEnterpriseCopilotContentExclusionPutBody,
     )
-    from .group_1452 import (
+    from .group_1459 import (
         EnterprisesEnterpriseCopilotContentExclusionPutResponse200 as EnterprisesEnterpriseCopilotContentExclusionPutResponse200,
     )
-    from .group_1453 import (
+    from .group_1460 import (
         EnterprisesEnterpriseCopilotCustomAgentsGetResponse200 as EnterprisesEnterpriseCopilotCustomAgentsGetResponse200,
         EnterprisesEnterpriseCopilotCustomAgentsGetResponse200PropCustomAgentsItems as EnterprisesEnterpriseCopilotCustomAgentsGetResponse200PropCustomAgentsItems,
     )
-    from .group_1454 import (
+    from .group_1461 import (
         EnterprisesEnterpriseCopilotCustomAgentsGetResponse404 as EnterprisesEnterpriseCopilotCustomAgentsGetResponse404,
     )
-    from .group_1455 import (
+    from .group_1462 import (
         EnterprisesEnterpriseCopilotCustomAgentsSourceGetResponse200 as EnterprisesEnterpriseCopilotCustomAgentsSourceGetResponse200,
         EnterprisesEnterpriseCopilotCustomAgentsSourceGetResponse200PropOrganization as EnterprisesEnterpriseCopilotCustomAgentsSourceGetResponse200PropOrganization,
         EnterprisesEnterpriseCopilotCustomAgentsSourceGetResponse200PropRepository as EnterprisesEnterpriseCopilotCustomAgentsSourceGetResponse200PropRepository,
     )
-    from .group_1456 import (
+    from .group_1463 import (
         EnterprisesEnterpriseCopilotCustomAgentsSourcePutBody as EnterprisesEnterpriseCopilotCustomAgentsSourcePutBody,
     )
-    from .group_1457 import (
+    from .group_1464 import (
         EnterprisesEnterpriseCopilotCustomAgentsSourcePutResponse200 as EnterprisesEnterpriseCopilotCustomAgentsSourcePutResponse200,
         EnterprisesEnterpriseCopilotCustomAgentsSourcePutResponse200PropOrganization as EnterprisesEnterpriseCopilotCustomAgentsSourcePutResponse200PropOrganization,
         EnterprisesEnterpriseCopilotCustomAgentsSourcePutResponse200PropRepository as EnterprisesEnterpriseCopilotCustomAgentsSourcePutResponse200PropRepository,
         EnterprisesEnterpriseCopilotCustomAgentsSourcePutResponse200PropRuleset as EnterprisesEnterpriseCopilotCustomAgentsSourcePutResponse200PropRuleset,
     )
-    from .group_1458 import (
+    from .group_1465 import (
         EnterprisesEnterpriseCopilotCustomAgentsSourcePutResponse422 as EnterprisesEnterpriseCopilotCustomAgentsSourcePutResponse422,
     )
-    from .group_1459 import (
+    from .group_1466 import (
         EnterprisesEnterpriseCopilotFeaturePoliciesGetResponse200 as EnterprisesEnterpriseCopilotFeaturePoliciesGetResponse200,
         EnterprisesEnterpriseCopilotFeaturePoliciesGetResponse200PropDefaultAvailability as EnterprisesEnterpriseCopilotFeaturePoliciesGetResponse200PropDefaultAvailability,
     )
-    from .group_1460 import (
+    from .group_1467 import (
         EnterprisesEnterpriseCopilotFeaturePoliciesPatchBodyAnyof0 as EnterprisesEnterpriseCopilotFeaturePoliciesPatchBodyAnyof0,
         EnterprisesEnterpriseCopilotFeaturePoliciesPatchBodyPropDefaultAvailability as EnterprisesEnterpriseCopilotFeaturePoliciesPatchBodyPropDefaultAvailability,
     )
-    from .group_1461 import (
+    from .group_1468 import (
         EnterprisesEnterpriseCopilotFeaturePoliciesPatchResponse200 as EnterprisesEnterpriseCopilotFeaturePoliciesPatchResponse200,
         EnterprisesEnterpriseCopilotFeaturePoliciesPatchResponse200PropDefaultAvailability as EnterprisesEnterpriseCopilotFeaturePoliciesPatchResponse200PropDefaultAvailability,
     )
-    from .group_1462 import (
+    from .group_1469 import (
         EnterprisesEnterpriseCopilotFusionModelPoliciesGetResponse200 as EnterprisesEnterpriseCopilotFusionModelPoliciesGetResponse200,
         EnterprisesEnterpriseCopilotFusionModelPoliciesGetResponse200PropModelsItems as EnterprisesEnterpriseCopilotFusionModelPoliciesGetResponse200PropModelsItems,
     )
-    from .group_1463 import (
+    from .group_1470 import (
         EnterprisesEnterpriseCopilotFusionModelPoliciesPatchBody as EnterprisesEnterpriseCopilotFusionModelPoliciesPatchBody,
         EnterprisesEnterpriseCopilotFusionModelPoliciesPatchBodyPropModelsItems as EnterprisesEnterpriseCopilotFusionModelPoliciesPatchBodyPropModelsItems,
     )
-    from .group_1464 import (
+    from .group_1471 import (
         EnterprisesEnterpriseCopilotFusionModelPoliciesPatchResponse200 as EnterprisesEnterpriseCopilotFusionModelPoliciesPatchResponse200,
         EnterprisesEnterpriseCopilotFusionModelPoliciesPatchResponse200PropModelsItems as EnterprisesEnterpriseCopilotFusionModelPoliciesPatchResponse200PropModelsItems,
     )
-    from .group_1465 import (
+    from .group_1472 import (
         EnterprisesEnterpriseCopilotModelPoliciesGetResponse200 as EnterprisesEnterpriseCopilotModelPoliciesGetResponse200,
         EnterprisesEnterpriseCopilotModelPoliciesGetResponse200PropDefaultAvailability as EnterprisesEnterpriseCopilotModelPoliciesGetResponse200PropDefaultAvailability,
         EnterprisesEnterpriseCopilotModelPoliciesGetResponse200PropModelsItems as EnterprisesEnterpriseCopilotModelPoliciesGetResponse200PropModelsItems,
     )
-    from .group_1466 import (
+    from .group_1473 import (
         EnterprisesEnterpriseCopilotModelPoliciesPatchBody as EnterprisesEnterpriseCopilotModelPoliciesPatchBody,
         EnterprisesEnterpriseCopilotModelPoliciesPatchBodyPropDefaultAvailability as EnterprisesEnterpriseCopilotModelPoliciesPatchBodyPropDefaultAvailability,
         EnterprisesEnterpriseCopilotModelPoliciesPatchBodyPropModelsItems as EnterprisesEnterpriseCopilotModelPoliciesPatchBodyPropModelsItems,
     )
-    from .group_1467 import (
+    from .group_1474 import (
         EnterprisesEnterpriseCopilotModelPoliciesPatchResponse200 as EnterprisesEnterpriseCopilotModelPoliciesPatchResponse200,
         EnterprisesEnterpriseCopilotModelPoliciesPatchResponse200PropDefaultAvailability as EnterprisesEnterpriseCopilotModelPoliciesPatchResponse200PropDefaultAvailability,
         EnterprisesEnterpriseCopilotModelPoliciesPatchResponse200PropModelsItems as EnterprisesEnterpriseCopilotModelPoliciesPatchResponse200PropModelsItems,
     )
-    from .group_1468 import (
+    from .group_1475 import (
         EnterprisesEnterpriseCopilotPoliciesCodeReviewPutBody as EnterprisesEnterpriseCopilotPoliciesCodeReviewPutBody,
     )
-    from .group_1469 import (
+    from .group_1476 import (
         EnterprisesEnterpriseCopilotPoliciesCodingAgentPutBody as EnterprisesEnterpriseCopilotPoliciesCodingAgentPutBody,
     )
-    from .group_1470 import (
+    from .group_1477 import (
         EnterprisesEnterpriseCopilotPoliciesCodingAgentOrganizationsPostBody as EnterprisesEnterpriseCopilotPoliciesCodingAgentOrganizationsPostBody,
         EnterprisesEnterpriseCopilotPoliciesCodingAgentOrganizationsPostBodyPropCustomPropertiesItems as EnterprisesEnterpriseCopilotPoliciesCodingAgentOrganizationsPostBodyPropCustomPropertiesItems,
     )
-    from .group_1471 import (
+    from .group_1478 import (
         EnterprisesEnterpriseCopilotPoliciesCodingAgentOrganizationsDeleteBody as EnterprisesEnterpriseCopilotPoliciesCodingAgentOrganizationsDeleteBody,
         EnterprisesEnterpriseCopilotPoliciesCodingAgentOrganizationsDeleteBodyPropCustomPropertiesItems as EnterprisesEnterpriseCopilotPoliciesCodingAgentOrganizationsDeleteBodyPropCustomPropertiesItems,
     )
-    from .group_1472 import (
-        EnterprisesEnterpriseCopilotUsageRecordsGetResponse200Items as EnterprisesEnterpriseCopilotUsageRecordsGetResponse200Items,
-    )
-    from .group_1473 import (
-        EnterprisesEnterpriseCredentialAuthorizationsPostBody as EnterprisesEnterpriseCredentialAuthorizationsPostBody,
-    )
-    from .group_1474 import (
-        EnterprisesEnterpriseCredentialAuthorizationsPostResponse201Oneof0 as EnterprisesEnterpriseCredentialAuthorizationsPostResponse201Oneof0,
-    )
-    from .group_1475 import (
-        EnterprisesEnterpriseCredentialAuthorizationsPostResponse201Oneof1 as EnterprisesEnterpriseCredentialAuthorizationsPostResponse201Oneof1,
-    )
-    from .group_1476 import (
-        EnterprisesEnterpriseCredentialAuthorizationsDeleteResponse202 as EnterprisesEnterpriseCredentialAuthorizationsDeleteResponse202,
-    )
-    from .group_1477 import (
-        EnterprisesEnterpriseCredentialAuthorizationsRevokeAllPostBody as EnterprisesEnterpriseCredentialAuthorizationsRevokeAllPostBody,
-    )
-    from .group_1478 import (
-        EnterprisesEnterpriseCredentialAuthorizationsRevokeAllPostResponse202 as EnterprisesEnterpriseCredentialAuthorizationsRevokeAllPostResponse202,
-    )
     from .group_1479 import (
-        EnterprisesEnterpriseCredentialAuthorizationsRevokeCredentialTypePostBody as EnterprisesEnterpriseCredentialAuthorizationsRevokeCredentialTypePostBody,
+        EnterprisesEnterpriseCopilotPoliciesCopilotInTheCloudPutBody as EnterprisesEnterpriseCopilotPoliciesCopilotInTheCloudPutBody,
     )
     from .group_1480 import (
-        EnterprisesEnterpriseCredentialAuthorizationsRevokeCredentialTypePostResponse202 as EnterprisesEnterpriseCredentialAuthorizationsRevokeCredentialTypePostResponse202,
+        EnterprisesEnterpriseCopilotPoliciesCopilotInTheCloudOrganizationsPostBody as EnterprisesEnterpriseCopilotPoliciesCopilotInTheCloudOrganizationsPostBody,
+        EnterprisesEnterpriseCopilotPoliciesCopilotInTheCloudOrganizationsPostBodyPropCustomPropertiesItems as EnterprisesEnterpriseCopilotPoliciesCopilotInTheCloudOrganizationsPostBodyPropCustomPropertiesItems,
     )
     from .group_1481 import (
-        EnterprisesEnterpriseCredentialAuthorizationsUsernameRevokePostBody as EnterprisesEnterpriseCredentialAuthorizationsUsernameRevokePostBody,
+        EnterprisesEnterpriseCopilotPoliciesCopilotInTheCloudOrganizationsDeleteBody as EnterprisesEnterpriseCopilotPoliciesCopilotInTheCloudOrganizationsDeleteBody,
+        EnterprisesEnterpriseCopilotPoliciesCopilotInTheCloudOrganizationsDeleteBodyPropCustomPropertiesItems as EnterprisesEnterpriseCopilotPoliciesCopilotInTheCloudOrganizationsDeleteBodyPropCustomPropertiesItems,
     )
     from .group_1482 import (
-        EnterprisesEnterpriseCredentialAuthorizationsUsernameRevokePostResponse202 as EnterprisesEnterpriseCredentialAuthorizationsUsernameRevokePostResponse202,
+        EnterprisesEnterpriseCopilotUsageRecordsGetResponse200Items as EnterprisesEnterpriseCopilotUsageRecordsGetResponse200Items,
     )
     from .group_1483 import (
-        EnterprisesEnterpriseCredentialAuthorizationsUsernameRevokeCredentialTypePostBody as EnterprisesEnterpriseCredentialAuthorizationsUsernameRevokeCredentialTypePostBody,
+        EnterprisesEnterpriseCredentialAuthorizationsPostBody as EnterprisesEnterpriseCredentialAuthorizationsPostBody,
     )
     from .group_1484 import (
-        EnterprisesEnterpriseCredentialAuthorizationsUsernameRevokeCredentialTypePostResponse202 as EnterprisesEnterpriseCredentialAuthorizationsUsernameRevokeCredentialTypePostResponse202,
+        EnterprisesEnterpriseCredentialAuthorizationsPostResponse201Oneof0 as EnterprisesEnterpriseCredentialAuthorizationsPostResponse201Oneof0,
     )
     from .group_1485 import (
-        EnterprisesEnterpriseCredentialsExportsPostBody as EnterprisesEnterpriseCredentialsExportsPostBody,
+        EnterprisesEnterpriseCredentialAuthorizationsPostResponse201Oneof1 as EnterprisesEnterpriseCredentialAuthorizationsPostResponse201Oneof1,
     )
     from .group_1486 import (
-        EnterprisesEnterpriseDependabotRepositoryAccessPatchBody as EnterprisesEnterpriseDependabotRepositoryAccessPatchBody,
+        EnterprisesEnterpriseCredentialAuthorizationsDeleteResponse202 as EnterprisesEnterpriseCredentialAuthorizationsDeleteResponse202,
     )
     from .group_1487 import (
-        EnterprisesEnterpriseDependabotRepositoryAccessDefaultLevelPutBody as EnterprisesEnterpriseDependabotRepositoryAccessDefaultLevelPutBody,
+        EnterprisesEnterpriseCredentialAuthorizationsRevokeAllPostBody as EnterprisesEnterpriseCredentialAuthorizationsRevokeAllPostBody,
     )
     from .group_1488 import (
+        EnterprisesEnterpriseCredentialAuthorizationsRevokeAllPostResponse202 as EnterprisesEnterpriseCredentialAuthorizationsRevokeAllPostResponse202,
+    )
+    from .group_1489 import (
+        EnterprisesEnterpriseCredentialAuthorizationsRevokeCredentialTypePostBody as EnterprisesEnterpriseCredentialAuthorizationsRevokeCredentialTypePostBody,
+    )
+    from .group_1490 import (
+        EnterprisesEnterpriseCredentialAuthorizationsRevokeCredentialTypePostResponse202 as EnterprisesEnterpriseCredentialAuthorizationsRevokeCredentialTypePostResponse202,
+    )
+    from .group_1491 import (
+        EnterprisesEnterpriseCredentialAuthorizationsUsernameRevokePostBody as EnterprisesEnterpriseCredentialAuthorizationsUsernameRevokePostBody,
+    )
+    from .group_1492 import (
+        EnterprisesEnterpriseCredentialAuthorizationsUsernameRevokePostResponse202 as EnterprisesEnterpriseCredentialAuthorizationsUsernameRevokePostResponse202,
+    )
+    from .group_1493 import (
+        EnterprisesEnterpriseCredentialAuthorizationsUsernameRevokeCredentialTypePostBody as EnterprisesEnterpriseCredentialAuthorizationsUsernameRevokeCredentialTypePostBody,
+    )
+    from .group_1494 import (
+        EnterprisesEnterpriseCredentialAuthorizationsUsernameRevokeCredentialTypePostResponse202 as EnterprisesEnterpriseCredentialAuthorizationsUsernameRevokeCredentialTypePostResponse202,
+    )
+    from .group_1495 import (
+        EnterprisesEnterpriseCredentialsExportsPostBody as EnterprisesEnterpriseCredentialsExportsPostBody,
+    )
+    from .group_1496 import (
+        EnterprisesEnterpriseDependabotRepositoryAccessPatchBody as EnterprisesEnterpriseDependabotRepositoryAccessPatchBody,
+    )
+    from .group_1497 import (
+        EnterprisesEnterpriseDependabotRepositoryAccessDefaultLevelPutBody as EnterprisesEnterpriseDependabotRepositoryAccessDefaultLevelPutBody,
+    )
+    from .group_1498 import (
         EnterprisesEnterpriseInnersourceVulnerabilitiesSyncPostBody as EnterprisesEnterpriseInnersourceVulnerabilitiesSyncPostBody,
         OsvVulnerability as OsvVulnerability,
         OsvVulnerabilityPropAffectedItems as OsvVulnerabilityPropAffectedItems,
@@ -6592,850 +6629,850 @@ if TYPE_CHECKING or is_lazy_disabled():
         OsvVulnerabilityPropReferencesItems as OsvVulnerabilityPropReferencesItems,
         OsvVulnerabilityPropSeverityItems as OsvVulnerabilityPropSeverityItems,
     )
-    from .group_1489 import (
+    from .group_1499 import (
         EnterprisesEnterpriseInnersourceVulnerabilitiesSyncStatusJobIdGetResponse200Oneof1 as EnterprisesEnterpriseInnersourceVulnerabilitiesSyncStatusJobIdGetResponse200Oneof1,
     )
-    from .group_1490 import (
+    from .group_1500 import (
         EnterprisesEnterpriseMembersUsernameCopilotGetResponse200 as EnterprisesEnterpriseMembersUsernameCopilotGetResponse200,
     )
-    from .group_1491 import (
+    from .group_1501 import (
         EnterprisesEnterpriseNetworkConfigurationsGetResponse200 as EnterprisesEnterpriseNetworkConfigurationsGetResponse200,
     )
-    from .group_1492 import (
+    from .group_1502 import (
         EnterprisesEnterpriseNetworkConfigurationsPostBody as EnterprisesEnterpriseNetworkConfigurationsPostBody,
     )
-    from .group_1493 import (
+    from .group_1503 import (
         EnterprisesEnterpriseNetworkConfigurationsNetworkConfigurationIdPatchBody as EnterprisesEnterpriseNetworkConfigurationsNetworkConfigurationIdPatchBody,
     )
-    from .group_1494 import (
+    from .group_1504 import (
         EnterprisesEnterpriseOrgPropertiesSchemaPatchBody as EnterprisesEnterpriseOrgPropertiesSchemaPatchBody,
     )
-    from .group_1495 import (
+    from .group_1505 import (
         EnterprisesEnterpriseOrgPropertiesValuesPatchBody as EnterprisesEnterpriseOrgPropertiesValuesPatchBody,
     )
-    from .group_1496 import (
+    from .group_1506 import (
         EnterprisesEnterprisePropertiesSchemaPatchBody as EnterprisesEnterprisePropertiesSchemaPatchBody,
     )
-    from .group_1497 import (
+    from .group_1507 import (
         EnterprisesEnterpriseRulesetsPostBody as EnterprisesEnterpriseRulesetsPostBody,
     )
-    from .group_1498 import (
+    from .group_1508 import (
         EnterprisesEnterpriseRulesetsRulesetIdPutBody as EnterprisesEnterpriseRulesetsRulesetIdPutBody,
     )
-    from .group_1499 import (
+    from .group_1509 import (
         EnterprisesEnterpriseSecretScanningCustomPatternsPostBody as EnterprisesEnterpriseSecretScanningCustomPatternsPostBody,
     )
-    from .group_1500 import (
+    from .group_1510 import (
         EnterprisesEnterpriseSecretScanningCustomPatternsPostResponse201 as EnterprisesEnterpriseSecretScanningCustomPatternsPostResponse201,
     )
-    from .group_1501 import (
+    from .group_1511 import (
         EnterprisesEnterpriseSecretScanningCustomPatternsPostResponse422 as EnterprisesEnterpriseSecretScanningCustomPatternsPostResponse422,
         EnterprisesEnterpriseSecretScanningCustomPatternsPostResponse422PropValidationErrors as EnterprisesEnterpriseSecretScanningCustomPatternsPostResponse422PropValidationErrors,
     )
-    from .group_1502 import (
+    from .group_1512 import (
         EnterprisesEnterpriseSecretScanningCustomPatternsDeleteBody as EnterprisesEnterpriseSecretScanningCustomPatternsDeleteBody,
     )
-    from .group_1503 import (
+    from .group_1513 import (
         EnterprisesEnterpriseSecretScanningCustomPatternsDryRunsPostBody as EnterprisesEnterpriseSecretScanningCustomPatternsDryRunsPostBody,
     )
-    from .group_1504 import (
+    from .group_1514 import (
         EnterprisesEnterpriseSecretScanningCustomPatternsDryRunsPostResponse202 as EnterprisesEnterpriseSecretScanningCustomPatternsDryRunsPostResponse202,
     )
-    from .group_1505 import (
+    from .group_1515 import (
         EnterprisesEnterpriseSecretScanningCustomPatternsDryRunsPostResponse422 as EnterprisesEnterpriseSecretScanningCustomPatternsDryRunsPostResponse422,
         EnterprisesEnterpriseSecretScanningCustomPatternsDryRunsPostResponse422PropValidationErrors as EnterprisesEnterpriseSecretScanningCustomPatternsDryRunsPostResponse422PropValidationErrors,
     )
-    from .group_1506 import (
+    from .group_1516 import (
         EnterprisesEnterpriseSecretScanningCustomPatternsDryRunsDryRunIdDeleteResponse202 as EnterprisesEnterpriseSecretScanningCustomPatternsDryRunsDryRunIdDeleteResponse202,
     )
-    from .group_1507 import (
+    from .group_1517 import (
         EnterprisesEnterpriseSecretScanningPatternConfigurationsPatchBody as EnterprisesEnterpriseSecretScanningPatternConfigurationsPatchBody,
         EnterprisesEnterpriseSecretScanningPatternConfigurationsPatchBodyPropCustomPatternSettingsItems as EnterprisesEnterpriseSecretScanningPatternConfigurationsPatchBodyPropCustomPatternSettingsItems,
         EnterprisesEnterpriseSecretScanningPatternConfigurationsPatchBodyPropProviderPatternSettingsItems as EnterprisesEnterpriseSecretScanningPatternConfigurationsPatchBodyPropProviderPatternSettingsItems,
     )
-    from .group_1508 import (
+    from .group_1518 import (
         EnterprisesEnterpriseSecretScanningPatternConfigurationsPatchResponse200 as EnterprisesEnterpriseSecretScanningPatternConfigurationsPatchResponse200,
     )
-    from .group_1509 import (
+    from .group_1519 import (
         EnterprisesEnterpriseSecretScanningPublicMonitoringAlertsAlertNumberPatchBody as EnterprisesEnterpriseSecretScanningPublicMonitoringAlertsAlertNumberPatchBody,
     )
-    from .group_1510 import (
+    from .group_1520 import (
         EnterprisesEnterpriseSettingsBillingBudgetsPostBody as EnterprisesEnterpriseSettingsBillingBudgetsPostBody,
         EnterprisesEnterpriseSettingsBillingBudgetsPostBodyPropBudgetAlerting as EnterprisesEnterpriseSettingsBillingBudgetsPostBodyPropBudgetAlerting,
     )
-    from .group_1511 import (
+    from .group_1521 import (
         EnterprisesEnterpriseSettingsBillingBudgetsBudgetIdPatchBody as EnterprisesEnterpriseSettingsBillingBudgetsBudgetIdPatchBody,
         EnterprisesEnterpriseSettingsBillingBudgetsBudgetIdPatchBodyPropBudgetAlerting as EnterprisesEnterpriseSettingsBillingBudgetsBudgetIdPatchBodyPropBudgetAlerting,
     )
-    from .group_1512 import (
+    from .group_1522 import (
         EnterprisesEnterpriseSettingsBillingCostCentersPostBody as EnterprisesEnterpriseSettingsBillingCostCentersPostBody,
     )
-    from .group_1513 import (
+    from .group_1523 import (
         EnterprisesEnterpriseSettingsBillingCostCentersPostResponse200 as EnterprisesEnterpriseSettingsBillingCostCentersPostResponse200,
         EnterprisesEnterpriseSettingsBillingCostCentersPostResponse200PropAiCreditPoolState as EnterprisesEnterpriseSettingsBillingCostCentersPostResponse200PropAiCreditPoolState,
         EnterprisesEnterpriseSettingsBillingCostCentersPostResponse200PropResourcesItems as EnterprisesEnterpriseSettingsBillingCostCentersPostResponse200PropResourcesItems,
     )
-    from .group_1514 import (
+    from .group_1524 import (
         EnterprisesEnterpriseSettingsBillingCostCentersCostCenterIdPatchBodyAnyof0 as EnterprisesEnterpriseSettingsBillingCostCentersCostCenterIdPatchBodyAnyof0,
     )
-    from .group_1515 import (
+    from .group_1525 import (
         EnterprisesEnterpriseSettingsBillingCostCentersCostCenterIdPatchBodyAnyof1 as EnterprisesEnterpriseSettingsBillingCostCentersCostCenterIdPatchBodyAnyof1,
     )
-    from .group_1516 import (
+    from .group_1526 import (
         EnterprisesEnterpriseSettingsBillingCostCentersCostCenterIdResourcePostBody as EnterprisesEnterpriseSettingsBillingCostCentersCostCenterIdResourcePostBody,
     )
-    from .group_1517 import (
+    from .group_1527 import (
         EnterprisesEnterpriseSettingsBillingCostCentersCostCenterIdResourcePostResponse200 as EnterprisesEnterpriseSettingsBillingCostCentersCostCenterIdResourcePostResponse200,
         EnterprisesEnterpriseSettingsBillingCostCentersCostCenterIdResourcePostResponse200PropReassignedResourcesItems as EnterprisesEnterpriseSettingsBillingCostCentersCostCenterIdResourcePostResponse200PropReassignedResourcesItems,
     )
-    from .group_1518 import (
+    from .group_1528 import (
         EnterprisesEnterpriseSettingsBillingCostCentersCostCenterIdResourceDeleteBody as EnterprisesEnterpriseSettingsBillingCostCentersCostCenterIdResourceDeleteBody,
     )
-    from .group_1519 import (
+    from .group_1529 import (
         EnterprisesEnterpriseSettingsBillingCostCentersCostCenterIdResourceDeleteResponse200 as EnterprisesEnterpriseSettingsBillingCostCentersCostCenterIdResourceDeleteResponse200,
     )
-    from .group_1520 import (
+    from .group_1530 import (
         EnterprisesEnterpriseTeamsPostBody as EnterprisesEnterpriseTeamsPostBody,
     )
-    from .group_1521 import (
+    from .group_1531 import (
         EnterprisesEnterpriseTeamsEnterpriseTeamMembershipsAddPostBody as EnterprisesEnterpriseTeamsEnterpriseTeamMembershipsAddPostBody,
     )
-    from .group_1522 import (
+    from .group_1532 import (
         EnterprisesEnterpriseTeamsEnterpriseTeamMembershipsRemovePostBody as EnterprisesEnterpriseTeamsEnterpriseTeamMembershipsRemovePostBody,
     )
-    from .group_1523 import (
+    from .group_1533 import (
         EnterprisesEnterpriseTeamsEnterpriseTeamOrganizationsAddPostBody as EnterprisesEnterpriseTeamsEnterpriseTeamOrganizationsAddPostBody,
     )
-    from .group_1524 import (
+    from .group_1534 import (
         EnterprisesEnterpriseTeamsEnterpriseTeamOrganizationsRemovePostBody as EnterprisesEnterpriseTeamsEnterpriseTeamOrganizationsRemovePostBody,
     )
-    from .group_1525 import (
+    from .group_1535 import (
         EnterprisesEnterpriseTeamsTeamIdCopilotModelPoliciesGetResponse200 as EnterprisesEnterpriseTeamsTeamIdCopilotModelPoliciesGetResponse200,
         EnterprisesEnterpriseTeamsTeamIdCopilotModelPoliciesGetResponse200PropModelsItems as EnterprisesEnterpriseTeamsTeamIdCopilotModelPoliciesGetResponse200PropModelsItems,
     )
-    from .group_1526 import (
+    from .group_1536 import (
         EnterprisesEnterpriseTeamsTeamIdCopilotModelPoliciesPatchBody as EnterprisesEnterpriseTeamsTeamIdCopilotModelPoliciesPatchBody,
         EnterprisesEnterpriseTeamsTeamIdCopilotModelPoliciesPatchBodyPropModelsItems as EnterprisesEnterpriseTeamsTeamIdCopilotModelPoliciesPatchBodyPropModelsItems,
     )
-    from .group_1527 import (
+    from .group_1537 import (
         EnterprisesEnterpriseTeamsTeamIdCopilotModelPoliciesPatchResponse200 as EnterprisesEnterpriseTeamsTeamIdCopilotModelPoliciesPatchResponse200,
         EnterprisesEnterpriseTeamsTeamIdCopilotModelPoliciesPatchResponse200PropModelsItems as EnterprisesEnterpriseTeamsTeamIdCopilotModelPoliciesPatchResponse200PropModelsItems,
     )
-    from .group_1528 import (
+    from .group_1538 import (
         EnterprisesEnterpriseTeamsTeamSlugPatchBody as EnterprisesEnterpriseTeamsTeamSlugPatchBody,
     )
-    from .group_1529 import (
+    from .group_1539 import (
         EnterprisesEnterpriseVisualStudioSubscriptionsGetResponse200 as EnterprisesEnterpriseVisualStudioSubscriptionsGetResponse200,
         VisualStudioSubscriptionAssignment as VisualStudioSubscriptionAssignment,
     )
-    from .group_1530 import (
+    from .group_1540 import (
         EnterprisesEnterpriseVisualStudioSubscriptionsVisualStudioSubscriptionIdPutBody as EnterprisesEnterpriseVisualStudioSubscriptionsVisualStudioSubscriptionIdPutBody,
     )
-    from .group_1531 import (
+    from .group_1541 import (
         GistsPostBody as GistsPostBody,
         GistsPostBodyPropFiles as GistsPostBodyPropFiles,
     )
-    from .group_1532 import (
+    from .group_1542 import (
         GistsGistIdGetResponse403 as GistsGistIdGetResponse403,
         GistsGistIdGetResponse403PropBlock as GistsGistIdGetResponse403PropBlock,
     )
-    from .group_1533 import (
+    from .group_1543 import (
         GistsGistIdPatchBody as GistsGistIdPatchBody,
         GistsGistIdPatchBodyPropFiles as GistsGistIdPatchBodyPropFiles,
     )
-    from .group_1534 import GistsGistIdCommentsPostBody as GistsGistIdCommentsPostBody
-    from .group_1535 import (
+    from .group_1544 import GistsGistIdCommentsPostBody as GistsGistIdCommentsPostBody
+    from .group_1545 import (
         GistsGistIdCommentsCommentIdPatchBody as GistsGistIdCommentsCommentIdPatchBody,
     )
-    from .group_1536 import (
+    from .group_1546 import (
         GistsGistIdStarGetResponse404 as GistsGistIdStarGetResponse404,
     )
-    from .group_1537 import (
+    from .group_1547 import (
         InstallationRepositoriesGetResponse200 as InstallationRepositoriesGetResponse200,
         InstallationRepositoriesGetResponse200PropRepositoriesItems as InstallationRepositoriesGetResponse200PropRepositoriesItems,
     )
-    from .group_1538 import (
+    from .group_1548 import (
         InstallationRepositoriesGetResponse200PropRepositoriesItemsAllof1 as InstallationRepositoriesGetResponse200PropRepositoriesItemsAllof1,
     )
-    from .group_1539 import (
+    from .group_1549 import (
         InstallationRepositoriesGetResponse200PropRepositoriesItemsAllof1PropCustomProperties as InstallationRepositoriesGetResponse200PropRepositoriesItemsAllof1PropCustomProperties,
     )
-    from .group_1540 import MarkdownPostBody as MarkdownPostBody
-    from .group_1541 import NotificationsPutBody as NotificationsPutBody
-    from .group_1542 import NotificationsPutResponse202 as NotificationsPutResponse202
-    from .group_1543 import (
+    from .group_1550 import MarkdownPostBody as MarkdownPostBody
+    from .group_1551 import NotificationsPutBody as NotificationsPutBody
+    from .group_1552 import NotificationsPutResponse202 as NotificationsPutResponse202
+    from .group_1553 import (
         NotificationsThreadsThreadIdSubscriptionPutBody as NotificationsThreadsThreadIdSubscriptionPutBody,
     )
-    from .group_1544 import (
+    from .group_1554 import (
         OrganizationsOrganizationIdCustomRolesGetResponse200 as OrganizationsOrganizationIdCustomRolesGetResponse200,
     )
-    from .group_1545 import (
+    from .group_1555 import (
         OrganizationsOrgOrgPropertiesValuesPatchBody as OrganizationsOrgOrgPropertiesValuesPatchBody,
     )
-    from .group_1546 import OrgsOrgPatchBody as OrgsOrgPatchBody
-    from .group_1547 import (
+    from .group_1556 import OrgsOrgPatchBody as OrgsOrgPatchBody
+    from .group_1557 import (
         ActionsCacheUsageByRepository as ActionsCacheUsageByRepository,
         OrgsOrgActionsCacheUsageByRepositoryGetResponse200 as OrgsOrgActionsCacheUsageByRepositoryGetResponse200,
     )
-    from .group_1548 import (
+    from .group_1558 import (
         OrgsOrgActionsHostedRunnersGetResponse200 as OrgsOrgActionsHostedRunnersGetResponse200,
     )
-    from .group_1549 import (
+    from .group_1559 import (
         OrgsOrgActionsHostedRunnersPostBody as OrgsOrgActionsHostedRunnersPostBody,
         OrgsOrgActionsHostedRunnersPostBodyPropImage as OrgsOrgActionsHostedRunnersPostBodyPropImage,
     )
-    from .group_1550 import (
+    from .group_1560 import (
         OrgsOrgActionsHostedRunnersImagesCustomGetResponse200 as OrgsOrgActionsHostedRunnersImagesCustomGetResponse200,
     )
-    from .group_1551 import (
+    from .group_1561 import (
         OrgsOrgActionsHostedRunnersImagesCustomImageDefinitionIdVersionsGetResponse200 as OrgsOrgActionsHostedRunnersImagesCustomImageDefinitionIdVersionsGetResponse200,
     )
-    from .group_1552 import (
+    from .group_1562 import (
         OrgsOrgActionsHostedRunnersImagesGithubOwnedGetResponse200 as OrgsOrgActionsHostedRunnersImagesGithubOwnedGetResponse200,
     )
-    from .group_1553 import (
+    from .group_1563 import (
         OrgsOrgActionsHostedRunnersImagesPartnerGetResponse200 as OrgsOrgActionsHostedRunnersImagesPartnerGetResponse200,
     )
-    from .group_1554 import (
+    from .group_1564 import (
         OrgsOrgActionsHostedRunnersMachineSizesGetResponse200 as OrgsOrgActionsHostedRunnersMachineSizesGetResponse200,
     )
-    from .group_1555 import (
+    from .group_1565 import (
         OrgsOrgActionsHostedRunnersPlatformsGetResponse200 as OrgsOrgActionsHostedRunnersPlatformsGetResponse200,
     )
-    from .group_1556 import (
+    from .group_1566 import (
         OrgsOrgActionsHostedRunnersHostedRunnerIdPatchBody as OrgsOrgActionsHostedRunnersHostedRunnerIdPatchBody,
     )
-    from .group_1557 import (
+    from .group_1567 import (
         OrgsOrgActionsOidcCustomizationSubPutBody as OrgsOrgActionsOidcCustomizationSubPutBody,
     )
-    from .group_1558 import (
+    from .group_1568 import (
         OrgsOrgActionsPermissionsPutBody as OrgsOrgActionsPermissionsPutBody,
     )
-    from .group_1559 import (
+    from .group_1569 import (
         OrgsOrgActionsPermissionsRepositoriesGetResponse200 as OrgsOrgActionsPermissionsRepositoriesGetResponse200,
     )
-    from .group_1560 import (
+    from .group_1570 import (
         OrgsOrgActionsPermissionsRepositoriesPutBody as OrgsOrgActionsPermissionsRepositoriesPutBody,
     )
-    from .group_1561 import (
+    from .group_1571 import (
         OrgsOrgActionsPermissionsSelfHostedRunnersPutBody as OrgsOrgActionsPermissionsSelfHostedRunnersPutBody,
     )
-    from .group_1562 import (
+    from .group_1572 import (
         OrgsOrgActionsPermissionsSelfHostedRunnersRepositoriesGetResponse200 as OrgsOrgActionsPermissionsSelfHostedRunnersRepositoriesGetResponse200,
     )
-    from .group_1563 import (
+    from .group_1573 import (
         OrgsOrgActionsPermissionsSelfHostedRunnersRepositoriesPutBody as OrgsOrgActionsPermissionsSelfHostedRunnersRepositoriesPutBody,
     )
-    from .group_1564 import (
+    from .group_1574 import (
         OrgsOrgActionsPoliciesGetResponse200 as OrgsOrgActionsPoliciesGetResponse200,
     )
-    from .group_1565 import (
+    from .group_1575 import (
         OrgsOrgActionsPoliciesPostBody as OrgsOrgActionsPoliciesPostBody,
     )
-    from .group_1566 import (
+    from .group_1576 import (
         OrgsOrgActionsPoliciesPolicyIdPutBody as OrgsOrgActionsPoliciesPolicyIdPutBody,
     )
-    from .group_1567 import (
+    from .group_1577 import (
         OrgsOrgActionsRunnerGroupsGetResponse200 as OrgsOrgActionsRunnerGroupsGetResponse200,
         RunnerGroupsOrg as RunnerGroupsOrg,
     )
-    from .group_1568 import (
+    from .group_1578 import (
         OrgsOrgActionsRunnerGroupsPostBody as OrgsOrgActionsRunnerGroupsPostBody,
     )
-    from .group_1569 import (
+    from .group_1579 import (
         OrgsOrgActionsRunnerGroupsRunnerGroupIdPatchBody as OrgsOrgActionsRunnerGroupsRunnerGroupIdPatchBody,
     )
-    from .group_1570 import (
+    from .group_1580 import (
         OrgsOrgActionsRunnerGroupsRunnerGroupIdHostedRunnersGetResponse200 as OrgsOrgActionsRunnerGroupsRunnerGroupIdHostedRunnersGetResponse200,
     )
-    from .group_1571 import (
+    from .group_1581 import (
         OrgsOrgActionsRunnerGroupsRunnerGroupIdRepositoriesGetResponse200 as OrgsOrgActionsRunnerGroupsRunnerGroupIdRepositoriesGetResponse200,
     )
-    from .group_1572 import (
+    from .group_1582 import (
         OrgsOrgActionsRunnerGroupsRunnerGroupIdRepositoriesPutBody as OrgsOrgActionsRunnerGroupsRunnerGroupIdRepositoriesPutBody,
     )
-    from .group_1573 import (
+    from .group_1583 import (
         OrgsOrgActionsRunnerGroupsRunnerGroupIdRunnersGetResponse200 as OrgsOrgActionsRunnerGroupsRunnerGroupIdRunnersGetResponse200,
     )
-    from .group_1574 import (
+    from .group_1584 import (
         OrgsOrgActionsRunnerGroupsRunnerGroupIdRunnersPutBody as OrgsOrgActionsRunnerGroupsRunnerGroupIdRunnersPutBody,
     )
-    from .group_1575 import (
+    from .group_1585 import (
         OrgsOrgActionsRunnersGetResponse200 as OrgsOrgActionsRunnersGetResponse200,
     )
-    from .group_1576 import (
+    from .group_1586 import (
         OrgsOrgActionsRunnersDeprecationsVersionGetResponse200 as OrgsOrgActionsRunnersDeprecationsVersionGetResponse200,
     )
-    from .group_1577 import (
+    from .group_1587 import (
         OrgsOrgActionsRunnersGenerateJitconfigPostBody as OrgsOrgActionsRunnersGenerateJitconfigPostBody,
     )
-    from .group_1578 import (
+    from .group_1588 import (
         OrgsOrgActionsRunnersRunnerIdLabelsPutBody as OrgsOrgActionsRunnersRunnerIdLabelsPutBody,
     )
-    from .group_1579 import (
+    from .group_1589 import (
         OrgsOrgActionsRunnersRunnerIdLabelsPostBody as OrgsOrgActionsRunnersRunnerIdLabelsPostBody,
     )
-    from .group_1580 import (
+    from .group_1590 import (
         OrgsOrgActionsSecretsGetResponse200 as OrgsOrgActionsSecretsGetResponse200,
     )
-    from .group_1581 import (
+    from .group_1591 import (
         OrgsOrgActionsSecretsSecretNamePutBody as OrgsOrgActionsSecretsSecretNamePutBody,
     )
-    from .group_1582 import (
+    from .group_1592 import (
         OrgsOrgActionsSecretsSecretNameRepositoriesGetResponse200 as OrgsOrgActionsSecretsSecretNameRepositoriesGetResponse200,
     )
-    from .group_1583 import (
+    from .group_1593 import (
         OrgsOrgActionsSecretsSecretNameRepositoriesPutBody as OrgsOrgActionsSecretsSecretNameRepositoriesPutBody,
     )
-    from .group_1584 import (
+    from .group_1594 import (
         OrgsOrgActionsVariablesGetResponse200 as OrgsOrgActionsVariablesGetResponse200,
     )
-    from .group_1585 import (
+    from .group_1595 import (
         OrgsOrgActionsVariablesPostBody as OrgsOrgActionsVariablesPostBody,
     )
-    from .group_1586 import (
+    from .group_1596 import (
         OrgsOrgActionsVariablesNamePatchBody as OrgsOrgActionsVariablesNamePatchBody,
     )
-    from .group_1587 import (
+    from .group_1597 import (
         OrgsOrgActionsVariablesNameRepositoriesGetResponse200 as OrgsOrgActionsVariablesNameRepositoriesGetResponse200,
     )
-    from .group_1588 import (
+    from .group_1598 import (
         OrgsOrgActionsVariablesNameRepositoriesPutBody as OrgsOrgActionsVariablesNameRepositoriesPutBody,
     )
-    from .group_1589 import (
+    from .group_1599 import (
         OrgsOrgAgentsSecretsGetResponse200 as OrgsOrgAgentsSecretsGetResponse200,
     )
-    from .group_1590 import (
+    from .group_1600 import (
         OrgsOrgAgentsSecretsSecretNamePutBody as OrgsOrgAgentsSecretsSecretNamePutBody,
     )
-    from .group_1591 import (
+    from .group_1601 import (
         OrgsOrgAgentsSecretsSecretNameRepositoriesGetResponse200 as OrgsOrgAgentsSecretsSecretNameRepositoriesGetResponse200,
     )
-    from .group_1592 import (
+    from .group_1602 import (
         OrgsOrgAgentsSecretsSecretNameRepositoriesPutBody as OrgsOrgAgentsSecretsSecretNameRepositoriesPutBody,
     )
-    from .group_1593 import (
+    from .group_1603 import (
         OrgsOrgAgentsVariablesGetResponse200 as OrgsOrgAgentsVariablesGetResponse200,
     )
-    from .group_1594 import (
+    from .group_1604 import (
         OrgsOrgAgentsVariablesPostBody as OrgsOrgAgentsVariablesPostBody,
     )
-    from .group_1595 import (
+    from .group_1605 import (
         OrgsOrgAgentsVariablesNamePatchBody as OrgsOrgAgentsVariablesNamePatchBody,
     )
-    from .group_1596 import (
+    from .group_1606 import (
         OrgsOrgAgentsVariablesNameRepositoriesGetResponse200 as OrgsOrgAgentsVariablesNameRepositoriesGetResponse200,
     )
-    from .group_1597 import (
+    from .group_1607 import (
         OrgsOrgAgentsVariablesNameRepositoriesPutBody as OrgsOrgAgentsVariablesNameRepositoriesPutBody,
     )
-    from .group_1598 import (
+    from .group_1608 import (
         OrgsOrgArtifactsMetadataDeploymentRecordPostBody as OrgsOrgArtifactsMetadataDeploymentRecordPostBody,
         OrgsOrgArtifactsMetadataDeploymentRecordPostBodyPropTags as OrgsOrgArtifactsMetadataDeploymentRecordPostBodyPropTags,
     )
-    from .group_1599 import (
+    from .group_1609 import (
         OrgsOrgArtifactsMetadataDeploymentRecordPostResponse200 as OrgsOrgArtifactsMetadataDeploymentRecordPostResponse200,
     )
-    from .group_1600 import (
+    from .group_1610 import (
         OrgsOrgArtifactsMetadataDeploymentRecordClusterClusterPostBody as OrgsOrgArtifactsMetadataDeploymentRecordClusterClusterPostBody,
         OrgsOrgArtifactsMetadataDeploymentRecordClusterClusterPostBodyPropDeploymentsItems as OrgsOrgArtifactsMetadataDeploymentRecordClusterClusterPostBodyPropDeploymentsItems,
         OrgsOrgArtifactsMetadataDeploymentRecordClusterClusterPostBodyPropDeploymentsItemsPropTags as OrgsOrgArtifactsMetadataDeploymentRecordClusterClusterPostBodyPropDeploymentsItemsPropTags,
     )
-    from .group_1601 import (
+    from .group_1611 import (
         OrgsOrgArtifactsMetadataDeploymentRecordClusterClusterPostResponse200 as OrgsOrgArtifactsMetadataDeploymentRecordClusterClusterPostResponse200,
     )
-    from .group_1602 import (
+    from .group_1612 import (
         OrgsOrgArtifactsMetadataDeploymentRecordClusterClusterPostResponse207 as OrgsOrgArtifactsMetadataDeploymentRecordClusterClusterPostResponse207,
         OrgsOrgArtifactsMetadataDeploymentRecordClusterClusterPostResponse207PropErrorsItems as OrgsOrgArtifactsMetadataDeploymentRecordClusterClusterPostResponse207PropErrorsItems,
         OrgsOrgArtifactsMetadataDeploymentRecordClusterClusterPostResponse207PropErrorsItemsPropDeployment as OrgsOrgArtifactsMetadataDeploymentRecordClusterClusterPostResponse207PropErrorsItemsPropDeployment,
         OrgsOrgArtifactsMetadataDeploymentRecordClusterClusterPostResponse207PropErrorsItemsPropDeploymentPropTags as OrgsOrgArtifactsMetadataDeploymentRecordClusterClusterPostResponse207PropErrorsItemsPropDeploymentPropTags,
     )
-    from .group_1603 import (
+    from .group_1613 import (
         OrgsOrgArtifactsMetadataDeploymentRecordClusterClusterJobsPostBody as OrgsOrgArtifactsMetadataDeploymentRecordClusterClusterJobsPostBody,
         OrgsOrgArtifactsMetadataDeploymentRecordClusterClusterJobsPostBodyPropDeploymentsItems as OrgsOrgArtifactsMetadataDeploymentRecordClusterClusterJobsPostBodyPropDeploymentsItems,
         OrgsOrgArtifactsMetadataDeploymentRecordClusterClusterJobsPostBodyPropDeploymentsItemsPropTags as OrgsOrgArtifactsMetadataDeploymentRecordClusterClusterJobsPostBodyPropDeploymentsItemsPropTags,
     )
-    from .group_1604 import (
+    from .group_1614 import (
         OrgsOrgArtifactsMetadataDeploymentRecordClusterClusterJobsPostResponse202 as OrgsOrgArtifactsMetadataDeploymentRecordClusterClusterJobsPostResponse202,
         OrgsOrgArtifactsMetadataDeploymentRecordClusterClusterJobsPostResponse202PropErrorsItems as OrgsOrgArtifactsMetadataDeploymentRecordClusterClusterJobsPostResponse202PropErrorsItems,
     )
-    from .group_1605 import (
+    from .group_1615 import (
         OrgsOrgArtifactsMetadataDeploymentRecordClusterClusterJobsJobIdGetResponse200 as OrgsOrgArtifactsMetadataDeploymentRecordClusterClusterJobsJobIdGetResponse200,
         OrgsOrgArtifactsMetadataDeploymentRecordClusterClusterJobsJobIdGetResponse200PropErrorsItems as OrgsOrgArtifactsMetadataDeploymentRecordClusterClusterJobsJobIdGetResponse200PropErrorsItems,
     )
-    from .group_1606 import (
+    from .group_1616 import (
         OrgsOrgArtifactsMetadataStorageRecordPostBody as OrgsOrgArtifactsMetadataStorageRecordPostBody,
     )
-    from .group_1607 import (
+    from .group_1617 import (
         OrgsOrgArtifactsMetadataStorageRecordPostResponse200 as OrgsOrgArtifactsMetadataStorageRecordPostResponse200,
         OrgsOrgArtifactsMetadataStorageRecordPostResponse200PropStorageRecordsItems as OrgsOrgArtifactsMetadataStorageRecordPostResponse200PropStorageRecordsItems,
     )
-    from .group_1608 import (
+    from .group_1618 import (
         OrgsOrgArtifactsSubjectDigestMetadataDeploymentRecordsGetResponse200 as OrgsOrgArtifactsSubjectDigestMetadataDeploymentRecordsGetResponse200,
     )
-    from .group_1609 import (
+    from .group_1619 import (
         OrgsOrgArtifactsSubjectDigestMetadataStorageRecordsGetResponse200 as OrgsOrgArtifactsSubjectDigestMetadataStorageRecordsGetResponse200,
         OrgsOrgArtifactsSubjectDigestMetadataStorageRecordsGetResponse200PropStorageRecordsItems as OrgsOrgArtifactsSubjectDigestMetadataStorageRecordsGetResponse200PropStorageRecordsItems,
     )
-    from .group_1610 import (
+    from .group_1620 import (
         OrgsOrgAttestationsBulkListPostBody as OrgsOrgAttestationsBulkListPostBody,
     )
-    from .group_1611 import (
+    from .group_1621 import (
         OrgsOrgAttestationsBulkListPostResponse200 as OrgsOrgAttestationsBulkListPostResponse200,
         OrgsOrgAttestationsBulkListPostResponse200PropAttestationsSubjectDigests as OrgsOrgAttestationsBulkListPostResponse200PropAttestationsSubjectDigests,
         OrgsOrgAttestationsBulkListPostResponse200PropPageInfo as OrgsOrgAttestationsBulkListPostResponse200PropPageInfo,
     )
-    from .group_1612 import (
+    from .group_1622 import (
         OrgsOrgAttestationsDeleteRequestPostBodyOneof0 as OrgsOrgAttestationsDeleteRequestPostBodyOneof0,
     )
-    from .group_1613 import (
+    from .group_1623 import (
         OrgsOrgAttestationsDeleteRequestPostBodyOneof1 as OrgsOrgAttestationsDeleteRequestPostBodyOneof1,
     )
-    from .group_1614 import (
+    from .group_1624 import (
         OrgsOrgAttestationsRepositoriesGetResponse200Items as OrgsOrgAttestationsRepositoriesGetResponse200Items,
     )
-    from .group_1615 import (
+    from .group_1625 import (
         OrgsOrgAttestationsSubjectDigestGetResponse200 as OrgsOrgAttestationsSubjectDigestGetResponse200,
         OrgsOrgAttestationsSubjectDigestGetResponse200PropAttestationsItems as OrgsOrgAttestationsSubjectDigestGetResponse200PropAttestationsItems,
         OrgsOrgAttestationsSubjectDigestGetResponse200PropAttestationsItemsPropBundle as OrgsOrgAttestationsSubjectDigestGetResponse200PropAttestationsItemsPropBundle,
         OrgsOrgAttestationsSubjectDigestGetResponse200PropAttestationsItemsPropBundlePropDsseEnvelope as OrgsOrgAttestationsSubjectDigestGetResponse200PropAttestationsItemsPropBundlePropDsseEnvelope,
         OrgsOrgAttestationsSubjectDigestGetResponse200PropAttestationsItemsPropBundlePropVerificationMaterial as OrgsOrgAttestationsSubjectDigestGetResponse200PropAttestationsItemsPropBundlePropVerificationMaterial,
     )
-    from .group_1616 import (
+    from .group_1626 import (
         OrgsOrgCampaignsPostBodyPropCodeScanningAlertsItems as OrgsOrgCampaignsPostBodyPropCodeScanningAlertsItems,
     )
-    from .group_1617 import (
+    from .group_1627 import (
         OrgsOrgCampaignsPostBodyOneof0 as OrgsOrgCampaignsPostBodyOneof0,
     )
-    from .group_1618 import (
+    from .group_1628 import (
         OrgsOrgCampaignsPostBodyOneof1 as OrgsOrgCampaignsPostBodyOneof1,
     )
-    from .group_1619 import (
+    from .group_1629 import (
         OrgsOrgCampaignsCampaignNumberPatchBody as OrgsOrgCampaignsCampaignNumberPatchBody,
     )
-    from .group_1620 import (
+    from .group_1630 import (
         OrgsOrgCodeSecurityConfigurationsPostBody as OrgsOrgCodeSecurityConfigurationsPostBody,
         OrgsOrgCodeSecurityConfigurationsPostBodyPropDependencyGraphAutosubmitActionOptions as OrgsOrgCodeSecurityConfigurationsPostBodyPropDependencyGraphAutosubmitActionOptions,
         OrgsOrgCodeSecurityConfigurationsPostBodyPropSecretScanningDelegatedBypassOptions as OrgsOrgCodeSecurityConfigurationsPostBodyPropSecretScanningDelegatedBypassOptions,
         OrgsOrgCodeSecurityConfigurationsPostBodyPropSecretScanningDelegatedBypassOptionsPropReviewersItems as OrgsOrgCodeSecurityConfigurationsPostBodyPropSecretScanningDelegatedBypassOptionsPropReviewersItems,
     )
-    from .group_1621 import (
+    from .group_1631 import (
         OrgsOrgCodeSecurityConfigurationsDetachDeleteBody as OrgsOrgCodeSecurityConfigurationsDetachDeleteBody,
     )
-    from .group_1622 import (
+    from .group_1632 import (
         OrgsOrgCodeSecurityConfigurationsConfigurationIdPatchBody as OrgsOrgCodeSecurityConfigurationsConfigurationIdPatchBody,
         OrgsOrgCodeSecurityConfigurationsConfigurationIdPatchBodyPropDependencyGraphAutosubmitActionOptions as OrgsOrgCodeSecurityConfigurationsConfigurationIdPatchBodyPropDependencyGraphAutosubmitActionOptions,
         OrgsOrgCodeSecurityConfigurationsConfigurationIdPatchBodyPropSecretScanningDelegatedBypassOptions as OrgsOrgCodeSecurityConfigurationsConfigurationIdPatchBodyPropSecretScanningDelegatedBypassOptions,
         OrgsOrgCodeSecurityConfigurationsConfigurationIdPatchBodyPropSecretScanningDelegatedBypassOptionsPropReviewersItems as OrgsOrgCodeSecurityConfigurationsConfigurationIdPatchBodyPropSecretScanningDelegatedBypassOptionsPropReviewersItems,
     )
-    from .group_1623 import (
+    from .group_1633 import (
         OrgsOrgCodeSecurityConfigurationsConfigurationIdAttachPostBody as OrgsOrgCodeSecurityConfigurationsConfigurationIdAttachPostBody,
     )
-    from .group_1624 import (
+    from .group_1634 import (
         OrgsOrgCodeSecurityConfigurationsConfigurationIdDefaultsPutBody as OrgsOrgCodeSecurityConfigurationsConfigurationIdDefaultsPutBody,
     )
-    from .group_1625 import (
+    from .group_1635 import (
         OrgsOrgCodeSecurityConfigurationsConfigurationIdDefaultsPutResponse200 as OrgsOrgCodeSecurityConfigurationsConfigurationIdDefaultsPutResponse200,
     )
-    from .group_1626 import (
+    from .group_1636 import (
         OrgsOrgCodespacesGetResponse200 as OrgsOrgCodespacesGetResponse200,
     )
-    from .group_1627 import (
+    from .group_1637 import (
         OrgsOrgCodespacesAccessPutBody as OrgsOrgCodespacesAccessPutBody,
     )
-    from .group_1628 import (
+    from .group_1638 import (
         OrgsOrgCodespacesAccessSelectedUsersPostBody as OrgsOrgCodespacesAccessSelectedUsersPostBody,
     )
-    from .group_1629 import (
+    from .group_1639 import (
         OrgsOrgCodespacesAccessSelectedUsersDeleteBody as OrgsOrgCodespacesAccessSelectedUsersDeleteBody,
     )
-    from .group_1630 import (
+    from .group_1640 import (
         CodespacesOrgSecret as CodespacesOrgSecret,
         OrgsOrgCodespacesSecretsGetResponse200 as OrgsOrgCodespacesSecretsGetResponse200,
     )
-    from .group_1631 import (
+    from .group_1641 import (
         OrgsOrgCodespacesSecretsSecretNamePutBody as OrgsOrgCodespacesSecretsSecretNamePutBody,
     )
-    from .group_1632 import (
+    from .group_1642 import (
         OrgsOrgCodespacesSecretsSecretNameRepositoriesGetResponse200 as OrgsOrgCodespacesSecretsSecretNameRepositoriesGetResponse200,
     )
-    from .group_1633 import (
+    from .group_1643 import (
         OrgsOrgCodespacesSecretsSecretNameRepositoriesPutBody as OrgsOrgCodespacesSecretsSecretNameRepositoriesPutBody,
     )
-    from .group_1634 import (
+    from .group_1644 import (
         OrgsOrgCopilotSpacesGetResponse200 as OrgsOrgCopilotSpacesGetResponse200,
     )
-    from .group_1635 import (
+    from .group_1645 import (
         OrgsOrgCopilotSpacesPostBody as OrgsOrgCopilotSpacesPostBody,
         OrgsOrgCopilotSpacesPostBodyPropResourcesAttributesItems as OrgsOrgCopilotSpacesPostBodyPropResourcesAttributesItems,
         OrgsOrgCopilotSpacesPostBodyPropResourcesAttributesItemsPropMetadata as OrgsOrgCopilotSpacesPostBodyPropResourcesAttributesItemsPropMetadata,
     )
-    from .group_1636 import (
+    from .group_1646 import (
         OrgsOrgCopilotSpacesSpaceNumberPutBody as OrgsOrgCopilotSpacesSpaceNumberPutBody,
         OrgsOrgCopilotSpacesSpaceNumberPutBodyPropResourcesAttributesItems as OrgsOrgCopilotSpacesSpaceNumberPutBodyPropResourcesAttributesItems,
         OrgsOrgCopilotSpacesSpaceNumberPutBodyPropResourcesAttributesItemsPropMetadata as OrgsOrgCopilotSpacesSpaceNumberPutBodyPropResourcesAttributesItemsPropMetadata,
     )
-    from .group_1637 import (
+    from .group_1647 import (
         OrgsOrgCopilotSpacesSpaceNumberCollaboratorsGetResponse200 as OrgsOrgCopilotSpacesSpaceNumberCollaboratorsGetResponse200,
     )
-    from .group_1638 import (
+    from .group_1648 import (
         OrgsOrgCopilotSpacesSpaceNumberCollaboratorsPostBody as OrgsOrgCopilotSpacesSpaceNumberCollaboratorsPostBody,
     )
-    from .group_1639 import (
+    from .group_1649 import (
         OrgsOrgCopilotSpacesSpaceNumberCollaboratorsActorTypeActorIdentifierPutBody as OrgsOrgCopilotSpacesSpaceNumberCollaboratorsActorTypeActorIdentifierPutBody,
     )
-    from .group_1640 import (
+    from .group_1650 import (
         OrgsOrgCopilotSpacesSpaceNumberResourcesGetResponse200 as OrgsOrgCopilotSpacesSpaceNumberResourcesGetResponse200,
     )
-    from .group_1641 import (
+    from .group_1651 import (
         OrgsOrgCopilotSpacesSpaceNumberResourcesPostBody as OrgsOrgCopilotSpacesSpaceNumberResourcesPostBody,
         OrgsOrgCopilotSpacesSpaceNumberResourcesPostBodyPropMetadata as OrgsOrgCopilotSpacesSpaceNumberResourcesPostBodyPropMetadata,
     )
-    from .group_1642 import (
+    from .group_1652 import (
         OrgsOrgCopilotSpacesSpaceNumberResourcesSpaceResourceIdPutBody as OrgsOrgCopilotSpacesSpaceNumberResourcesSpaceResourceIdPutBody,
         OrgsOrgCopilotSpacesSpaceNumberResourcesSpaceResourceIdPutBodyPropMetadata as OrgsOrgCopilotSpacesSpaceNumberResourcesSpaceResourceIdPutBodyPropMetadata,
     )
-    from .group_1643 import (
+    from .group_1653 import (
         OrgsOrgCopilotBillingSeatsGetResponse200 as OrgsOrgCopilotBillingSeatsGetResponse200,
     )
-    from .group_1644 import (
+    from .group_1654 import (
         OrgsOrgCopilotBillingSelectedTeamsPostBody as OrgsOrgCopilotBillingSelectedTeamsPostBody,
     )
-    from .group_1645 import (
+    from .group_1655 import (
         OrgsOrgCopilotBillingSelectedTeamsPostResponse201 as OrgsOrgCopilotBillingSelectedTeamsPostResponse201,
     )
-    from .group_1646 import (
+    from .group_1656 import (
         OrgsOrgCopilotBillingSelectedTeamsDeleteBody as OrgsOrgCopilotBillingSelectedTeamsDeleteBody,
     )
-    from .group_1647 import (
+    from .group_1657 import (
         OrgsOrgCopilotBillingSelectedTeamsDeleteResponse200 as OrgsOrgCopilotBillingSelectedTeamsDeleteResponse200,
     )
-    from .group_1648 import (
+    from .group_1658 import (
         OrgsOrgCopilotBillingSelectedUsersPostBody as OrgsOrgCopilotBillingSelectedUsersPostBody,
     )
-    from .group_1649 import (
+    from .group_1659 import (
         OrgsOrgCopilotBillingSelectedUsersPostResponse201 as OrgsOrgCopilotBillingSelectedUsersPostResponse201,
     )
-    from .group_1650 import (
+    from .group_1660 import (
         OrgsOrgCopilotBillingSelectedUsersDeleteBody as OrgsOrgCopilotBillingSelectedUsersDeleteBody,
     )
-    from .group_1651 import (
+    from .group_1661 import (
         OrgsOrgCopilotBillingSelectedUsersDeleteResponse200 as OrgsOrgCopilotBillingSelectedUsersDeleteResponse200,
     )
-    from .group_1652 import (
+    from .group_1662 import (
         OrgsOrgCopilotCodeReviewRunnerPutBody as OrgsOrgCopilotCodeReviewRunnerPutBody,
     )
-    from .group_1653 import (
+    from .group_1663 import (
         OrgsOrgCopilotCodeReviewSettingsPatchBody as OrgsOrgCopilotCodeReviewSettingsPatchBody,
     )
-    from .group_1654 import (
+    from .group_1664 import (
         OrganizationCopilotCodeReviewSettings as OrganizationCopilotCodeReviewSettings,
         OrganizationCopilotCodeReviewSettingsPropDefaultReviewEffort as OrganizationCopilotCodeReviewSettingsPropDefaultReviewEffort,
         OrgsOrgCopilotCodeReviewSettingsPatchResponse409 as OrgsOrgCopilotCodeReviewSettingsPatchResponse409,
     )
-    from .group_1655 import (
+    from .group_1665 import (
         OrgsOrgCopilotCodingAgentPermissionsGetResponse200 as OrgsOrgCopilotCodingAgentPermissionsGetResponse200,
     )
-    from .group_1656 import (
+    from .group_1666 import (
         OrgsOrgCopilotCodingAgentPermissionsPutBody as OrgsOrgCopilotCodingAgentPermissionsPutBody,
     )
-    from .group_1657 import (
+    from .group_1667 import (
         OrgsOrgCopilotCodingAgentPermissionsRepositoriesGetResponse200 as OrgsOrgCopilotCodingAgentPermissionsRepositoriesGetResponse200,
     )
-    from .group_1658 import (
+    from .group_1668 import (
         OrgsOrgCopilotCodingAgentPermissionsRepositoriesPutBody as OrgsOrgCopilotCodingAgentPermissionsRepositoriesPutBody,
     )
-    from .group_1659 import (
+    from .group_1669 import (
         OrgsOrgCopilotContentExclusionPutBody as OrgsOrgCopilotContentExclusionPutBody,
     )
-    from .group_1660 import (
+    from .group_1670 import (
         OrgsOrgCopilotContentExclusionPutResponse200 as OrgsOrgCopilotContentExclusionPutResponse200,
     )
-    from .group_1661 import (
+    from .group_1671 import (
         OrgsOrgCopilotFeaturePoliciesGetResponse200 as OrgsOrgCopilotFeaturePoliciesGetResponse200,
         OrgsOrgCopilotFeaturePoliciesGetResponse200PropDefaultAvailability as OrgsOrgCopilotFeaturePoliciesGetResponse200PropDefaultAvailability,
     )
-    from .group_1662 import (
+    from .group_1672 import (
         OrgsOrgCopilotFeaturePoliciesPatchBodyAnyof0 as OrgsOrgCopilotFeaturePoliciesPatchBodyAnyof0,
         OrgsOrgCopilotFeaturePoliciesPatchBodyPropDefaultAvailability as OrgsOrgCopilotFeaturePoliciesPatchBodyPropDefaultAvailability,
     )
-    from .group_1663 import (
+    from .group_1673 import (
         OrgsOrgCopilotFeaturePoliciesPatchResponse200 as OrgsOrgCopilotFeaturePoliciesPatchResponse200,
         OrgsOrgCopilotFeaturePoliciesPatchResponse200PropDefaultAvailability as OrgsOrgCopilotFeaturePoliciesPatchResponse200PropDefaultAvailability,
     )
-    from .group_1664 import (
+    from .group_1674 import (
         OrgsOrgCopilotModelPoliciesGetResponse200 as OrgsOrgCopilotModelPoliciesGetResponse200,
         OrgsOrgCopilotModelPoliciesGetResponse200PropDefaultAvailability as OrgsOrgCopilotModelPoliciesGetResponse200PropDefaultAvailability,
         OrgsOrgCopilotModelPoliciesGetResponse200PropModelsItems as OrgsOrgCopilotModelPoliciesGetResponse200PropModelsItems,
     )
-    from .group_1665 import (
+    from .group_1675 import (
         OrgsOrgCopilotModelPoliciesPatchBody as OrgsOrgCopilotModelPoliciesPatchBody,
         OrgsOrgCopilotModelPoliciesPatchBodyPropDefaultAvailability as OrgsOrgCopilotModelPoliciesPatchBodyPropDefaultAvailability,
         OrgsOrgCopilotModelPoliciesPatchBodyPropModelsItems as OrgsOrgCopilotModelPoliciesPatchBodyPropModelsItems,
     )
-    from .group_1666 import (
+    from .group_1676 import (
         OrgsOrgCopilotModelPoliciesPatchResponse200 as OrgsOrgCopilotModelPoliciesPatchResponse200,
         OrgsOrgCopilotModelPoliciesPatchResponse200PropDefaultAvailability as OrgsOrgCopilotModelPoliciesPatchResponse200PropDefaultAvailability,
         OrgsOrgCopilotModelPoliciesPatchResponse200PropModelsItems as OrgsOrgCopilotModelPoliciesPatchResponse200PropModelsItems,
     )
-    from .group_1667 import (
+    from .group_1677 import (
         OrgsOrgCopilotPoliciesCodeReviewPutBody as OrgsOrgCopilotPoliciesCodeReviewPutBody,
     )
-    from .group_1668 import (
+    from .group_1678 import (
         OrganizationCopilotCodeReviewPolicy as OrganizationCopilotCodeReviewPolicy,
         OrgsOrgCopilotPoliciesCodeReviewPutResponse409 as OrgsOrgCopilotPoliciesCodeReviewPutResponse409,
     )
-    from .group_1669 import (
+    from .group_1679 import (
         OrgsOrgCredentialAuthorizationsRevokeAllPostResponse202 as OrgsOrgCredentialAuthorizationsRevokeAllPostResponse202,
     )
-    from .group_1670 import (
+    from .group_1680 import (
         OrgsOrgCredentialAuthorizationsRevokeCredentialTypePostBody as OrgsOrgCredentialAuthorizationsRevokeCredentialTypePostBody,
     )
-    from .group_1671 import (
+    from .group_1681 import (
         OrgsOrgCredentialAuthorizationsRevokeCredentialTypePostResponse202 as OrgsOrgCredentialAuthorizationsRevokeCredentialTypePostResponse202,
     )
-    from .group_1672 import (
+    from .group_1682 import (
         OrgsOrgCredentialAuthorizationsUsernameRevokePostResponse202 as OrgsOrgCredentialAuthorizationsUsernameRevokePostResponse202,
     )
-    from .group_1673 import (
+    from .group_1683 import (
         OrgsOrgCredentialAuthorizationsUsernameRevokeCredentialTypePostBody as OrgsOrgCredentialAuthorizationsUsernameRevokeCredentialTypePostBody,
     )
-    from .group_1674 import (
+    from .group_1684 import (
         OrgsOrgCredentialAuthorizationsUsernameRevokeCredentialTypePostResponse202 as OrgsOrgCredentialAuthorizationsUsernameRevokeCredentialTypePostResponse202,
     )
-    from .group_1675 import (
+    from .group_1685 import (
         OrgsOrgCustomRepositoryRolesGetResponse200 as OrgsOrgCustomRepositoryRolesGetResponse200,
     )
-    from .group_1676 import (
+    from .group_1686 import (
         OrgsOrgDependabotRepositoryAccessPatchBody as OrgsOrgDependabotRepositoryAccessPatchBody,
     )
-    from .group_1677 import (
+    from .group_1687 import (
         OrgsOrgDependabotRepositoryAccessDefaultLevelPutBody as OrgsOrgDependabotRepositoryAccessDefaultLevelPutBody,
     )
-    from .group_1678 import (
+    from .group_1688 import (
         OrganizationDependabotSecret as OrganizationDependabotSecret,
         OrgsOrgDependabotSecretsGetResponse200 as OrgsOrgDependabotSecretsGetResponse200,
     )
-    from .group_1679 import (
+    from .group_1689 import (
         OrgsOrgDependabotSecretsSecretNamePutBody as OrgsOrgDependabotSecretsSecretNamePutBody,
     )
-    from .group_1680 import (
+    from .group_1690 import (
         OrgsOrgDependabotSecretsSecretNameRepositoriesGetResponse200 as OrgsOrgDependabotSecretsSecretNameRepositoriesGetResponse200,
     )
-    from .group_1681 import (
+    from .group_1691 import (
         OrgsOrgDependabotSecretsSecretNameRepositoriesPutBody as OrgsOrgDependabotSecretsSecretNameRepositoriesPutBody,
     )
-    from .group_1682 import (
+    from .group_1692 import (
         OrgsOrgHooksPostBody as OrgsOrgHooksPostBody,
         OrgsOrgHooksPostBodyPropConfig as OrgsOrgHooksPostBodyPropConfig,
     )
-    from .group_1683 import (
+    from .group_1693 import (
         OrgsOrgHooksHookIdPatchBody as OrgsOrgHooksHookIdPatchBody,
         OrgsOrgHooksHookIdPatchBodyPropConfig as OrgsOrgHooksHookIdPatchBodyPropConfig,
     )
-    from .group_1684 import (
+    from .group_1694 import (
         OrgsOrgHooksHookIdConfigPatchBody as OrgsOrgHooksHookIdConfigPatchBody,
     )
-    from .group_1685 import (
+    from .group_1695 import (
         OrgsOrgInstallationsGetResponse200 as OrgsOrgInstallationsGetResponse200,
     )
-    from .group_1686 import (
+    from .group_1696 import (
         OrgsOrgInteractionLimitsGetResponse200Anyof1 as OrgsOrgInteractionLimitsGetResponse200Anyof1,
     )
-    from .group_1687 import (
+    from .group_1697 import (
         OrgsOrgInteractionLimitsPullsCreationCapGetResponse200 as OrgsOrgInteractionLimitsPullsCreationCapGetResponse200,
     )
-    from .group_1688 import (
+    from .group_1698 import (
         OrgsOrgInteractionLimitsPullsCreationCapPatchBody as OrgsOrgInteractionLimitsPullsCreationCapPatchBody,
     )
-    from .group_1689 import (
+    from .group_1699 import (
         OrgsOrgInteractionLimitsPullsCreationCapPatchResponse200 as OrgsOrgInteractionLimitsPullsCreationCapPatchResponse200,
     )
-    from .group_1690 import OrgsOrgInvitationsPostBody as OrgsOrgInvitationsPostBody
-    from .group_1691 import (
+    from .group_1700 import OrgsOrgInvitationsPostBody as OrgsOrgInvitationsPostBody
+    from .group_1701 import (
         OrgsOrgMembersUsernameCodespacesGetResponse200 as OrgsOrgMembersUsernameCodespacesGetResponse200,
     )
-    from .group_1692 import (
+    from .group_1702 import (
         OrgsOrgMembershipsUsernamePutBody as OrgsOrgMembershipsUsernamePutBody,
     )
-    from .group_1693 import OrgsOrgMigrationsPostBody as OrgsOrgMigrationsPostBody
-    from .group_1694 import (
+    from .group_1703 import OrgsOrgMigrationsPostBody as OrgsOrgMigrationsPostBody
+    from .group_1704 import (
         OrgsOrgOutsideCollaboratorsUsernamePutBody as OrgsOrgOutsideCollaboratorsUsernamePutBody,
     )
-    from .group_1695 import (
+    from .group_1705 import (
         OrgsOrgOutsideCollaboratorsUsernamePutResponse202 as OrgsOrgOutsideCollaboratorsUsernamePutResponse202,
     )
-    from .group_1696 import (
+    from .group_1706 import (
         OrgsOrgOutsideCollaboratorsUsernameDeleteResponse422 as OrgsOrgOutsideCollaboratorsUsernameDeleteResponse422,
     )
-    from .group_1697 import (
+    from .group_1707 import (
         OrgsOrgPersonalAccessTokenRequestsPostBody as OrgsOrgPersonalAccessTokenRequestsPostBody,
     )
-    from .group_1698 import (
+    from .group_1708 import (
         OrgsOrgPersonalAccessTokenRequestsPatRequestIdPostBody as OrgsOrgPersonalAccessTokenRequestsPatRequestIdPostBody,
     )
-    from .group_1699 import (
+    from .group_1709 import (
         OrgsOrgPersonalAccessTokensPostBody as OrgsOrgPersonalAccessTokensPostBody,
     )
-    from .group_1700 import (
+    from .group_1710 import (
         OrgsOrgPersonalAccessTokensPatIdPostBody as OrgsOrgPersonalAccessTokensPatIdPostBody,
     )
-    from .group_1701 import (
+    from .group_1711 import (
         OrgPrivateRegistryConfiguration as OrgPrivateRegistryConfiguration,
         OrgsOrgPrivateRegistriesGetResponse200 as OrgsOrgPrivateRegistriesGetResponse200,
     )
-    from .group_1702 import (
+    from .group_1712 import (
         OrgsOrgPrivateRegistriesPostBody as OrgsOrgPrivateRegistriesPostBody,
     )
-    from .group_1703 import (
+    from .group_1713 import (
         OrgsOrgPrivateRegistriesPublicKeyGetResponse200 as OrgsOrgPrivateRegistriesPublicKeyGetResponse200,
     )
-    from .group_1704 import (
+    from .group_1714 import (
         OrgsOrgPrivateRegistriesSecretNamePatchBody as OrgsOrgPrivateRegistriesSecretNamePatchBody,
     )
-    from .group_1705 import (
+    from .group_1715 import (
         OrgsOrgProjectsV2ProjectNumberDraftsPostBody as OrgsOrgProjectsV2ProjectNumberDraftsPostBody,
     )
-    from .group_1706 import (
+    from .group_1716 import (
         OrgsOrgProjectsV2ProjectNumberFieldsPostBodyOneof0 as OrgsOrgProjectsV2ProjectNumberFieldsPostBodyOneof0,
     )
-    from .group_1707 import (
+    from .group_1717 import (
         OrgsOrgProjectsV2ProjectNumberFieldsPostBodyOneof1 as OrgsOrgProjectsV2ProjectNumberFieldsPostBodyOneof1,
     )
-    from .group_1708 import (
+    from .group_1718 import (
         OrgsOrgProjectsV2ProjectNumberFieldsPostBodyOneof2 as OrgsOrgProjectsV2ProjectNumberFieldsPostBodyOneof2,
     )
-    from .group_1709 import (
+    from .group_1719 import (
         OrgsOrgProjectsV2ProjectNumberFieldsPostBodyOneof3 as OrgsOrgProjectsV2ProjectNumberFieldsPostBodyOneof3,
     )
-    from .group_1710 import (
+    from .group_1720 import (
         OrgsOrgProjectsV2ProjectNumberItemsPostBodyOneof0 as OrgsOrgProjectsV2ProjectNumberItemsPostBodyOneof0,
     )
-    from .group_1711 import (
+    from .group_1721 import (
         OrgsOrgProjectsV2ProjectNumberItemsPostBodyOneof1 as OrgsOrgProjectsV2ProjectNumberItemsPostBodyOneof1,
     )
-    from .group_1712 import (
+    from .group_1722 import (
         OrgsOrgProjectsV2ProjectNumberItemsItemIdPatchBody as OrgsOrgProjectsV2ProjectNumberItemsItemIdPatchBody,
         OrgsOrgProjectsV2ProjectNumberItemsItemIdPatchBodyPropFieldsItems as OrgsOrgProjectsV2ProjectNumberItemsItemIdPatchBodyPropFieldsItems,
     )
-    from .group_1713 import (
+    from .group_1723 import (
         OrgsOrgProjectsV2ProjectNumberViewsPostBody as OrgsOrgProjectsV2ProjectNumberViewsPostBody,
     )
-    from .group_1714 import (
+    from .group_1724 import (
         OrgsOrgPropertiesInstallationsPostBody as OrgsOrgPropertiesInstallationsPostBody,
     )
-    from .group_1715 import (
+    from .group_1725 import (
         OrgsOrgPropertiesInstallationsValuesPatchBody as OrgsOrgPropertiesInstallationsValuesPatchBody,
     )
-    from .group_1716 import (
+    from .group_1726 import (
         OrgsOrgPropertiesInstallationsValuesPropertyNamePatchBody as OrgsOrgPropertiesInstallationsValuesPropertyNamePatchBody,
         RepositoryExternalPropertyPayload as RepositoryExternalPropertyPayload,
     )
-    from .group_1717 import (
+    from .group_1727 import (
         OrgsOrgPropertiesSchemaPatchBody as OrgsOrgPropertiesSchemaPatchBody,
     )
-    from .group_1718 import (
+    from .group_1728 import (
         OrgsOrgPropertiesValuesPatchBody as OrgsOrgPropertiesValuesPatchBody,
     )
-    from .group_1719 import (
+    from .group_1729 import (
         OrgsOrgReposPostBody as OrgsOrgReposPostBody,
         OrgsOrgReposPostBodyPropCustomProperties as OrgsOrgReposPostBodyPropCustomProperties,
     )
-    from .group_1720 import OrgsOrgRulesetsPostBody as OrgsOrgRulesetsPostBody
-    from .group_1721 import (
+    from .group_1730 import OrgsOrgRulesetsPostBody as OrgsOrgRulesetsPostBody
+    from .group_1731 import (
         OrgsOrgRulesetsRulesetIdPutBody as OrgsOrgRulesetsRulesetIdPutBody,
     )
-    from .group_1722 import (
+    from .group_1732 import (
         OrgsOrgSecretScanningCustomPatternsPostBody as OrgsOrgSecretScanningCustomPatternsPostBody,
     )
-    from .group_1723 import (
+    from .group_1733 import (
         OrgsOrgSecretScanningCustomPatternsPostResponse201 as OrgsOrgSecretScanningCustomPatternsPostResponse201,
     )
-    from .group_1724 import (
+    from .group_1734 import (
         OrgsOrgSecretScanningCustomPatternsPostResponse422 as OrgsOrgSecretScanningCustomPatternsPostResponse422,
         OrgsOrgSecretScanningCustomPatternsPostResponse422PropValidationErrors as OrgsOrgSecretScanningCustomPatternsPostResponse422PropValidationErrors,
     )
-    from .group_1725 import (
+    from .group_1735 import (
         OrgsOrgSecretScanningCustomPatternsDeleteBody as OrgsOrgSecretScanningCustomPatternsDeleteBody,
     )
-    from .group_1726 import (
+    from .group_1736 import (
         OrgsOrgSecretScanningCustomPatternsDryRunsPostBody as OrgsOrgSecretScanningCustomPatternsDryRunsPostBody,
     )
-    from .group_1727 import (
+    from .group_1737 import (
         OrgsOrgSecretScanningCustomPatternsDryRunsPostResponse202 as OrgsOrgSecretScanningCustomPatternsDryRunsPostResponse202,
     )
-    from .group_1728 import (
+    from .group_1738 import (
         OrgsOrgSecretScanningCustomPatternsDryRunsPostResponse422 as OrgsOrgSecretScanningCustomPatternsDryRunsPostResponse422,
         OrgsOrgSecretScanningCustomPatternsDryRunsPostResponse422PropValidationErrors as OrgsOrgSecretScanningCustomPatternsDryRunsPostResponse422PropValidationErrors,
     )
-    from .group_1729 import (
+    from .group_1739 import (
         OrgsOrgSecretScanningCustomPatternsDryRunsDryRunIdDeleteResponse202 as OrgsOrgSecretScanningCustomPatternsDryRunsDryRunIdDeleteResponse202,
     )
-    from .group_1730 import (
+    from .group_1740 import (
         OrgsOrgSecretScanningPatternConfigurationsPatchBody as OrgsOrgSecretScanningPatternConfigurationsPatchBody,
         OrgsOrgSecretScanningPatternConfigurationsPatchBodyPropCustomPatternSettingsItems as OrgsOrgSecretScanningPatternConfigurationsPatchBodyPropCustomPatternSettingsItems,
         OrgsOrgSecretScanningPatternConfigurationsPatchBodyPropProviderPatternSettingsItems as OrgsOrgSecretScanningPatternConfigurationsPatchBodyPropProviderPatternSettingsItems,
     )
-    from .group_1731 import (
+    from .group_1741 import (
         OrgsOrgSecretScanningPatternConfigurationsPatchResponse200 as OrgsOrgSecretScanningPatternConfigurationsPatchResponse200,
     )
-    from .group_1732 import (
+    from .group_1742 import (
         OrgsOrgSettingsImmutableReleasesPutBody as OrgsOrgSettingsImmutableReleasesPutBody,
     )
-    from .group_1733 import (
+    from .group_1743 import (
         OrgsOrgSettingsImmutableReleasesRepositoriesGetResponse200 as OrgsOrgSettingsImmutableReleasesRepositoriesGetResponse200,
     )
-    from .group_1734 import (
+    from .group_1744 import (
         OrgsOrgSettingsImmutableReleasesRepositoriesPutBody as OrgsOrgSettingsImmutableReleasesRepositoriesPutBody,
     )
-    from .group_1735 import (
+    from .group_1745 import (
         OrgsOrgSettingsNetworkConfigurationsGetResponse200 as OrgsOrgSettingsNetworkConfigurationsGetResponse200,
     )
-    from .group_1736 import (
+    from .group_1746 import (
         OrgsOrgSettingsNetworkConfigurationsPostBody as OrgsOrgSettingsNetworkConfigurationsPostBody,
     )
-    from .group_1737 import (
+    from .group_1747 import (
         OrgsOrgSettingsNetworkConfigurationsNetworkConfigurationIdPatchBody as OrgsOrgSettingsNetworkConfigurationsNetworkConfigurationIdPatchBody,
     )
-    from .group_1738 import OrgsOrgTeamsPostBody as OrgsOrgTeamsPostBody
-    from .group_1739 import (
+    from .group_1748 import OrgsOrgTeamsPostBody as OrgsOrgTeamsPostBody
+    from .group_1749 import (
         OrgsOrgTeamsTeamSlugPatchBody as OrgsOrgTeamsTeamSlugPatchBody,
     )
-    from .group_1740 import (
+    from .group_1750 import (
         OrgsOrgTeamsTeamSlugCopilotCustomizationsGetResponse200 as OrgsOrgTeamsTeamSlugCopilotCustomizationsGetResponse200,
         OrgsOrgTeamsTeamSlugCopilotCustomizationsGetResponse200PropExtraKnownMarketplaces as OrgsOrgTeamsTeamSlugCopilotCustomizationsGetResponse200PropExtraKnownMarketplaces,
         OrgsOrgTeamsTeamSlugCopilotCustomizationsGetResponse200PropPluginAssignments as OrgsOrgTeamsTeamSlugCopilotCustomizationsGetResponse200PropPluginAssignments,
     )
-    from .group_1741 import (
+    from .group_1751 import (
         OrgsOrgTeamsTeamSlugCopilotCustomizationsPutBody as OrgsOrgTeamsTeamSlugCopilotCustomizationsPutBody,
         OrgsOrgTeamsTeamSlugCopilotCustomizationsPutBodyPropExtraKnownMarketplaces as OrgsOrgTeamsTeamSlugCopilotCustomizationsPutBodyPropExtraKnownMarketplaces,
         OrgsOrgTeamsTeamSlugCopilotCustomizationsPutBodyPropPluginAssignments as OrgsOrgTeamsTeamSlugCopilotCustomizationsPutBodyPropPluginAssignments,
     )
-    from .group_1742 import (
+    from .group_1752 import (
         OrgsOrgTeamsTeamSlugCopilotCustomizationsPutResponse200 as OrgsOrgTeamsTeamSlugCopilotCustomizationsPutResponse200,
         OrgsOrgTeamsTeamSlugCopilotCustomizationsPutResponse200PropExtraKnownMarketplaces as OrgsOrgTeamsTeamSlugCopilotCustomizationsPutResponse200PropExtraKnownMarketplaces,
         OrgsOrgTeamsTeamSlugCopilotCustomizationsPutResponse200PropPluginAssignments as OrgsOrgTeamsTeamSlugCopilotCustomizationsPutResponse200PropPluginAssignments,
     )
-    from .group_1743 import (
+    from .group_1753 import (
         OrgsOrgTeamsTeamSlugExternalGroupsPatchBody as OrgsOrgTeamsTeamSlugExternalGroupsPatchBody,
     )
-    from .group_1744 import (
+    from .group_1754 import (
         OrgsOrgTeamsTeamSlugMembershipsUsernamePutBody as OrgsOrgTeamsTeamSlugMembershipsUsernamePutBody,
     )
-    from .group_1745 import (
+    from .group_1755 import (
         OrgsOrgTeamsTeamSlugReposOwnerRepoPutBody as OrgsOrgTeamsTeamSlugReposOwnerRepoPutBody,
     )
-    from .group_1746 import (
+    from .group_1756 import (
         OrgsOrgTeamsTeamSlugTeamSyncGroupMappingsPatchBody as OrgsOrgTeamsTeamSlugTeamSyncGroupMappingsPatchBody,
         OrgsOrgTeamsTeamSlugTeamSyncGroupMappingsPatchBodyPropGroupsItems as OrgsOrgTeamsTeamSlugTeamSyncGroupMappingsPatchBodyPropGroupsItems,
     )
-    from .group_1747 import (
+    from .group_1757 import (
         OrgsOrgSecurityProductEnablementPostBody as OrgsOrgSecurityProductEnablementPostBody,
     )
-    from .group_1748 import (
+    from .group_1758 import (
         ReposOwnerRepoDeleteResponse403 as ReposOwnerRepoDeleteResponse403,
     )
-    from .group_1749 import (
+    from .group_1759 import (
         ReposOwnerRepoPatchBody as ReposOwnerRepoPatchBody,
         ReposOwnerRepoPatchBodyPropSecurityAndAnalysis as ReposOwnerRepoPatchBodyPropSecurityAndAnalysis,
         ReposOwnerRepoPatchBodyPropSecurityAndAnalysisPropAdvancedSecurity as ReposOwnerRepoPatchBodyPropSecurityAndAnalysisPropAdvancedSecurity,
@@ -7450,136 +7487,136 @@ if TYPE_CHECKING or is_lazy_disabled():
         ReposOwnerRepoPatchBodyPropSecurityAndAnalysisPropSecretScanningPushProtection as ReposOwnerRepoPatchBodyPropSecurityAndAnalysisPropSecretScanningPushProtection,
         ReposOwnerRepoPatchBodyPropSecurityAndAnalysisPropSecretScanningValidityChecks as ReposOwnerRepoPatchBodyPropSecurityAndAnalysisPropSecretScanningValidityChecks,
     )
-    from .group_1750 import (
+    from .group_1760 import (
         ReposOwnerRepoActionsArtifactsGetResponse200 as ReposOwnerRepoActionsArtifactsGetResponse200,
     )
-    from .group_1751 import (
+    from .group_1761 import (
         ReposOwnerRepoActionsJobsJobIdRerunPostBody as ReposOwnerRepoActionsJobsJobIdRerunPostBody,
     )
-    from .group_1752 import (
+    from .group_1762 import (
         ReposOwnerRepoActionsOidcCustomizationSubPutBody as ReposOwnerRepoActionsOidcCustomizationSubPutBody,
     )
-    from .group_1753 import (
+    from .group_1763 import (
         ReposOwnerRepoActionsOrganizationSecretsGetResponse200 as ReposOwnerRepoActionsOrganizationSecretsGetResponse200,
     )
-    from .group_1754 import (
+    from .group_1764 import (
         ReposOwnerRepoActionsOrganizationVariablesGetResponse200 as ReposOwnerRepoActionsOrganizationVariablesGetResponse200,
     )
-    from .group_1755 import (
+    from .group_1765 import (
         ReposOwnerRepoActionsPermissionsPutBody as ReposOwnerRepoActionsPermissionsPutBody,
     )
-    from .group_1756 import (
+    from .group_1766 import (
         ReposOwnerRepoActionsPoliciesGetResponse200 as ReposOwnerRepoActionsPoliciesGetResponse200,
     )
-    from .group_1757 import (
+    from .group_1767 import (
         ReposOwnerRepoActionsPoliciesPostBody as ReposOwnerRepoActionsPoliciesPostBody,
     )
-    from .group_1758 import (
+    from .group_1768 import (
         ReposOwnerRepoActionsPoliciesPolicyIdPutBody as ReposOwnerRepoActionsPoliciesPolicyIdPutBody,
     )
-    from .group_1759 import (
+    from .group_1769 import (
         ReposOwnerRepoActionsRunnersGetResponse200 as ReposOwnerRepoActionsRunnersGetResponse200,
     )
-    from .group_1760 import (
+    from .group_1770 import (
         ReposOwnerRepoActionsRunnersDeprecationsVersionGetResponse200 as ReposOwnerRepoActionsRunnersDeprecationsVersionGetResponse200,
     )
-    from .group_1761 import (
+    from .group_1771 import (
         ReposOwnerRepoActionsRunnersGenerateJitconfigPostBody as ReposOwnerRepoActionsRunnersGenerateJitconfigPostBody,
     )
-    from .group_1762 import (
+    from .group_1772 import (
         ReposOwnerRepoActionsRunnersRunnerIdLabelsPutBody as ReposOwnerRepoActionsRunnersRunnerIdLabelsPutBody,
     )
-    from .group_1763 import (
+    from .group_1773 import (
         ReposOwnerRepoActionsRunnersRunnerIdLabelsPostBody as ReposOwnerRepoActionsRunnersRunnerIdLabelsPostBody,
     )
-    from .group_1764 import (
+    from .group_1774 import (
         ReposOwnerRepoActionsRunsGetResponse200 as ReposOwnerRepoActionsRunsGetResponse200,
     )
-    from .group_1765 import (
+    from .group_1775 import (
         ReposOwnerRepoActionsRunsRunIdArtifactsGetResponse200 as ReposOwnerRepoActionsRunsRunIdArtifactsGetResponse200,
     )
-    from .group_1766 import (
+    from .group_1776 import (
         ReposOwnerRepoActionsRunsRunIdAttemptsAttemptNumberJobsGetResponse200 as ReposOwnerRepoActionsRunsRunIdAttemptsAttemptNumberJobsGetResponse200,
     )
-    from .group_1767 import (
+    from .group_1777 import (
         ReposOwnerRepoActionsRunsRunIdJobsGetResponse200 as ReposOwnerRepoActionsRunsRunIdJobsGetResponse200,
     )
-    from .group_1768 import (
+    from .group_1778 import (
         ReposOwnerRepoActionsRunsRunIdPendingDeploymentsPostBody as ReposOwnerRepoActionsRunsRunIdPendingDeploymentsPostBody,
     )
-    from .group_1769 import (
+    from .group_1779 import (
         ReposOwnerRepoActionsRunsRunIdRerunPostBody as ReposOwnerRepoActionsRunsRunIdRerunPostBody,
     )
-    from .group_1770 import (
+    from .group_1780 import (
         ReposOwnerRepoActionsRunsRunIdRerunFailedJobsPostBody as ReposOwnerRepoActionsRunsRunIdRerunFailedJobsPostBody,
     )
-    from .group_1771 import (
+    from .group_1781 import (
         ReposOwnerRepoActionsSecretsGetResponse200 as ReposOwnerRepoActionsSecretsGetResponse200,
     )
-    from .group_1772 import (
+    from .group_1782 import (
         ReposOwnerRepoActionsSecretsSecretNamePutBody as ReposOwnerRepoActionsSecretsSecretNamePutBody,
     )
-    from .group_1773 import (
+    from .group_1783 import (
         ReposOwnerRepoActionsVariablesGetResponse200 as ReposOwnerRepoActionsVariablesGetResponse200,
     )
-    from .group_1774 import (
+    from .group_1784 import (
         ReposOwnerRepoActionsVariablesPostBody as ReposOwnerRepoActionsVariablesPostBody,
     )
-    from .group_1775 import (
+    from .group_1785 import (
         ReposOwnerRepoActionsVariablesNamePatchBody as ReposOwnerRepoActionsVariablesNamePatchBody,
     )
-    from .group_1776 import (
+    from .group_1786 import (
         ReposOwnerRepoActionsWorkflowsGetResponse200 as ReposOwnerRepoActionsWorkflowsGetResponse200,
         Workflow as Workflow,
     )
-    from .group_1777 import (
+    from .group_1787 import (
         ReposOwnerRepoActionsWorkflowsWorkflowIdDispatchesPostBody as ReposOwnerRepoActionsWorkflowsWorkflowIdDispatchesPostBody,
         ReposOwnerRepoActionsWorkflowsWorkflowIdDispatchesPostBodyPropInputs as ReposOwnerRepoActionsWorkflowsWorkflowIdDispatchesPostBodyPropInputs,
     )
-    from .group_1778 import (
+    from .group_1788 import (
         ReposOwnerRepoActionsWorkflowsWorkflowIdRunsGetResponse200 as ReposOwnerRepoActionsWorkflowsWorkflowIdRunsGetResponse200,
     )
-    from .group_1779 import (
+    from .group_1789 import (
         ReposOwnerRepoAgentsOrganizationSecretsGetResponse200 as ReposOwnerRepoAgentsOrganizationSecretsGetResponse200,
     )
-    from .group_1780 import (
+    from .group_1790 import (
         ReposOwnerRepoAgentsOrganizationVariablesGetResponse200 as ReposOwnerRepoAgentsOrganizationVariablesGetResponse200,
     )
-    from .group_1781 import (
+    from .group_1791 import (
         ReposOwnerRepoAgentsSecretsGetResponse200 as ReposOwnerRepoAgentsSecretsGetResponse200,
     )
-    from .group_1782 import (
+    from .group_1792 import (
         ReposOwnerRepoAgentsSecretsSecretNamePutBody as ReposOwnerRepoAgentsSecretsSecretNamePutBody,
     )
-    from .group_1783 import (
+    from .group_1793 import (
         ReposOwnerRepoAgentsVariablesGetResponse200 as ReposOwnerRepoAgentsVariablesGetResponse200,
     )
-    from .group_1784 import (
+    from .group_1794 import (
         ReposOwnerRepoAgentsVariablesPostBody as ReposOwnerRepoAgentsVariablesPostBody,
     )
-    from .group_1785 import (
+    from .group_1795 import (
         ReposOwnerRepoAgentsVariablesNamePatchBody as ReposOwnerRepoAgentsVariablesNamePatchBody,
     )
-    from .group_1786 import (
+    from .group_1796 import (
         ReposOwnerRepoAttestationsPostBody as ReposOwnerRepoAttestationsPostBody,
         ReposOwnerRepoAttestationsPostBodyPropBundle as ReposOwnerRepoAttestationsPostBodyPropBundle,
         ReposOwnerRepoAttestationsPostBodyPropBundlePropDsseEnvelope as ReposOwnerRepoAttestationsPostBodyPropBundlePropDsseEnvelope,
         ReposOwnerRepoAttestationsPostBodyPropBundlePropVerificationMaterial as ReposOwnerRepoAttestationsPostBodyPropBundlePropVerificationMaterial,
     )
-    from .group_1787 import (
+    from .group_1797 import (
         ReposOwnerRepoAttestationsPostResponse201 as ReposOwnerRepoAttestationsPostResponse201,
     )
-    from .group_1788 import (
+    from .group_1798 import (
         ReposOwnerRepoAttestationsSubjectDigestGetResponse200 as ReposOwnerRepoAttestationsSubjectDigestGetResponse200,
         ReposOwnerRepoAttestationsSubjectDigestGetResponse200PropAttestationsItems as ReposOwnerRepoAttestationsSubjectDigestGetResponse200PropAttestationsItems,
         ReposOwnerRepoAttestationsSubjectDigestGetResponse200PropAttestationsItemsPropBundle as ReposOwnerRepoAttestationsSubjectDigestGetResponse200PropAttestationsItemsPropBundle,
         ReposOwnerRepoAttestationsSubjectDigestGetResponse200PropAttestationsItemsPropBundlePropDsseEnvelope as ReposOwnerRepoAttestationsSubjectDigestGetResponse200PropAttestationsItemsPropBundlePropDsseEnvelope,
         ReposOwnerRepoAttestationsSubjectDigestGetResponse200PropAttestationsItemsPropBundlePropVerificationMaterial as ReposOwnerRepoAttestationsSubjectDigestGetResponse200PropAttestationsItemsPropBundlePropVerificationMaterial,
     )
-    from .group_1789 import (
+    from .group_1799 import (
         ReposOwnerRepoAutolinksPostBody as ReposOwnerRepoAutolinksPostBody,
     )
-    from .group_1790 import (
+    from .group_1800 import (
         ReposOwnerRepoBranchesBranchProtectionPutBody as ReposOwnerRepoBranchesBranchProtectionPutBody,
         ReposOwnerRepoBranchesBranchProtectionPutBodyPropRequiredPullRequestReviews as ReposOwnerRepoBranchesBranchProtectionPutBodyPropRequiredPullRequestReviews,
         ReposOwnerRepoBranchesBranchProtectionPutBodyPropRequiredPullRequestReviewsPropBypassPullRequestAllowances as ReposOwnerRepoBranchesBranchProtectionPutBodyPropRequiredPullRequestReviewsPropBypassPullRequestAllowances,
@@ -7588,335 +7625,341 @@ if TYPE_CHECKING or is_lazy_disabled():
         ReposOwnerRepoBranchesBranchProtectionPutBodyPropRequiredStatusChecksPropChecksItems as ReposOwnerRepoBranchesBranchProtectionPutBodyPropRequiredStatusChecksPropChecksItems,
         ReposOwnerRepoBranchesBranchProtectionPutBodyPropRestrictions as ReposOwnerRepoBranchesBranchProtectionPutBodyPropRestrictions,
     )
-    from .group_1791 import (
+    from .group_1801 import (
         ReposOwnerRepoBranchesBranchProtectionRequiredPullRequestReviewsPatchBody as ReposOwnerRepoBranchesBranchProtectionRequiredPullRequestReviewsPatchBody,
         ReposOwnerRepoBranchesBranchProtectionRequiredPullRequestReviewsPatchBodyPropBypassPullRequestAllowances as ReposOwnerRepoBranchesBranchProtectionRequiredPullRequestReviewsPatchBodyPropBypassPullRequestAllowances,
         ReposOwnerRepoBranchesBranchProtectionRequiredPullRequestReviewsPatchBodyPropDismissalRestrictions as ReposOwnerRepoBranchesBranchProtectionRequiredPullRequestReviewsPatchBodyPropDismissalRestrictions,
     )
-    from .group_1792 import (
+    from .group_1802 import (
         ReposOwnerRepoBranchesBranchProtectionRequiredStatusChecksPatchBody as ReposOwnerRepoBranchesBranchProtectionRequiredStatusChecksPatchBody,
         ReposOwnerRepoBranchesBranchProtectionRequiredStatusChecksPatchBodyPropChecksItems as ReposOwnerRepoBranchesBranchProtectionRequiredStatusChecksPatchBodyPropChecksItems,
     )
-    from .group_1793 import (
+    from .group_1803 import (
         ReposOwnerRepoBranchesBranchProtectionRequiredStatusChecksContextsPutBodyOneof0 as ReposOwnerRepoBranchesBranchProtectionRequiredStatusChecksContextsPutBodyOneof0,
     )
-    from .group_1794 import (
+    from .group_1804 import (
         ReposOwnerRepoBranchesBranchProtectionRequiredStatusChecksContextsPostBodyOneof0 as ReposOwnerRepoBranchesBranchProtectionRequiredStatusChecksContextsPostBodyOneof0,
     )
-    from .group_1795 import (
+    from .group_1805 import (
         ReposOwnerRepoBranchesBranchProtectionRequiredStatusChecksContextsDeleteBodyOneof0 as ReposOwnerRepoBranchesBranchProtectionRequiredStatusChecksContextsDeleteBodyOneof0,
     )
-    from .group_1796 import (
+    from .group_1806 import (
         ReposOwnerRepoBranchesBranchProtectionRestrictionsAppsPutBody as ReposOwnerRepoBranchesBranchProtectionRestrictionsAppsPutBody,
     )
-    from .group_1797 import (
+    from .group_1807 import (
         ReposOwnerRepoBranchesBranchProtectionRestrictionsAppsPostBody as ReposOwnerRepoBranchesBranchProtectionRestrictionsAppsPostBody,
     )
-    from .group_1798 import (
+    from .group_1808 import (
         ReposOwnerRepoBranchesBranchProtectionRestrictionsAppsDeleteBody as ReposOwnerRepoBranchesBranchProtectionRestrictionsAppsDeleteBody,
     )
-    from .group_1799 import (
+    from .group_1809 import (
         ReposOwnerRepoBranchesBranchProtectionRestrictionsTeamsPutBodyOneof0 as ReposOwnerRepoBranchesBranchProtectionRestrictionsTeamsPutBodyOneof0,
     )
-    from .group_1800 import (
+    from .group_1810 import (
         ReposOwnerRepoBranchesBranchProtectionRestrictionsTeamsPostBodyOneof0 as ReposOwnerRepoBranchesBranchProtectionRestrictionsTeamsPostBodyOneof0,
     )
-    from .group_1801 import (
+    from .group_1811 import (
         ReposOwnerRepoBranchesBranchProtectionRestrictionsTeamsDeleteBodyOneof0 as ReposOwnerRepoBranchesBranchProtectionRestrictionsTeamsDeleteBodyOneof0,
     )
-    from .group_1802 import (
+    from .group_1812 import (
         ReposOwnerRepoBranchesBranchProtectionRestrictionsUsersPutBody as ReposOwnerRepoBranchesBranchProtectionRestrictionsUsersPutBody,
     )
-    from .group_1803 import (
+    from .group_1813 import (
         ReposOwnerRepoBranchesBranchProtectionRestrictionsUsersPostBody as ReposOwnerRepoBranchesBranchProtectionRestrictionsUsersPostBody,
     )
-    from .group_1804 import (
+    from .group_1814 import (
         ReposOwnerRepoBranchesBranchProtectionRestrictionsUsersDeleteBody as ReposOwnerRepoBranchesBranchProtectionRestrictionsUsersDeleteBody,
     )
-    from .group_1805 import (
+    from .group_1815 import (
         ReposOwnerRepoBranchesBranchRenamePostBody as ReposOwnerRepoBranchesBranchRenamePostBody,
     )
-    from .group_1806 import (
+    from .group_1816 import (
         ReposOwnerRepoBypassRequestsSecretScanningBypassRequestNumberPatchBody as ReposOwnerRepoBypassRequestsSecretScanningBypassRequestNumberPatchBody,
     )
-    from .group_1807 import (
+    from .group_1817 import (
         ReposOwnerRepoBypassRequestsSecretScanningBypassRequestNumberPatchResponse200 as ReposOwnerRepoBypassRequestsSecretScanningBypassRequestNumberPatchResponse200,
     )
-    from .group_1808 import (
+    from .group_1818 import (
         ReposOwnerRepoCheckRunsPostBodyPropActionsItems as ReposOwnerRepoCheckRunsPostBodyPropActionsItems,
         ReposOwnerRepoCheckRunsPostBodyPropOutput as ReposOwnerRepoCheckRunsPostBodyPropOutput,
         ReposOwnerRepoCheckRunsPostBodyPropOutputPropAnnotationsItems as ReposOwnerRepoCheckRunsPostBodyPropOutputPropAnnotationsItems,
         ReposOwnerRepoCheckRunsPostBodyPropOutputPropImagesItems as ReposOwnerRepoCheckRunsPostBodyPropOutputPropImagesItems,
     )
-    from .group_1809 import (
+    from .group_1819 import (
         ReposOwnerRepoCheckRunsPostBodyOneof0 as ReposOwnerRepoCheckRunsPostBodyOneof0,
     )
-    from .group_1810 import (
+    from .group_1820 import (
         ReposOwnerRepoCheckRunsPostBodyOneof1 as ReposOwnerRepoCheckRunsPostBodyOneof1,
     )
-    from .group_1811 import (
+    from .group_1821 import (
         ReposOwnerRepoCheckRunsCheckRunIdPatchBodyPropActionsItems as ReposOwnerRepoCheckRunsCheckRunIdPatchBodyPropActionsItems,
         ReposOwnerRepoCheckRunsCheckRunIdPatchBodyPropOutput as ReposOwnerRepoCheckRunsCheckRunIdPatchBodyPropOutput,
         ReposOwnerRepoCheckRunsCheckRunIdPatchBodyPropOutputPropAnnotationsItems as ReposOwnerRepoCheckRunsCheckRunIdPatchBodyPropOutputPropAnnotationsItems,
         ReposOwnerRepoCheckRunsCheckRunIdPatchBodyPropOutputPropImagesItems as ReposOwnerRepoCheckRunsCheckRunIdPatchBodyPropOutputPropImagesItems,
     )
-    from .group_1812 import (
+    from .group_1822 import (
         ReposOwnerRepoCheckRunsCheckRunIdPatchBodyAnyof0 as ReposOwnerRepoCheckRunsCheckRunIdPatchBodyAnyof0,
     )
-    from .group_1813 import (
+    from .group_1823 import (
         ReposOwnerRepoCheckRunsCheckRunIdPatchBodyAnyof1 as ReposOwnerRepoCheckRunsCheckRunIdPatchBodyAnyof1,
     )
-    from .group_1814 import (
+    from .group_1824 import (
         ReposOwnerRepoCheckSuitesPostBody as ReposOwnerRepoCheckSuitesPostBody,
     )
-    from .group_1815 import (
+    from .group_1825 import (
         ReposOwnerRepoCheckSuitesPreferencesPatchBody as ReposOwnerRepoCheckSuitesPreferencesPatchBody,
         ReposOwnerRepoCheckSuitesPreferencesPatchBodyPropAutoTriggerChecksItems as ReposOwnerRepoCheckSuitesPreferencesPatchBodyPropAutoTriggerChecksItems,
     )
-    from .group_1816 import (
+    from .group_1826 import (
         ReposOwnerRepoCheckSuitesCheckSuiteIdCheckRunsGetResponse200 as ReposOwnerRepoCheckSuitesCheckSuiteIdCheckRunsGetResponse200,
     )
-    from .group_1817 import (
+    from .group_1827 import (
+        ReposOwnerRepoCodeScanningAgenticAutofixesPostBody as ReposOwnerRepoCodeScanningAgenticAutofixesPostBody,
+    )
+    from .group_1828 import (
         ReposOwnerRepoCodeScanningAlertsAlertNumberPatchBodyAnyof0 as ReposOwnerRepoCodeScanningAlertsAlertNumberPatchBodyAnyof0,
     )
-    from .group_1818 import (
+    from .group_1829 import (
         ReposOwnerRepoCodeScanningAlertsAlertNumberPatchBodyAnyof1 as ReposOwnerRepoCodeScanningAlertsAlertNumberPatchBodyAnyof1,
     )
-    from .group_1819 import (
+    from .group_1830 import (
         ReposOwnerRepoCodeScanningCodeqlVariantAnalysesPostBodyOneof0 as ReposOwnerRepoCodeScanningCodeqlVariantAnalysesPostBodyOneof0,
     )
-    from .group_1820 import (
+    from .group_1831 import (
         ReposOwnerRepoCodeScanningCodeqlVariantAnalysesPostBodyOneof1 as ReposOwnerRepoCodeScanningCodeqlVariantAnalysesPostBodyOneof1,
     )
-    from .group_1821 import (
+    from .group_1832 import (
         ReposOwnerRepoCodeScanningCodeqlVariantAnalysesPostBodyOneof2 as ReposOwnerRepoCodeScanningCodeqlVariantAnalysesPostBodyOneof2,
     )
-    from .group_1822 import (
+    from .group_1833 import (
         ReposOwnerRepoCodeScanningSarifsPostBody as ReposOwnerRepoCodeScanningSarifsPostBody,
     )
-    from .group_1823 import (
+    from .group_1834 import (
         ReposOwnerRepoCodespacesGetResponse200 as ReposOwnerRepoCodespacesGetResponse200,
     )
-    from .group_1824 import (
+    from .group_1835 import (
         ReposOwnerRepoCodespacesPostBody as ReposOwnerRepoCodespacesPostBody,
     )
-    from .group_1825 import (
+    from .group_1836 import (
         ReposOwnerRepoCodespacesDevcontainersGetResponse200 as ReposOwnerRepoCodespacesDevcontainersGetResponse200,
         ReposOwnerRepoCodespacesDevcontainersGetResponse200PropDevcontainersItems as ReposOwnerRepoCodespacesDevcontainersGetResponse200PropDevcontainersItems,
     )
-    from .group_1826 import (
+    from .group_1837 import (
         ReposOwnerRepoCodespacesMachinesGetResponse200 as ReposOwnerRepoCodespacesMachinesGetResponse200,
     )
-    from .group_1827 import (
+    from .group_1838 import (
         ReposOwnerRepoCodespacesNewGetResponse200 as ReposOwnerRepoCodespacesNewGetResponse200,
         ReposOwnerRepoCodespacesNewGetResponse200PropDefaults as ReposOwnerRepoCodespacesNewGetResponse200PropDefaults,
     )
-    from .group_1828 import (
+    from .group_1839 import (
         RepoCodespacesSecret as RepoCodespacesSecret,
         ReposOwnerRepoCodespacesSecretsGetResponse200 as ReposOwnerRepoCodespacesSecretsGetResponse200,
     )
-    from .group_1829 import (
+    from .group_1840 import (
         ReposOwnerRepoCodespacesSecretsSecretNamePutBody as ReposOwnerRepoCodespacesSecretsSecretNamePutBody,
     )
-    from .group_1830 import (
+    from .group_1841 import (
         ReposOwnerRepoCollaboratorsUsernamePutBody as ReposOwnerRepoCollaboratorsUsernamePutBody,
     )
-    from .group_1831 import (
+    from .group_1842 import (
         ReposOwnerRepoCommentsCommentIdPatchBody as ReposOwnerRepoCommentsCommentIdPatchBody,
     )
-    from .group_1832 import (
+    from .group_1843 import (
         ReposOwnerRepoCommentsCommentIdReactionsPostBody as ReposOwnerRepoCommentsCommentIdReactionsPostBody,
     )
-    from .group_1833 import (
+    from .group_1844 import (
         ReposOwnerRepoCommitsCommitShaCommentsPostBody as ReposOwnerRepoCommitsCommitShaCommentsPostBody,
     )
-    from .group_1834 import (
+    from .group_1845 import (
         ReposOwnerRepoCommitsRefCheckRunsGetResponse200 as ReposOwnerRepoCommitsRefCheckRunsGetResponse200,
     )
-    from .group_1835 import (
+    from .group_1846 import (
         ReposOwnerRepoContentsPathPutBody as ReposOwnerRepoContentsPathPutBody,
         ReposOwnerRepoContentsPathPutBodyPropAuthor as ReposOwnerRepoContentsPathPutBodyPropAuthor,
         ReposOwnerRepoContentsPathPutBodyPropCommitter as ReposOwnerRepoContentsPathPutBodyPropCommitter,
     )
-    from .group_1836 import (
+    from .group_1847 import (
         ReposOwnerRepoContentsPathDeleteBody as ReposOwnerRepoContentsPathDeleteBody,
         ReposOwnerRepoContentsPathDeleteBodyPropAuthor as ReposOwnerRepoContentsPathDeleteBodyPropAuthor,
         ReposOwnerRepoContentsPathDeleteBodyPropCommitter as ReposOwnerRepoContentsPathDeleteBodyPropCommitter,
     )
-    from .group_1837 import (
+    from .group_1848 import (
         ReposOwnerRepoCopilotCloudAgentConfigurationGetResponse200 as ReposOwnerRepoCopilotCloudAgentConfigurationGetResponse200,
         ReposOwnerRepoCopilotCloudAgentConfigurationGetResponse200PropEnabledTools as ReposOwnerRepoCopilotCloudAgentConfigurationGetResponse200PropEnabledTools,
         ReposOwnerRepoCopilotCloudAgentConfigurationGetResponse200PropMcpConfiguration as ReposOwnerRepoCopilotCloudAgentConfigurationGetResponse200PropMcpConfiguration,
     )
-    from .group_1838 import (
+    from .group_1849 import (
         ReposOwnerRepoCopilotCodeReviewSettingsPatchBody as ReposOwnerRepoCopilotCodeReviewSettingsPatchBody,
     )
-    from .group_1839 import (
+    from .group_1850 import (
         ReposOwnerRepoDependabotAlertsAlertNumberPatchBodyPropAgentAssignment as ReposOwnerRepoDependabotAlertsAlertNumberPatchBodyPropAgentAssignment,
     )
-    from .group_1840 import (
+    from .group_1851 import (
         ReposOwnerRepoDependabotAlertsAlertNumberPatchBodyAnyof0 as ReposOwnerRepoDependabotAlertsAlertNumberPatchBodyAnyof0,
     )
-    from .group_1841 import (
+    from .group_1852 import (
         ReposOwnerRepoDependabotAlertsAlertNumberPatchBodyAnyof1 as ReposOwnerRepoDependabotAlertsAlertNumberPatchBodyAnyof1,
     )
-    from .group_1842 import (
+    from .group_1853 import (
         DependabotSecret as DependabotSecret,
         ReposOwnerRepoDependabotSecretsGetResponse200 as ReposOwnerRepoDependabotSecretsGetResponse200,
     )
-    from .group_1843 import (
+    from .group_1854 import (
         ReposOwnerRepoDependabotSecretsSecretNamePutBody as ReposOwnerRepoDependabotSecretsSecretNamePutBody,
     )
-    from .group_1844 import (
+    from .group_1855 import (
+        ReposOwnerRepoDependabotUpdatesPostBody as ReposOwnerRepoDependabotUpdatesPostBody,
+    )
+    from .group_1856 import (
         ReposOwnerRepoDependencyGraphSbomGenerateReportGetResponse201 as ReposOwnerRepoDependencyGraphSbomGenerateReportGetResponse201,
     )
-    from .group_1845 import (
+    from .group_1857 import (
         ReposOwnerRepoDependencyGraphSnapshotsPostResponse201 as ReposOwnerRepoDependencyGraphSnapshotsPostResponse201,
     )
-    from .group_1846 import (
+    from .group_1858 import (
         ReposOwnerRepoDeploymentsPostBody as ReposOwnerRepoDeploymentsPostBody,
         ReposOwnerRepoDeploymentsPostBodyPropPayloadOneof0 as ReposOwnerRepoDeploymentsPostBodyPropPayloadOneof0,
     )
-    from .group_1847 import (
+    from .group_1859 import (
         ReposOwnerRepoDeploymentsPostResponse202 as ReposOwnerRepoDeploymentsPostResponse202,
     )
-    from .group_1848 import (
+    from .group_1860 import (
         ReposOwnerRepoDeploymentsDeploymentIdStatusesPostBody as ReposOwnerRepoDeploymentsDeploymentIdStatusesPostBody,
     )
-    from .group_1849 import (
+    from .group_1861 import (
         ReposOwnerRepoDismissalRequestsCodeScanningAlertNumberPatchBody as ReposOwnerRepoDismissalRequestsCodeScanningAlertNumberPatchBody,
     )
-    from .group_1850 import (
+    from .group_1862 import (
         ReposOwnerRepoDismissalRequestsDependabotAlertNumberPostBody as ReposOwnerRepoDismissalRequestsDependabotAlertNumberPostBody,
     )
-    from .group_1851 import (
+    from .group_1863 import (
         ReposOwnerRepoDismissalRequestsDependabotAlertNumberPatchBody as ReposOwnerRepoDismissalRequestsDependabotAlertNumberPatchBody,
     )
-    from .group_1852 import (
+    from .group_1864 import (
         ReposOwnerRepoDismissalRequestsDependabotAlertNumberPatchResponse200 as ReposOwnerRepoDismissalRequestsDependabotAlertNumberPatchResponse200,
     )
-    from .group_1853 import (
+    from .group_1865 import (
         ReposOwnerRepoDismissalRequestsSecretScanningAlertNumberPatchBody as ReposOwnerRepoDismissalRequestsSecretScanningAlertNumberPatchBody,
     )
-    from .group_1854 import (
+    from .group_1866 import (
         ReposOwnerRepoDismissalRequestsSecretScanningAlertNumberPatchResponse200 as ReposOwnerRepoDismissalRequestsSecretScanningAlertNumberPatchResponse200,
     )
-    from .group_1855 import (
+    from .group_1867 import (
         ReposOwnerRepoDispatchesPostBody as ReposOwnerRepoDispatchesPostBody,
         ReposOwnerRepoDispatchesPostBodyPropClientPayload as ReposOwnerRepoDispatchesPostBodyPropClientPayload,
     )
-    from .group_1856 import (
+    from .group_1868 import (
         ReposOwnerRepoEnvironmentsEnvironmentNamePutBody as ReposOwnerRepoEnvironmentsEnvironmentNamePutBody,
         ReposOwnerRepoEnvironmentsEnvironmentNamePutBodyPropReviewersItems as ReposOwnerRepoEnvironmentsEnvironmentNamePutBodyPropReviewersItems,
     )
-    from .group_1857 import (
+    from .group_1869 import (
         DeploymentBranchPolicy as DeploymentBranchPolicy,
         ReposOwnerRepoEnvironmentsEnvironmentNameDeploymentBranchPoliciesGetResponse200 as ReposOwnerRepoEnvironmentsEnvironmentNameDeploymentBranchPoliciesGetResponse200,
     )
-    from .group_1858 import (
+    from .group_1870 import (
         ReposOwnerRepoEnvironmentsEnvironmentNameDeploymentProtectionRulesPostBody as ReposOwnerRepoEnvironmentsEnvironmentNameDeploymentProtectionRulesPostBody,
     )
-    from .group_1859 import (
+    from .group_1871 import (
         ReposOwnerRepoEnvironmentsEnvironmentNameDeploymentProtectionRulesAppsGetResponse200 as ReposOwnerRepoEnvironmentsEnvironmentNameDeploymentProtectionRulesAppsGetResponse200,
     )
-    from .group_1860 import (
+    from .group_1872 import (
         ReposOwnerRepoEnvironmentsEnvironmentNameSecretsGetResponse200 as ReposOwnerRepoEnvironmentsEnvironmentNameSecretsGetResponse200,
     )
-    from .group_1861 import (
+    from .group_1873 import (
         ReposOwnerRepoEnvironmentsEnvironmentNameSecretsSecretNamePutBody as ReposOwnerRepoEnvironmentsEnvironmentNameSecretsSecretNamePutBody,
     )
-    from .group_1862 import (
+    from .group_1874 import (
         ReposOwnerRepoEnvironmentsEnvironmentNameVariablesGetResponse200 as ReposOwnerRepoEnvironmentsEnvironmentNameVariablesGetResponse200,
     )
-    from .group_1863 import (
+    from .group_1875 import (
         ReposOwnerRepoEnvironmentsEnvironmentNameVariablesPostBody as ReposOwnerRepoEnvironmentsEnvironmentNameVariablesPostBody,
     )
-    from .group_1864 import (
+    from .group_1876 import (
         ReposOwnerRepoEnvironmentsEnvironmentNameVariablesNamePatchBody as ReposOwnerRepoEnvironmentsEnvironmentNameVariablesNamePatchBody,
     )
-    from .group_1865 import ReposOwnerRepoForksPostBody as ReposOwnerRepoForksPostBody
-    from .group_1866 import (
+    from .group_1877 import ReposOwnerRepoForksPostBody as ReposOwnerRepoForksPostBody
+    from .group_1878 import (
         ReposOwnerRepoGitBlobsPostBody as ReposOwnerRepoGitBlobsPostBody,
     )
-    from .group_1867 import (
+    from .group_1879 import (
         ReposOwnerRepoGitCommitsPostBody as ReposOwnerRepoGitCommitsPostBody,
         ReposOwnerRepoGitCommitsPostBodyPropAuthor as ReposOwnerRepoGitCommitsPostBodyPropAuthor,
         ReposOwnerRepoGitCommitsPostBodyPropCommitter as ReposOwnerRepoGitCommitsPostBodyPropCommitter,
     )
-    from .group_1868 import (
+    from .group_1880 import (
         ReposOwnerRepoGitRefsPostBody as ReposOwnerRepoGitRefsPostBody,
     )
-    from .group_1869 import (
+    from .group_1881 import (
         ReposOwnerRepoGitRefsRefPatchBody as ReposOwnerRepoGitRefsRefPatchBody,
     )
-    from .group_1870 import (
+    from .group_1882 import (
         ReposOwnerRepoGitTagsPostBody as ReposOwnerRepoGitTagsPostBody,
         ReposOwnerRepoGitTagsPostBodyPropTagger as ReposOwnerRepoGitTagsPostBodyPropTagger,
     )
-    from .group_1871 import (
+    from .group_1883 import (
         ReposOwnerRepoGitTreesPostBody as ReposOwnerRepoGitTreesPostBody,
         ReposOwnerRepoGitTreesPostBodyPropTreeItems as ReposOwnerRepoGitTreesPostBodyPropTreeItems,
     )
-    from .group_1872 import (
+    from .group_1884 import (
         ReposOwnerRepoHooksPostBody as ReposOwnerRepoHooksPostBody,
         ReposOwnerRepoHooksPostBodyPropConfig as ReposOwnerRepoHooksPostBodyPropConfig,
     )
-    from .group_1873 import (
+    from .group_1885 import (
         ReposOwnerRepoHooksHookIdPatchBody as ReposOwnerRepoHooksHookIdPatchBody,
     )
-    from .group_1874 import (
+    from .group_1886 import (
         ReposOwnerRepoHooksHookIdConfigPatchBody as ReposOwnerRepoHooksHookIdConfigPatchBody,
     )
-    from .group_1875 import ReposOwnerRepoImportPutBody as ReposOwnerRepoImportPutBody
-    from .group_1876 import (
+    from .group_1887 import ReposOwnerRepoImportPutBody as ReposOwnerRepoImportPutBody
+    from .group_1888 import (
         ReposOwnerRepoImportPatchBody as ReposOwnerRepoImportPatchBody,
     )
-    from .group_1877 import (
+    from .group_1889 import (
         ReposOwnerRepoImportAuthorsAuthorIdPatchBody as ReposOwnerRepoImportAuthorsAuthorIdPatchBody,
     )
-    from .group_1878 import (
+    from .group_1890 import (
         ReposOwnerRepoImportLfsPatchBody as ReposOwnerRepoImportLfsPatchBody,
     )
-    from .group_1879 import (
+    from .group_1891 import (
         ReposOwnerRepoInteractionLimitsGetResponse200Anyof1 as ReposOwnerRepoInteractionLimitsGetResponse200Anyof1,
     )
-    from .group_1880 import (
+    from .group_1892 import (
         ReposOwnerRepoInteractionLimitsPullsCreationCapGetResponse200 as ReposOwnerRepoInteractionLimitsPullsCreationCapGetResponse200,
     )
-    from .group_1881 import (
+    from .group_1893 import (
         ReposOwnerRepoInteractionLimitsPullsCreationCapPatchBody as ReposOwnerRepoInteractionLimitsPullsCreationCapPatchBody,
     )
-    from .group_1882 import (
+    from .group_1894 import (
         ReposOwnerRepoInteractionLimitsPullsCreationCapPatchResponse200 as ReposOwnerRepoInteractionLimitsPullsCreationCapPatchResponse200,
     )
-    from .group_1883 import (
+    from .group_1895 import (
         ReposOwnerRepoInvitationsInvitationIdPatchBody as ReposOwnerRepoInvitationsInvitationIdPatchBody,
     )
-    from .group_1884 import (
+    from .group_1896 import (
         ReposOwnerRepoIssuesPostBody as ReposOwnerRepoIssuesPostBody,
         ReposOwnerRepoIssuesPostBodyPropIssueFieldValuesItems as ReposOwnerRepoIssuesPostBodyPropIssueFieldValuesItems,
         ReposOwnerRepoIssuesPostBodyPropLabelsItemsOneof1 as ReposOwnerRepoIssuesPostBodyPropLabelsItemsOneof1,
     )
-    from .group_1885 import (
+    from .group_1897 import (
         ReposOwnerRepoIssuesCommentsCommentIdPatchBody as ReposOwnerRepoIssuesCommentsCommentIdPatchBody,
     )
-    from .group_1886 import (
+    from .group_1898 import (
         ReposOwnerRepoIssuesCommentsCommentIdReactionsPostBody as ReposOwnerRepoIssuesCommentsCommentIdReactionsPostBody,
     )
-    from .group_1887 import (
+    from .group_1899 import (
         ReposOwnerRepoIssuesIssueNumberPatchBody as ReposOwnerRepoIssuesIssueNumberPatchBody,
         ReposOwnerRepoIssuesIssueNumberPatchBodyPropAssigneesItemsOneof1 as ReposOwnerRepoIssuesIssueNumberPatchBodyPropAssigneesItemsOneof1,
         ReposOwnerRepoIssuesIssueNumberPatchBodyPropIssueFieldValuesItems as ReposOwnerRepoIssuesIssueNumberPatchBodyPropIssueFieldValuesItems,
         ReposOwnerRepoIssuesIssueNumberPatchBodyPropLabelsItemsOneof1 as ReposOwnerRepoIssuesIssueNumberPatchBodyPropLabelsItemsOneof1,
         ReposOwnerRepoIssuesIssueNumberPatchBodyPropTypeOneof1 as ReposOwnerRepoIssuesIssueNumberPatchBodyPropTypeOneof1,
     )
-    from .group_1888 import (
+    from .group_1900 import (
         ReposOwnerRepoIssuesIssueNumberPatchResponse200 as ReposOwnerRepoIssuesIssueNumberPatchResponse200,
     )
-    from .group_1889 import (
+    from .group_1901 import (
         ReposOwnerRepoIssuesIssueNumberPatchResponse200Allof1 as ReposOwnerRepoIssuesIssueNumberPatchResponse200Allof1,
     )
-    from .group_1890 import (
+    from .group_1902 import (
         ReposOwnerRepoIssuesIssueNumberPatchResponse200Allof1PropSuggestions as ReposOwnerRepoIssuesIssueNumberPatchResponse200Allof1PropSuggestions,
         ReposOwnerRepoIssuesIssueNumberPatchResponse200Allof1PropSuggestionsPropAssigneesItems as ReposOwnerRepoIssuesIssueNumberPatchResponse200Allof1PropSuggestionsPropAssigneesItems,
         ReposOwnerRepoIssuesIssueNumberPatchResponse200Allof1PropSuggestionsPropIssueFieldValuesItems as ReposOwnerRepoIssuesIssueNumberPatchResponse200Allof1PropSuggestionsPropIssueFieldValuesItems,
@@ -7924,10 +7967,10 @@ if TYPE_CHECKING or is_lazy_disabled():
         ReposOwnerRepoIssuesIssueNumberPatchResponse200Allof1PropSuggestionsPropStateItems as ReposOwnerRepoIssuesIssueNumberPatchResponse200Allof1PropSuggestionsPropStateItems,
         ReposOwnerRepoIssuesIssueNumberPatchResponse200Allof1PropSuggestionsPropTypeItems as ReposOwnerRepoIssuesIssueNumberPatchResponse200Allof1PropSuggestionsPropTypeItems,
     )
-    from .group_1891 import (
+    from .group_1903 import (
         ReposOwnerRepoIssuesIssueNumberArtifactsPostBody as ReposOwnerRepoIssuesIssueNumberArtifactsPostBody,
     )
-    from .group_1892 import (
+    from .group_1904 import (
         IssueArtifact as IssueArtifact,
         IssueArtifactPropCreator as IssueArtifactPropCreator,
         IssueArtifactPropUpdatedByActor as IssueArtifactPropUpdatedByActor,
@@ -7935,472 +7978,489 @@ if TYPE_CHECKING or is_lazy_disabled():
         ReposOwnerRepoIssuesIssueNumberArtifactsArtifactNumberGetResponse200Oneof1PropVersionsItems as ReposOwnerRepoIssuesIssueNumberArtifactsArtifactNumberGetResponse200Oneof1PropVersionsItems,
         ReposOwnerRepoIssuesIssueNumberArtifactsArtifactNumberGetResponse200Oneof1PropVersionsItemsPropActor as ReposOwnerRepoIssuesIssueNumberArtifactsArtifactNumberGetResponse200Oneof1PropVersionsItemsPropActor,
     )
-    from .group_1893 import (
+    from .group_1905 import (
         ReposOwnerRepoIssuesIssueNumberArtifactsArtifactNumberPatchBodyAnyof0 as ReposOwnerRepoIssuesIssueNumberArtifactsArtifactNumberPatchBodyAnyof0,
     )
-    from .group_1894 import (
+    from .group_1906 import (
         ReposOwnerRepoIssuesIssueNumberArtifactsArtifactNumberPatchBodyAnyof1 as ReposOwnerRepoIssuesIssueNumberArtifactsArtifactNumberPatchBodyAnyof1,
     )
-    from .group_1895 import (
+    from .group_1907 import (
         ReposOwnerRepoIssuesIssueNumberAssigneesPostBody as ReposOwnerRepoIssuesIssueNumberAssigneesPostBody,
         ReposOwnerRepoIssuesIssueNumberAssigneesPostBodyPropAssigneesItemsOneof1 as ReposOwnerRepoIssuesIssueNumberAssigneesPostBodyPropAssigneesItemsOneof1,
     )
-    from .group_1896 import (
+    from .group_1908 import (
         ReposOwnerRepoIssuesIssueNumberAssigneesDeleteBody as ReposOwnerRepoIssuesIssueNumberAssigneesDeleteBody,
     )
-    from .group_1897 import (
+    from .group_1909 import (
         ReposOwnerRepoIssuesIssueNumberCommentsPostBody as ReposOwnerRepoIssuesIssueNumberCommentsPostBody,
     )
-    from .group_1898 import (
+    from .group_1910 import (
         ReposOwnerRepoIssuesIssueNumberDependenciesBlockedByPostBody as ReposOwnerRepoIssuesIssueNumberDependenciesBlockedByPostBody,
     )
-    from .group_1899 import (
+    from .group_1911 import (
         ReposOwnerRepoIssuesIssueNumberIssueFieldValuesPutBody as ReposOwnerRepoIssuesIssueNumberIssueFieldValuesPutBody,
         ReposOwnerRepoIssuesIssueNumberIssueFieldValuesPutBodyPropIssueFieldValuesItems as ReposOwnerRepoIssuesIssueNumberIssueFieldValuesPutBodyPropIssueFieldValuesItems,
     )
-    from .group_1900 import (
+    from .group_1912 import (
         ReposOwnerRepoIssuesIssueNumberIssueFieldValuesPostBody as ReposOwnerRepoIssuesIssueNumberIssueFieldValuesPostBody,
         ReposOwnerRepoIssuesIssueNumberIssueFieldValuesPostBodyPropIssueFieldValuesItems as ReposOwnerRepoIssuesIssueNumberIssueFieldValuesPostBodyPropIssueFieldValuesItems,
     )
-    from .group_1901 import (
+    from .group_1913 import (
         ReposOwnerRepoIssuesIssueNumberLabelsPutBodyOneof0 as ReposOwnerRepoIssuesIssueNumberLabelsPutBodyOneof0,
     )
-    from .group_1902 import (
+    from .group_1914 import (
         ReposOwnerRepoIssuesIssueNumberLabelsPutBodyOneof2 as ReposOwnerRepoIssuesIssueNumberLabelsPutBodyOneof2,
         ReposOwnerRepoIssuesIssueNumberLabelsPutBodyOneof2PropLabelsItems as ReposOwnerRepoIssuesIssueNumberLabelsPutBodyOneof2PropLabelsItems,
     )
-    from .group_1903 import (
+    from .group_1915 import (
         ReposOwnerRepoIssuesIssueNumberLabelsPutBodyOneof3Items as ReposOwnerRepoIssuesIssueNumberLabelsPutBodyOneof3Items,
     )
-    from .group_1904 import (
+    from .group_1916 import (
         ReposOwnerRepoIssuesIssueNumberLabelsPostBodyOneof0 as ReposOwnerRepoIssuesIssueNumberLabelsPostBodyOneof0,
         ReposOwnerRepoIssuesIssueNumberLabelsPostBodyOneof0PropLabelsItemsOneof1 as ReposOwnerRepoIssuesIssueNumberLabelsPostBodyOneof0PropLabelsItemsOneof1,
     )
-    from .group_1905 import (
+    from .group_1917 import (
         ReposOwnerRepoIssuesIssueNumberLabelsPostBodyOneof2Items as ReposOwnerRepoIssuesIssueNumberLabelsPostBodyOneof2Items,
     )
-    from .group_1906 import (
+    from .group_1918 import (
         ReposOwnerRepoIssuesIssueNumberLockPutBody as ReposOwnerRepoIssuesIssueNumberLockPutBody,
     )
-    from .group_1907 import (
+    from .group_1919 import (
         ReposOwnerRepoIssuesIssueNumberReactionsPostBody as ReposOwnerRepoIssuesIssueNumberReactionsPostBody,
     )
-    from .group_1908 import (
+    from .group_1920 import (
         ReposOwnerRepoIssuesIssueNumberRelatesToPostBody as ReposOwnerRepoIssuesIssueNumberRelatesToPostBody,
     )
-    from .group_1909 import (
+    from .group_1921 import (
         ReposOwnerRepoIssuesIssueNumberSubIssueDeleteBody as ReposOwnerRepoIssuesIssueNumberSubIssueDeleteBody,
     )
-    from .group_1910 import (
+    from .group_1922 import (
         ReposOwnerRepoIssuesIssueNumberSubIssuesPostBody as ReposOwnerRepoIssuesIssueNumberSubIssuesPostBody,
     )
-    from .group_1911 import (
+    from .group_1923 import (
         ReposOwnerRepoIssuesIssueNumberSubIssuesPriorityPatchBody as ReposOwnerRepoIssuesIssueNumberSubIssuesPriorityPatchBody,
     )
-    from .group_1912 import ReposOwnerRepoKeysPostBody as ReposOwnerRepoKeysPostBody
-    from .group_1913 import ReposOwnerRepoLabelsPostBody as ReposOwnerRepoLabelsPostBody
-    from .group_1914 import (
+    from .group_1924 import ReposOwnerRepoKeysPostBody as ReposOwnerRepoKeysPostBody
+    from .group_1925 import ReposOwnerRepoLabelsPostBody as ReposOwnerRepoLabelsPostBody
+    from .group_1926 import (
         ReposOwnerRepoLabelsNamePatchBody as ReposOwnerRepoLabelsNamePatchBody,
     )
-    from .group_1915 import (
+    from .group_1927 import (
         ReposOwnerRepoLicenseCompliancePackageChecksPostBody as ReposOwnerRepoLicenseCompliancePackageChecksPostBody,
     )
-    from .group_1916 import (
+    from .group_1928 import (
         ReposOwnerRepoLicenseCompliancePackageChecksPostResponse200 as ReposOwnerRepoLicenseCompliancePackageChecksPostResponse200,
         ReposOwnerRepoLicenseCompliancePackageChecksPostResponse200PropPurls as ReposOwnerRepoLicenseCompliancePackageChecksPostResponse200PropPurls,
     )
-    from .group_1917 import (
+    from .group_1929 import (
         ReposOwnerRepoMergeUpstreamPostBody as ReposOwnerRepoMergeUpstreamPostBody,
     )
-    from .group_1918 import ReposOwnerRepoMergesPostBody as ReposOwnerRepoMergesPostBody
-    from .group_1919 import (
+    from .group_1930 import ReposOwnerRepoMergesPostBody as ReposOwnerRepoMergesPostBody
+    from .group_1931 import (
         ReposOwnerRepoMilestonesPostBody as ReposOwnerRepoMilestonesPostBody,
     )
-    from .group_1920 import (
+    from .group_1932 import (
         ReposOwnerRepoMilestonesMilestoneNumberPatchBody as ReposOwnerRepoMilestonesMilestoneNumberPatchBody,
     )
-    from .group_1921 import (
+    from .group_1933 import (
         ReposOwnerRepoNotificationsPutBody as ReposOwnerRepoNotificationsPutBody,
     )
-    from .group_1922 import (
+    from .group_1934 import (
         ReposOwnerRepoNotificationsPutResponse202 as ReposOwnerRepoNotificationsPutResponse202,
     )
-    from .group_1923 import (
+    from .group_1935 import (
         ReposOwnerRepoPagesPutBodyPropSourceAnyof1 as ReposOwnerRepoPagesPutBodyPropSourceAnyof1,
     )
-    from .group_1924 import (
+    from .group_1936 import (
         ReposOwnerRepoPagesPutBodyAnyof0 as ReposOwnerRepoPagesPutBodyAnyof0,
     )
-    from .group_1925 import (
+    from .group_1937 import (
         ReposOwnerRepoPagesPutBodyAnyof1 as ReposOwnerRepoPagesPutBodyAnyof1,
     )
-    from .group_1926 import (
+    from .group_1938 import (
         ReposOwnerRepoPagesPutBodyAnyof2 as ReposOwnerRepoPagesPutBodyAnyof2,
     )
-    from .group_1927 import (
+    from .group_1939 import (
         ReposOwnerRepoPagesPutBodyAnyof3 as ReposOwnerRepoPagesPutBodyAnyof3,
     )
-    from .group_1928 import (
+    from .group_1940 import (
         ReposOwnerRepoPagesPutBodyAnyof4 as ReposOwnerRepoPagesPutBodyAnyof4,
     )
-    from .group_1929 import (
+    from .group_1941 import (
         ReposOwnerRepoPagesPostBodyPropSource as ReposOwnerRepoPagesPostBodyPropSource,
     )
-    from .group_1930 import (
+    from .group_1942 import (
         ReposOwnerRepoPagesPostBodyAnyof0 as ReposOwnerRepoPagesPostBodyAnyof0,
     )
-    from .group_1931 import (
+    from .group_1943 import (
         ReposOwnerRepoPagesPostBodyAnyof1 as ReposOwnerRepoPagesPostBodyAnyof1,
     )
-    from .group_1932 import (
+    from .group_1944 import (
         ReposOwnerRepoPagesDeploymentsPostBody as ReposOwnerRepoPagesDeploymentsPostBody,
     )
-    from .group_1933 import (
+    from .group_1945 import (
         ReposOwnerRepoPrivateVulnerabilityReportingGetResponse200 as ReposOwnerRepoPrivateVulnerabilityReportingGetResponse200,
     )
-    from .group_1934 import (
+    from .group_1946 import (
         ReposOwnerRepoPropertiesValuesPatchBody as ReposOwnerRepoPropertiesValuesPatchBody,
     )
-    from .group_1935 import ReposOwnerRepoPullsPostBody as ReposOwnerRepoPullsPostBody
-    from .group_1936 import (
+    from .group_1947 import ReposOwnerRepoPullsPostBody as ReposOwnerRepoPullsPostBody
+    from .group_1948 import (
         ReposOwnerRepoPullsCommentsCommentIdPatchBody as ReposOwnerRepoPullsCommentsCommentIdPatchBody,
     )
-    from .group_1937 import (
+    from .group_1949 import (
         ReposOwnerRepoPullsCommentsCommentIdReactionsPostBody as ReposOwnerRepoPullsCommentsCommentIdReactionsPostBody,
     )
-    from .group_1938 import (
+    from .group_1950 import (
         ReposOwnerRepoPullsPullNumberPatchBody as ReposOwnerRepoPullsPullNumberPatchBody,
     )
-    from .group_1939 import (
-        ReposOwnerRepoPullsPullNumberCodespacesPostBody as ReposOwnerRepoPullsPullNumberCodespacesPostBody,
-    )
-    from .group_1940 import (
-        ReposOwnerRepoPullsPullNumberCommentsPostBody as ReposOwnerRepoPullsPullNumberCommentsPostBody,
-    )
-    from .group_1941 import (
-        ReposOwnerRepoPullsPullNumberCommentsCommentIdRepliesPostBody as ReposOwnerRepoPullsPullNumberCommentsCommentIdRepliesPostBody,
-    )
-    from .group_1942 import (
-        ReposOwnerRepoPullsPullNumberCopilotCodeReviewPostBody as ReposOwnerRepoPullsPullNumberCopilotCodeReviewPostBody,
-    )
-    from .group_1943 import (
-        ReposOwnerRepoPullsPullNumberMergePutBody as ReposOwnerRepoPullsPullNumberMergePutBody,
-    )
-    from .group_1944 import (
-        ReposOwnerRepoPullsPullNumberMergePutResponse405 as ReposOwnerRepoPullsPullNumberMergePutResponse405,
-    )
-    from .group_1945 import (
-        ReposOwnerRepoPullsPullNumberMergePutResponse409 as ReposOwnerRepoPullsPullNumberMergePutResponse409,
-    )
-    from .group_1946 import (
-        ReposOwnerRepoPullsPullNumberMergeAsyncPutBody as ReposOwnerRepoPullsPullNumberMergeAsyncPutBody,
-    )
-    from .group_1947 import (
-        ReposOwnerRepoPullsPullNumberRequestedReviewersPostBodyAnyof0 as ReposOwnerRepoPullsPullNumberRequestedReviewersPostBodyAnyof0,
-    )
-    from .group_1948 import (
-        ReposOwnerRepoPullsPullNumberRequestedReviewersPostBodyAnyof1 as ReposOwnerRepoPullsPullNumberRequestedReviewersPostBodyAnyof1,
-    )
-    from .group_1949 import (
-        ReposOwnerRepoPullsPullNumberRequestedReviewersDeleteBody as ReposOwnerRepoPullsPullNumberRequestedReviewersDeleteBody,
-    )
-    from .group_1950 import (
-        ReposOwnerRepoPullsPullNumberRequestedReviewersRerequestPostBodyAnyof0 as ReposOwnerRepoPullsPullNumberRequestedReviewersRerequestPostBodyAnyof0,
-    )
     from .group_1951 import (
-        ReposOwnerRepoPullsPullNumberRequestedReviewersRerequestPostBodyAnyof1 as ReposOwnerRepoPullsPullNumberRequestedReviewersRerequestPostBodyAnyof1,
+        PullRequestArtifact as PullRequestArtifact,
+        PullRequestArtifactPropCreator as PullRequestArtifactPropCreator,
+        PullRequestArtifactPropUpdatedByActor as PullRequestArtifactPropUpdatedByActor,
+        PullRequestArtifactVersion as PullRequestArtifactVersion,
+        PullRequestArtifactVersionPropActor as PullRequestArtifactVersionPropActor,
+        ReposOwnerRepoPullsPullNumberArtifactsIdentifierGetResponse200 as ReposOwnerRepoPullsPullNumberArtifactsIdentifierGetResponse200,
     )
     from .group_1952 import (
+        ReposOwnerRepoPullsPullNumberArtifactsIdentifierPutBody as ReposOwnerRepoPullsPullNumberArtifactsIdentifierPutBody,
+    )
+    from .group_1953 import (
+        ReposOwnerRepoPullsPullNumberArtifactsIdentifierPatchBodyAnyof0 as ReposOwnerRepoPullsPullNumberArtifactsIdentifierPatchBodyAnyof0,
+    )
+    from .group_1954 import (
+        ReposOwnerRepoPullsPullNumberArtifactsIdentifierPatchBodyAnyof1 as ReposOwnerRepoPullsPullNumberArtifactsIdentifierPatchBodyAnyof1,
+    )
+    from .group_1955 import (
+        ReposOwnerRepoPullsPullNumberCodespacesPostBody as ReposOwnerRepoPullsPullNumberCodespacesPostBody,
+    )
+    from .group_1956 import (
+        ReposOwnerRepoPullsPullNumberCommentsPostBody as ReposOwnerRepoPullsPullNumberCommentsPostBody,
+    )
+    from .group_1957 import (
+        ReposOwnerRepoPullsPullNumberCommentsCommentIdRepliesPostBody as ReposOwnerRepoPullsPullNumberCommentsCommentIdRepliesPostBody,
+    )
+    from .group_1958 import (
+        ReposOwnerRepoPullsPullNumberCopilotCodeReviewPostBody as ReposOwnerRepoPullsPullNumberCopilotCodeReviewPostBody,
+    )
+    from .group_1959 import (
+        ReposOwnerRepoPullsPullNumberMergePutBody as ReposOwnerRepoPullsPullNumberMergePutBody,
+    )
+    from .group_1960 import (
+        ReposOwnerRepoPullsPullNumberMergePutResponse405 as ReposOwnerRepoPullsPullNumberMergePutResponse405,
+    )
+    from .group_1961 import (
+        ReposOwnerRepoPullsPullNumberMergePutResponse409 as ReposOwnerRepoPullsPullNumberMergePutResponse409,
+    )
+    from .group_1962 import (
+        ReposOwnerRepoPullsPullNumberMergeAsyncPutBody as ReposOwnerRepoPullsPullNumberMergeAsyncPutBody,
+    )
+    from .group_1963 import (
+        ReposOwnerRepoPullsPullNumberRequestedReviewersPostBodyAnyof0 as ReposOwnerRepoPullsPullNumberRequestedReviewersPostBodyAnyof0,
+    )
+    from .group_1964 import (
+        ReposOwnerRepoPullsPullNumberRequestedReviewersPostBodyAnyof1 as ReposOwnerRepoPullsPullNumberRequestedReviewersPostBodyAnyof1,
+    )
+    from .group_1965 import (
+        ReposOwnerRepoPullsPullNumberRequestedReviewersDeleteBody as ReposOwnerRepoPullsPullNumberRequestedReviewersDeleteBody,
+    )
+    from .group_1966 import (
+        ReposOwnerRepoPullsPullNumberRequestedReviewersRerequestPostBodyAnyof0 as ReposOwnerRepoPullsPullNumberRequestedReviewersRerequestPostBodyAnyof0,
+    )
+    from .group_1967 import (
+        ReposOwnerRepoPullsPullNumberRequestedReviewersRerequestPostBodyAnyof1 as ReposOwnerRepoPullsPullNumberRequestedReviewersRerequestPostBodyAnyof1,
+    )
+    from .group_1968 import (
         ReposOwnerRepoPullsPullNumberReviewsPostBody as ReposOwnerRepoPullsPullNumberReviewsPostBody,
         ReposOwnerRepoPullsPullNumberReviewsPostBodyPropCommentsItems as ReposOwnerRepoPullsPullNumberReviewsPostBodyPropCommentsItems,
     )
-    from .group_1953 import (
+    from .group_1969 import (
         ReposOwnerRepoPullsPullNumberReviewsReviewIdPutBody as ReposOwnerRepoPullsPullNumberReviewsReviewIdPutBody,
     )
-    from .group_1954 import (
+    from .group_1970 import (
         ReposOwnerRepoPullsPullNumberReviewsReviewIdDismissalsPutBody as ReposOwnerRepoPullsPullNumberReviewsReviewIdDismissalsPutBody,
     )
-    from .group_1955 import (
+    from .group_1971 import (
         ReposOwnerRepoPullsPullNumberReviewsReviewIdEventsPostBody as ReposOwnerRepoPullsPullNumberReviewsReviewIdEventsPostBody,
     )
-    from .group_1956 import (
+    from .group_1972 import (
         ReposOwnerRepoPullsPullNumberUpdateBranchPutBody as ReposOwnerRepoPullsPullNumberUpdateBranchPutBody,
     )
-    from .group_1957 import (
+    from .group_1973 import (
         ReposOwnerRepoPullsPullNumberUpdateBranchPutResponse202 as ReposOwnerRepoPullsPullNumberUpdateBranchPutResponse202,
     )
-    from .group_1958 import (
+    from .group_1974 import (
         ReposOwnerRepoReleasesPostBody as ReposOwnerRepoReleasesPostBody,
     )
-    from .group_1959 import (
+    from .group_1975 import (
         ReposOwnerRepoReleasesAssetsAssetIdPatchBody as ReposOwnerRepoReleasesAssetsAssetIdPatchBody,
     )
-    from .group_1960 import (
+    from .group_1976 import (
         ReposOwnerRepoReleasesGenerateNotesPostBody as ReposOwnerRepoReleasesGenerateNotesPostBody,
     )
-    from .group_1961 import (
+    from .group_1977 import (
         ReposOwnerRepoReleasesReleaseIdPatchBody as ReposOwnerRepoReleasesReleaseIdPatchBody,
     )
-    from .group_1962 import (
+    from .group_1978 import (
         ReposOwnerRepoReleasesReleaseIdReactionsPostBody as ReposOwnerRepoReleasesReleaseIdReactionsPostBody,
     )
-    from .group_1963 import (
+    from .group_1979 import (
         ReposOwnerRepoRulesetsPostBody as ReposOwnerRepoRulesetsPostBody,
     )
-    from .group_1964 import (
+    from .group_1980 import (
         ReposOwnerRepoRulesetsRulesetIdPutBody as ReposOwnerRepoRulesetsRulesetIdPutBody,
     )
-    from .group_1965 import (
+    from .group_1981 import (
         ReposOwnerRepoSecretScanningAlertsAlertNumberPatchBodyAnyof0 as ReposOwnerRepoSecretScanningAlertsAlertNumberPatchBodyAnyof0,
     )
-    from .group_1966 import (
+    from .group_1982 import (
         ReposOwnerRepoSecretScanningAlertsAlertNumberPatchBodyAnyof1 as ReposOwnerRepoSecretScanningAlertsAlertNumberPatchBodyAnyof1,
     )
-    from .group_1967 import (
+    from .group_1983 import (
         ReposOwnerRepoSecretScanningAlertsAlertNumberPatchBodyAnyof2 as ReposOwnerRepoSecretScanningAlertsAlertNumberPatchBodyAnyof2,
     )
-    from .group_1968 import (
+    from .group_1984 import (
         ReposOwnerRepoSecretScanningCustomPatternsPostBody as ReposOwnerRepoSecretScanningCustomPatternsPostBody,
     )
-    from .group_1969 import (
+    from .group_1985 import (
         ReposOwnerRepoSecretScanningCustomPatternsPostResponse201 as ReposOwnerRepoSecretScanningCustomPatternsPostResponse201,
     )
-    from .group_1970 import (
+    from .group_1986 import (
         ReposOwnerRepoSecretScanningCustomPatternsPostResponse422 as ReposOwnerRepoSecretScanningCustomPatternsPostResponse422,
         ReposOwnerRepoSecretScanningCustomPatternsPostResponse422PropValidationErrors as ReposOwnerRepoSecretScanningCustomPatternsPostResponse422PropValidationErrors,
     )
-    from .group_1971 import (
+    from .group_1987 import (
         ReposOwnerRepoSecretScanningCustomPatternsDeleteBody as ReposOwnerRepoSecretScanningCustomPatternsDeleteBody,
     )
-    from .group_1972 import (
+    from .group_1988 import (
         ReposOwnerRepoSecretScanningCustomPatternsDryRunsPostBody as ReposOwnerRepoSecretScanningCustomPatternsDryRunsPostBody,
     )
-    from .group_1973 import (
+    from .group_1989 import (
         ReposOwnerRepoSecretScanningCustomPatternsDryRunsPostResponse202 as ReposOwnerRepoSecretScanningCustomPatternsDryRunsPostResponse202,
     )
-    from .group_1974 import (
+    from .group_1990 import (
         ReposOwnerRepoSecretScanningCustomPatternsDryRunsPostResponse422 as ReposOwnerRepoSecretScanningCustomPatternsDryRunsPostResponse422,
         ReposOwnerRepoSecretScanningCustomPatternsDryRunsPostResponse422PropValidationErrors as ReposOwnerRepoSecretScanningCustomPatternsDryRunsPostResponse422PropValidationErrors,
     )
-    from .group_1975 import (
+    from .group_1991 import (
         ReposOwnerRepoSecretScanningCustomPatternsDryRunsDryRunIdDeleteResponse202 as ReposOwnerRepoSecretScanningCustomPatternsDryRunsDryRunIdDeleteResponse202,
     )
-    from .group_1976 import (
+    from .group_1992 import (
         ReposOwnerRepoSecretScanningPushProtectionBypassesPostBody as ReposOwnerRepoSecretScanningPushProtectionBypassesPostBody,
     )
-    from .group_1977 import (
+    from .group_1993 import (
         ReposOwnerRepoSecurityAdvisoriesGhsaIdCommentsPostBody as ReposOwnerRepoSecurityAdvisoriesGhsaIdCommentsPostBody,
     )
-    from .group_1978 import (
+    from .group_1994 import (
         ReposOwnerRepoSecurityAdvisoriesGhsaIdCommentsCommentIdPatchBody as ReposOwnerRepoSecurityAdvisoriesGhsaIdCommentsCommentIdPatchBody,
     )
-    from .group_1979 import ReposOwnerRepoStacksPostBody as ReposOwnerRepoStacksPostBody
-    from .group_1980 import (
+    from .group_1995 import ReposOwnerRepoStacksPostBody as ReposOwnerRepoStacksPostBody
+    from .group_1996 import (
         ReposOwnerRepoStacksPostResponse201 as ReposOwnerRepoStacksPostResponse201,
         ReposOwnerRepoStacksPostResponse201PropBase as ReposOwnerRepoStacksPostResponse201PropBase,
     )
-    from .group_1981 import (
+    from .group_1997 import (
         ReposOwnerRepoStacksPostResponse422 as ReposOwnerRepoStacksPostResponse422,
         ReposOwnerRepoStacksPostResponse422PropErrorsItems as ReposOwnerRepoStacksPostResponse422PropErrorsItems,
     )
-    from .group_1982 import (
+    from .group_1998 import (
         ReposOwnerRepoStacksStackNumberGetResponse200 as ReposOwnerRepoStacksStackNumberGetResponse200,
         ReposOwnerRepoStacksStackNumberGetResponse200PropBase as ReposOwnerRepoStacksStackNumberGetResponse200PropBase,
     )
-    from .group_1983 import (
+    from .group_1999 import (
         ReposOwnerRepoStacksStackNumberAddPostBody as ReposOwnerRepoStacksStackNumberAddPostBody,
     )
-    from .group_1984 import (
+    from .group_2000 import (
         ReposOwnerRepoStacksStackNumberAddPostResponse200 as ReposOwnerRepoStacksStackNumberAddPostResponse200,
         ReposOwnerRepoStacksStackNumberAddPostResponse200PropBase as ReposOwnerRepoStacksStackNumberAddPostResponse200PropBase,
     )
-    from .group_1985 import (
+    from .group_2001 import (
         ReposOwnerRepoStacksStackNumberAddPostResponse422 as ReposOwnerRepoStacksStackNumberAddPostResponse422,
         ReposOwnerRepoStacksStackNumberAddPostResponse422PropErrorsItems as ReposOwnerRepoStacksStackNumberAddPostResponse422PropErrorsItems,
     )
-    from .group_1986 import (
+    from .group_2002 import (
         ReposOwnerRepoStacksStackNumberUnstackPostResponse200 as ReposOwnerRepoStacksStackNumberUnstackPostResponse200,
         ReposOwnerRepoStacksStackNumberUnstackPostResponse200PropBase as ReposOwnerRepoStacksStackNumberUnstackPostResponse200PropBase,
     )
-    from .group_1987 import (
+    from .group_2003 import (
         ReposOwnerRepoStargazersCountGetResponse200 as ReposOwnerRepoStargazersCountGetResponse200,
     )
-    from .group_1988 import (
+    from .group_2004 import (
         ReposOwnerRepoStatusesShaPostBody as ReposOwnerRepoStatusesShaPostBody,
     )
-    from .group_1989 import (
+    from .group_2005 import (
         ReposOwnerRepoSubscriptionPutBody as ReposOwnerRepoSubscriptionPutBody,
     )
-    from .group_1990 import ReposOwnerRepoTopicsPutBody as ReposOwnerRepoTopicsPutBody
-    from .group_1991 import (
+    from .group_2006 import ReposOwnerRepoTopicsPutBody as ReposOwnerRepoTopicsPutBody
+    from .group_2007 import (
         ReposOwnerRepoTransferPostBody as ReposOwnerRepoTransferPostBody,
         ReposOwnerRepoTransferPostBodyPropCustomProperties as ReposOwnerRepoTransferPostBodyPropCustomProperties,
     )
-    from .group_1992 import (
+    from .group_2008 import (
         ReposTemplateOwnerTemplateRepoGeneratePostBody as ReposTemplateOwnerTemplateRepoGeneratePostBody,
         ReposTemplateOwnerTemplateRepoGeneratePostBodyPropCustomProperties as ReposTemplateOwnerTemplateRepoGeneratePostBodyPropCustomProperties,
     )
-    from .group_1993 import (
+    from .group_2009 import (
         ScimV2OrganizationsOrgUsersPostBody as ScimV2OrganizationsOrgUsersPostBody,
         ScimV2OrganizationsOrgUsersPostBodyPropEmailsItems as ScimV2OrganizationsOrgUsersPostBodyPropEmailsItems,
         ScimV2OrganizationsOrgUsersPostBodyPropName as ScimV2OrganizationsOrgUsersPostBodyPropName,
     )
-    from .group_1994 import (
+    from .group_2010 import (
         ScimV2OrganizationsOrgUsersScimUserIdPutBody as ScimV2OrganizationsOrgUsersScimUserIdPutBody,
         ScimV2OrganizationsOrgUsersScimUserIdPutBodyPropEmailsItems as ScimV2OrganizationsOrgUsersScimUserIdPutBodyPropEmailsItems,
         ScimV2OrganizationsOrgUsersScimUserIdPutBodyPropName as ScimV2OrganizationsOrgUsersScimUserIdPutBodyPropName,
     )
-    from .group_1995 import (
+    from .group_2011 import (
         ScimV2OrganizationsOrgUsersScimUserIdPatchBody as ScimV2OrganizationsOrgUsersScimUserIdPatchBody,
         ScimV2OrganizationsOrgUsersScimUserIdPatchBodyPropOperationsItems as ScimV2OrganizationsOrgUsersScimUserIdPatchBodyPropOperationsItems,
         ScimV2OrganizationsOrgUsersScimUserIdPatchBodyPropOperationsItemsPropValueOneof0 as ScimV2OrganizationsOrgUsersScimUserIdPatchBodyPropOperationsItemsPropValueOneof0,
         ScimV2OrganizationsOrgUsersScimUserIdPatchBodyPropOperationsItemsPropValueOneof1Items as ScimV2OrganizationsOrgUsersScimUserIdPatchBodyPropOperationsItemsPropValueOneof1Items,
     )
-    from .group_1996 import TeamsTeamIdPatchBody as TeamsTeamIdPatchBody
-    from .group_1997 import (
+    from .group_2012 import TeamsTeamIdPatchBody as TeamsTeamIdPatchBody
+    from .group_2013 import (
         TeamsTeamIdMembershipsUsernamePutBody as TeamsTeamIdMembershipsUsernamePutBody,
     )
-    from .group_1998 import (
+    from .group_2014 import (
         TeamsTeamIdReposOwnerRepoPutBody as TeamsTeamIdReposOwnerRepoPutBody,
     )
-    from .group_1999 import (
+    from .group_2015 import (
         TeamsTeamIdTeamSyncGroupMappingsPatchBody as TeamsTeamIdTeamSyncGroupMappingsPatchBody,
         TeamsTeamIdTeamSyncGroupMappingsPatchBodyPropGroupsItems as TeamsTeamIdTeamSyncGroupMappingsPatchBodyPropGroupsItems,
     )
-    from .group_2000 import UserPatchBody as UserPatchBody
-    from .group_2001 import UserCodespacesGetResponse200 as UserCodespacesGetResponse200
-    from .group_2002 import UserCodespacesPostBodyOneof0 as UserCodespacesPostBodyOneof0
-    from .group_2003 import (
+    from .group_2016 import UserPatchBody as UserPatchBody
+    from .group_2017 import UserCodespacesGetResponse200 as UserCodespacesGetResponse200
+    from .group_2018 import UserCodespacesPostBodyOneof0 as UserCodespacesPostBodyOneof0
+    from .group_2019 import (
         UserCodespacesPostBodyOneof1 as UserCodespacesPostBodyOneof1,
         UserCodespacesPostBodyOneof1PropPullRequest as UserCodespacesPostBodyOneof1PropPullRequest,
     )
-    from .group_2004 import (
+    from .group_2020 import (
         CodespacesSecret as CodespacesSecret,
         UserCodespacesSecretsGetResponse200 as UserCodespacesSecretsGetResponse200,
     )
-    from .group_2005 import (
+    from .group_2021 import (
         UserCodespacesSecretsSecretNamePutBody as UserCodespacesSecretsSecretNamePutBody,
     )
-    from .group_2006 import (
+    from .group_2022 import (
         UserCodespacesSecretsSecretNameRepositoriesGetResponse200 as UserCodespacesSecretsSecretNameRepositoriesGetResponse200,
     )
-    from .group_2007 import (
+    from .group_2023 import (
         UserCodespacesSecretsSecretNameRepositoriesPutBody as UserCodespacesSecretsSecretNameRepositoriesPutBody,
     )
-    from .group_2008 import (
+    from .group_2024 import (
         UserCodespacesCodespaceNamePatchBody as UserCodespacesCodespaceNamePatchBody,
     )
-    from .group_2009 import (
+    from .group_2025 import (
         UserCodespacesCodespaceNameMachinesGetResponse200 as UserCodespacesCodespaceNameMachinesGetResponse200,
     )
-    from .group_2010 import (
+    from .group_2026 import (
         UserCodespacesCodespaceNamePublishPostBody as UserCodespacesCodespaceNamePublishPostBody,
     )
-    from .group_2011 import UserEmailVisibilityPatchBody as UserEmailVisibilityPatchBody
-    from .group_2012 import UserEmailsPostBodyOneof0 as UserEmailsPostBodyOneof0
-    from .group_2013 import UserEmailsDeleteBodyOneof0 as UserEmailsDeleteBodyOneof0
-    from .group_2014 import UserGpgKeysPostBody as UserGpgKeysPostBody
-    from .group_2015 import (
+    from .group_2027 import UserEmailVisibilityPatchBody as UserEmailVisibilityPatchBody
+    from .group_2028 import UserEmailsPostBodyOneof0 as UserEmailsPostBodyOneof0
+    from .group_2029 import UserEmailsDeleteBodyOneof0 as UserEmailsDeleteBodyOneof0
+    from .group_2030 import UserGpgKeysPostBody as UserGpgKeysPostBody
+    from .group_2031 import (
         UserInstallationsGetResponse200 as UserInstallationsGetResponse200,
     )
-    from .group_2016 import (
+    from .group_2032 import (
         UserInstallationsInstallationIdRepositoriesGetResponse200 as UserInstallationsInstallationIdRepositoriesGetResponse200,
         UserInstallationsInstallationIdRepositoriesGetResponse200PropRepositoriesItems as UserInstallationsInstallationIdRepositoriesGetResponse200PropRepositoriesItems,
     )
-    from .group_2017 import (
+    from .group_2033 import (
         UserInstallationsInstallationIdRepositoriesGetResponse200PropRepositoriesItemsAllof1 as UserInstallationsInstallationIdRepositoriesGetResponse200PropRepositoriesItemsAllof1,
     )
-    from .group_2018 import (
+    from .group_2034 import (
         UserInstallationsInstallationIdRepositoriesGetResponse200PropRepositoriesItemsAllof1PropCustomProperties as UserInstallationsInstallationIdRepositoriesGetResponse200PropRepositoriesItemsAllof1PropCustomProperties,
     )
-    from .group_2019 import (
+    from .group_2035 import (
         UserInteractionLimitsGetResponse200Anyof1 as UserInteractionLimitsGetResponse200Anyof1,
     )
-    from .group_2020 import UserKeysPostBody as UserKeysPostBody
-    from .group_2021 import (
+    from .group_2036 import UserKeysPostBody as UserKeysPostBody
+    from .group_2037 import (
         UserMembershipsOrgsOrgPatchBody as UserMembershipsOrgsOrgPatchBody,
     )
-    from .group_2022 import UserMigrationsPostBody as UserMigrationsPostBody
-    from .group_2023 import UserReposPostBody as UserReposPostBody
-    from .group_2024 import UserSocialAccountsPostBody as UserSocialAccountsPostBody
-    from .group_2025 import UserSocialAccountsDeleteBody as UserSocialAccountsDeleteBody
-    from .group_2026 import UserSshSigningKeysPostBody as UserSshSigningKeysPostBody
-    from .group_2027 import (
+    from .group_2038 import UserMigrationsPostBody as UserMigrationsPostBody
+    from .group_2039 import UserReposPostBody as UserReposPostBody
+    from .group_2040 import UserSocialAccountsPostBody as UserSocialAccountsPostBody
+    from .group_2041 import UserSocialAccountsDeleteBody as UserSocialAccountsDeleteBody
+    from .group_2042 import UserSshSigningKeysPostBody as UserSshSigningKeysPostBody
+    from .group_2043 import (
         UserUserIdProjectsV2ProjectNumberDraftsPostBody as UserUserIdProjectsV2ProjectNumberDraftsPostBody,
     )
-    from .group_2028 import (
+    from .group_2044 import (
         UsersUserIdProjectsV2ProjectNumberViewsPostBody as UsersUserIdProjectsV2ProjectNumberViewsPostBody,
     )
-    from .group_2029 import (
+    from .group_2045 import (
         UsersUsernameAttestationsBulkListPostBody as UsersUsernameAttestationsBulkListPostBody,
     )
-    from .group_2030 import (
+    from .group_2046 import (
         UsersUsernameAttestationsBulkListPostResponse200 as UsersUsernameAttestationsBulkListPostResponse200,
         UsersUsernameAttestationsBulkListPostResponse200PropAttestationsSubjectDigests as UsersUsernameAttestationsBulkListPostResponse200PropAttestationsSubjectDigests,
         UsersUsernameAttestationsBulkListPostResponse200PropPageInfo as UsersUsernameAttestationsBulkListPostResponse200PropPageInfo,
     )
-    from .group_2031 import (
+    from .group_2047 import (
         UsersUsernameAttestationsDeleteRequestPostBodyOneof0 as UsersUsernameAttestationsDeleteRequestPostBodyOneof0,
     )
-    from .group_2032 import (
+    from .group_2048 import (
         UsersUsernameAttestationsDeleteRequestPostBodyOneof1 as UsersUsernameAttestationsDeleteRequestPostBodyOneof1,
     )
-    from .group_2033 import (
+    from .group_2049 import (
         UsersUsernameAttestationsSubjectDigestGetResponse200 as UsersUsernameAttestationsSubjectDigestGetResponse200,
         UsersUsernameAttestationsSubjectDigestGetResponse200PropAttestationsItems as UsersUsernameAttestationsSubjectDigestGetResponse200PropAttestationsItems,
         UsersUsernameAttestationsSubjectDigestGetResponse200PropAttestationsItemsPropBundle as UsersUsernameAttestationsSubjectDigestGetResponse200PropAttestationsItemsPropBundle,
         UsersUsernameAttestationsSubjectDigestGetResponse200PropAttestationsItemsPropBundlePropDsseEnvelope as UsersUsernameAttestationsSubjectDigestGetResponse200PropAttestationsItemsPropBundlePropDsseEnvelope,
         UsersUsernameAttestationsSubjectDigestGetResponse200PropAttestationsItemsPropBundlePropVerificationMaterial as UsersUsernameAttestationsSubjectDigestGetResponse200PropAttestationsItemsPropBundlePropVerificationMaterial,
     )
-    from .group_2034 import (
+    from .group_2050 import (
         UsersUsernameCopilotSpacesGetResponse200 as UsersUsernameCopilotSpacesGetResponse200,
     )
-    from .group_2035 import (
+    from .group_2051 import (
         UsersUsernameCopilotSpacesPostBody as UsersUsernameCopilotSpacesPostBody,
         UsersUsernameCopilotSpacesPostBodyPropResourcesAttributesItems as UsersUsernameCopilotSpacesPostBodyPropResourcesAttributesItems,
         UsersUsernameCopilotSpacesPostBodyPropResourcesAttributesItemsPropMetadata as UsersUsernameCopilotSpacesPostBodyPropResourcesAttributesItemsPropMetadata,
     )
-    from .group_2036 import (
+    from .group_2052 import (
         UsersUsernameCopilotSpacesSpaceNumberPutBody as UsersUsernameCopilotSpacesSpaceNumberPutBody,
         UsersUsernameCopilotSpacesSpaceNumberPutBodyPropResourcesAttributesItems as UsersUsernameCopilotSpacesSpaceNumberPutBodyPropResourcesAttributesItems,
         UsersUsernameCopilotSpacesSpaceNumberPutBodyPropResourcesAttributesItemsPropMetadata as UsersUsernameCopilotSpacesSpaceNumberPutBodyPropResourcesAttributesItemsPropMetadata,
     )
-    from .group_2037 import (
+    from .group_2053 import (
         UsersUsernameCopilotSpacesSpaceNumberCollaboratorsGetResponse200 as UsersUsernameCopilotSpacesSpaceNumberCollaboratorsGetResponse200,
     )
-    from .group_2038 import (
+    from .group_2054 import (
         UsersUsernameCopilotSpacesSpaceNumberCollaboratorsPostBody as UsersUsernameCopilotSpacesSpaceNumberCollaboratorsPostBody,
     )
-    from .group_2039 import (
+    from .group_2055 import (
         UsersUsernameCopilotSpacesSpaceNumberCollaboratorsActorTypeActorIdentifierPutBody as UsersUsernameCopilotSpacesSpaceNumberCollaboratorsActorTypeActorIdentifierPutBody,
     )
-    from .group_2040 import (
+    from .group_2056 import (
         UsersUsernameCopilotSpacesSpaceNumberResourcesGetResponse200 as UsersUsernameCopilotSpacesSpaceNumberResourcesGetResponse200,
     )
-    from .group_2041 import (
+    from .group_2057 import (
         UsersUsernameCopilotSpacesSpaceNumberResourcesPostBody as UsersUsernameCopilotSpacesSpaceNumberResourcesPostBody,
         UsersUsernameCopilotSpacesSpaceNumberResourcesPostBodyPropMetadata as UsersUsernameCopilotSpacesSpaceNumberResourcesPostBodyPropMetadata,
     )
-    from .group_2042 import (
+    from .group_2058 import (
         UsersUsernameCopilotSpacesSpaceNumberResourcesSpaceResourceIdPutBody as UsersUsernameCopilotSpacesSpaceNumberResourcesSpaceResourceIdPutBody,
         UsersUsernameCopilotSpacesSpaceNumberResourcesSpaceResourceIdPutBodyPropMetadata as UsersUsernameCopilotSpacesSpaceNumberResourcesSpaceResourceIdPutBodyPropMetadata,
     )
-    from .group_2043 import (
+    from .group_2059 import (
         UsersUsernameProjectsV2ProjectNumberFieldsPostBodyOneof0 as UsersUsernameProjectsV2ProjectNumberFieldsPostBodyOneof0,
     )
-    from .group_2044 import (
+    from .group_2060 import (
         UsersUsernameProjectsV2ProjectNumberFieldsPostBodyOneof1 as UsersUsernameProjectsV2ProjectNumberFieldsPostBodyOneof1,
     )
-    from .group_2045 import (
+    from .group_2061 import (
         UsersUsernameProjectsV2ProjectNumberFieldsPostBodyOneof2 as UsersUsernameProjectsV2ProjectNumberFieldsPostBodyOneof2,
     )
-    from .group_2046 import (
+    from .group_2062 import (
         UsersUsernameProjectsV2ProjectNumberItemsPostBodyOneof0 as UsersUsernameProjectsV2ProjectNumberItemsPostBodyOneof0,
     )
-    from .group_2047 import (
+    from .group_2063 import (
         UsersUsernameProjectsV2ProjectNumberItemsPostBodyOneof1 as UsersUsernameProjectsV2ProjectNumberItemsPostBodyOneof1,
     )
-    from .group_2048 import (
+    from .group_2064 import (
         UsersUsernameProjectsV2ProjectNumberItemsItemIdPatchBody as UsersUsernameProjectsV2ProjectNumberItemsItemIdPatchBody,
         UsersUsernameProjectsV2ProjectNumberItemsItemIdPatchBodyPropFieldsItems as UsersUsernameProjectsV2ProjectNumberItemsItemIdPatchBodyPropFieldsItems,
     )
@@ -8613,6 +8673,7 @@ else:
             "SecretScanningBypassRequestPropOrganization",
             "SecretScanningBypassRequestPropRequester",
             "SecretScanningBypassRequestPropDataItems",
+            "SecretScanningBypassRequestPropDataItemsPropLocationsItems",
         ),
         ".group_0096": ("CodeScanningAlertRuleSummary",),
         ".group_0097": ("CodeScanningAnalysisTool",),
@@ -8874,6 +8935,7 @@ else:
             "GetAllBudgets",
             "GetAllBudgetsPropEffectiveBudget",
             "Budget",
+            "BudgetPropBudgetThresholds",
             "BudgetPropBudgetAlerting",
         ),
         ".group_0228": (
@@ -8884,6 +8946,7 @@ else:
         ".group_0229": (
             "GetBudget",
             "GetBudgetPropBudgetAlerting",
+            "GetBudgetPropBudgetThresholds",
         ),
         ".group_0230": (
             "UpdateBudget",
@@ -9633,10 +9696,15 @@ else:
         ".group_0485": ("DependabotRunnerSettings",),
         ".group_0486": ("DependabotRunnerSettingsUpdate",),
         ".group_0487": (
+            "DependabotMultiEcosystemGroupUpdate",
+            "DependabotUpdateJob",
+            "DependabotUpdateJobPropErrorsItems",
+        ),
+        ".group_0488": (
             "DependencyGraphDiffItems",
             "DependencyGraphDiffItemsPropVulnerabilitiesItems",
         ),
-        ".group_0488": (
+        ".group_0489": (
             "DependencyGraphSpdxSbom",
             "DependencyGraphSpdxSbomPropSbom",
             "DependencyGraphSpdxSbomPropSbomPropCreationInfo",
@@ -9644,39 +9712,39 @@ else:
             "DependencyGraphSpdxSbomPropSbomPropPackagesItems",
             "DependencyGraphSpdxSbomPropSbomPropPackagesItemsPropExternalRefsItems",
         ),
-        ".group_0489": ("Metadata",),
-        ".group_0490": ("Dependency",),
-        ".group_0491": (
+        ".group_0490": ("Metadata",),
+        ".group_0491": ("Dependency",),
+        ".group_0492": (
             "Manifest",
             "ManifestPropFile",
             "ManifestPropResolved",
         ),
-        ".group_0492": (
+        ".group_0493": (
             "Snapshot",
             "SnapshotPropJob",
             "SnapshotPropDetector",
             "SnapshotPropManifests",
         ),
-        ".group_0493": ("DeploymentStatus",),
-        ".group_0494": ("DeploymentBranchPolicySettings",),
-        ".group_0495": (
+        ".group_0494": ("DeploymentStatus",),
+        ".group_0495": ("DeploymentBranchPolicySettings",),
+        ".group_0496": (
             "Environment",
             "EnvironmentPropProtectionRulesItemsAnyof0",
             "EnvironmentPropProtectionRulesItemsAnyof2",
             "ReposOwnerRepoEnvironmentsGetResponse200",
         ),
-        ".group_0496": ("EnvironmentPropProtectionRulesItemsAnyof1",),
-        ".group_0497": ("EnvironmentPropProtectionRulesItemsAnyof1PropReviewersItems",),
-        ".group_0498": ("DeploymentBranchPolicyNamePatternWithType",),
-        ".group_0499": ("DeploymentBranchPolicyNamePattern",),
-        ".group_0500": ("CustomDeploymentRuleApp",),
-        ".group_0501": (
+        ".group_0497": ("EnvironmentPropProtectionRulesItemsAnyof1",),
+        ".group_0498": ("EnvironmentPropProtectionRulesItemsAnyof1PropReviewersItems",),
+        ".group_0499": ("DeploymentBranchPolicyNamePatternWithType",),
+        ".group_0500": ("DeploymentBranchPolicyNamePattern",),
+        ".group_0501": ("CustomDeploymentRuleApp",),
+        ".group_0502": (
             "DeploymentProtectionRule",
             "ReposOwnerRepoEnvironmentsEnvironmentNameDeploymentProtectionRulesGetResponse200",
         ),
-        ".group_0502": ("ShortBlob",),
-        ".group_0503": ("Blob",),
-        ".group_0504": (
+        ".group_0503": ("ShortBlob",),
+        ".group_0504": ("Blob",),
+        ".group_0505": (
             "GitCommit",
             "GitCommitPropAuthor",
             "GitCommitPropCommitter",
@@ -9684,37 +9752,37 @@ else:
             "GitCommitPropParentsItems",
             "GitCommitPropVerification",
         ),
-        ".group_0505": (
+        ".group_0506": (
             "GitRef",
             "GitRefPropObject",
         ),
-        ".group_0506": (
+        ".group_0507": (
             "GitTag",
             "GitTagPropTagger",
             "GitTagPropObject",
         ),
-        ".group_0507": (
+        ".group_0508": (
             "GitTree",
             "GitTreePropTreeItems",
         ),
-        ".group_0508": ("RepositoryHashAlgorithm",),
-        ".group_0509": ("HookResponse",),
-        ".group_0510": ("Hook",),
-        ".group_0511": ("CheckImmutableReleases",),
-        ".group_0512": (
+        ".group_0509": ("RepositoryHashAlgorithm",),
+        ".group_0510": ("HookResponse",),
+        ".group_0511": ("Hook",),
+        ".group_0512": ("CheckImmutableReleases",),
+        ".group_0513": (
             "Import",
             "ImportPropProjectChoicesItems",
         ),
-        ".group_0513": ("PorterAuthor",),
-        ".group_0514": ("PorterLargeFile",),
-        ".group_0515": ("InteractionLimitPullRequestBypassList",),
-        ".group_0516": ("IssueTypeWebhook",),
-        ".group_0517": (
+        ".group_0514": ("PorterAuthor",),
+        ".group_0515": ("PorterLargeFile",),
+        ".group_0516": ("InteractionLimitPullRequestBypassList",),
+        ".group_0517": ("IssueTypeWebhook",),
+        ".group_0518": (
             "IssueReference",
             "IssueReferencePropIssueType",
         ),
-        ".group_0518": ("IssueEventIntent",),
-        ".group_0519": (
+        ".group_0519": ("IssueEventIntent",),
+        ".group_0520": (
             "IssueEvent",
             "IssueEventLabel",
             "IssueEventDismissedReview",
@@ -9722,67 +9790,67 @@ else:
             "IssueEventProjectCard",
             "IssueEventRename",
         ),
-        ".group_0520": (
+        ".group_0521": (
             "LabeledIssueEvent",
             "LabeledIssueEventPropLabel",
         ),
-        ".group_0521": (
+        ".group_0522": (
             "UnlabeledIssueEvent",
             "UnlabeledIssueEventPropLabel",
         ),
-        ".group_0522": ("AssignedIssueEvent",),
-        ".group_0523": ("UnassignedIssueEvent",),
-        ".group_0524": (
+        ".group_0523": ("AssignedIssueEvent",),
+        ".group_0524": ("UnassignedIssueEvent",),
+        ".group_0525": (
             "MilestonedIssueEvent",
             "MilestonedIssueEventPropMilestone",
         ),
-        ".group_0525": (
+        ".group_0526": (
             "DemilestonedIssueEvent",
             "DemilestonedIssueEventPropMilestone",
         ),
-        ".group_0526": (
+        ".group_0527": (
             "RenamedIssueEvent",
             "RenamedIssueEventPropRename",
         ),
-        ".group_0527": ("ReviewRequestedIssueEvent",),
-        ".group_0528": ("ReviewRequestRemovedIssueEvent",),
-        ".group_0529": (
+        ".group_0528": ("ReviewRequestedIssueEvent",),
+        ".group_0529": ("ReviewRequestRemovedIssueEvent",),
+        ".group_0530": (
             "ReviewDismissedIssueEvent",
             "ReviewDismissedIssueEventPropDismissedReview",
         ),
-        ".group_0530": ("LockedIssueEvent",),
-        ".group_0531": (
+        ".group_0531": ("LockedIssueEvent",),
+        ".group_0532": (
             "AddedToProjectIssueEvent",
             "AddedToProjectIssueEventPropProjectCard",
         ),
-        ".group_0532": (
+        ".group_0533": (
             "MovedColumnInProjectIssueEvent",
             "MovedColumnInProjectIssueEventPropProjectCard",
         ),
-        ".group_0533": (
+        ".group_0534": (
             "RemovedFromProjectIssueEvent",
             "RemovedFromProjectIssueEventPropProjectCard",
         ),
-        ".group_0534": (
+        ".group_0535": (
             "ConvertedNoteToIssueIssueEvent",
             "ConvertedNoteToIssueIssueEventPropProjectCard",
         ),
-        ".group_0535": ("IssueTypeAddedIssueEvent",),
-        ".group_0536": ("IssueTypeRemovedIssueEvent",),
-        ".group_0537": ("IssueTypeChangedIssueEvent",),
-        ".group_0538": ("SubIssueAddedIssueEvent",),
-        ".group_0539": ("SubIssueRemovedIssueEvent",),
-        ".group_0540": ("ParentIssueAddedIssueEvent",),
-        ".group_0541": ("ParentIssueRemovedIssueEvent",),
-        ".group_0542": ("BlockedByAddedIssueEvent",),
-        ".group_0543": ("BlockedByRemovedIssueEvent",),
-        ".group_0544": ("BlockingAddedIssueEvent",),
-        ".group_0545": ("BlockingRemovedIssueEvent",),
-        ".group_0546": ("IssueSuggestion",),
-        ".group_0547": ("TimelineCommentEvent",),
-        ".group_0548": ("TimelineCrossReferencedEvent",),
-        ".group_0549": ("TimelineCrossReferencedEventPropSource",),
-        ".group_0550": (
+        ".group_0536": ("IssueTypeAddedIssueEvent",),
+        ".group_0537": ("IssueTypeRemovedIssueEvent",),
+        ".group_0538": ("IssueTypeChangedIssueEvent",),
+        ".group_0539": ("SubIssueAddedIssueEvent",),
+        ".group_0540": ("SubIssueRemovedIssueEvent",),
+        ".group_0541": ("ParentIssueAddedIssueEvent",),
+        ".group_0542": ("ParentIssueRemovedIssueEvent",),
+        ".group_0543": ("BlockedByAddedIssueEvent",),
+        ".group_0544": ("BlockedByRemovedIssueEvent",),
+        ".group_0545": ("BlockingAddedIssueEvent",),
+        ".group_0546": ("BlockingRemovedIssueEvent",),
+        ".group_0547": ("IssueSuggestion",),
+        ".group_0548": ("TimelineCommentEvent",),
+        ".group_0549": ("TimelineCrossReferencedEvent",),
+        ".group_0550": ("TimelineCrossReferencedEventPropSource",),
+        ".group_0551": (
             "TimelineCommittedEvent",
             "TimelineCommittedEventPropAuthor",
             "TimelineCommittedEventPropCommitter",
@@ -9790,13 +9858,13 @@ else:
             "TimelineCommittedEventPropParentsItems",
             "TimelineCommittedEventPropVerification",
         ),
-        ".group_0551": (
+        ".group_0552": (
             "TimelineReviewedEvent",
             "TimelineReviewedEventPropLinks",
             "TimelineReviewedEventPropLinksPropHtml",
             "TimelineReviewedEventPropLinksPropPullRequest",
         ),
-        ".group_0552": (
+        ".group_0553": (
             "PullRequestReviewComment",
             "PullRequestReviewCommentPropCopilotCodeReviewSourcesItems",
             "PullRequestReviewCommentPropLinks",
@@ -9805,198 +9873,198 @@ else:
             "PullRequestReviewCommentPropLinksPropPullRequest",
             "TimelineLineCommentedEvent",
         ),
-        ".group_0553": ("TimelineAssignedIssueEvent",),
-        ".group_0554": ("TimelineUnassignedIssueEvent",),
-        ".group_0555": ("StateChangeIssueEvent",),
-        ".group_0556": ("TimelineConnectedEvent",),
-        ".group_0557": ("TimelineDisconnectedEvent",),
-        ".group_0558": ("DeployKey",),
-        ".group_0559": ("Language",),
-        ".group_0560": (
+        ".group_0554": ("TimelineAssignedIssueEvent",),
+        ".group_0555": ("TimelineUnassignedIssueEvent",),
+        ".group_0556": ("StateChangeIssueEvent",),
+        ".group_0557": ("TimelineConnectedEvent",),
+        ".group_0558": ("TimelineDisconnectedEvent",),
+        ".group_0559": ("DeployKey",),
+        ".group_0560": ("Language",),
+        ".group_0561": (
             "LicenseContent",
             "LicenseContentPropLinks",
         ),
-        ".group_0561": ("MergedUpstream",),
-        ".group_0562": (
+        ".group_0562": ("MergedUpstream",),
+        ".group_0563": (
             "Page",
             "PagesSourceHash",
             "PagesHttpsCertificate",
         ),
-        ".group_0563": (
+        ".group_0564": (
             "PageBuild",
             "PageBuildPropError",
         ),
-        ".group_0564": ("PageBuildStatus",),
-        ".group_0565": ("PageDeployment",),
-        ".group_0566": ("PagesDeploymentStatus",),
-        ".group_0567": (
+        ".group_0565": ("PageBuildStatus",),
+        ".group_0566": ("PageDeployment",),
+        ".group_0567": ("PagesDeploymentStatus",),
+        ".group_0568": (
             "PagesHealthCheck",
             "PagesHealthCheckPropDomain",
             "PagesHealthCheckPropAltDomain",
         ),
-        ".group_0568": ("PlanningStatus",),
-        ".group_0569": ("PullRequest",),
-        ".group_0570": (
+        ".group_0569": ("PlanningStatus",),
+        ".group_0570": ("PullRequest",),
+        ".group_0571": (
             "PullRequestPropLabelsItems",
             "PullRequestPropLabelsItemsPropArchivedBy",
         ),
-        ".group_0571": (
+        ".group_0572": (
             "PullRequestPropHead",
             "PullRequestPropBase",
         ),
-        ".group_0572": ("PullRequestPropLinks",),
-        ".group_0573": ("CopilotCodeReviewRequest",),
-        ".group_0574": ("CopilotCodeReviewRequestDenied",),
-        ".group_0575": ("CopilotCodeReviewRequestDeniedAllof1",),
-        ".group_0576": ("PullRequestMergeResult",),
-        ".group_0577": (
+        ".group_0573": ("PullRequestPropLinks",),
+        ".group_0574": ("CopilotCodeReviewRequest",),
+        ".group_0575": ("CopilotCodeReviewRequestDenied",),
+        ".group_0576": ("CopilotCodeReviewRequestDeniedAllof1",),
+        ".group_0577": ("PullRequestMergeResult",),
+        ".group_0578": (
             "PullRequestMergeAsyncResult",
             "PullRequestMergeAsyncResultPropDetailsAnyof0",
             "PullRequestMergeAsyncResultPropDetailsAnyof1",
             "PullRequestMergeAsyncResultPropDetailsAnyof2",
             "PullRequestMergeAsyncResultPropDetailsAnyof3",
         ),
-        ".group_0578": ("PullRequestReviewRequest",),
-        ".group_0579": (
+        ".group_0579": ("PullRequestReviewRequest",),
+        ".group_0580": (
             "PullRequestReview",
             "PullRequestReviewPropLinks",
             "PullRequestReviewPropLinksPropHtml",
             "PullRequestReviewPropLinksPropPullRequest",
         ),
-        ".group_0580": (
+        ".group_0581": (
             "ReviewComment",
             "ReviewCommentPropCopilotCodeReviewSourcesItems",
         ),
-        ".group_0581": ("ReviewCommentPropLinks",),
-        ".group_0582": ("ReleaseNotesContent",),
-        ".group_0583": ("RepositoryRuleRulesetInfo",),
-        ".group_0584": ("RepositoryRuleDetailedOneof0",),
-        ".group_0585": ("RepositoryRuleDetailedOneof1",),
-        ".group_0586": ("RepositoryRuleDetailedOneof2",),
-        ".group_0587": ("RepositoryRuleDetailedOneof3",),
-        ".group_0588": ("RepositoryRuleDetailedOneof4",),
-        ".group_0589": ("RepositoryRuleDetailedOneof5",),
-        ".group_0590": ("RepositoryRuleDetailedOneof6",),
-        ".group_0591": ("RepositoryRuleDetailedOneof7",),
-        ".group_0592": ("RepositoryRuleDetailedOneof8",),
-        ".group_0593": ("RepositoryRuleDetailedOneof9",),
-        ".group_0594": ("RepositoryRuleDetailedOneof10",),
-        ".group_0595": ("RepositoryRuleDetailedOneof11",),
-        ".group_0596": ("RepositoryRuleDetailedOneof12",),
-        ".group_0597": ("RepositoryRuleDetailedOneof13",),
-        ".group_0598": ("RepositoryRuleDetailedOneof14",),
-        ".group_0599": ("RepositoryRuleDetailedOneof15",),
-        ".group_0600": ("RepositoryRuleDetailedOneof16",),
-        ".group_0601": ("RepositoryRuleDetailedOneof17",),
-        ".group_0602": ("RepositoryRuleDetailedOneof18",),
-        ".group_0603": ("RepositoryRuleDetailedOneof19",),
-        ".group_0604": ("RepositoryRuleDetailedOneof20",),
-        ".group_0605": ("RepositoryRuleDetailedOneof21",),
-        ".group_0606": ("RepositoryRuleDetailedOneof22",),
-        ".group_0607": ("RepositoryRuleDetailedOneof23",),
-        ".group_0608": ("RepositoryRuleDetailedOneof24",),
-        ".group_0609": ("SecretScanningAlert",),
-        ".group_0610": ("SecretScanningAlertMetadataItems",),
-        ".group_0611": ("SecretScanningAlertWithMetadata",),
-        ".group_0612": ("SecretScanningLocation",),
-        ".group_0613": ("SecretScanningPushProtectionBypass",),
-        ".group_0614": (
+        ".group_0582": ("ReviewCommentPropLinks",),
+        ".group_0583": ("ReleaseNotesContent",),
+        ".group_0584": ("RepositoryRuleRulesetInfo",),
+        ".group_0585": ("RepositoryRuleDetailedOneof0",),
+        ".group_0586": ("RepositoryRuleDetailedOneof1",),
+        ".group_0587": ("RepositoryRuleDetailedOneof2",),
+        ".group_0588": ("RepositoryRuleDetailedOneof3",),
+        ".group_0589": ("RepositoryRuleDetailedOneof4",),
+        ".group_0590": ("RepositoryRuleDetailedOneof5",),
+        ".group_0591": ("RepositoryRuleDetailedOneof6",),
+        ".group_0592": ("RepositoryRuleDetailedOneof7",),
+        ".group_0593": ("RepositoryRuleDetailedOneof8",),
+        ".group_0594": ("RepositoryRuleDetailedOneof9",),
+        ".group_0595": ("RepositoryRuleDetailedOneof10",),
+        ".group_0596": ("RepositoryRuleDetailedOneof11",),
+        ".group_0597": ("RepositoryRuleDetailedOneof12",),
+        ".group_0598": ("RepositoryRuleDetailedOneof13",),
+        ".group_0599": ("RepositoryRuleDetailedOneof14",),
+        ".group_0600": ("RepositoryRuleDetailedOneof15",),
+        ".group_0601": ("RepositoryRuleDetailedOneof16",),
+        ".group_0602": ("RepositoryRuleDetailedOneof17",),
+        ".group_0603": ("RepositoryRuleDetailedOneof18",),
+        ".group_0604": ("RepositoryRuleDetailedOneof19",),
+        ".group_0605": ("RepositoryRuleDetailedOneof20",),
+        ".group_0606": ("RepositoryRuleDetailedOneof21",),
+        ".group_0607": ("RepositoryRuleDetailedOneof22",),
+        ".group_0608": ("RepositoryRuleDetailedOneof23",),
+        ".group_0609": ("RepositoryRuleDetailedOneof24",),
+        ".group_0610": ("SecretScanningAlert",),
+        ".group_0611": ("SecretScanningAlertMetadataItems",),
+        ".group_0612": ("SecretScanningAlertWithMetadata",),
+        ".group_0613": ("SecretScanningLocation",),
+        ".group_0614": ("SecretScanningPushProtectionBypass",),
+        ".group_0615": (
             "SecretScanningScanHistory",
             "SecretScanningScan",
             "SecretScanningScanHistoryPropCustomPatternBackfillScansItems",
         ),
-        ".group_0615": (
+        ".group_0616": (
             "SecretScanningScanHistoryPropCustomPatternBackfillScansItemsAllof1",
         ),
-        ".group_0616": (
+        ".group_0617": (
             "RepositoryAdvisoryCreate",
             "RepositoryAdvisoryCreatePropCreditsItems",
             "RepositoryAdvisoryCreatePropVulnerabilitiesItems",
             "RepositoryAdvisoryCreatePropVulnerabilitiesItemsPropPackage",
         ),
-        ".group_0617": (
+        ".group_0618": (
             "RepositoryAdvisoryDescriptionValidationError",
             "RepositoryAdvisoryDescriptionValidationErrorPropErrorsItems",
         ),
-        ".group_0618": (
+        ".group_0619": (
             "PrivateVulnerabilityReportCreate",
             "PrivateVulnerabilityReportCreatePropVulnerabilitiesItems",
             "PrivateVulnerabilityReportCreatePropVulnerabilitiesItemsPropPackage",
         ),
-        ".group_0619": (
+        ".group_0620": (
             "RepositoryAdvisoryUpdate",
             "RepositoryAdvisoryUpdatePropCreditsItems",
             "RepositoryAdvisoryUpdatePropVulnerabilitiesItems",
             "RepositoryAdvisoryUpdatePropVulnerabilitiesItemsPropPackage",
         ),
-        ".group_0620": ("RepositoryAdvisoryComment",),
-        ".group_0621": (
+        ".group_0621": ("RepositoryAdvisoryComment",),
+        ".group_0622": (
             "PullRequestStackMinimal",
             "PullRequestStackMinimalPropBase",
             "PullRequestStackMinimalPropPullRequestsItems",
             "PullRequestStackMinimalPropPullRequestsItemsPropHead",
         ),
-        ".group_0622": ("PullRequestStackPullRequest",),
-        ".group_0623": ("PullRequestStackPullRequestAllof1",),
-        ".group_0624": ("Stargazer",),
-        ".group_0625": ("StargazerHistory",),
-        ".group_0626": ("CommitActivity",),
-        ".group_0627": (
+        ".group_0623": ("PullRequestStackPullRequest",),
+        ".group_0624": ("PullRequestStackPullRequestAllof1",),
+        ".group_0625": ("Stargazer",),
+        ".group_0626": ("StargazerHistory",),
+        ".group_0627": ("CommitActivity",),
+        ".group_0628": (
             "ContributorActivity",
             "ContributorActivityPropWeeksItems",
         ),
-        ".group_0628": ("ParticipationStats",),
-        ".group_0629": ("RepositorySubscription",),
-        ".group_0630": (
+        ".group_0629": ("ParticipationStats",),
+        ".group_0630": ("RepositorySubscription",),
+        ".group_0631": (
             "Tag",
             "TagPropCommit",
         ),
-        ".group_0631": ("Topic",),
-        ".group_0632": ("Traffic",),
-        ".group_0633": ("CloneTraffic",),
-        ".group_0634": ("ContentTraffic",),
-        ".group_0635": ("ReferrerTraffic",),
-        ".group_0636": ("ViewTraffic",),
-        ".group_0637": (
+        ".group_0632": ("Topic",),
+        ".group_0633": ("Traffic",),
+        ".group_0634": ("CloneTraffic",),
+        ".group_0635": ("ContentTraffic",),
+        ".group_0636": ("ReferrerTraffic",),
+        ".group_0637": ("ViewTraffic",),
+        ".group_0638": (
             "GroupResponse",
             "GroupResponsePropMembersItems",
         ),
-        ".group_0638": ("Meta",),
-        ".group_0639": (
+        ".group_0639": ("Meta",),
+        ".group_0640": (
             "ScimEnterpriseGroupResponse",
             "ScimEnterpriseGroupResponseMergedMembers",
             "ScimEnterpriseGroupList",
         ),
-        ".group_0640": (
+        ".group_0641": (
             "ScimEnterpriseGroupResponseAllof1",
             "ScimEnterpriseGroupResponseAllof1PropMembersItems",
         ),
-        ".group_0641": (
+        ".group_0642": (
             "Group",
             "GroupPropMembersItems",
         ),
-        ".group_0642": (
+        ".group_0643": (
             "PatchSchema",
             "PatchSchemaPropOperationsItems",
         ),
-        ".group_0643": (
+        ".group_0644": (
             "UserNameResponse",
             "UserEmailsResponseItems",
         ),
-        ".group_0644": ("UserRoleItems",),
-        ".group_0645": ("UserResponse",),
-        ".group_0646": (
+        ".group_0645": ("UserRoleItems",),
+        ".group_0646": ("UserResponse",),
+        ".group_0647": (
             "ScimEnterpriseUserResponse",
             "ScimEnterpriseUserList",
         ),
-        ".group_0647": ("ScimEnterpriseUserResponseAllof1",),
-        ".group_0648": ("ScimEnterpriseUserResponseAllof1PropGroupsItems",),
-        ".group_0649": (
+        ".group_0648": ("ScimEnterpriseUserResponseAllof1",),
+        ".group_0649": ("ScimEnterpriseUserResponseAllof1PropGroupsItems",),
+        ".group_0650": (
             "User",
             "UserName",
             "UserEmailsItems",
         ),
-        ".group_0650": (
+        ".group_0651": (
             "ScimUserList",
             "ScimUser",
             "ScimUserPropName",
@@ -10007,25 +10075,25 @@ else:
             "ScimUserPropOperationsItems",
             "ScimUserPropOperationsItemsPropValueOneof1",
         ),
-        ".group_0651": (
+        ".group_0652": (
             "SearchResultTextMatchesItems",
             "SearchResultTextMatchesItemsPropMatchesItems",
         ),
-        ".group_0652": (
+        ".group_0653": (
             "CodeSearchResultItem",
             "SearchCodeGetResponse200",
         ),
-        ".group_0653": (
+        ".group_0654": (
             "CommitSearchResultItem",
             "CommitSearchResultItemPropParentsItems",
             "SearchCommitsGetResponse200",
         ),
-        ".group_0654": (
+        ".group_0655": (
             "CommitSearchResultItemPropCommit",
             "CommitSearchResultItemPropCommitPropAuthor",
             "CommitSearchResultItemPropCommitPropTree",
         ),
-        ".group_0655": (
+        ".group_0656": (
             "IssueSearchResultItem",
             "IssueSearchResultItemPropStatus",
             "IssueSearchResultItemPropPullRequest",
@@ -10033,17 +10101,17 @@ else:
             "IssueSearchResultItemPropLabelsItemsPropArchivedBy",
             "SearchIssuesGetResponse200",
         ),
-        ".group_0656": (
+        ".group_0657": (
             "LabelSearchResultItem",
             "LabelSearchResultItemPropArchivedBy",
             "SearchLabelsGetResponse200",
         ),
-        ".group_0657": (
+        ".group_0658": (
             "RepoSearchResultItem",
             "RepoSearchResultItemPropPermissions",
             "SearchRepositoriesGetResponse200",
         ),
-        ".group_0658": (
+        ".group_0659": (
             "TopicSearchResultItem",
             "TopicSearchResultItemPropRelatedItems",
             "TopicSearchResultItemPropRelatedItemsPropTopicRelation",
@@ -10051,57 +10119,57 @@ else:
             "TopicSearchResultItemPropAliasesItemsPropTopicRelation",
             "SearchTopicsGetResponse200",
         ),
-        ".group_0659": (
+        ".group_0660": (
             "UserSearchResultItem",
             "SearchUsersGetResponse200",
         ),
-        ".group_0660": (
+        ".group_0661": (
             "PrivateUser",
             "PrivateUserPropPlan",
         ),
-        ".group_0661": ("CodespacesUserPublicKey",),
-        ".group_0662": ("CodespaceExportDetails",),
-        ".group_0663": (
+        ".group_0662": ("CodespacesUserPublicKey",),
+        ".group_0663": ("CodespaceExportDetails",),
+        ".group_0664": (
             "CodespaceWithFullRepository",
             "CodespaceWithFullRepositoryPropGitStatus",
             "CodespaceWithFullRepositoryPropRuntimeConstraints",
         ),
-        ".group_0664": ("Email",),
-        ".group_0665": (
+        ".group_0665": ("Email",),
+        ".group_0666": (
             "GpgKey",
             "GpgKeyPropEmailsItems",
             "GpgKeyPropSubkeysItems",
             "GpgKeyPropSubkeysItemsPropEmailsItems",
         ),
-        ".group_0666": (
+        ".group_0667": (
             "UserIssueField",
             "UserIssueFieldPropOptionsItems",
         ),
-        ".group_0667": (
+        ".group_0668": (
             "UserCreateIssueField",
             "UserCreateIssueFieldPropOptionsItems",
         ),
-        ".group_0668": (
+        ".group_0669": (
             "UserUpdateIssueField",
             "UserUpdateIssueFieldPropOptionsItems",
         ),
-        ".group_0669": ("Key",),
-        ".group_0670": (
+        ".group_0670": ("Key",),
+        ".group_0671": (
             "UserMarketplacePurchase",
             "MarketplaceAccount",
         ),
-        ".group_0671": ("SocialAccount",),
-        ".group_0672": ("SshSigningKey",),
-        ".group_0673": ("StarredRepository",),
-        ".group_0674": (
+        ".group_0672": ("SocialAccount",),
+        ".group_0673": ("SshSigningKey",),
+        ".group_0674": ("StarredRepository",),
+        ".group_0675": (
             "Hovercard",
             "HovercardPropContextsItems",
         ),
-        ".group_0675": ("KeySimple",),
-        ".group_0676": ("EnterpriseWebhooks",),
-        ".group_0677": ("SimpleInstallation",),
-        ".group_0678": ("OrganizationSimpleWebhooks",),
-        ".group_0679": (
+        ".group_0676": ("KeySimple",),
+        ".group_0677": ("EnterpriseWebhooks",),
+        ".group_0678": ("SimpleInstallation",),
+        ".group_0679": ("OrganizationSimpleWebhooks",),
+        ".group_0680": (
             "RepositoryWebhooks",
             "RepositoryWebhooksPropPermissions",
             "RepositoryWebhooksPropCustomProperties",
@@ -10109,9 +10177,9 @@ else:
             "RepositoryWebhooksPropTemplateRepositoryPropOwner",
             "RepositoryWebhooksPropTemplateRepositoryPropPermissions",
         ),
-        ".group_0680": ("WebhooksRule",),
-        ".group_0681": ("ExemptionResponse",),
-        ".group_0682": (
+        ".group_0681": ("WebhooksRule",),
+        ".group_0682": ("ExemptionResponse",),
+        ".group_0683": (
             "ExemptionRequest",
             "ExemptionRequestSecretScanningMetadata",
             "DismissalRequestSecretScanningMetadata",
@@ -10132,49 +10200,49 @@ else:
             "ExemptionRequestSecretScanningPropDataItems",
             "ExemptionRequestSecretScanningPropDataItemsPropLocationsItems",
         ),
-        ".group_0683": ("SimpleCheckSuite",),
-        ".group_0684": (
+        ".group_0684": ("SimpleCheckSuite",),
+        ".group_0685": (
             "CheckRunWithSimpleCheckSuite",
             "CheckRunWithSimpleCheckSuitePropOutput",
         ),
-        ".group_0685": (
+        ".group_0686": (
             "DependabotAlertWithdrawnWebhook",
             "DependabotAlertWithdrawnWebhookPropSecurityAdvisory",
         ),
-        ".group_0686": ("DependabotAlertWithdrawnWebhookPropDependency",),
-        ".group_0687": ("WebhooksDeployKey",),
-        ".group_0688": ("WebhooksWorkflow",),
-        ".group_0689": (
+        ".group_0687": ("DependabotAlertWithdrawnWebhookPropDependency",),
+        ".group_0688": ("WebhooksDeployKey",),
+        ".group_0689": ("WebhooksWorkflow",),
+        ".group_0690": (
             "WebhooksApprover",
             "WebhooksReviewersItems",
             "WebhooksReviewersItemsPropReviewer",
         ),
-        ".group_0690": ("WebhooksWorkflowJobRun",),
-        ".group_0691": ("WebhooksUser",),
-        ".group_0692": (
+        ".group_0691": ("WebhooksWorkflowJobRun",),
+        ".group_0692": ("WebhooksUser",),
+        ".group_0693": (
             "WebhooksAnswer",
             "WebhooksAnswerPropReactions",
             "WebhooksAnswerPropUser",
         ),
-        ".group_0693": (
+        ".group_0694": (
             "WebhooksComment",
             "WebhooksCommentPropReactions",
             "WebhooksCommentPropUser",
         ),
-        ".group_0694": ("WebhooksLabel",),
-        ".group_0695": ("WebhooksLabelPropArchivedBy",),
-        ".group_0696": ("WebhooksRepositoriesItems",),
-        ".group_0697": ("WebhooksRepositoriesAddedItems",),
-        ".group_0698": (
+        ".group_0695": ("WebhooksLabel",),
+        ".group_0696": ("WebhooksLabelPropArchivedBy",),
+        ".group_0697": ("WebhooksRepositoriesItems",),
+        ".group_0698": ("WebhooksRepositoriesAddedItems",),
+        ".group_0699": (
             "WebhooksIssueComment",
             "WebhooksIssueCommentPropReactions",
             "WebhooksIssueCommentPropUser",
         ),
-        ".group_0699": (
+        ".group_0700": (
             "WebhooksChanges",
             "WebhooksChangesPropBody",
         ),
-        ".group_0700": (
+        ".group_0701": (
             "WebhooksIssue",
             "WebhooksIssuePropAssignee",
             "WebhooksIssuePropAssigneesItems",
@@ -10188,11 +10256,11 @@ else:
             "WebhooksIssuePropStatus",
             "WebhooksIssuePropUser",
         ),
-        ".group_0701": (
+        ".group_0702": (
             "WebhooksMilestone",
             "WebhooksMilestonePropCreator",
         ),
-        ".group_0702": (
+        ".group_0703": (
             "WebhooksIssue2",
             "WebhooksIssue2PropAssignee",
             "WebhooksIssue2PropAssigneesItems",
@@ -10206,39 +10274,39 @@ else:
             "WebhooksIssue2PropStatus",
             "WebhooksIssue2PropUser",
         ),
-        ".group_0703": ("WebhooksUserMannequin",),
-        ".group_0704": ("WebhooksLabelArchived",),
-        ".group_0705": ("WebhooksLabelArchivedAllof1",),
-        ".group_0706": ("WebhooksLabelArchivedAllof1PropArchivedBy",),
-        ".group_0707": ("WebhooksLabelUnarchived",),
-        ".group_0708": (
+        ".group_0704": ("WebhooksUserMannequin",),
+        ".group_0705": ("WebhooksLabelArchived",),
+        ".group_0706": ("WebhooksLabelArchivedAllof1",),
+        ".group_0707": ("WebhooksLabelArchivedAllof1PropArchivedBy",),
+        ".group_0708": ("WebhooksLabelUnarchived",),
+        ".group_0709": (
             "WebhooksLabelUnarchivedAllof1",
             "WebhooksLabelUnarchivedAllof1PropArchivedBy",
         ),
-        ".group_0709": (
+        ".group_0710": (
             "WebhooksMarketplacePurchase",
             "WebhooksMarketplacePurchasePropAccount",
             "WebhooksMarketplacePurchasePropPlan",
         ),
-        ".group_0710": (
+        ".group_0711": (
             "WebhooksPreviousMarketplacePurchase",
             "WebhooksPreviousMarketplacePurchasePropAccount",
             "WebhooksPreviousMarketplacePurchasePropPlan",
         ),
-        ".group_0711": (
+        ".group_0712": (
             "WebhooksTeam",
             "WebhooksTeamPropParent",
         ),
-        ".group_0712": ("MergeGroup",),
-        ".group_0713": (
+        ".group_0713": ("MergeGroup",),
+        ".group_0714": (
             "WebhooksMilestone3",
             "WebhooksMilestone3PropCreator",
         ),
-        ".group_0714": (
+        ".group_0715": (
             "WebhooksMembership",
             "WebhooksMembershipPropUser",
         ),
-        ".group_0715": (
+        ".group_0716": (
             "PersonalAccessTokenRequest",
             "PersonalAccessTokenRequestPropRepositoriesItems",
             "PersonalAccessTokenRequestPropPermissionsAdded",
@@ -10254,23 +10322,23 @@ else:
             "PersonalAccessTokenRequestPropPermissionsResultPropRepository",
             "PersonalAccessTokenRequestPropPermissionsResultPropOther",
         ),
-        ".group_0716": (
+        ".group_0717": (
             "WebhooksProjectCard",
             "WebhooksProjectCardPropCreator",
         ),
-        ".group_0717": (
+        ".group_0718": (
             "WebhooksProject",
             "WebhooksProjectPropCreator",
         ),
-        ".group_0718": ("WebhooksProjectColumn",),
-        ".group_0719": (
+        ".group_0719": ("WebhooksProjectColumn",),
+        ".group_0720": (
             "WebhooksProjectChanges",
             "WebhooksProjectChangesPropArchivedAt",
         ),
-        ".group_0720": ("ProjectsV2Item",),
-        ".group_0721": ("PullRequestWebhook",),
-        ".group_0722": ("PullRequestWebhookAllof1",),
-        ".group_0723": (
+        ".group_0721": ("ProjectsV2Item",),
+        ".group_0722": ("PullRequestWebhook",),
+        ".group_0723": ("PullRequestWebhookAllof1",),
+        ".group_0724": (
             "WebhooksPullRequest5",
             "WebhooksPullRequest5PropAssignee",
             "WebhooksPullRequest5PropAssigneesItems",
@@ -10308,7 +10376,7 @@ else:
             "WebhooksPullRequest5PropRequestedTeamsItems",
             "WebhooksPullRequest5PropRequestedTeamsItemsPropParent",
         ),
-        ".group_0724": (
+        ".group_0725": (
             "WebhooksReviewComment",
             "WebhooksReviewCommentPropReactions",
             "WebhooksReviewCommentPropUser",
@@ -10317,35 +10385,35 @@ else:
             "WebhooksReviewCommentPropLinksPropPullRequest",
             "WebhooksReviewCommentPropLinksPropSelf",
         ),
-        ".group_0725": (
+        ".group_0726": (
             "WebhooksReview",
             "WebhooksReviewPropUser",
             "WebhooksReviewPropLinks",
             "WebhooksReviewPropLinksPropHtml",
             "WebhooksReviewPropLinksPropPullRequest",
         ),
-        ".group_0726": (
+        ".group_0727": (
             "WebhooksRelease",
             "WebhooksReleasePropAuthor",
             "WebhooksReleasePropReactions",
             "WebhooksReleasePropAssetsItems",
             "WebhooksReleasePropAssetsItemsPropUploader",
         ),
-        ".group_0727": (
+        ".group_0728": (
             "WebhooksRelease1",
             "WebhooksRelease1PropAssetsItems",
             "WebhooksRelease1PropAssetsItemsPropUploader",
             "WebhooksRelease1PropAuthor",
             "WebhooksRelease1PropReactions",
         ),
-        ".group_0728": (
+        ".group_0729": (
             "WebhooksAlert",
             "WebhooksAlertPropDismisser",
         ),
-        ".group_0729": ("SecretScanningAlertWebhook",),
-        ".group_0730": ("PublicMonitoringAlertWebhook",),
-        ".group_0731": ("PublicMonitoringAlertWebhookPropAttribution",),
-        ".group_0732": (
+        ".group_0730": ("SecretScanningAlertWebhook",),
+        ".group_0731": ("PublicMonitoringAlertWebhook",),
+        ".group_0732": ("PublicMonitoringAlertWebhookPropAttribution",),
+        ".group_0733": (
             "WebhooksSecurityAdvisory",
             "WebhooksSecurityAdvisoryPropCvss",
             "WebhooksSecurityAdvisoryPropCwesItems",
@@ -10355,27 +10423,27 @@ else:
             "WebhooksSecurityAdvisoryPropVulnerabilitiesItemsPropFirstPatchedVersion",
             "WebhooksSecurityAdvisoryPropVulnerabilitiesItemsPropPackage",
         ),
-        ".group_0733": (
+        ".group_0734": (
             "WebhooksSponsorship",
             "WebhooksSponsorshipPropMaintainer",
             "WebhooksSponsorshipPropSponsor",
             "WebhooksSponsorshipPropSponsorable",
             "WebhooksSponsorshipPropTier",
         ),
-        ".group_0734": (
+        ".group_0735": (
             "WebhooksChanges8",
             "WebhooksChanges8PropTier",
             "WebhooksChanges8PropTierPropFrom",
         ),
-        ".group_0735": (
+        ".group_0736": (
             "WebhooksTeam1",
             "WebhooksTeam1PropParent",
         ),
-        ".group_0736": ("WebhookBranchProtectionConfigurationDisabled",),
-        ".group_0737": ("WebhookBranchProtectionConfigurationEnabled",),
-        ".group_0738": ("WebhookBranchProtectionRuleCreated",),
-        ".group_0739": ("WebhookBranchProtectionRuleDeleted",),
-        ".group_0740": (
+        ".group_0737": ("WebhookBranchProtectionConfigurationDisabled",),
+        ".group_0738": ("WebhookBranchProtectionConfigurationEnabled",),
+        ".group_0739": ("WebhookBranchProtectionRuleCreated",),
+        ".group_0740": ("WebhookBranchProtectionRuleDeleted",),
+        ".group_0741": (
             "WebhookBranchProtectionRuleEdited",
             "WebhookBranchProtectionRuleEditedPropChanges",
             "WebhookBranchProtectionRuleEditedPropChangesPropAdminEnforced",
@@ -10390,23 +10458,23 @@ else:
             "WebhookBranchProtectionRuleEditedPropChangesPropRequiredStatusChecks",
             "WebhookBranchProtectionRuleEditedPropChangesPropRequiredStatusChecksEnforcementLevel",
         ),
-        ".group_0741": ("WebhookExemptionRequestCancelled",),
-        ".group_0742": ("WebhookExemptionRequestCompleted",),
-        ".group_0743": ("WebhookExemptionRequestCreated",),
-        ".group_0744": ("WebhookExemptionRequestResponseDismissed",),
-        ".group_0745": ("WebhookExemptionRequestResponseSubmitted",),
-        ".group_0746": ("WebhookCheckRunCompleted",),
-        ".group_0747": ("WebhookCheckRunCompletedFormEncoded",),
-        ".group_0748": ("WebhookCheckRunCreated",),
-        ".group_0749": ("WebhookCheckRunCreatedFormEncoded",),
-        ".group_0750": (
+        ".group_0742": ("WebhookExemptionRequestCancelled",),
+        ".group_0743": ("WebhookExemptionRequestCompleted",),
+        ".group_0744": ("WebhookExemptionRequestCreated",),
+        ".group_0745": ("WebhookExemptionRequestResponseDismissed",),
+        ".group_0746": ("WebhookExemptionRequestResponseSubmitted",),
+        ".group_0747": ("WebhookCheckRunCompleted",),
+        ".group_0748": ("WebhookCheckRunCompletedFormEncoded",),
+        ".group_0749": ("WebhookCheckRunCreated",),
+        ".group_0750": ("WebhookCheckRunCreatedFormEncoded",),
+        ".group_0751": (
             "WebhookCheckRunRequestedAction",
             "WebhookCheckRunRequestedActionPropRequestedAction",
         ),
-        ".group_0751": ("WebhookCheckRunRequestedActionFormEncoded",),
-        ".group_0752": ("WebhookCheckRunRerequested",),
-        ".group_0753": ("WebhookCheckRunRerequestedFormEncoded",),
-        ".group_0754": (
+        ".group_0752": ("WebhookCheckRunRequestedActionFormEncoded",),
+        ".group_0753": ("WebhookCheckRunRerequested",),
+        ".group_0754": ("WebhookCheckRunRerequestedFormEncoded",),
+        ".group_0755": (
             "WebhookCheckSuiteCompleted",
             "WebhookCheckSuiteCompletedPropCheckSuite",
             "WebhookCheckSuiteCompletedPropCheckSuitePropApp",
@@ -10421,7 +10489,7 @@ else:
             "WebhookCheckSuiteCompletedPropCheckSuitePropPullRequestsItemsPropHead",
             "WebhookCheckSuiteCompletedPropCheckSuitePropPullRequestsItemsPropHeadPropRepo",
         ),
-        ".group_0755": (
+        ".group_0756": (
             "WebhookCheckSuiteRequested",
             "WebhookCheckSuiteRequestedPropCheckSuite",
             "WebhookCheckSuiteRequestedPropCheckSuitePropApp",
@@ -10436,7 +10504,7 @@ else:
             "WebhookCheckSuiteRequestedPropCheckSuitePropPullRequestsItemsPropHead",
             "WebhookCheckSuiteRequestedPropCheckSuitePropPullRequestsItemsPropHeadPropRepo",
         ),
-        ".group_0756": (
+        ".group_0757": (
             "WebhookCheckSuiteRerequested",
             "WebhookCheckSuiteRerequestedPropCheckSuite",
             "WebhookCheckSuiteRerequestedPropCheckSuitePropApp",
@@ -10451,8 +10519,8 @@ else:
             "WebhookCheckSuiteRerequestedPropCheckSuitePropPullRequestsItemsPropHead",
             "WebhookCheckSuiteRerequestedPropCheckSuitePropPullRequestsItemsPropHeadPropRepo",
         ),
-        ".group_0757": ("WebhookCodeScanningAlertAppearedInBranch",),
-        ".group_0758": (
+        ".group_0758": ("WebhookCodeScanningAlertAppearedInBranch",),
+        ".group_0759": (
             "WebhookCodeScanningAlertAppearedInBranchPropAlert",
             "WebhookCodeScanningAlertAppearedInBranchPropAlertPropDismissedBy",
             "WebhookCodeScanningAlertAppearedInBranchPropAlertPropMostRecentInstance",
@@ -10461,8 +10529,8 @@ else:
             "WebhookCodeScanningAlertAppearedInBranchPropAlertPropRule",
             "WebhookCodeScanningAlertAppearedInBranchPropAlertPropTool",
         ),
-        ".group_0759": ("WebhookCodeScanningAlertClosedByUser",),
-        ".group_0760": (
+        ".group_0760": ("WebhookCodeScanningAlertClosedByUser",),
+        ".group_0761": (
             "WebhookCodeScanningAlertClosedByUserPropAlert",
             "WebhookCodeScanningAlertClosedByUserPropAlertPropDismissedBy",
             "WebhookCodeScanningAlertClosedByUserPropAlertPropMostRecentInstance",
@@ -10472,8 +10540,8 @@ else:
             "WebhookCodeScanningAlertClosedByUserPropAlertPropTool",
             "WebhookCodeScanningAlertClosedByUserPropAlertPropDismissalApprovedBy",
         ),
-        ".group_0761": ("WebhookCodeScanningAlertCreated",),
-        ".group_0762": (
+        ".group_0762": ("WebhookCodeScanningAlertCreated",),
+        ".group_0763": (
             "WebhookCodeScanningAlertCreatedPropAlert",
             "WebhookCodeScanningAlertCreatedPropAlertPropMostRecentInstance",
             "WebhookCodeScanningAlertCreatedPropAlertPropMostRecentInstancePropLocation",
@@ -10481,8 +10549,8 @@ else:
             "WebhookCodeScanningAlertCreatedPropAlertPropRule",
             "WebhookCodeScanningAlertCreatedPropAlertPropTool",
         ),
-        ".group_0763": ("WebhookCodeScanningAlertFixed",),
-        ".group_0764": (
+        ".group_0764": ("WebhookCodeScanningAlertFixed",),
+        ".group_0765": (
             "WebhookCodeScanningAlertFixedPropAlert",
             "WebhookCodeScanningAlertFixedPropAlertPropDismissedBy",
             "WebhookCodeScanningAlertFixedPropAlertPropMostRecentInstance",
@@ -10491,8 +10559,8 @@ else:
             "WebhookCodeScanningAlertFixedPropAlertPropRule",
             "WebhookCodeScanningAlertFixedPropAlertPropTool",
         ),
-        ".group_0765": ("WebhookCodeScanningAlertReopened",),
-        ".group_0766": (
+        ".group_0766": ("WebhookCodeScanningAlertReopened",),
+        ".group_0767": (
             "WebhookCodeScanningAlertReopenedPropAlert",
             "WebhookCodeScanningAlertReopenedPropAlertPropDismissedBy",
             "WebhookCodeScanningAlertReopenedPropAlertPropMostRecentInstance",
@@ -10501,8 +10569,8 @@ else:
             "WebhookCodeScanningAlertReopenedPropAlertPropRule",
             "WebhookCodeScanningAlertReopenedPropAlertPropTool",
         ),
-        ".group_0767": ("WebhookCodeScanningAlertReopenedByUser",),
-        ".group_0768": (
+        ".group_0768": ("WebhookCodeScanningAlertReopenedByUser",),
+        ".group_0769": (
             "WebhookCodeScanningAlertReopenedByUserPropAlert",
             "WebhookCodeScanningAlertReopenedByUserPropAlertPropMostRecentInstance",
             "WebhookCodeScanningAlertReopenedByUserPropAlertPropMostRecentInstancePropLocation",
@@ -10510,8 +10578,8 @@ else:
             "WebhookCodeScanningAlertReopenedByUserPropAlertPropRule",
             "WebhookCodeScanningAlertReopenedByUserPropAlertPropTool",
         ),
-        ".group_0769": ("WebhookCodeScanningAlertUpdatedAssignment",),
-        ".group_0770": (
+        ".group_0770": ("WebhookCodeScanningAlertUpdatedAssignment",),
+        ".group_0771": (
             "WebhookCodeScanningAlertUpdatedAssignmentPropAlert",
             "WebhookCodeScanningAlertUpdatedAssignmentPropAlertPropDismissedBy",
             "WebhookCodeScanningAlertUpdatedAssignmentPropAlertPropMostRecentInstance",
@@ -10520,34 +10588,52 @@ else:
             "WebhookCodeScanningAlertUpdatedAssignmentPropAlertPropRule",
             "WebhookCodeScanningAlertUpdatedAssignmentPropAlertPropTool",
         ),
-        ".group_0771": (
+        ".group_0772": ("WebhookCodeScanningAnalysisCompleted",),
+        ".group_0773": (
+            "WebhookCodeScanningAnalysisCompletedPropCodeScanningAnalysis",
+        ),
+        ".group_0774": (
+            "WebhookCodeScanningAnalysisCompletedPropCodeScanningAnalysisAllof0",
+        ),
+        ".group_0775": (
+            "WebhookCodeScanningAnalysisCompletedPropCodeScanningAnalysisAllof0PropToolsItems",
+            "WebhookCodeScanningAnalysisCompletedPropCodeScanningAnalysisAllof0PropWorkflowRun",
+        ),
+        ".group_0776": (
+            "WebhookCodeScanningAnalysisCompletedPropCodeScanningAnalysisAllof1Oneof0",
+        ),
+        ".group_0777": (
+            "WebhookCodeScanningAnalysisCompletedPropCodeScanningAnalysisAllof1Oneof1",
+            "WebhookCodeScanningAnalysisCompletedPropCodeScanningAnalysisAllof1Oneof1PropFailure",
+        ),
+        ".group_0778": (
             "WebhookCommitCommentCreated",
             "WebhookCommitCommentCreatedPropComment",
             "WebhookCommitCommentCreatedPropCommentPropReactions",
             "WebhookCommitCommentCreatedPropCommentPropUser",
         ),
-        ".group_0772": ("WebhookCreate",),
-        ".group_0773": ("WebhookCustomPropertyCreated",),
-        ".group_0774": (
+        ".group_0779": ("WebhookCreate",),
+        ".group_0780": ("WebhookCustomPropertyCreated",),
+        ".group_0781": (
             "WebhookCustomPropertyDeleted",
             "WebhookCustomPropertyDeletedPropDefinition",
         ),
-        ".group_0775": ("WebhookCustomPropertyPromotedToEnterprise",),
-        ".group_0776": ("WebhookCustomPropertyUpdated",),
-        ".group_0777": ("WebhookCustomPropertyValuesUpdated",),
-        ".group_0778": ("WebhookDelete",),
-        ".group_0779": ("WebhookDependabotAlertAssigneesChanged",),
-        ".group_0780": ("WebhookDependabotAlertAutoDismissed",),
-        ".group_0781": ("WebhookDependabotAlertAutoReopened",),
-        ".group_0782": ("WebhookDependabotAlertCreated",),
-        ".group_0783": ("WebhookDependabotAlertDismissed",),
-        ".group_0784": ("WebhookDependabotAlertFixed",),
-        ".group_0785": ("WebhookDependabotAlertReintroduced",),
-        ".group_0786": ("WebhookDependabotAlertReopened",),
-        ".group_0787": ("WebhookDependabotAlertWithdrawn",),
-        ".group_0788": ("WebhookDeployKeyCreated",),
-        ".group_0789": ("WebhookDeployKeyDeleted",),
-        ".group_0790": (
+        ".group_0782": ("WebhookCustomPropertyPromotedToEnterprise",),
+        ".group_0783": ("WebhookCustomPropertyUpdated",),
+        ".group_0784": ("WebhookCustomPropertyValuesUpdated",),
+        ".group_0785": ("WebhookDelete",),
+        ".group_0786": ("WebhookDependabotAlertAssigneesChanged",),
+        ".group_0787": ("WebhookDependabotAlertAutoDismissed",),
+        ".group_0788": ("WebhookDependabotAlertAutoReopened",),
+        ".group_0789": ("WebhookDependabotAlertCreated",),
+        ".group_0790": ("WebhookDependabotAlertDismissed",),
+        ".group_0791": ("WebhookDependabotAlertFixed",),
+        ".group_0792": ("WebhookDependabotAlertReintroduced",),
+        ".group_0793": ("WebhookDependabotAlertReopened",),
+        ".group_0794": ("WebhookDependabotAlertWithdrawn",),
+        ".group_0795": ("WebhookDeployKeyCreated",),
+        ".group_0796": ("WebhookDeployKeyDeleted",),
+        ".group_0797": (
             "WebhookDeploymentCreated",
             "WebhookDeploymentCreatedPropDeployment",
             "WebhookDeploymentCreatedPropDeploymentPropCreator",
@@ -10569,8 +10655,8 @@ else:
             "WebhookDeploymentCreatedPropWorkflowRunPropPullRequestsItemsPropHead",
             "WebhookDeploymentCreatedPropWorkflowRunPropPullRequestsItemsPropHeadPropRepo",
         ),
-        ".group_0791": ("WebhookDeploymentProtectionRuleRequested",),
-        ".group_0792": (
+        ".group_0798": ("WebhookDeploymentProtectionRuleRequested",),
+        ".group_0799": (
             "WebhookDeploymentReviewApproved",
             "WebhookDeploymentReviewApprovedPropWorkflowJobRunsItems",
             "WebhookDeploymentReviewApprovedPropWorkflowRun",
@@ -10588,7 +10674,7 @@ else:
             "WebhookDeploymentReviewApprovedPropWorkflowRunPropPullRequestsItemsPropHead",
             "WebhookDeploymentReviewApprovedPropWorkflowRunPropPullRequestsItemsPropHeadPropRepo",
         ),
-        ".group_0793": (
+        ".group_0800": (
             "WebhookDeploymentReviewRejected",
             "WebhookDeploymentReviewRejectedPropWorkflowJobRunsItems",
             "WebhookDeploymentReviewRejectedPropWorkflowRun",
@@ -10606,7 +10692,7 @@ else:
             "WebhookDeploymentReviewRejectedPropWorkflowRunPropPullRequestsItemsPropHead",
             "WebhookDeploymentReviewRejectedPropWorkflowRunPropPullRequestsItemsPropHeadPropRepo",
         ),
-        ".group_0794": (
+        ".group_0801": (
             "WebhookDeploymentReviewRequested",
             "WebhookDeploymentReviewRequestedPropWorkflowJobRun",
             "WebhookDeploymentReviewRequestedPropReviewersItems",
@@ -10626,7 +10712,7 @@ else:
             "WebhookDeploymentReviewRequestedPropWorkflowRunPropPullRequestsItemsPropHead",
             "WebhookDeploymentReviewRequestedPropWorkflowRunPropPullRequestsItemsPropHeadPropRepo",
         ),
-        ".group_0795": (
+        ".group_0802": (
             "WebhookDeploymentStatusCreated",
             "WebhookDeploymentStatusCreatedPropCheckRun",
             "WebhookDeploymentStatusCreatedPropDeployment",
@@ -10654,116 +10740,116 @@ else:
             "WebhookDeploymentStatusCreatedPropWorkflowRunPropPullRequestsItemsPropHead",
             "WebhookDeploymentStatusCreatedPropWorkflowRunPropPullRequestsItemsPropHeadPropRepo",
         ),
-        ".group_0796": ("WebhookDiscussionAnswered",),
-        ".group_0797": (
+        ".group_0803": ("WebhookDiscussionAnswered",),
+        ".group_0804": (
             "WebhookDiscussionCategoryChanged",
             "WebhookDiscussionCategoryChangedPropChanges",
             "WebhookDiscussionCategoryChangedPropChangesPropCategory",
             "WebhookDiscussionCategoryChangedPropChangesPropCategoryPropFrom",
         ),
-        ".group_0798": ("WebhookDiscussionClosed",),
-        ".group_0799": ("WebhookDiscussionCommentCreated",),
-        ".group_0800": ("WebhookDiscussionCommentDeleted",),
-        ".group_0801": (
+        ".group_0805": ("WebhookDiscussionClosed",),
+        ".group_0806": ("WebhookDiscussionCommentCreated",),
+        ".group_0807": ("WebhookDiscussionCommentDeleted",),
+        ".group_0808": (
             "WebhookDiscussionCommentEdited",
             "WebhookDiscussionCommentEditedPropChanges",
             "WebhookDiscussionCommentEditedPropChangesPropBody",
         ),
-        ".group_0802": ("WebhookDiscussionCreated",),
-        ".group_0803": ("WebhookDiscussionDeleted",),
-        ".group_0804": (
+        ".group_0809": ("WebhookDiscussionCreated",),
+        ".group_0810": ("WebhookDiscussionDeleted",),
+        ".group_0811": (
             "WebhookDiscussionEdited",
             "WebhookDiscussionEditedPropChanges",
             "WebhookDiscussionEditedPropChangesPropBody",
             "WebhookDiscussionEditedPropChangesPropTitle",
         ),
-        ".group_0805": ("WebhookDiscussionLabeled",),
-        ".group_0806": ("WebhookDiscussionLocked",),
-        ".group_0807": ("WebhookDiscussionPinned",),
-        ".group_0808": ("WebhookDiscussionReopened",),
-        ".group_0809": ("WebhookDiscussionTransferred",),
-        ".group_0810": ("WebhookDiscussionTransferredPropChanges",),
-        ".group_0811": ("WebhookDiscussionUnanswered",),
-        ".group_0812": ("WebhookDiscussionUnlabeled",),
-        ".group_0813": ("WebhookDiscussionUnlocked",),
-        ".group_0814": ("WebhookDiscussionUnpinned",),
-        ".group_0815": ("WebhookFork",),
-        ".group_0816": (
+        ".group_0812": ("WebhookDiscussionLabeled",),
+        ".group_0813": ("WebhookDiscussionLocked",),
+        ".group_0814": ("WebhookDiscussionPinned",),
+        ".group_0815": ("WebhookDiscussionReopened",),
+        ".group_0816": ("WebhookDiscussionTransferred",),
+        ".group_0817": ("WebhookDiscussionTransferredPropChanges",),
+        ".group_0818": ("WebhookDiscussionUnanswered",),
+        ".group_0819": ("WebhookDiscussionUnlabeled",),
+        ".group_0820": ("WebhookDiscussionUnlocked",),
+        ".group_0821": ("WebhookDiscussionUnpinned",),
+        ".group_0822": ("WebhookFork",),
+        ".group_0823": (
             "WebhookForkPropForkee",
             "WebhookForkPropForkeeMergedLicense",
             "WebhookForkPropForkeeMergedOwner",
         ),
-        ".group_0817": (
+        ".group_0824": (
             "WebhookForkPropForkeeAllof0",
             "WebhookForkPropForkeeAllof0PropLicense",
             "WebhookForkPropForkeeAllof0PropOwner",
         ),
-        ".group_0818": ("WebhookForkPropForkeeAllof0PropPermissions",),
-        ".group_0819": (
+        ".group_0825": ("WebhookForkPropForkeeAllof0PropPermissions",),
+        ".group_0826": (
             "WebhookForkPropForkeeAllof1",
             "WebhookForkPropForkeeAllof1PropLicense",
             "WebhookForkPropForkeeAllof1PropOwner",
         ),
-        ".group_0820": ("WebhookGithubAppAuthorizationRevoked",),
-        ".group_0821": (
+        ".group_0827": ("WebhookGithubAppAuthorizationRevoked",),
+        ".group_0828": (
             "WebhookGollum",
             "WebhookGollumPropPagesItems",
         ),
-        ".group_0822": ("WebhookInstallationCreated",),
-        ".group_0823": ("WebhookInstallationDeleted",),
-        ".group_0824": ("WebhookInstallationNewPermissionsAccepted",),
-        ".group_0825": (
+        ".group_0829": ("WebhookInstallationCreated",),
+        ".group_0830": ("WebhookInstallationDeleted",),
+        ".group_0831": ("WebhookInstallationNewPermissionsAccepted",),
+        ".group_0832": (
             "WebhookInstallationRepositoriesAdded",
             "WebhookInstallationRepositoriesAddedPropRepositoriesRemovedItems",
         ),
-        ".group_0826": (
+        ".group_0833": (
             "WebhookInstallationRepositoriesRemoved",
             "WebhookInstallationRepositoriesRemovedPropRepositoriesRemovedItems",
         ),
-        ".group_0827": ("WebhookInstallationSuspend",),
-        ".group_0828": (
+        ".group_0834": ("WebhookInstallationSuspend",),
+        ".group_0835": (
             "WebhookInstallationTargetRenamed",
             "WebhookInstallationTargetRenamedPropAccount",
             "WebhookInstallationTargetRenamedPropChanges",
             "WebhookInstallationTargetRenamedPropChangesPropLogin",
             "WebhookInstallationTargetRenamedPropChangesPropSlug",
         ),
-        ".group_0829": ("WebhookInstallationUnsuspend",),
-        ".group_0830": ("WebhookIssueCommentCreated",),
-        ".group_0831": (
+        ".group_0836": ("WebhookInstallationUnsuspend",),
+        ".group_0837": ("WebhookIssueCommentCreated",),
+        ".group_0838": (
             "WebhookIssueCommentCreatedPropComment",
             "WebhookIssueCommentCreatedPropCommentPropReactions",
             "WebhookIssueCommentCreatedPropCommentPropUser",
         ),
-        ".group_0832": (
+        ".group_0839": (
             "WebhookIssueCommentCreatedPropIssue",
             "WebhookIssueCommentCreatedPropIssueMergedAssignees",
             "WebhookIssueCommentCreatedPropIssueMergedReactions",
             "WebhookIssueCommentCreatedPropIssueMergedUser",
         ),
-        ".group_0833": (
+        ".group_0840": (
             "WebhookIssueCommentCreatedPropIssueAllof0",
             "WebhookIssueCommentCreatedPropIssueAllof0PropAssigneesItems",
             "WebhookIssueCommentCreatedPropIssueAllof0PropReactions",
             "WebhookIssueCommentCreatedPropIssueAllof0PropUser",
         ),
-        ".group_0834": (
+        ".group_0841": (
             "WebhookIssueCommentCreatedPropIssueAllof0PropAssignee",
             "WebhookIssueCommentCreatedPropIssueAllof0PropLabelsItems",
             "WebhookIssueCommentCreatedPropIssueAllof0PropPullRequest",
         ),
-        ".group_0835": (
+        ".group_0842": (
             "WebhookIssueCommentCreatedPropIssueAllof0PropMilestonePropCreator",
         ),
-        ".group_0836": ("WebhookIssueCommentCreatedPropIssueAllof0PropMilestone",),
-        ".group_0837": (
+        ".group_0843": ("WebhookIssueCommentCreatedPropIssueAllof0PropMilestone",),
+        ".group_0844": (
             "WebhookIssueCommentCreatedPropIssueAllof0PropPerformedViaGithubAppPropOwner",
             "WebhookIssueCommentCreatedPropIssueAllof0PropPerformedViaGithubAppPropPermissions",
         ),
-        ".group_0838": (
+        ".group_0845": (
             "WebhookIssueCommentCreatedPropIssueAllof0PropPerformedViaGithubApp",
         ),
-        ".group_0839": (
+        ".group_0846": (
             "WebhookIssueCommentCreatedPropIssueAllof1",
             "WebhookIssueCommentCreatedPropIssueAllof1PropAssignee",
             "WebhookIssueCommentCreatedPropIssueAllof1PropAssigneesItems",
@@ -10773,40 +10859,40 @@ else:
             "WebhookIssueCommentCreatedPropIssueAllof1PropReactions",
             "WebhookIssueCommentCreatedPropIssueAllof1PropUser",
         ),
-        ".group_0840": ("WebhookIssueCommentCreatedPropIssueMergedMilestone",),
-        ".group_0841": (
+        ".group_0847": ("WebhookIssueCommentCreatedPropIssueMergedMilestone",),
+        ".group_0848": (
             "WebhookIssueCommentCreatedPropIssueMergedPerformedViaGithubApp",
         ),
-        ".group_0842": ("WebhookIssueCommentDeleted",),
-        ".group_0843": (
+        ".group_0849": ("WebhookIssueCommentDeleted",),
+        ".group_0850": (
             "WebhookIssueCommentDeletedPropIssue",
             "WebhookIssueCommentDeletedPropIssueMergedAssignees",
             "WebhookIssueCommentDeletedPropIssueMergedReactions",
             "WebhookIssueCommentDeletedPropIssueMergedUser",
         ),
-        ".group_0844": (
+        ".group_0851": (
             "WebhookIssueCommentDeletedPropIssueAllof0",
             "WebhookIssueCommentDeletedPropIssueAllof0PropAssigneesItems",
             "WebhookIssueCommentDeletedPropIssueAllof0PropReactions",
             "WebhookIssueCommentDeletedPropIssueAllof0PropUser",
         ),
-        ".group_0845": (
+        ".group_0852": (
             "WebhookIssueCommentDeletedPropIssueAllof0PropAssignee",
             "WebhookIssueCommentDeletedPropIssueAllof0PropLabelsItems",
             "WebhookIssueCommentDeletedPropIssueAllof0PropPullRequest",
         ),
-        ".group_0846": (
+        ".group_0853": (
             "WebhookIssueCommentDeletedPropIssueAllof0PropMilestonePropCreator",
         ),
-        ".group_0847": ("WebhookIssueCommentDeletedPropIssueAllof0PropMilestone",),
-        ".group_0848": (
+        ".group_0854": ("WebhookIssueCommentDeletedPropIssueAllof0PropMilestone",),
+        ".group_0855": (
             "WebhookIssueCommentDeletedPropIssueAllof0PropPerformedViaGithubAppPropOwner",
             "WebhookIssueCommentDeletedPropIssueAllof0PropPerformedViaGithubAppPropPermissions",
         ),
-        ".group_0849": (
+        ".group_0856": (
             "WebhookIssueCommentDeletedPropIssueAllof0PropPerformedViaGithubApp",
         ),
-        ".group_0850": (
+        ".group_0857": (
             "WebhookIssueCommentDeletedPropIssueAllof1",
             "WebhookIssueCommentDeletedPropIssueAllof1PropAssignee",
             "WebhookIssueCommentDeletedPropIssueAllof1PropAssigneesItems",
@@ -10816,40 +10902,40 @@ else:
             "WebhookIssueCommentDeletedPropIssueAllof1PropReactions",
             "WebhookIssueCommentDeletedPropIssueAllof1PropUser",
         ),
-        ".group_0851": ("WebhookIssueCommentDeletedPropIssueMergedMilestone",),
-        ".group_0852": (
+        ".group_0858": ("WebhookIssueCommentDeletedPropIssueMergedMilestone",),
+        ".group_0859": (
             "WebhookIssueCommentDeletedPropIssueMergedPerformedViaGithubApp",
         ),
-        ".group_0853": ("WebhookIssueCommentEdited",),
-        ".group_0854": (
+        ".group_0860": ("WebhookIssueCommentEdited",),
+        ".group_0861": (
             "WebhookIssueCommentEditedPropIssue",
             "WebhookIssueCommentEditedPropIssueMergedAssignees",
             "WebhookIssueCommentEditedPropIssueMergedReactions",
             "WebhookIssueCommentEditedPropIssueMergedUser",
         ),
-        ".group_0855": (
+        ".group_0862": (
             "WebhookIssueCommentEditedPropIssueAllof0",
             "WebhookIssueCommentEditedPropIssueAllof0PropAssigneesItems",
             "WebhookIssueCommentEditedPropIssueAllof0PropReactions",
             "WebhookIssueCommentEditedPropIssueAllof0PropUser",
         ),
-        ".group_0856": (
+        ".group_0863": (
             "WebhookIssueCommentEditedPropIssueAllof0PropAssignee",
             "WebhookIssueCommentEditedPropIssueAllof0PropLabelsItems",
             "WebhookIssueCommentEditedPropIssueAllof0PropPullRequest",
         ),
-        ".group_0857": (
+        ".group_0864": (
             "WebhookIssueCommentEditedPropIssueAllof0PropMilestonePropCreator",
         ),
-        ".group_0858": ("WebhookIssueCommentEditedPropIssueAllof0PropMilestone",),
-        ".group_0859": (
+        ".group_0865": ("WebhookIssueCommentEditedPropIssueAllof0PropMilestone",),
+        ".group_0866": (
             "WebhookIssueCommentEditedPropIssueAllof0PropPerformedViaGithubAppPropOwner",
             "WebhookIssueCommentEditedPropIssueAllof0PropPerformedViaGithubAppPropPermissions",
         ),
-        ".group_0860": (
+        ".group_0867": (
             "WebhookIssueCommentEditedPropIssueAllof0PropPerformedViaGithubApp",
         ),
-        ".group_0861": (
+        ".group_0868": (
             "WebhookIssueCommentEditedPropIssueAllof1",
             "WebhookIssueCommentEditedPropIssueAllof1PropAssignee",
             "WebhookIssueCommentEditedPropIssueAllof1PropAssigneesItems",
@@ -10859,40 +10945,40 @@ else:
             "WebhookIssueCommentEditedPropIssueAllof1PropReactions",
             "WebhookIssueCommentEditedPropIssueAllof1PropUser",
         ),
-        ".group_0862": ("WebhookIssueCommentEditedPropIssueMergedMilestone",),
-        ".group_0863": (
+        ".group_0869": ("WebhookIssueCommentEditedPropIssueMergedMilestone",),
+        ".group_0870": (
             "WebhookIssueCommentEditedPropIssueMergedPerformedViaGithubApp",
         ),
-        ".group_0864": ("WebhookIssueCommentPinned",),
-        ".group_0865": (
+        ".group_0871": ("WebhookIssueCommentPinned",),
+        ".group_0872": (
             "WebhookIssueCommentPinnedPropIssue",
             "WebhookIssueCommentPinnedPropIssueMergedAssignees",
             "WebhookIssueCommentPinnedPropIssueMergedReactions",
             "WebhookIssueCommentPinnedPropIssueMergedUser",
         ),
-        ".group_0866": (
+        ".group_0873": (
             "WebhookIssueCommentPinnedPropIssueAllof0",
             "WebhookIssueCommentPinnedPropIssueAllof0PropAssigneesItems",
             "WebhookIssueCommentPinnedPropIssueAllof0PropReactions",
             "WebhookIssueCommentPinnedPropIssueAllof0PropUser",
         ),
-        ".group_0867": (
+        ".group_0874": (
             "WebhookIssueCommentPinnedPropIssueAllof0PropAssignee",
             "WebhookIssueCommentPinnedPropIssueAllof0PropLabelsItems",
             "WebhookIssueCommentPinnedPropIssueAllof0PropPullRequest",
         ),
-        ".group_0868": (
+        ".group_0875": (
             "WebhookIssueCommentPinnedPropIssueAllof0PropMilestonePropCreator",
         ),
-        ".group_0869": ("WebhookIssueCommentPinnedPropIssueAllof0PropMilestone",),
-        ".group_0870": (
+        ".group_0876": ("WebhookIssueCommentPinnedPropIssueAllof0PropMilestone",),
+        ".group_0877": (
             "WebhookIssueCommentPinnedPropIssueAllof0PropPerformedViaGithubAppPropOwner",
             "WebhookIssueCommentPinnedPropIssueAllof0PropPerformedViaGithubAppPropPermissions",
         ),
-        ".group_0871": (
+        ".group_0878": (
             "WebhookIssueCommentPinnedPropIssueAllof0PropPerformedViaGithubApp",
         ),
-        ".group_0872": (
+        ".group_0879": (
             "WebhookIssueCommentPinnedPropIssueAllof1",
             "WebhookIssueCommentPinnedPropIssueAllof1PropAssignee",
             "WebhookIssueCommentPinnedPropIssueAllof1PropAssigneesItems",
@@ -10902,40 +10988,40 @@ else:
             "WebhookIssueCommentPinnedPropIssueAllof1PropReactions",
             "WebhookIssueCommentPinnedPropIssueAllof1PropUser",
         ),
-        ".group_0873": ("WebhookIssueCommentPinnedPropIssueMergedMilestone",),
-        ".group_0874": (
+        ".group_0880": ("WebhookIssueCommentPinnedPropIssueMergedMilestone",),
+        ".group_0881": (
             "WebhookIssueCommentPinnedPropIssueMergedPerformedViaGithubApp",
         ),
-        ".group_0875": ("WebhookIssueCommentUnpinned",),
-        ".group_0876": (
+        ".group_0882": ("WebhookIssueCommentUnpinned",),
+        ".group_0883": (
             "WebhookIssueCommentUnpinnedPropIssue",
             "WebhookIssueCommentUnpinnedPropIssueMergedAssignees",
             "WebhookIssueCommentUnpinnedPropIssueMergedReactions",
             "WebhookIssueCommentUnpinnedPropIssueMergedUser",
         ),
-        ".group_0877": (
+        ".group_0884": (
             "WebhookIssueCommentUnpinnedPropIssueAllof0",
             "WebhookIssueCommentUnpinnedPropIssueAllof0PropAssigneesItems",
             "WebhookIssueCommentUnpinnedPropIssueAllof0PropReactions",
             "WebhookIssueCommentUnpinnedPropIssueAllof0PropUser",
         ),
-        ".group_0878": (
+        ".group_0885": (
             "WebhookIssueCommentUnpinnedPropIssueAllof0PropAssignee",
             "WebhookIssueCommentUnpinnedPropIssueAllof0PropLabelsItems",
             "WebhookIssueCommentUnpinnedPropIssueAllof0PropPullRequest",
         ),
-        ".group_0879": (
+        ".group_0886": (
             "WebhookIssueCommentUnpinnedPropIssueAllof0PropMilestonePropCreator",
         ),
-        ".group_0880": ("WebhookIssueCommentUnpinnedPropIssueAllof0PropMilestone",),
-        ".group_0881": (
+        ".group_0887": ("WebhookIssueCommentUnpinnedPropIssueAllof0PropMilestone",),
+        ".group_0888": (
             "WebhookIssueCommentUnpinnedPropIssueAllof0PropPerformedViaGithubAppPropOwner",
             "WebhookIssueCommentUnpinnedPropIssueAllof0PropPerformedViaGithubAppPropPermissions",
         ),
-        ".group_0882": (
+        ".group_0889": (
             "WebhookIssueCommentUnpinnedPropIssueAllof0PropPerformedViaGithubApp",
         ),
-        ".group_0883": (
+        ".group_0890": (
             "WebhookIssueCommentUnpinnedPropIssueAllof1",
             "WebhookIssueCommentUnpinnedPropIssueAllof1PropAssignee",
             "WebhookIssueCommentUnpinnedPropIssueAllof1PropAssigneesItems",
@@ -10945,44 +11031,44 @@ else:
             "WebhookIssueCommentUnpinnedPropIssueAllof1PropReactions",
             "WebhookIssueCommentUnpinnedPropIssueAllof1PropUser",
         ),
-        ".group_0884": ("WebhookIssueCommentUnpinnedPropIssueMergedMilestone",),
-        ".group_0885": (
+        ".group_0891": ("WebhookIssueCommentUnpinnedPropIssueMergedMilestone",),
+        ".group_0892": (
             "WebhookIssueCommentUnpinnedPropIssueMergedPerformedViaGithubApp",
         ),
-        ".group_0886": ("WebhookIssueDependenciesBlockedByAdded",),
-        ".group_0887": ("WebhookIssueDependenciesBlockedByRemoved",),
-        ".group_0888": ("WebhookIssueDependenciesBlockingAdded",),
-        ".group_0889": ("WebhookIssueDependenciesBlockingRemoved",),
-        ".group_0890": ("WebhookIssueRelatesToAdded",),
-        ".group_0891": ("WebhookIssueRelatesToRemoved",),
-        ".group_0892": ("WebhookIssuesAssigned",),
-        ".group_0893": ("WebhookIssuesClosed",),
-        ".group_0894": (
+        ".group_0893": ("WebhookIssueDependenciesBlockedByAdded",),
+        ".group_0894": ("WebhookIssueDependenciesBlockedByRemoved",),
+        ".group_0895": ("WebhookIssueDependenciesBlockingAdded",),
+        ".group_0896": ("WebhookIssueDependenciesBlockingRemoved",),
+        ".group_0897": ("WebhookIssueRelatesToAdded",),
+        ".group_0898": ("WebhookIssueRelatesToRemoved",),
+        ".group_0899": ("WebhookIssuesAssigned",),
+        ".group_0900": ("WebhookIssuesClosed",),
+        ".group_0901": (
             "WebhookIssuesClosedPropIssue",
             "WebhookIssuesClosedPropIssueMergedAssignee",
             "WebhookIssuesClosedPropIssueMergedAssignees",
             "WebhookIssuesClosedPropIssueMergedReactions",
             "WebhookIssuesClosedPropIssueMergedUser",
         ),
-        ".group_0895": (
+        ".group_0902": (
             "WebhookIssuesClosedPropIssueAllof0",
             "WebhookIssuesClosedPropIssueAllof0PropAssignee",
             "WebhookIssuesClosedPropIssueAllof0PropAssigneesItems",
             "WebhookIssuesClosedPropIssueAllof0PropReactions",
             "WebhookIssuesClosedPropIssueAllof0PropUser",
         ),
-        ".group_0896": ("WebhookIssuesClosedPropIssueAllof0PropMilestonePropCreator",),
-        ".group_0897": ("WebhookIssuesClosedPropIssueAllof0PropMilestone",),
-        ".group_0898": (
+        ".group_0903": ("WebhookIssuesClosedPropIssueAllof0PropMilestonePropCreator",),
+        ".group_0904": ("WebhookIssuesClosedPropIssueAllof0PropMilestone",),
+        ".group_0905": (
             "WebhookIssuesClosedPropIssueAllof0PropPerformedViaGithubAppPropOwner",
             "WebhookIssuesClosedPropIssueAllof0PropPerformedViaGithubAppPropPermissions",
         ),
-        ".group_0899": ("WebhookIssuesClosedPropIssueAllof0PropPerformedViaGithubApp",),
-        ".group_0900": (
+        ".group_0906": ("WebhookIssuesClosedPropIssueAllof0PropPerformedViaGithubApp",),
+        ".group_0907": (
             "WebhookIssuesClosedPropIssueAllof0PropPullRequest",
             "WebhookIssuesClosedPropIssueAllof0PropStatus",
         ),
-        ".group_0901": (
+        ".group_0908": (
             "WebhookIssuesClosedPropIssueAllof1PropLabelsItems",
             "WebhookIssuesClosedPropIssueAllof1",
             "WebhookIssuesClosedPropIssueAllof1PropAssignee",
@@ -10992,10 +11078,10 @@ else:
             "WebhookIssuesClosedPropIssueAllof1PropReactions",
             "WebhookIssuesClosedPropIssueAllof1PropUser",
         ),
-        ".group_0902": ("WebhookIssuesClosedPropIssueMergedMilestone",),
-        ".group_0903": ("WebhookIssuesClosedPropIssueMergedPerformedViaGithubApp",),
-        ".group_0904": ("WebhookIssuesDeleted",),
-        ".group_0905": (
+        ".group_0909": ("WebhookIssuesClosedPropIssueMergedMilestone",),
+        ".group_0910": ("WebhookIssuesClosedPropIssueMergedPerformedViaGithubApp",),
+        ".group_0911": ("WebhookIssuesDeleted",),
+        ".group_0912": (
             "WebhookIssuesDeletedPropIssue",
             "WebhookIssuesDeletedPropIssuePropAssignee",
             "WebhookIssuesDeletedPropIssuePropAssigneesItems",
@@ -11010,8 +11096,8 @@ else:
             "WebhookIssuesDeletedPropIssuePropStatus",
             "WebhookIssuesDeletedPropIssuePropUser",
         ),
-        ".group_0906": ("WebhookIssuesDemilestoned",),
-        ".group_0907": (
+        ".group_0913": ("WebhookIssuesDemilestoned",),
+        ".group_0914": (
             "WebhookIssuesDemilestonedPropIssue",
             "WebhookIssuesDemilestonedPropIssuePropAssignee",
             "WebhookIssuesDemilestonedPropIssuePropAssigneesItems",
@@ -11026,13 +11112,13 @@ else:
             "WebhookIssuesDemilestonedPropIssuePropStatus",
             "WebhookIssuesDemilestonedPropIssuePropUser",
         ),
-        ".group_0908": (
+        ".group_0915": (
             "WebhookIssuesEdited",
             "WebhookIssuesEditedPropChanges",
             "WebhookIssuesEditedPropChangesPropBody",
             "WebhookIssuesEditedPropChangesPropTitle",
         ),
-        ".group_0909": (
+        ".group_0916": (
             "WebhookIssuesEditedPropIssue",
             "WebhookIssuesEditedPropIssuePropAssignee",
             "WebhookIssuesEditedPropIssuePropAssigneesItems",
@@ -11046,7 +11132,7 @@ else:
             "WebhookIssuesEditedPropIssuePropStatus",
             "WebhookIssuesEditedPropIssuePropUser",
         ),
-        ".group_0910": (
+        ".group_0917": (
             "WebhookIssuesFieldAdded",
             "WebhookIssuesFieldAddedPropIssueField",
             "WebhookIssuesFieldAddedPropIssueFieldValue",
@@ -11058,15 +11144,15 @@ else:
             "WebhookIssuesFieldAddedPropChangesPropIssueFieldValuePropFromPropOption",
             "WebhookIssuesFieldAddedPropChangesPropIssueFieldValuePropFromPropOptionsItems",
         ),
-        ".group_0911": (
+        ".group_0918": (
             "WebhookIssuesFieldRemoved",
             "WebhookIssuesFieldRemovedPropIssueField",
             "WebhookIssuesFieldRemovedPropIssueFieldValue",
             "WebhookIssuesFieldRemovedPropIssueFieldValuePropOption",
             "WebhookIssuesFieldRemovedPropIssueFieldValuePropOptionsItems",
         ),
-        ".group_0912": ("WebhookIssuesLabeled",),
-        ".group_0913": (
+        ".group_0919": ("WebhookIssuesLabeled",),
+        ".group_0920": (
             "WebhookIssuesLabeledPropIssue",
             "WebhookIssuesLabeledPropIssuePropAssignee",
             "WebhookIssuesLabeledPropIssuePropAssigneesItems",
@@ -11082,8 +11168,8 @@ else:
             "WebhookIssuesLabeledPropIssuePropLabelsItems",
             "WebhookIssuesLabeledPropIssuePropLabelsItemsPropArchivedBy",
         ),
-        ".group_0914": ("WebhookIssuesLocked",),
-        ".group_0915": (
+        ".group_0921": ("WebhookIssuesLocked",),
+        ".group_0922": (
             "WebhookIssuesLockedPropIssue",
             "WebhookIssuesLockedPropIssuePropAssignee",
             "WebhookIssuesLockedPropIssuePropAssigneesItems",
@@ -11098,8 +11184,8 @@ else:
             "WebhookIssuesLockedPropIssuePropStatus",
             "WebhookIssuesLockedPropIssuePropUser",
         ),
-        ".group_0916": ("WebhookIssuesMilestoned",),
-        ".group_0917": (
+        ".group_0923": ("WebhookIssuesMilestoned",),
+        ".group_0924": (
             "WebhookIssuesMilestonedPropIssue",
             "WebhookIssuesMilestonedPropIssuePropAssignee",
             "WebhookIssuesMilestonedPropIssuePropAssigneesItems",
@@ -11114,8 +11200,8 @@ else:
             "WebhookIssuesMilestonedPropIssuePropStatus",
             "WebhookIssuesMilestonedPropIssuePropUser",
         ),
-        ".group_0918": ("WebhookIssuesOpened",),
-        ".group_0919": (
+        ".group_0925": ("WebhookIssuesOpened",),
+        ".group_0926": (
             "WebhookIssuesOpenedPropChanges",
             "WebhookIssuesOpenedPropChangesPropOldRepository",
             "WebhookIssuesOpenedPropChangesPropOldRepositoryPropCustomProperties",
@@ -11123,7 +11209,7 @@ else:
             "WebhookIssuesOpenedPropChangesPropOldRepositoryPropOwner",
             "WebhookIssuesOpenedPropChangesPropOldRepositoryPropPermissions",
         ),
-        ".group_0920": (
+        ".group_0927": (
             "WebhookIssuesOpenedPropChangesPropOldIssue",
             "WebhookIssuesOpenedPropChangesPropOldIssuePropAssignee",
             "WebhookIssuesOpenedPropChangesPropOldIssuePropAssigneesItems",
@@ -11138,7 +11224,7 @@ else:
             "WebhookIssuesOpenedPropChangesPropOldIssuePropStatus",
             "WebhookIssuesOpenedPropChangesPropOldIssuePropUser",
         ),
-        ".group_0921": (
+        ".group_0928": (
             "WebhookIssuesOpenedPropIssue",
             "WebhookIssuesOpenedPropIssuePropAssignee",
             "WebhookIssuesOpenedPropIssuePropAssigneesItems",
@@ -11153,9 +11239,9 @@ else:
             "WebhookIssuesOpenedPropIssuePropStatus",
             "WebhookIssuesOpenedPropIssuePropUser",
         ),
-        ".group_0922": ("WebhookIssuesPinned",),
-        ".group_0923": ("WebhookIssuesReopened",),
-        ".group_0924": (
+        ".group_0929": ("WebhookIssuesPinned",),
+        ".group_0930": ("WebhookIssuesReopened",),
+        ".group_0931": (
             "WebhookIssuesReopenedPropIssue",
             "WebhookIssuesReopenedPropIssuePropAssignee",
             "WebhookIssuesReopenedPropIssuePropAssigneesItems",
@@ -11171,7 +11257,7 @@ else:
             "WebhookIssuesReopenedPropIssuePropStatus",
             "WebhookIssuesReopenedPropIssuePropUser",
         ),
-        ".group_0925": (
+        ".group_0932": (
             "WebhookIssuesStatusChanged",
             "WebhookIssuesStatusChangedPropStatus",
             "WebhookIssuesStatusChangedPropChanges",
@@ -11180,8 +11266,8 @@ else:
             "WebhookIssuesStatusChangedPropChangesPropStatus",
             "WebhookIssuesStatusChangedPropChangesPropStatusPropFrom",
         ),
-        ".group_0926": ("WebhookIssuesTransferred",),
-        ".group_0927": (
+        ".group_0933": ("WebhookIssuesTransferred",),
+        ".group_0934": (
             "WebhookIssuesTransferredPropChanges",
             "WebhookIssuesTransferredPropChangesPropNewRepository",
             "WebhookIssuesTransferredPropChangesPropNewRepositoryPropCustomProperties",
@@ -11189,7 +11275,7 @@ else:
             "WebhookIssuesTransferredPropChangesPropNewRepositoryPropOwner",
             "WebhookIssuesTransferredPropChangesPropNewRepositoryPropPermissions",
         ),
-        ".group_0928": (
+        ".group_0935": (
             "WebhookIssuesTransferredPropChangesPropNewIssue",
             "WebhookIssuesTransferredPropChangesPropNewIssuePropAssignee",
             "WebhookIssuesTransferredPropChangesPropNewIssuePropAssigneesItems",
@@ -11204,11 +11290,11 @@ else:
             "WebhookIssuesTransferredPropChangesPropNewIssuePropStatus",
             "WebhookIssuesTransferredPropChangesPropNewIssuePropUser",
         ),
-        ".group_0929": ("WebhookIssuesTyped",),
-        ".group_0930": ("WebhookIssuesUnassigned",),
-        ".group_0931": ("WebhookIssuesUnlabeled",),
-        ".group_0932": ("WebhookIssuesUnlocked",),
-        ".group_0933": (
+        ".group_0936": ("WebhookIssuesTyped",),
+        ".group_0937": ("WebhookIssuesUnassigned",),
+        ".group_0938": ("WebhookIssuesUnlabeled",),
+        ".group_0939": ("WebhookIssuesUnlocked",),
+        ".group_0940": (
             "WebhookIssuesUnlockedPropIssue",
             "WebhookIssuesUnlockedPropIssuePropAssignee",
             "WebhookIssuesUnlockedPropIssuePropAssigneesItems",
@@ -11223,113 +11309,113 @@ else:
             "WebhookIssuesUnlockedPropIssuePropStatus",
             "WebhookIssuesUnlockedPropIssuePropUser",
         ),
-        ".group_0934": ("WebhookIssuesUnpinned",),
-        ".group_0935": ("WebhookIssuesUntyped",),
-        ".group_0936": ("WebhookLabelArchived",),
-        ".group_0937": ("WebhookLabelCreated",),
-        ".group_0938": ("WebhookLabelDeleted",),
-        ".group_0939": (
+        ".group_0941": ("WebhookIssuesUnpinned",),
+        ".group_0942": ("WebhookIssuesUntyped",),
+        ".group_0943": ("WebhookLabelArchived",),
+        ".group_0944": ("WebhookLabelCreated",),
+        ".group_0945": ("WebhookLabelDeleted",),
+        ".group_0946": (
             "WebhookLabelEdited",
             "WebhookLabelEditedPropChanges",
             "WebhookLabelEditedPropChangesPropColor",
             "WebhookLabelEditedPropChangesPropDescription",
             "WebhookLabelEditedPropChangesPropName",
         ),
-        ".group_0940": ("WebhookLabelUnarchived",),
-        ".group_0941": ("WebhookMarketplacePurchaseCancelled",),
-        ".group_0942": (
+        ".group_0947": ("WebhookLabelUnarchived",),
+        ".group_0948": ("WebhookMarketplacePurchaseCancelled",),
+        ".group_0949": (
             "WebhookMarketplacePurchaseChanged",
             "WebhookMarketplacePurchaseChangedPropPreviousMarketplacePurchase",
             "WebhookMarketplacePurchaseChangedPropPreviousMarketplacePurchasePropAccount",
             "WebhookMarketplacePurchaseChangedPropPreviousMarketplacePurchasePropPlan",
         ),
-        ".group_0943": (
+        ".group_0950": (
             "WebhookMarketplacePurchasePendingChange",
             "WebhookMarketplacePurchasePendingChangePropPreviousMarketplacePurchase",
             "WebhookMarketplacePurchasePendingChangePropPreviousMarketplacePurchasePropAccount",
             "WebhookMarketplacePurchasePendingChangePropPreviousMarketplacePurchasePropPlan",
         ),
-        ".group_0944": (
+        ".group_0951": (
             "WebhookMarketplacePurchasePendingChangeCancelled",
             "WebhookMarketplacePurchasePendingChangeCancelledPropMarketplacePurchase",
             "WebhookMarketplacePurchasePendingChangeCancelledPropMarketplacePurchasePropAccount",
             "WebhookMarketplacePurchasePendingChangeCancelledPropMarketplacePurchasePropPlan",
         ),
-        ".group_0945": ("WebhookMarketplacePurchasePurchased",),
-        ".group_0946": (
+        ".group_0952": ("WebhookMarketplacePurchasePurchased",),
+        ".group_0953": (
             "WebhookMemberAdded",
             "WebhookMemberAddedPropChanges",
             "WebhookMemberAddedPropChangesPropPermission",
             "WebhookMemberAddedPropChangesPropRoleName",
         ),
-        ".group_0947": (
+        ".group_0954": (
             "WebhookMemberEdited",
             "WebhookMemberEditedPropChanges",
             "WebhookMemberEditedPropChangesPropOldPermission",
             "WebhookMemberEditedPropChangesPropPermission",
         ),
-        ".group_0948": ("WebhookMemberRemoved",),
-        ".group_0949": (
+        ".group_0955": ("WebhookMemberRemoved",),
+        ".group_0956": (
             "WebhookMembershipAdded",
             "WebhookMembershipAddedPropSender",
         ),
-        ".group_0950": (
+        ".group_0957": (
             "WebhookMembershipRemoved",
             "WebhookMembershipRemovedPropSender",
         ),
-        ".group_0951": ("WebhookMergeGroupChecksRequested",),
-        ".group_0952": ("WebhookMergeGroupDestroyed",),
-        ".group_0953": (
+        ".group_0958": ("WebhookMergeGroupChecksRequested",),
+        ".group_0959": ("WebhookMergeGroupDestroyed",),
+        ".group_0960": (
             "WebhookMetaDeleted",
             "WebhookMetaDeletedPropHook",
             "WebhookMetaDeletedPropHookPropConfig",
         ),
-        ".group_0954": ("WebhookMilestoneClosed",),
-        ".group_0955": ("WebhookMilestoneCreated",),
-        ".group_0956": ("WebhookMilestoneDeleted",),
-        ".group_0957": (
+        ".group_0961": ("WebhookMilestoneClosed",),
+        ".group_0962": ("WebhookMilestoneCreated",),
+        ".group_0963": ("WebhookMilestoneDeleted",),
+        ".group_0964": (
             "WebhookMilestoneEdited",
             "WebhookMilestoneEditedPropChanges",
             "WebhookMilestoneEditedPropChangesPropDescription",
             "WebhookMilestoneEditedPropChangesPropDueOn",
             "WebhookMilestoneEditedPropChangesPropTitle",
         ),
-        ".group_0958": ("WebhookMilestoneOpened",),
-        ".group_0959": ("WebhookOrgBlockBlocked",),
-        ".group_0960": ("WebhookOrgBlockUnblocked",),
-        ".group_0961": ("WebhookOrganizationCustomPropertyCreated",),
-        ".group_0962": (
+        ".group_0965": ("WebhookMilestoneOpened",),
+        ".group_0966": ("WebhookOrgBlockBlocked",),
+        ".group_0967": ("WebhookOrgBlockUnblocked",),
+        ".group_0968": ("WebhookOrganizationCustomPropertyCreated",),
+        ".group_0969": (
             "WebhookOrganizationCustomPropertyDeleted",
             "WebhookOrganizationCustomPropertyDeletedPropDefinition",
         ),
-        ".group_0963": ("WebhookOrganizationCustomPropertyUpdated",),
-        ".group_0964": ("WebhookOrganizationCustomPropertyValuesUpdated",),
-        ".group_0965": ("WebhookOrganizationDeleted",),
-        ".group_0966": ("WebhookOrganizationMemberAdded",),
-        ".group_0967": (
+        ".group_0970": ("WebhookOrganizationCustomPropertyUpdated",),
+        ".group_0971": ("WebhookOrganizationCustomPropertyValuesUpdated",),
+        ".group_0972": ("WebhookOrganizationDeleted",),
+        ".group_0973": ("WebhookOrganizationMemberAdded",),
+        ".group_0974": (
             "WebhookOrganizationMemberInvited",
             "WebhookOrganizationMemberInvitedPropInvitation",
             "WebhookOrganizationMemberInvitedPropInvitationPropInviter",
         ),
-        ".group_0968": ("WebhookOrganizationMemberRemoved",),
-        ".group_0969": (
+        ".group_0975": ("WebhookOrganizationMemberRemoved",),
+        ".group_0976": (
             "WebhookOrganizationRenamed",
             "WebhookOrganizationRenamedPropChanges",
             "WebhookOrganizationRenamedPropChangesPropLogin",
         ),
-        ".group_0970": (
+        ".group_0977": (
             "WebhookRubygemsMetadata",
             "WebhookRubygemsMetadataPropVersionInfo",
             "WebhookRubygemsMetadataPropMetadata",
             "WebhookRubygemsMetadataPropDependenciesItems",
         ),
-        ".group_0971": ("WebhookPackagePublished",),
-        ".group_0972": (
+        ".group_0978": ("WebhookPackagePublished",),
+        ".group_0979": (
             "WebhookPackagePublishedPropPackage",
             "WebhookPackagePublishedPropPackagePropOwner",
             "WebhookPackagePublishedPropPackagePropRegistry",
         ),
-        ".group_0973": (
+        ".group_0980": (
             "WebhookPackagePublishedPropPackagePropPackageVersion",
             "WebhookPackagePublishedPropPackagePropPackageVersionPropAuthor",
             "WebhookPackagePublishedPropPackagePropPackageVersionPropBodyOneof1",
@@ -11361,13 +11447,13 @@ else:
             "WebhookPackagePublishedPropPackagePropPackageVersionPropRelease",
             "WebhookPackagePublishedPropPackagePropPackageVersionPropReleasePropAuthor",
         ),
-        ".group_0974": ("WebhookPackageUpdated",),
-        ".group_0975": (
+        ".group_0981": ("WebhookPackageUpdated",),
+        ".group_0982": (
             "WebhookPackageUpdatedPropPackage",
             "WebhookPackageUpdatedPropPackagePropOwner",
             "WebhookPackageUpdatedPropPackagePropRegistry",
         ),
-        ".group_0976": (
+        ".group_0983": (
             "WebhookPackageUpdatedPropPackagePropPackageVersion",
             "WebhookPackageUpdatedPropPackagePropPackageVersionPropAuthor",
             "WebhookPackageUpdatedPropPackagePropPackageVersionPropDockerMetadataItems",
@@ -11376,75 +11462,75 @@ else:
             "WebhookPackageUpdatedPropPackagePropPackageVersionPropRelease",
             "WebhookPackageUpdatedPropPackagePropPackageVersionPropReleasePropAuthor",
         ),
-        ".group_0977": (
+        ".group_0984": (
             "WebhookPageBuild",
             "WebhookPageBuildPropBuild",
             "WebhookPageBuildPropBuildPropError",
             "WebhookPageBuildPropBuildPropPusher",
         ),
-        ".group_0978": ("WebhookPersonalAccessTokenRequestApproved",),
-        ".group_0979": ("WebhookPersonalAccessTokenRequestCancelled",),
-        ".group_0980": ("WebhookPersonalAccessTokenRequestCreated",),
-        ".group_0981": ("WebhookPersonalAccessTokenRequestDenied",),
-        ".group_0982": ("WebhookPing",),
-        ".group_0983": (
+        ".group_0985": ("WebhookPersonalAccessTokenRequestApproved",),
+        ".group_0986": ("WebhookPersonalAccessTokenRequestCancelled",),
+        ".group_0987": ("WebhookPersonalAccessTokenRequestCreated",),
+        ".group_0988": ("WebhookPersonalAccessTokenRequestDenied",),
+        ".group_0989": ("WebhookPing",),
+        ".group_0990": (
             "WebhookPingPropHook",
             "WebhookPingPropHookPropConfig",
         ),
-        ".group_0984": ("WebhookPingFormEncoded",),
-        ".group_0985": (
+        ".group_0991": ("WebhookPingFormEncoded",),
+        ".group_0992": (
             "WebhookProjectCardConverted",
             "WebhookProjectCardConvertedPropChanges",
             "WebhookProjectCardConvertedPropChangesPropNote",
         ),
-        ".group_0986": ("WebhookProjectCardCreated",),
-        ".group_0987": (
+        ".group_0993": ("WebhookProjectCardCreated",),
+        ".group_0994": (
             "WebhookProjectCardDeleted",
             "WebhookProjectCardDeletedPropProjectCard",
             "WebhookProjectCardDeletedPropProjectCardPropCreator",
         ),
-        ".group_0988": (
+        ".group_0995": (
             "WebhookProjectCardEdited",
             "WebhookProjectCardEditedPropChanges",
             "WebhookProjectCardEditedPropChangesPropNote",
         ),
-        ".group_0989": (
+        ".group_0996": (
             "WebhookProjectCardMoved",
             "WebhookProjectCardMovedPropChanges",
             "WebhookProjectCardMovedPropChangesPropColumnId",
             "WebhookProjectCardMovedPropProjectCard",
             "WebhookProjectCardMovedPropProjectCardMergedCreator",
         ),
-        ".group_0990": (
+        ".group_0997": (
             "WebhookProjectCardMovedPropProjectCardAllof0",
             "WebhookProjectCardMovedPropProjectCardAllof0PropCreator",
         ),
-        ".group_0991": (
+        ".group_0998": (
             "WebhookProjectCardMovedPropProjectCardAllof1",
             "WebhookProjectCardMovedPropProjectCardAllof1PropCreator",
         ),
-        ".group_0992": ("WebhookProjectClosed",),
-        ".group_0993": ("WebhookProjectColumnCreated",),
-        ".group_0994": ("WebhookProjectColumnDeleted",),
-        ".group_0995": (
+        ".group_0999": ("WebhookProjectClosed",),
+        ".group_1000": ("WebhookProjectColumnCreated",),
+        ".group_1001": ("WebhookProjectColumnDeleted",),
+        ".group_1002": (
             "WebhookProjectColumnEdited",
             "WebhookProjectColumnEditedPropChanges",
             "WebhookProjectColumnEditedPropChangesPropName",
         ),
-        ".group_0996": ("WebhookProjectColumnMoved",),
-        ".group_0997": ("WebhookProjectCreated",),
-        ".group_0998": ("WebhookProjectDeleted",),
-        ".group_0999": (
+        ".group_1003": ("WebhookProjectColumnMoved",),
+        ".group_1004": ("WebhookProjectCreated",),
+        ".group_1005": ("WebhookProjectDeleted",),
+        ".group_1006": (
             "WebhookProjectEdited",
             "WebhookProjectEditedPropChanges",
             "WebhookProjectEditedPropChangesPropBody",
             "WebhookProjectEditedPropChangesPropName",
         ),
-        ".group_1000": ("WebhookProjectReopened",),
-        ".group_1001": ("WebhookProjectsV2ProjectClosed",),
-        ".group_1002": ("WebhookProjectsV2ProjectCreated",),
-        ".group_1003": ("WebhookProjectsV2ProjectDeleted",),
-        ".group_1004": (
+        ".group_1007": ("WebhookProjectReopened",),
+        ".group_1008": ("WebhookProjectsV2ProjectClosed",),
+        ".group_1009": ("WebhookProjectsV2ProjectCreated",),
+        ".group_1010": ("WebhookProjectsV2ProjectDeleted",),
+        ".group_1011": (
             "WebhookProjectsV2ProjectEdited",
             "WebhookProjectsV2ProjectEditedPropChanges",
             "WebhookProjectsV2ProjectEditedPropChangesPropDescription",
@@ -11452,15 +11538,15 @@ else:
             "WebhookProjectsV2ProjectEditedPropChangesPropShortDescription",
             "WebhookProjectsV2ProjectEditedPropChangesPropTitle",
         ),
-        ".group_1005": ("WebhookProjectsV2ItemArchived",),
-        ".group_1006": (
+        ".group_1012": ("WebhookProjectsV2ItemArchived",),
+        ".group_1013": (
             "WebhookProjectsV2ItemConverted",
             "WebhookProjectsV2ItemConvertedPropChanges",
             "WebhookProjectsV2ItemConvertedPropChangesPropContentType",
         ),
-        ".group_1007": ("WebhookProjectsV2ItemCreated",),
-        ".group_1008": ("WebhookProjectsV2ItemDeleted",),
-        ".group_1009": (
+        ".group_1014": ("WebhookProjectsV2ItemCreated",),
+        ".group_1015": ("WebhookProjectsV2ItemDeleted",),
+        ".group_1016": (
             "WebhookProjectsV2ItemEdited",
             "WebhookProjectsV2ItemEditedPropChangesOneof0",
             "WebhookProjectsV2ItemEditedPropChangesOneof0PropFieldValue",
@@ -11469,16 +11555,16 @@ else:
             "WebhookProjectsV2ItemEditedPropChangesOneof1",
             "WebhookProjectsV2ItemEditedPropChangesOneof1PropBody",
         ),
-        ".group_1010": (
+        ".group_1017": (
             "WebhookProjectsV2ItemReordered",
             "WebhookProjectsV2ItemReorderedPropChanges",
             "WebhookProjectsV2ItemReorderedPropChangesPropPreviousProjectsV2ItemNodeId",
         ),
-        ".group_1011": ("WebhookProjectsV2ItemRestored",),
-        ".group_1012": ("WebhookProjectsV2ProjectReopened",),
-        ".group_1013": ("WebhookProjectsV2StatusUpdateCreated",),
-        ".group_1014": ("WebhookProjectsV2StatusUpdateDeleted",),
-        ".group_1015": (
+        ".group_1018": ("WebhookProjectsV2ItemRestored",),
+        ".group_1019": ("WebhookProjectsV2ProjectReopened",),
+        ".group_1020": ("WebhookProjectsV2StatusUpdateCreated",),
+        ".group_1021": ("WebhookProjectsV2StatusUpdateDeleted",),
+        ".group_1022": (
             "WebhookProjectsV2StatusUpdateEdited",
             "WebhookProjectsV2StatusUpdateEditedPropChanges",
             "WebhookProjectsV2StatusUpdateEditedPropChangesPropBody",
@@ -11486,9 +11572,9 @@ else:
             "WebhookProjectsV2StatusUpdateEditedPropChangesPropStartDate",
             "WebhookProjectsV2StatusUpdateEditedPropChangesPropTargetDate",
         ),
-        ".group_1016": ("WebhookPublic",),
-        ".group_1017": ("WebhookPullRequestAssigned",),
-        ".group_1018": (
+        ".group_1023": ("WebhookPublic",),
+        ".group_1024": ("WebhookPullRequestAssigned",),
+        ".group_1025": (
             "WebhookPullRequestAssignedPropPullRequest",
             "WebhookPullRequestAssignedPropPullRequestPropAssignee",
             "WebhookPullRequestAssignedPropPullRequestPropAssigneesItems",
@@ -11526,8 +11612,8 @@ else:
             "WebhookPullRequestAssignedPropPullRequestPropRequestedTeamsItems",
             "WebhookPullRequestAssignedPropPullRequestPropRequestedTeamsItemsPropParent",
         ),
-        ".group_1019": ("WebhookPullRequestAutoMergeDisabled",),
-        ".group_1020": (
+        ".group_1026": ("WebhookPullRequestAutoMergeDisabled",),
+        ".group_1027": (
             "WebhookPullRequestAutoMergeDisabledPropPullRequest",
             "WebhookPullRequestAutoMergeDisabledPropPullRequestPropAssignee",
             "WebhookPullRequestAutoMergeDisabledPropPullRequestPropAssigneesItems",
@@ -11565,8 +11651,8 @@ else:
             "WebhookPullRequestAutoMergeDisabledPropPullRequestPropRequestedTeamsItems",
             "WebhookPullRequestAutoMergeDisabledPropPullRequestPropRequestedTeamsItemsPropParent",
         ),
-        ".group_1021": ("WebhookPullRequestAutoMergeEnabled",),
-        ".group_1022": (
+        ".group_1028": ("WebhookPullRequestAutoMergeEnabled",),
+        ".group_1029": (
             "WebhookPullRequestAutoMergeEnabledPropPullRequest",
             "WebhookPullRequestAutoMergeEnabledPropPullRequestPropAssignee",
             "WebhookPullRequestAutoMergeEnabledPropPullRequestPropAssigneesItems",
@@ -11604,11 +11690,11 @@ else:
             "WebhookPullRequestAutoMergeEnabledPropPullRequestPropRequestedTeamsItems",
             "WebhookPullRequestAutoMergeEnabledPropPullRequestPropRequestedTeamsItemsPropParent",
         ),
-        ".group_1023": ("WebhookPullRequestClosed",),
-        ".group_1024": ("WebhookPullRequestConvertedToDraft",),
-        ".group_1025": ("WebhookPullRequestDemilestoned",),
-        ".group_1026": ("WebhookPullRequestDequeued",),
-        ".group_1027": (
+        ".group_1030": ("WebhookPullRequestClosed",),
+        ".group_1031": ("WebhookPullRequestConvertedToDraft",),
+        ".group_1032": ("WebhookPullRequestDemilestoned",),
+        ".group_1033": ("WebhookPullRequestDequeued",),
+        ".group_1034": (
             "WebhookPullRequestDequeuedPropPullRequest",
             "WebhookPullRequestDequeuedPropPullRequestPropAssignee",
             "WebhookPullRequestDequeuedPropPullRequestPropAssigneesItems",
@@ -11646,7 +11732,7 @@ else:
             "WebhookPullRequestDequeuedPropPullRequestPropRequestedTeamsItems",
             "WebhookPullRequestDequeuedPropPullRequestPropRequestedTeamsItemsPropParent",
         ),
-        ".group_1028": (
+        ".group_1035": (
             "WebhookPullRequestEdited",
             "WebhookPullRequestEditedPropChanges",
             "WebhookPullRequestEditedPropChangesPropBody",
@@ -11655,8 +11741,8 @@ else:
             "WebhookPullRequestEditedPropChangesPropBasePropRef",
             "WebhookPullRequestEditedPropChangesPropBasePropSha",
         ),
-        ".group_1029": ("WebhookPullRequestEnqueued",),
-        ".group_1030": (
+        ".group_1036": ("WebhookPullRequestEnqueued",),
+        ".group_1037": (
             "WebhookPullRequestEnqueuedPropPullRequest",
             "WebhookPullRequestEnqueuedPropPullRequestPropAssignee",
             "WebhookPullRequestEnqueuedPropPullRequestPropAssigneesItems",
@@ -11694,8 +11780,8 @@ else:
             "WebhookPullRequestEnqueuedPropPullRequestPropRequestedTeamsItems",
             "WebhookPullRequestEnqueuedPropPullRequestPropRequestedTeamsItemsPropParent",
         ),
-        ".group_1031": ("WebhookPullRequestLabeled",),
-        ".group_1032": (
+        ".group_1038": ("WebhookPullRequestLabeled",),
+        ".group_1039": (
             "WebhookPullRequestLabeledPropPullRequest",
             "WebhookPullRequestLabeledPropPullRequestPropAssignee",
             "WebhookPullRequestLabeledPropPullRequestPropAssigneesItems",
@@ -11734,8 +11820,8 @@ else:
             "WebhookPullRequestLabeledPropPullRequestPropRequestedTeamsItems",
             "WebhookPullRequestLabeledPropPullRequestPropRequestedTeamsItemsPropParent",
         ),
-        ".group_1033": ("WebhookPullRequestLocked",),
-        ".group_1034": (
+        ".group_1040": ("WebhookPullRequestLocked",),
+        ".group_1041": (
             "WebhookPullRequestLockedPropPullRequest",
             "WebhookPullRequestLockedPropPullRequestPropAssignee",
             "WebhookPullRequestLockedPropPullRequestPropAssigneesItems",
@@ -11773,11 +11859,11 @@ else:
             "WebhookPullRequestLockedPropPullRequestPropRequestedTeamsItems",
             "WebhookPullRequestLockedPropPullRequestPropRequestedTeamsItemsPropParent",
         ),
-        ".group_1035": ("WebhookPullRequestMilestoned",),
-        ".group_1036": ("WebhookPullRequestOpened",),
-        ".group_1037": ("WebhookPullRequestReadyForReview",),
-        ".group_1038": ("WebhookPullRequestReopened",),
-        ".group_1039": (
+        ".group_1042": ("WebhookPullRequestMilestoned",),
+        ".group_1043": ("WebhookPullRequestOpened",),
+        ".group_1044": ("WebhookPullRequestReadyForReview",),
+        ".group_1045": ("WebhookPullRequestReopened",),
+        ".group_1046": (
             "WebhookPullRequestReviewCommentCreated",
             "WebhookPullRequestReviewCommentCreatedPropComment",
             "WebhookPullRequestReviewCommentCreatedPropCommentPropReactions",
@@ -11787,7 +11873,7 @@ else:
             "WebhookPullRequestReviewCommentCreatedPropCommentPropLinksPropPullRequest",
             "WebhookPullRequestReviewCommentCreatedPropCommentPropLinksPropSelf",
         ),
-        ".group_1040": (
+        ".group_1047": (
             "WebhookPullRequestReviewCommentCreatedPropPullRequest",
             "WebhookPullRequestReviewCommentCreatedPropPullRequestPropAssignee",
             "WebhookPullRequestReviewCommentCreatedPropPullRequestPropAssigneesItems",
@@ -11824,8 +11910,8 @@ else:
             "WebhookPullRequestReviewCommentCreatedPropPullRequestPropRequestedTeamsItems",
             "WebhookPullRequestReviewCommentCreatedPropPullRequestPropRequestedTeamsItemsPropParent",
         ),
-        ".group_1041": ("WebhookPullRequestReviewCommentDeleted",),
-        ".group_1042": (
+        ".group_1048": ("WebhookPullRequestReviewCommentDeleted",),
+        ".group_1049": (
             "WebhookPullRequestReviewCommentDeletedPropPullRequest",
             "WebhookPullRequestReviewCommentDeletedPropPullRequestPropAssignee",
             "WebhookPullRequestReviewCommentDeletedPropPullRequestPropAssigneesItems",
@@ -11862,8 +11948,8 @@ else:
             "WebhookPullRequestReviewCommentDeletedPropPullRequestPropRequestedTeamsItems",
             "WebhookPullRequestReviewCommentDeletedPropPullRequestPropRequestedTeamsItemsPropParent",
         ),
-        ".group_1043": ("WebhookPullRequestReviewCommentEdited",),
-        ".group_1044": (
+        ".group_1050": ("WebhookPullRequestReviewCommentEdited",),
+        ".group_1051": (
             "WebhookPullRequestReviewCommentEditedPropPullRequest",
             "WebhookPullRequestReviewCommentEditedPropPullRequestPropAssignee",
             "WebhookPullRequestReviewCommentEditedPropPullRequestPropAssigneesItems",
@@ -11900,7 +11986,7 @@ else:
             "WebhookPullRequestReviewCommentEditedPropPullRequestPropRequestedTeamsItems",
             "WebhookPullRequestReviewCommentEditedPropPullRequestPropRequestedTeamsItemsPropParent",
         ),
-        ".group_1045": (
+        ".group_1052": (
             "WebhookPullRequestReviewDismissed",
             "WebhookPullRequestReviewDismissedPropReview",
             "WebhookPullRequestReviewDismissedPropReviewPropUser",
@@ -11908,7 +11994,7 @@ else:
             "WebhookPullRequestReviewDismissedPropReviewPropLinksPropHtml",
             "WebhookPullRequestReviewDismissedPropReviewPropLinksPropPullRequest",
         ),
-        ".group_1046": (
+        ".group_1053": (
             "WebhookPullRequestReviewDismissedPropPullRequest",
             "WebhookPullRequestReviewDismissedPropPullRequestPropAssignee",
             "WebhookPullRequestReviewDismissedPropPullRequestPropAssigneesItems",
@@ -11945,7 +12031,7 @@ else:
             "WebhookPullRequestReviewDismissedPropPullRequestPropRequestedTeamsItems",
             "WebhookPullRequestReviewDismissedPropPullRequestPropRequestedTeamsItemsPropParent",
         ),
-        ".group_1047": (
+        ".group_1054": (
             "WebhookPullRequestReviewEdited",
             "WebhookPullRequestReviewEditedPropChanges",
             "WebhookPullRequestReviewEditedPropChangesPropBody",
@@ -11985,11 +12071,11 @@ else:
             "WebhookPullRequestReviewEditedPropPullRequestPropRequestedTeamsItems",
             "WebhookPullRequestReviewEditedPropPullRequestPropRequestedTeamsItemsPropParent",
         ),
-        ".group_1048": (
+        ".group_1055": (
             "WebhookPullRequestReviewRequestRemovedOneof0",
             "WebhookPullRequestReviewRequestRemovedOneof0PropRequestedReviewer",
         ),
-        ".group_1049": (
+        ".group_1056": (
             "WebhookPullRequestReviewRequestRemovedOneof0PropPullRequest",
             "WebhookPullRequestReviewRequestRemovedOneof0PropPullRequestPropAssignee",
             "WebhookPullRequestReviewRequestRemovedOneof0PropPullRequestPropAssigneesItems",
@@ -12027,12 +12113,12 @@ else:
             "WebhookPullRequestReviewRequestRemovedOneof0PropPullRequestPropRequestedTeamsItems",
             "WebhookPullRequestReviewRequestRemovedOneof0PropPullRequestPropRequestedTeamsItemsPropParent",
         ),
-        ".group_1050": (
+        ".group_1057": (
             "WebhookPullRequestReviewRequestRemovedOneof1",
             "WebhookPullRequestReviewRequestRemovedOneof1PropRequestedTeam",
             "WebhookPullRequestReviewRequestRemovedOneof1PropRequestedTeamPropParent",
         ),
-        ".group_1051": (
+        ".group_1058": (
             "WebhookPullRequestReviewRequestRemovedOneof1PropPullRequest",
             "WebhookPullRequestReviewRequestRemovedOneof1PropPullRequestPropAssignee",
             "WebhookPullRequestReviewRequestRemovedOneof1PropPullRequestPropAssigneesItems",
@@ -12070,11 +12156,11 @@ else:
             "WebhookPullRequestReviewRequestRemovedOneof1PropPullRequestPropRequestedTeamsItems",
             "WebhookPullRequestReviewRequestRemovedOneof1PropPullRequestPropRequestedTeamsItemsPropParent",
         ),
-        ".group_1052": (
+        ".group_1059": (
             "WebhookPullRequestReviewRequestedOneof0",
             "WebhookPullRequestReviewRequestedOneof0PropRequestedReviewer",
         ),
-        ".group_1053": (
+        ".group_1060": (
             "WebhookPullRequestReviewRequestedOneof0PropPullRequest",
             "WebhookPullRequestReviewRequestedOneof0PropPullRequestPropAssignee",
             "WebhookPullRequestReviewRequestedOneof0PropPullRequestPropAssigneesItems",
@@ -12112,12 +12198,12 @@ else:
             "WebhookPullRequestReviewRequestedOneof0PropPullRequestPropRequestedTeamsItems",
             "WebhookPullRequestReviewRequestedOneof0PropPullRequestPropRequestedTeamsItemsPropParent",
         ),
-        ".group_1054": (
+        ".group_1061": (
             "WebhookPullRequestReviewRequestedOneof1",
             "WebhookPullRequestReviewRequestedOneof1PropRequestedTeam",
             "WebhookPullRequestReviewRequestedOneof1PropRequestedTeamPropParent",
         ),
-        ".group_1055": (
+        ".group_1062": (
             "WebhookPullRequestReviewRequestedOneof1PropPullRequest",
             "WebhookPullRequestReviewRequestedOneof1PropPullRequestPropAssignee",
             "WebhookPullRequestReviewRequestedOneof1PropPullRequestPropAssigneesItems",
@@ -12155,8 +12241,8 @@ else:
             "WebhookPullRequestReviewRequestedOneof1PropPullRequestPropRequestedTeamsItems",
             "WebhookPullRequestReviewRequestedOneof1PropPullRequestPropRequestedTeamsItemsPropParent",
         ),
-        ".group_1056": ("WebhookPullRequestReviewSubmitted",),
-        ".group_1057": (
+        ".group_1063": ("WebhookPullRequestReviewSubmitted",),
+        ".group_1064": (
             "WebhookPullRequestReviewSubmittedPropPullRequest",
             "WebhookPullRequestReviewSubmittedPropPullRequestPropAssignee",
             "WebhookPullRequestReviewSubmittedPropPullRequestPropAssigneesItems",
@@ -12193,7 +12279,7 @@ else:
             "WebhookPullRequestReviewSubmittedPropPullRequestPropRequestedTeamsItems",
             "WebhookPullRequestReviewSubmittedPropPullRequestPropRequestedTeamsItemsPropParent",
         ),
-        ".group_1058": (
+        ".group_1065": (
             "WebhookPullRequestReviewThreadResolved",
             "WebhookPullRequestReviewThreadResolvedPropThread",
             "WebhookPullRequestReviewThreadResolvedPropThreadPropCommentsItems",
@@ -12204,7 +12290,7 @@ else:
             "WebhookPullRequestReviewThreadResolvedPropThreadPropCommentsItemsPropLinksPropPullRequest",
             "WebhookPullRequestReviewThreadResolvedPropThreadPropCommentsItemsPropLinksPropSelf",
         ),
-        ".group_1059": (
+        ".group_1066": (
             "WebhookPullRequestReviewThreadResolvedPropPullRequest",
             "WebhookPullRequestReviewThreadResolvedPropPullRequestPropAssignee",
             "WebhookPullRequestReviewThreadResolvedPropPullRequestPropAssigneesItems",
@@ -12241,7 +12327,7 @@ else:
             "WebhookPullRequestReviewThreadResolvedPropPullRequestPropRequestedTeamsItems",
             "WebhookPullRequestReviewThreadResolvedPropPullRequestPropRequestedTeamsItemsPropParent",
         ),
-        ".group_1060": (
+        ".group_1067": (
             "WebhookPullRequestReviewThreadUnresolved",
             "WebhookPullRequestReviewThreadUnresolvedPropThread",
             "WebhookPullRequestReviewThreadUnresolvedPropThreadPropCommentsItems",
@@ -12252,7 +12338,7 @@ else:
             "WebhookPullRequestReviewThreadUnresolvedPropThreadPropCommentsItemsPropLinksPropPullRequest",
             "WebhookPullRequestReviewThreadUnresolvedPropThreadPropCommentsItemsPropLinksPropSelf",
         ),
-        ".group_1061": (
+        ".group_1068": (
             "WebhookPullRequestReviewThreadUnresolvedPropPullRequest",
             "WebhookPullRequestReviewThreadUnresolvedPropPullRequestPropAssignee",
             "WebhookPullRequestReviewThreadUnresolvedPropPullRequestPropAssigneesItems",
@@ -12289,8 +12375,8 @@ else:
             "WebhookPullRequestReviewThreadUnresolvedPropPullRequestPropRequestedTeamsItems",
             "WebhookPullRequestReviewThreadUnresolvedPropPullRequestPropRequestedTeamsItemsPropParent",
         ),
-        ".group_1062": ("WebhookPullRequestStacked",),
-        ".group_1063": (
+        ".group_1069": ("WebhookPullRequestStacked",),
+        ".group_1070": (
             "WebhookPullRequestStackedPropPullRequest",
             "WebhookPullRequestStackedPropPullRequestPropAssignee",
             "WebhookPullRequestStackedPropPullRequestPropAssigneesItems",
@@ -12328,8 +12414,8 @@ else:
             "WebhookPullRequestStackedPropPullRequestPropRequestedTeamsItems",
             "WebhookPullRequestStackedPropPullRequestPropRequestedTeamsItemsPropParent",
         ),
-        ".group_1064": ("WebhookPullRequestSynchronize",),
-        ".group_1065": (
+        ".group_1071": ("WebhookPullRequestSynchronize",),
+        ".group_1072": (
             "WebhookPullRequestSynchronizePropPullRequest",
             "WebhookPullRequestSynchronizePropPullRequestPropAssignee",
             "WebhookPullRequestSynchronizePropPullRequestPropAssigneesItems",
@@ -12367,8 +12453,8 @@ else:
             "WebhookPullRequestSynchronizePropPullRequestPropRequestedTeamsItems",
             "WebhookPullRequestSynchronizePropPullRequestPropRequestedTeamsItemsPropParent",
         ),
-        ".group_1066": ("WebhookPullRequestUnassigned",),
-        ".group_1067": (
+        ".group_1073": ("WebhookPullRequestUnassigned",),
+        ".group_1074": (
             "WebhookPullRequestUnassignedPropPullRequest",
             "WebhookPullRequestUnassignedPropPullRequestPropAssignee",
             "WebhookPullRequestUnassignedPropPullRequestPropAssigneesItems",
@@ -12406,8 +12492,8 @@ else:
             "WebhookPullRequestUnassignedPropPullRequestPropRequestedTeamsItems",
             "WebhookPullRequestUnassignedPropPullRequestPropRequestedTeamsItemsPropParent",
         ),
-        ".group_1068": ("WebhookPullRequestUnlabeled",),
-        ".group_1069": (
+        ".group_1075": ("WebhookPullRequestUnlabeled",),
+        ".group_1076": (
             "WebhookPullRequestUnlabeledPropPullRequest",
             "WebhookPullRequestUnlabeledPropPullRequestPropAssignee",
             "WebhookPullRequestUnlabeledPropPullRequestPropAssigneesItems",
@@ -12445,8 +12531,8 @@ else:
             "WebhookPullRequestUnlabeledPropPullRequestPropRequestedTeamsItems",
             "WebhookPullRequestUnlabeledPropPullRequestPropRequestedTeamsItemsPropParent",
         ),
-        ".group_1070": ("WebhookPullRequestUnlocked",),
-        ".group_1071": (
+        ".group_1077": ("WebhookPullRequestUnlocked",),
+        ".group_1078": (
             "WebhookPullRequestUnlockedPropPullRequest",
             "WebhookPullRequestUnlockedPropPullRequestPropAssignee",
             "WebhookPullRequestUnlockedPropPullRequestPropAssigneesItems",
@@ -12484,7 +12570,7 @@ else:
             "WebhookPullRequestUnlockedPropPullRequestPropRequestedTeamsItems",
             "WebhookPullRequestUnlockedPropPullRequestPropRequestedTeamsItemsPropParent",
         ),
-        ".group_1072": (
+        ".group_1079": (
             "WebhookPush",
             "WebhookPushPropHeadCommit",
             "WebhookPushPropHeadCommitPropAuthor",
@@ -12499,13 +12585,13 @@ else:
             "WebhookPushPropRepositoryPropOwner",
             "WebhookPushPropRepositoryPropPermissions",
         ),
-        ".group_1073": ("WebhookRegistryPackagePublished",),
-        ".group_1074": (
+        ".group_1080": ("WebhookRegistryPackagePublished",),
+        ".group_1081": (
             "WebhookRegistryPackagePublishedPropRegistryPackage",
             "WebhookRegistryPackagePublishedPropRegistryPackagePropOwner",
             "WebhookRegistryPackagePublishedPropRegistryPackagePropRegistry",
         ),
-        ".group_1075": (
+        ".group_1082": (
             "WebhookRegistryPackagePublishedPropRegistryPackagePropPackageVersion",
             "WebhookRegistryPackagePublishedPropRegistryPackagePropPackageVersionPropAuthor",
             "WebhookRegistryPackagePublishedPropRegistryPackagePropPackageVersionPropBodyOneof1",
@@ -12536,13 +12622,13 @@ else:
             "WebhookRegistryPackagePublishedPropRegistryPackagePropPackageVersionPropRelease",
             "WebhookRegistryPackagePublishedPropRegistryPackagePropPackageVersionPropReleasePropAuthor",
         ),
-        ".group_1076": ("WebhookRegistryPackageUpdated",),
-        ".group_1077": (
+        ".group_1083": ("WebhookRegistryPackageUpdated",),
+        ".group_1084": (
             "WebhookRegistryPackageUpdatedPropRegistryPackage",
             "WebhookRegistryPackageUpdatedPropRegistryPackagePropOwner",
             "WebhookRegistryPackageUpdatedPropRegistryPackagePropRegistry",
         ),
-        ".group_1078": (
+        ".group_1085": (
             "WebhookRegistryPackageUpdatedPropRegistryPackagePropPackageVersion",
             "WebhookRegistryPackageUpdatedPropRegistryPackagePropPackageVersionPropAuthor",
             "WebhookRegistryPackageUpdatedPropRegistryPackagePropPackageVersionPropDockerMetadataItems",
@@ -12551,9 +12637,9 @@ else:
             "WebhookRegistryPackageUpdatedPropRegistryPackagePropPackageVersionPropRelease",
             "WebhookRegistryPackageUpdatedPropRegistryPackagePropPackageVersionPropReleasePropAuthor",
         ),
-        ".group_1079": ("WebhookReleaseCreated",),
-        ".group_1080": ("WebhookReleaseDeleted",),
-        ".group_1081": (
+        ".group_1086": ("WebhookReleaseCreated",),
+        ".group_1087": ("WebhookReleaseDeleted",),
+        ".group_1088": (
             "WebhookReleaseEdited",
             "WebhookReleaseEditedPropChanges",
             "WebhookReleaseEditedPropChangesPropBody",
@@ -12561,7 +12647,7 @@ else:
             "WebhookReleaseEditedPropChangesPropTagName",
             "WebhookReleaseEditedPropChangesPropMakeLatest",
         ),
-        ".group_1082": (
+        ".group_1089": (
             "WebhookReleasePrereleased",
             "WebhookReleasePrereleasedPropRelease",
             "WebhookReleasePrereleasedPropReleasePropAssetsItems",
@@ -12569,19 +12655,19 @@ else:
             "WebhookReleasePrereleasedPropReleasePropAuthor",
             "WebhookReleasePrereleasedPropReleasePropReactions",
         ),
-        ".group_1083": ("WebhookReleasePublished",),
-        ".group_1084": ("WebhookReleaseReleased",),
-        ".group_1085": ("WebhookReleaseUnpublished",),
-        ".group_1086": ("WebhookRepositoryAdvisoryPublished",),
-        ".group_1087": ("WebhookRepositoryAdvisoryReported",),
-        ".group_1088": ("WebhookRepositoryArchived",),
-        ".group_1089": ("WebhookRepositoryCreated",),
-        ".group_1090": ("WebhookRepositoryDeleted",),
-        ".group_1091": (
+        ".group_1090": ("WebhookReleasePublished",),
+        ".group_1091": ("WebhookReleaseReleased",),
+        ".group_1092": ("WebhookReleaseUnpublished",),
+        ".group_1093": ("WebhookRepositoryAdvisoryPublished",),
+        ".group_1094": ("WebhookRepositoryAdvisoryReported",),
+        ".group_1095": ("WebhookRepositoryArchived",),
+        ".group_1096": ("WebhookRepositoryCreated",),
+        ".group_1097": ("WebhookRepositoryDeleted",),
+        ".group_1098": (
             "WebhookRepositoryDispatchSample",
             "WebhookRepositoryDispatchSamplePropClientPayload",
         ),
-        ".group_1092": (
+        ".group_1099": (
             "WebhookRepositoryEdited",
             "WebhookRepositoryEditedPropChanges",
             "WebhookRepositoryEditedPropChangesPropDefaultBranch",
@@ -12589,25 +12675,25 @@ else:
             "WebhookRepositoryEditedPropChangesPropHomepage",
             "WebhookRepositoryEditedPropChangesPropTopics",
         ),
-        ".group_1093": ("WebhookRepositoryImport",),
-        ".group_1094": ("WebhookRepositoryPrivatized",),
-        ".group_1095": ("WebhookRepositoryPublicized",),
-        ".group_1096": (
+        ".group_1100": ("WebhookRepositoryImport",),
+        ".group_1101": ("WebhookRepositoryPrivatized",),
+        ".group_1102": ("WebhookRepositoryPublicized",),
+        ".group_1103": (
             "WebhookRepositoryRenamed",
             "WebhookRepositoryRenamedPropChanges",
             "WebhookRepositoryRenamedPropChangesPropRepository",
             "WebhookRepositoryRenamedPropChangesPropRepositoryPropName",
         ),
-        ".group_1097": ("WebhookRepositoryRulesetCreated",),
-        ".group_1098": ("WebhookRepositoryRulesetDeleted",),
-        ".group_1099": ("WebhookRepositoryRulesetEdited",),
-        ".group_1100": (
+        ".group_1104": ("WebhookRepositoryRulesetCreated",),
+        ".group_1105": ("WebhookRepositoryRulesetDeleted",),
+        ".group_1106": ("WebhookRepositoryRulesetEdited",),
+        ".group_1107": (
             "WebhookRepositoryRulesetEditedPropChanges",
             "WebhookRepositoryRulesetEditedPropChangesPropName",
             "WebhookRepositoryRulesetEditedPropChangesPropEnforcement",
         ),
-        ".group_1101": ("WebhookRepositoryRulesetEditedPropChangesPropConditions",),
-        ".group_1102": (
+        ".group_1108": ("WebhookRepositoryRulesetEditedPropChangesPropConditions",),
+        ".group_1109": (
             "WebhookRepositoryRulesetEditedPropChangesPropConditionsPropUpdatedItems",
             "WebhookRepositoryRulesetEditedPropChangesPropConditionsPropUpdatedItemsPropChanges",
             "WebhookRepositoryRulesetEditedPropChangesPropConditionsPropUpdatedItemsPropChangesPropConditionType",
@@ -12615,15 +12701,15 @@ else:
             "WebhookRepositoryRulesetEditedPropChangesPropConditionsPropUpdatedItemsPropChangesPropInclude",
             "WebhookRepositoryRulesetEditedPropChangesPropConditionsPropUpdatedItemsPropChangesPropExclude",
         ),
-        ".group_1103": ("WebhookRepositoryRulesetEditedPropChangesPropRules",),
-        ".group_1104": (
+        ".group_1110": ("WebhookRepositoryRulesetEditedPropChangesPropRules",),
+        ".group_1111": (
             "WebhookRepositoryRulesetEditedPropChangesPropRulesPropUpdatedItems",
             "WebhookRepositoryRulesetEditedPropChangesPropRulesPropUpdatedItemsPropChanges",
             "WebhookRepositoryRulesetEditedPropChangesPropRulesPropUpdatedItemsPropChangesPropConfiguration",
             "WebhookRepositoryRulesetEditedPropChangesPropRulesPropUpdatedItemsPropChangesPropRuleType",
             "WebhookRepositoryRulesetEditedPropChangesPropRulesPropUpdatedItemsPropChangesPropPattern",
         ),
-        ".group_1105": (
+        ".group_1112": (
             "WebhookRepositoryTransferred",
             "WebhookRepositoryTransferredPropChanges",
             "WebhookRepositoryTransferredPropChangesPropOwner",
@@ -12631,44 +12717,44 @@ else:
             "WebhookRepositoryTransferredPropChangesPropOwnerPropFromPropOrganization",
             "WebhookRepositoryTransferredPropChangesPropOwnerPropFromPropUser",
         ),
-        ".group_1106": ("WebhookRepositoryUnarchived",),
-        ".group_1107": ("WebhookRepositoryVulnerabilityAlertCreate",),
-        ".group_1108": (
+        ".group_1113": ("WebhookRepositoryUnarchived",),
+        ".group_1114": ("WebhookRepositoryVulnerabilityAlertCreate",),
+        ".group_1115": (
             "WebhookRepositoryVulnerabilityAlertDismiss",
             "WebhookRepositoryVulnerabilityAlertDismissPropAlert",
             "WebhookRepositoryVulnerabilityAlertDismissPropAlertPropDismisser",
         ),
-        ".group_1109": ("WebhookRepositoryVulnerabilityAlertReopen",),
-        ".group_1110": (
+        ".group_1116": ("WebhookRepositoryVulnerabilityAlertReopen",),
+        ".group_1117": (
             "WebhookRepositoryVulnerabilityAlertResolve",
             "WebhookRepositoryVulnerabilityAlertResolvePropAlert",
             "WebhookRepositoryVulnerabilityAlertResolvePropAlertPropDismisser",
         ),
-        ".group_1111": ("WebhookSecretScanningAlertAssigned",),
-        ".group_1112": ("WebhookSecretScanningAlertCreated",),
-        ".group_1113": ("WebhookSecretScanningAlertLocationCreated",),
-        ".group_1114": ("WebhookSecretScanningAlertLocationCreatedFormEncoded",),
-        ".group_1115": ("WebhookSecretScanningAlertMetadataCreated",),
-        ".group_1116": ("WebhookSecretScanningAlertMetadataRemoved",),
-        ".group_1117": ("WebhookSecretScanningAlertPubliclyLeaked",),
-        ".group_1118": ("WebhookSecretScanningAlertReopened",),
-        ".group_1119": ("WebhookSecretScanningAlertResolved",),
-        ".group_1120": ("WebhookSecretScanningAlertUnassigned",),
-        ".group_1121": ("WebhookSecretScanningAlertValidated",),
-        ".group_1122": (
+        ".group_1118": ("WebhookSecretScanningAlertAssigned",),
+        ".group_1119": ("WebhookSecretScanningAlertCreated",),
+        ".group_1120": ("WebhookSecretScanningAlertLocationCreated",),
+        ".group_1121": ("WebhookSecretScanningAlertLocationCreatedFormEncoded",),
+        ".group_1122": ("WebhookSecretScanningAlertMetadataCreated",),
+        ".group_1123": ("WebhookSecretScanningAlertMetadataRemoved",),
+        ".group_1124": ("WebhookSecretScanningAlertPubliclyLeaked",),
+        ".group_1125": ("WebhookSecretScanningAlertReopened",),
+        ".group_1126": ("WebhookSecretScanningAlertResolved",),
+        ".group_1127": ("WebhookSecretScanningAlertUnassigned",),
+        ".group_1128": ("WebhookSecretScanningAlertValidated",),
+        ".group_1129": (
             "WebhookSecretScanningCustomPatternBulkDryRunCompleted",
             "SecretScanningCustomPatternBulkDryRunStatus",
             "SecretScanningCustomPatternDryRunResult",
         ),
-        ".group_1123": ("WebhookSecretScanningPublicMonitoringAlertCreated",),
-        ".group_1124": ("WebhookSecretScanningPublicMonitoringAlertDismissed",),
-        ".group_1125": ("WebhookSecretScanningPublicMonitoringAlertReopened",),
-        ".group_1126": ("WebhookSecretScanningPublicMonitoringAlertValidated",),
-        ".group_1127": ("WebhookSecretScanningScanCompleted",),
-        ".group_1128": ("WebhookSecurityAdvisoryPublished",),
-        ".group_1129": ("WebhookSecurityAdvisoryUpdated",),
-        ".group_1130": ("WebhookSecurityAdvisoryWithdrawn",),
-        ".group_1131": (
+        ".group_1130": ("WebhookSecretScanningPublicMonitoringAlertCreated",),
+        ".group_1131": ("WebhookSecretScanningPublicMonitoringAlertDismissed",),
+        ".group_1132": ("WebhookSecretScanningPublicMonitoringAlertReopened",),
+        ".group_1133": ("WebhookSecretScanningPublicMonitoringAlertValidated",),
+        ".group_1134": ("WebhookSecretScanningScanCompleted",),
+        ".group_1135": ("WebhookSecurityAdvisoryPublished",),
+        ".group_1136": ("WebhookSecurityAdvisoryUpdated",),
+        ".group_1137": ("WebhookSecurityAdvisoryWithdrawn",),
+        ".group_1138": (
             "WebhookSecurityAdvisoryWithdrawnPropSecurityAdvisory",
             "WebhookSecurityAdvisoryWithdrawnPropSecurityAdvisoryPropCvss",
             "WebhookSecurityAdvisoryWithdrawnPropSecurityAdvisoryPropCwesItems",
@@ -12678,22 +12764,22 @@ else:
             "WebhookSecurityAdvisoryWithdrawnPropSecurityAdvisoryPropVulnerabilitiesItemsPropFirstPatchedVersion",
             "WebhookSecurityAdvisoryWithdrawnPropSecurityAdvisoryPropVulnerabilitiesItemsPropPackage",
         ),
-        ".group_1132": ("WebhookSecurityAndAnalysis",),
-        ".group_1133": ("WebhookSecurityAndAnalysisPropChanges",),
-        ".group_1134": ("WebhookSecurityAndAnalysisPropChangesPropFrom",),
-        ".group_1135": ("WebhookSponsorshipCancelled",),
-        ".group_1136": ("WebhookSponsorshipCreated",),
-        ".group_1137": (
+        ".group_1139": ("WebhookSecurityAndAnalysis",),
+        ".group_1140": ("WebhookSecurityAndAnalysisPropChanges",),
+        ".group_1141": ("WebhookSecurityAndAnalysisPropChangesPropFrom",),
+        ".group_1142": ("WebhookSponsorshipCancelled",),
+        ".group_1143": ("WebhookSponsorshipCreated",),
+        ".group_1144": (
             "WebhookSponsorshipEdited",
             "WebhookSponsorshipEditedPropChanges",
             "WebhookSponsorshipEditedPropChangesPropPrivacyLevel",
         ),
-        ".group_1138": ("WebhookSponsorshipPendingCancellation",),
-        ".group_1139": ("WebhookSponsorshipPendingTierChange",),
-        ".group_1140": ("WebhookSponsorshipTierChanged",),
-        ".group_1141": ("WebhookStarCreated",),
-        ".group_1142": ("WebhookStarDeleted",),
-        ".group_1143": (
+        ".group_1145": ("WebhookSponsorshipPendingCancellation",),
+        ".group_1146": ("WebhookSponsorshipPendingTierChange",),
+        ".group_1147": ("WebhookSponsorshipTierChanged",),
+        ".group_1148": ("WebhookStarCreated",),
+        ".group_1149": ("WebhookStarDeleted",),
+        ".group_1150": (
             "WebhookStatus",
             "WebhookStatusPropBranchesItems",
             "WebhookStatusPropBranchesItemsPropCommit",
@@ -12707,16 +12793,16 @@ else:
             "WebhookStatusPropCommitPropCommitPropTree",
             "WebhookStatusPropCommitPropCommitPropVerification",
         ),
-        ".group_1144": ("WebhookStatusPropCommitPropCommitPropAuthorAllof0",),
-        ".group_1145": ("WebhookStatusPropCommitPropCommitPropAuthorAllof1",),
-        ".group_1146": ("WebhookStatusPropCommitPropCommitPropCommitterAllof0",),
-        ".group_1147": ("WebhookStatusPropCommitPropCommitPropCommitterAllof1",),
-        ".group_1148": ("WebhookSubIssuesParentIssueAdded",),
-        ".group_1149": ("WebhookSubIssuesParentIssueRemoved",),
-        ".group_1150": ("WebhookSubIssuesSubIssueAdded",),
-        ".group_1151": ("WebhookSubIssuesSubIssueRemoved",),
-        ".group_1152": ("WebhookTeamAdd",),
-        ".group_1153": (
+        ".group_1151": ("WebhookStatusPropCommitPropCommitPropAuthorAllof0",),
+        ".group_1152": ("WebhookStatusPropCommitPropCommitPropAuthorAllof1",),
+        ".group_1153": ("WebhookStatusPropCommitPropCommitPropCommitterAllof0",),
+        ".group_1154": ("WebhookStatusPropCommitPropCommitPropCommitterAllof1",),
+        ".group_1155": ("WebhookSubIssuesParentIssueAdded",),
+        ".group_1156": ("WebhookSubIssuesParentIssueRemoved",),
+        ".group_1157": ("WebhookSubIssuesSubIssueAdded",),
+        ".group_1158": ("WebhookSubIssuesSubIssueRemoved",),
+        ".group_1159": ("WebhookTeamAdd",),
+        ".group_1160": (
             "WebhookTeamAddedToRepository",
             "WebhookTeamAddedToRepositoryPropRepository",
             "WebhookTeamAddedToRepositoryPropRepositoryPropCustomProperties",
@@ -12724,7 +12810,7 @@ else:
             "WebhookTeamAddedToRepositoryPropRepositoryPropOwner",
             "WebhookTeamAddedToRepositoryPropRepositoryPropPermissions",
         ),
-        ".group_1154": (
+        ".group_1161": (
             "WebhookTeamCreated",
             "WebhookTeamCreatedPropRepository",
             "WebhookTeamCreatedPropRepositoryPropCustomProperties",
@@ -12732,7 +12818,7 @@ else:
             "WebhookTeamCreatedPropRepositoryPropOwner",
             "WebhookTeamCreatedPropRepositoryPropPermissions",
         ),
-        ".group_1155": (
+        ".group_1162": (
             "WebhookTeamDeleted",
             "WebhookTeamDeletedPropRepository",
             "WebhookTeamDeletedPropRepositoryPropCustomProperties",
@@ -12740,7 +12826,7 @@ else:
             "WebhookTeamDeletedPropRepositoryPropOwner",
             "WebhookTeamDeletedPropRepositoryPropPermissions",
         ),
-        ".group_1156": (
+        ".group_1163": (
             "WebhookTeamEdited",
             "WebhookTeamEditedPropRepository",
             "WebhookTeamEditedPropRepositoryPropCustomProperties",
@@ -12756,7 +12842,7 @@ else:
             "WebhookTeamEditedPropChangesPropRepositoryPropPermissions",
             "WebhookTeamEditedPropChangesPropRepositoryPropPermissionsPropFrom",
         ),
-        ".group_1157": (
+        ".group_1164": (
             "WebhookTeamRemovedFromRepository",
             "WebhookTeamRemovedFromRepositoryPropRepository",
             "WebhookTeamRemovedFromRepositoryPropRepositoryPropCustomProperties",
@@ -12764,48 +12850,48 @@ else:
             "WebhookTeamRemovedFromRepositoryPropRepositoryPropOwner",
             "WebhookTeamRemovedFromRepositoryPropRepositoryPropPermissions",
         ),
-        ".group_1158": ("WebhookWatchStarted",),
-        ".group_1159": (
+        ".group_1165": ("WebhookWatchStarted",),
+        ".group_1166": (
             "WebhookWorkflowDispatch",
             "WebhookWorkflowDispatchPropInputs",
         ),
-        ".group_1160": (
+        ".group_1167": (
             "WebhookWorkflowJobCompleted",
             "WebhookWorkflowJobCompletedPropWorkflowJob",
             "WebhookWorkflowJobCompletedPropWorkflowJobMergedSteps",
         ),
-        ".group_1161": (
+        ".group_1168": (
             "WebhookWorkflowJobCompletedPropWorkflowJobAllof0",
             "WebhookWorkflowJobCompletedPropWorkflowJobAllof0PropStepsItems",
         ),
-        ".group_1162": (
+        ".group_1169": (
             "WebhookWorkflowJobCompletedPropWorkflowJobAllof1",
             "WebhookWorkflowJobCompletedPropWorkflowJobAllof1PropStepsItems",
         ),
-        ".group_1163": (
+        ".group_1170": (
             "WebhookWorkflowJobInProgress",
             "WebhookWorkflowJobInProgressPropWorkflowJob",
             "WebhookWorkflowJobInProgressPropWorkflowJobMergedSteps",
         ),
-        ".group_1164": (
+        ".group_1171": (
             "WebhookWorkflowJobInProgressPropWorkflowJobAllof0",
             "WebhookWorkflowJobInProgressPropWorkflowJobAllof0PropStepsItems",
         ),
-        ".group_1165": (
+        ".group_1172": (
             "WebhookWorkflowJobInProgressPropWorkflowJobAllof1",
             "WebhookWorkflowJobInProgressPropWorkflowJobAllof1PropStepsItems",
         ),
-        ".group_1166": (
+        ".group_1173": (
             "WebhookWorkflowJobQueued",
             "WebhookWorkflowJobQueuedPropWorkflowJob",
             "WebhookWorkflowJobQueuedPropWorkflowJobPropStepsItems",
         ),
-        ".group_1167": (
+        ".group_1174": (
             "WebhookWorkflowJobWaiting",
             "WebhookWorkflowJobWaitingPropWorkflowJob",
             "WebhookWorkflowJobWaitingPropWorkflowJobPropStepsItems",
         ),
-        ".group_1168": (
+        ".group_1175": (
             "WebhookWorkflowRunCompleted",
             "WebhookWorkflowRunCompletedPropWorkflowRun",
             "WebhookWorkflowRunCompletedPropWorkflowRunPropActor",
@@ -12824,7 +12910,7 @@ else:
             "WebhookWorkflowRunCompletedPropWorkflowRunPropPullRequestsItemsPropHead",
             "WebhookWorkflowRunCompletedPropWorkflowRunPropPullRequestsItemsPropHeadPropRepo",
         ),
-        ".group_1169": (
+        ".group_1176": (
             "WebhookWorkflowRunInProgress",
             "WebhookWorkflowRunInProgressPropWorkflowRun",
             "WebhookWorkflowRunInProgressPropWorkflowRunPropActor",
@@ -12843,7 +12929,7 @@ else:
             "WebhookWorkflowRunInProgressPropWorkflowRunPropPullRequestsItemsPropHead",
             "WebhookWorkflowRunInProgressPropWorkflowRunPropPullRequestsItemsPropHeadPropRepo",
         ),
-        ".group_1170": (
+        ".group_1177": (
             "WebhookWorkflowRunRequested",
             "WebhookWorkflowRunRequestedPropWorkflowRun",
             "WebhookWorkflowRunRequestedPropWorkflowRunPropActor",
@@ -12862,7 +12948,7 @@ else:
             "WebhookWorkflowRunRequestedPropWorkflowRunPropPullRequestsItemsPropHead",
             "WebhookWorkflowRunRequestedPropWorkflowRunPropPullRequestsItemsPropHeadPropRepo",
         ),
-        ".group_1171": (
+        ".group_1178": (
             "AgentsAutomationsGetResponse200Items",
             "AgentsAutomationsGetResponse200ItemsPropRepository",
             "AgentsAutomationsGetResponse200ItemsPropCreatedBy",
@@ -12901,199 +12987,199 @@ else:
             "AgentsAutomationsGetResponse200ItemsPropTriggersPropSecretScanningAlert",
             "AgentsAutomationsGetResponse200ItemsPropTriggersPropDependabotAlert",
         ),
-        ".group_1172": (
+        ".group_1179": (
             "AgentsAutomationsGetResponse400",
             "AgentsAutomationsGetResponse400PropErrorsItems",
         ),
-        ".group_1173": (
+        ".group_1180": (
             "AgentsAutomationsGetResponse401",
             "AgentsAutomationsGetResponse401PropErrorsItems",
         ),
-        ".group_1174": (
+        ".group_1181": (
             "AgentsReposOwnerRepoAutomationTagsGetResponse200",
             "AgentsReposOwnerRepoAutomationTagsGetResponse200PropTagsItems",
         ),
-        ".group_1175": (
+        ".group_1182": (
             "AgentsReposOwnerRepoAutomationTagsGetResponse400",
             "AgentsReposOwnerRepoAutomationTagsGetResponse400PropErrorsItems",
         ),
-        ".group_1176": (
+        ".group_1183": (
             "AgentsReposOwnerRepoAutomationTagsGetResponse401",
             "AgentsReposOwnerRepoAutomationTagsGetResponse401PropErrorsItems",
         ),
-        ".group_1177": (
+        ".group_1184": (
             "AgentsReposOwnerRepoAutomationTagsGetResponse403",
             "AgentsReposOwnerRepoAutomationTagsGetResponse403PropErrorsItems",
         ),
-        ".group_1178": (
+        ".group_1185": (
             "AgentsReposOwnerRepoAutomationTagsGetResponse404",
             "AgentsReposOwnerRepoAutomationTagsGetResponse404PropErrorsItems",
         ),
-        ".group_1179": (
+        ".group_1186": (
             "AgentsReposOwnerRepoAutomationTagsGetResponse408",
             "AgentsReposOwnerRepoAutomationTagsGetResponse408PropErrorsItems",
         ),
-        ".group_1180": (
+        ".group_1187": (
             "AgentsReposOwnerRepoAutomationTagsGetResponse422",
             "AgentsReposOwnerRepoAutomationTagsGetResponse422PropErrorsItems",
         ),
-        ".group_1181": (
+        ".group_1188": (
             "AgentsReposOwnerRepoAutomationTagsGetResponse429",
             "AgentsReposOwnerRepoAutomationTagsGetResponse429PropErrorsItems",
         ),
-        ".group_1182": (
+        ".group_1189": (
             "AgentsReposOwnerRepoAutomationTagsGetResponse503",
             "AgentsReposOwnerRepoAutomationTagsGetResponse503PropErrorsItems",
         ),
-        ".group_1183": ("AgentsReposOwnerRepoAutomationTagsPostBody",),
-        ".group_1184": ("AgentsReposOwnerRepoAutomationTagsPostResponse201",),
-        ".group_1185": (
+        ".group_1190": ("AgentsReposOwnerRepoAutomationTagsPostBody",),
+        ".group_1191": ("AgentsReposOwnerRepoAutomationTagsPostResponse201",),
+        ".group_1192": (
             "AgentsReposOwnerRepoAutomationTagsPostResponse400",
             "AgentsReposOwnerRepoAutomationTagsPostResponse400PropErrorsItems",
         ),
-        ".group_1186": (
+        ".group_1193": (
             "AgentsReposOwnerRepoAutomationTagsPostResponse401",
             "AgentsReposOwnerRepoAutomationTagsPostResponse401PropErrorsItems",
         ),
-        ".group_1187": (
+        ".group_1194": (
             "AgentsReposOwnerRepoAutomationTagsPostResponse403",
             "AgentsReposOwnerRepoAutomationTagsPostResponse403PropErrorsItems",
         ),
-        ".group_1188": (
+        ".group_1195": (
             "AgentsReposOwnerRepoAutomationTagsPostResponse404",
             "AgentsReposOwnerRepoAutomationTagsPostResponse404PropErrorsItems",
         ),
-        ".group_1189": (
+        ".group_1196": (
             "AgentsReposOwnerRepoAutomationTagsPostResponse408",
             "AgentsReposOwnerRepoAutomationTagsPostResponse408PropErrorsItems",
         ),
-        ".group_1190": ("AgentsReposOwnerRepoAutomationTagsPostResponse409",),
-        ".group_1191": (
+        ".group_1197": ("AgentsReposOwnerRepoAutomationTagsPostResponse409",),
+        ".group_1198": (
             "AgentsReposOwnerRepoAutomationTagsPostResponse422",
             "AgentsReposOwnerRepoAutomationTagsPostResponse422PropErrorsItems",
         ),
-        ".group_1192": (
+        ".group_1199": (
             "AgentsReposOwnerRepoAutomationTagsPostResponse429",
             "AgentsReposOwnerRepoAutomationTagsPostResponse429PropErrorsItems",
         ),
-        ".group_1193": (
+        ".group_1200": (
             "AgentsReposOwnerRepoAutomationTagsPostResponse500",
             "AgentsReposOwnerRepoAutomationTagsPostResponse500PropErrorsItems",
         ),
-        ".group_1194": (
+        ".group_1201": (
             "AgentsReposOwnerRepoAutomationTagsPostResponse503",
             "AgentsReposOwnerRepoAutomationTagsPostResponse503PropErrorsItems",
         ),
-        ".group_1195": ("AgentsReposOwnerRepoAutomationTagsTagIdGetResponse200",),
-        ".group_1196": (
+        ".group_1202": ("AgentsReposOwnerRepoAutomationTagsTagIdGetResponse200",),
+        ".group_1203": (
             "AgentsReposOwnerRepoAutomationTagsTagIdGetResponse400",
             "AgentsReposOwnerRepoAutomationTagsTagIdGetResponse400PropErrorsItems",
         ),
-        ".group_1197": (
+        ".group_1204": (
             "AgentsReposOwnerRepoAutomationTagsTagIdGetResponse401",
             "AgentsReposOwnerRepoAutomationTagsTagIdGetResponse401PropErrorsItems",
         ),
-        ".group_1198": (
+        ".group_1205": (
             "AgentsReposOwnerRepoAutomationTagsTagIdGetResponse403",
             "AgentsReposOwnerRepoAutomationTagsTagIdGetResponse403PropErrorsItems",
         ),
-        ".group_1199": (
+        ".group_1206": (
             "AgentsReposOwnerRepoAutomationTagsTagIdGetResponse404",
             "AgentsReposOwnerRepoAutomationTagsTagIdGetResponse404PropErrorsItems",
         ),
-        ".group_1200": (
+        ".group_1207": (
             "AgentsReposOwnerRepoAutomationTagsTagIdGetResponse408",
             "AgentsReposOwnerRepoAutomationTagsTagIdGetResponse408PropErrorsItems",
         ),
-        ".group_1201": (
+        ".group_1208": (
             "AgentsReposOwnerRepoAutomationTagsTagIdGetResponse422",
             "AgentsReposOwnerRepoAutomationTagsTagIdGetResponse422PropErrorsItems",
         ),
-        ".group_1202": (
+        ".group_1209": (
             "AgentsReposOwnerRepoAutomationTagsTagIdGetResponse429",
             "AgentsReposOwnerRepoAutomationTagsTagIdGetResponse429PropErrorsItems",
         ),
-        ".group_1203": (
+        ".group_1210": (
             "AgentsReposOwnerRepoAutomationTagsTagIdGetResponse503",
             "AgentsReposOwnerRepoAutomationTagsTagIdGetResponse503PropErrorsItems",
         ),
-        ".group_1204": (
+        ".group_1211": (
             "AgentsReposOwnerRepoAutomationTagsTagIdDeleteResponse400",
             "AgentsReposOwnerRepoAutomationTagsTagIdDeleteResponse400PropErrorsItems",
         ),
-        ".group_1205": (
+        ".group_1212": (
             "AgentsReposOwnerRepoAutomationTagsTagIdDeleteResponse401",
             "AgentsReposOwnerRepoAutomationTagsTagIdDeleteResponse401PropErrorsItems",
         ),
-        ".group_1206": (
+        ".group_1213": (
             "AgentsReposOwnerRepoAutomationTagsTagIdDeleteResponse403",
             "AgentsReposOwnerRepoAutomationTagsTagIdDeleteResponse403PropErrorsItems",
         ),
-        ".group_1207": (
+        ".group_1214": (
             "AgentsReposOwnerRepoAutomationTagsTagIdDeleteResponse404",
             "AgentsReposOwnerRepoAutomationTagsTagIdDeleteResponse404PropErrorsItems",
         ),
-        ".group_1208": (
+        ".group_1215": (
             "AgentsReposOwnerRepoAutomationTagsTagIdDeleteResponse408",
             "AgentsReposOwnerRepoAutomationTagsTagIdDeleteResponse408PropErrorsItems",
         ),
-        ".group_1209": ("AgentsReposOwnerRepoAutomationTagsTagIdDeleteResponse409",),
-        ".group_1210": (
+        ".group_1216": ("AgentsReposOwnerRepoAutomationTagsTagIdDeleteResponse409",),
+        ".group_1217": (
             "AgentsReposOwnerRepoAutomationTagsTagIdDeleteResponse422",
             "AgentsReposOwnerRepoAutomationTagsTagIdDeleteResponse422PropErrorsItems",
         ),
-        ".group_1211": (
+        ".group_1218": (
             "AgentsReposOwnerRepoAutomationTagsTagIdDeleteResponse429",
             "AgentsReposOwnerRepoAutomationTagsTagIdDeleteResponse429PropErrorsItems",
         ),
-        ".group_1212": (
+        ".group_1219": (
             "AgentsReposOwnerRepoAutomationTagsTagIdDeleteResponse500",
             "AgentsReposOwnerRepoAutomationTagsTagIdDeleteResponse500PropErrorsItems",
         ),
-        ".group_1213": (
+        ".group_1220": (
             "AgentsReposOwnerRepoAutomationTagsTagIdDeleteResponse503",
             "AgentsReposOwnerRepoAutomationTagsTagIdDeleteResponse503PropErrorsItems",
         ),
-        ".group_1214": ("AgentsReposOwnerRepoAutomationTagsTagIdPatchBody",),
-        ".group_1215": ("AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse200",),
-        ".group_1216": (
+        ".group_1221": ("AgentsReposOwnerRepoAutomationTagsTagIdPatchBody",),
+        ".group_1222": ("AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse200",),
+        ".group_1223": (
             "AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse400",
             "AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse400PropErrorsItems",
         ),
-        ".group_1217": (
+        ".group_1224": (
             "AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse401",
             "AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse401PropErrorsItems",
         ),
-        ".group_1218": (
+        ".group_1225": (
             "AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse403",
             "AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse403PropErrorsItems",
         ),
-        ".group_1219": (
+        ".group_1226": (
             "AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse404",
             "AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse404PropErrorsItems",
         ),
-        ".group_1220": (
+        ".group_1227": (
             "AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse408",
             "AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse408PropErrorsItems",
         ),
-        ".group_1221": ("AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse409",),
-        ".group_1222": (
+        ".group_1228": ("AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse409",),
+        ".group_1229": (
             "AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse422",
             "AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse422PropErrorsItems",
         ),
-        ".group_1223": (
+        ".group_1230": (
             "AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse429",
             "AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse429PropErrorsItems",
         ),
-        ".group_1224": (
+        ".group_1231": (
             "AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse500",
             "AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse500PropErrorsItems",
         ),
-        ".group_1225": (
+        ".group_1232": (
             "AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse503",
             "AgentsReposOwnerRepoAutomationTagsTagIdPatchResponse503PropErrorsItems",
         ),
-        ".group_1226": (
+        ".group_1233": (
             "AgentsReposOwnerRepoAutomationsGetResponse200",
             "AgentsReposOwnerRepoAutomationsGetResponse200PropAutomationsItems",
             "AgentsReposOwnerRepoAutomationsGetResponse200PropAutomationsItemsPropCreatedBy",
@@ -13132,39 +13218,39 @@ else:
             "AgentsReposOwnerRepoAutomationsGetResponse200PropAutomationsItemsPropTriggersPropSecretScanningAlert",
             "AgentsReposOwnerRepoAutomationsGetResponse200PropAutomationsItemsPropTriggersPropDependabotAlert",
         ),
-        ".group_1227": (
+        ".group_1234": (
             "AgentsReposOwnerRepoAutomationsGetResponse400",
             "AgentsReposOwnerRepoAutomationsGetResponse400PropErrorsItems",
         ),
-        ".group_1228": (
+        ".group_1235": (
             "AgentsReposOwnerRepoAutomationsGetResponse401",
             "AgentsReposOwnerRepoAutomationsGetResponse401PropErrorsItems",
         ),
-        ".group_1229": (
+        ".group_1236": (
             "AgentsReposOwnerRepoAutomationsGetResponse403",
             "AgentsReposOwnerRepoAutomationsGetResponse403PropErrorsItems",
         ),
-        ".group_1230": (
+        ".group_1237": (
             "AgentsReposOwnerRepoAutomationsGetResponse404",
             "AgentsReposOwnerRepoAutomationsGetResponse404PropErrorsItems",
         ),
-        ".group_1231": (
+        ".group_1238": (
             "AgentsReposOwnerRepoAutomationsGetResponse408",
             "AgentsReposOwnerRepoAutomationsGetResponse408PropErrorsItems",
         ),
-        ".group_1232": (
+        ".group_1239": (
             "AgentsReposOwnerRepoAutomationsGetResponse422",
             "AgentsReposOwnerRepoAutomationsGetResponse422PropErrorsItems",
         ),
-        ".group_1233": (
+        ".group_1240": (
             "AgentsReposOwnerRepoAutomationsGetResponse429",
             "AgentsReposOwnerRepoAutomationsGetResponse429PropErrorsItems",
         ),
-        ".group_1234": (
+        ".group_1241": (
             "AgentsReposOwnerRepoAutomationsGetResponse503",
             "AgentsReposOwnerRepoAutomationsGetResponse503PropErrorsItems",
         ),
-        ".group_1235": (
+        ".group_1242": (
             "AgentsReposOwnerRepoAutomationsPostBody",
             "AgentsReposOwnerRepoAutomationsPostBodyPropTriggers",
             "AgentsReposOwnerRepoAutomationsPostBodyPropTriggersPropInterval",
@@ -13201,7 +13287,7 @@ else:
             "AgentsReposOwnerRepoAutomationsPostBodyPropTriggersPropSecretScanningAlert",
             "AgentsReposOwnerRepoAutomationsPostBodyPropTriggersPropDependabotAlert",
         ),
-        ".group_1236": (
+        ".group_1243": (
             "AgentsReposOwnerRepoAutomationsPostResponse201",
             "AgentsReposOwnerRepoAutomationsPostResponse201PropCreatedBy",
             "AgentsReposOwnerRepoAutomationsPostResponse201PropTriggers",
@@ -13239,42 +13325,42 @@ else:
             "AgentsReposOwnerRepoAutomationsPostResponse201PropTriggersPropSecretScanningAlert",
             "AgentsReposOwnerRepoAutomationsPostResponse201PropTriggersPropDependabotAlert",
         ),
-        ".group_1237": (
+        ".group_1244": (
             "AgentsReposOwnerRepoAutomationsPostResponse400",
             "AgentsReposOwnerRepoAutomationsPostResponse400PropErrorsItems",
         ),
-        ".group_1238": (
+        ".group_1245": (
             "AgentsReposOwnerRepoAutomationsPostResponse401",
             "AgentsReposOwnerRepoAutomationsPostResponse401PropErrorsItems",
         ),
-        ".group_1239": (
+        ".group_1246": (
             "AgentsReposOwnerRepoAutomationsPostResponse403",
             "AgentsReposOwnerRepoAutomationsPostResponse403PropErrorsItems",
         ),
-        ".group_1240": (
+        ".group_1247": (
             "AgentsReposOwnerRepoAutomationsPostResponse404",
             "AgentsReposOwnerRepoAutomationsPostResponse404PropErrorsItems",
         ),
-        ".group_1241": (
+        ".group_1248": (
             "AgentsReposOwnerRepoAutomationsPostResponse422",
             "AgentsReposOwnerRepoAutomationsPostResponse422PropErrorsItems",
         ),
-        ".group_1242": (
+        ".group_1249": (
             "AgentsReposOwnerRepoAutomationsAvailableToolsGetResponse200",
             "AgentsReposOwnerRepoAutomationsAvailableToolsGetResponse200PropToolGroupsItems",
             "AgentsReposOwnerRepoAutomationsAvailableToolsGetResponse200PropToolGroupsItemsPropToolsItems",
             "AgentsReposOwnerRepoAutomationsAvailableToolsGetResponse200PropMcpServersItems",
             "AgentsReposOwnerRepoAutomationsAvailableToolsGetResponse200PropMcpServersItemsPropToolsItems",
         ),
-        ".group_1243": (
+        ".group_1250": (
             "AgentsReposOwnerRepoAutomationsAvailableToolsGetResponse401",
             "AgentsReposOwnerRepoAutomationsAvailableToolsGetResponse401PropErrorsItems",
         ),
-        ".group_1244": (
+        ".group_1251": (
             "AgentsReposOwnerRepoAutomationsAvailableToolsGetResponse404",
             "AgentsReposOwnerRepoAutomationsAvailableToolsGetResponse404PropErrorsItems",
         ),
-        ".group_1245": (
+        ".group_1252": (
             "AgentsReposOwnerRepoAutomationsAvailableTriggersGetResponse200Items",
             "AgentsReposOwnerRepoAutomationsAvailableTriggersGetResponse200ItemsPropFieldsItems",
             "AgentsReposOwnerRepoAutomationsAvailableTriggersGetResponse200ItemsPropFieldsItemsPropSchemaOneof0",
@@ -13282,28 +13368,28 @@ else:
             "AgentsReposOwnerRepoAutomationsAvailableTriggersGetResponse200ItemsPropFieldsItemsPropSchemaOneof1",
             "AgentsReposOwnerRepoAutomationsAvailableTriggersGetResponse200ItemsPropFieldsItemsPropSchemaOneof1PropItems",
         ),
-        ".group_1246": (
+        ".group_1253": (
             "AgentsReposOwnerRepoAutomationsAvailableTriggersGetResponse401",
             "AgentsReposOwnerRepoAutomationsAvailableTriggersGetResponse401PropErrorsItems",
         ),
-        ".group_1247": (
+        ".group_1254": (
             "AgentsReposOwnerRepoAutomationsAvailableTriggersGetResponse404",
             "AgentsReposOwnerRepoAutomationsAvailableTriggersGetResponse404PropErrorsItems",
         ),
-        ".group_1248": ("AgentsReposOwnerRepoAutomationsConfigurationGetResponse200",),
-        ".group_1249": (
+        ".group_1255": ("AgentsReposOwnerRepoAutomationsConfigurationGetResponse200",),
+        ".group_1256": (
             "AgentsReposOwnerRepoAutomationsConfigurationGetResponse401",
             "AgentsReposOwnerRepoAutomationsConfigurationGetResponse401PropErrorsItems",
         ),
-        ".group_1250": (
+        ".group_1257": (
             "AgentsReposOwnerRepoAutomationsConfigurationGetResponse404",
             "AgentsReposOwnerRepoAutomationsConfigurationGetResponse404PropErrorsItems",
         ),
-        ".group_1251": (
+        ".group_1258": (
             "AgentsReposOwnerRepoAutomationsConfigurationGetResponse503",
             "AgentsReposOwnerRepoAutomationsConfigurationGetResponse503PropErrorsItems",
         ),
-        ".group_1252": (
+        ".group_1259": (
             "AgentsReposOwnerRepoAutomationsAutomationIdGetResponse200",
             "AgentsReposOwnerRepoAutomationsAutomationIdGetResponse200PropCreatedBy",
             "AgentsReposOwnerRepoAutomationsAutomationIdGetResponse200PropTriggers",
@@ -13341,55 +13427,55 @@ else:
             "AgentsReposOwnerRepoAutomationsAutomationIdGetResponse200PropTriggersPropSecretScanningAlert",
             "AgentsReposOwnerRepoAutomationsAutomationIdGetResponse200PropTriggersPropDependabotAlert",
         ),
-        ".group_1253": (
+        ".group_1260": (
             "AgentsReposOwnerRepoAutomationsAutomationIdGetResponse400",
             "AgentsReposOwnerRepoAutomationsAutomationIdGetResponse400PropErrorsItems",
         ),
-        ".group_1254": (
+        ".group_1261": (
             "AgentsReposOwnerRepoAutomationsAutomationIdGetResponse401",
             "AgentsReposOwnerRepoAutomationsAutomationIdGetResponse401PropErrorsItems",
         ),
-        ".group_1255": (
+        ".group_1262": (
             "AgentsReposOwnerRepoAutomationsAutomationIdGetResponse403",
             "AgentsReposOwnerRepoAutomationsAutomationIdGetResponse403PropErrorsItems",
         ),
-        ".group_1256": (
+        ".group_1263": (
             "AgentsReposOwnerRepoAutomationsAutomationIdGetResponse404",
             "AgentsReposOwnerRepoAutomationsAutomationIdGetResponse404PropErrorsItems",
         ),
-        ".group_1257": (
+        ".group_1264": (
             "AgentsReposOwnerRepoAutomationsAutomationIdGetResponse408",
             "AgentsReposOwnerRepoAutomationsAutomationIdGetResponse408PropErrorsItems",
         ),
-        ".group_1258": (
+        ".group_1265": (
             "AgentsReposOwnerRepoAutomationsAutomationIdGetResponse422",
             "AgentsReposOwnerRepoAutomationsAutomationIdGetResponse422PropErrorsItems",
         ),
-        ".group_1259": (
+        ".group_1266": (
             "AgentsReposOwnerRepoAutomationsAutomationIdGetResponse429",
             "AgentsReposOwnerRepoAutomationsAutomationIdGetResponse429PropErrorsItems",
         ),
-        ".group_1260": (
+        ".group_1267": (
             "AgentsReposOwnerRepoAutomationsAutomationIdGetResponse503",
             "AgentsReposOwnerRepoAutomationsAutomationIdGetResponse503PropErrorsItems",
         ),
-        ".group_1261": (
+        ".group_1268": (
             "AgentsReposOwnerRepoAutomationsAutomationIdDeleteResponse400",
             "AgentsReposOwnerRepoAutomationsAutomationIdDeleteResponse400PropErrorsItems",
         ),
-        ".group_1262": (
+        ".group_1269": (
             "AgentsReposOwnerRepoAutomationsAutomationIdDeleteResponse401",
             "AgentsReposOwnerRepoAutomationsAutomationIdDeleteResponse401PropErrorsItems",
         ),
-        ".group_1263": (
+        ".group_1270": (
             "AgentsReposOwnerRepoAutomationsAutomationIdDeleteResponse404",
             "AgentsReposOwnerRepoAutomationsAutomationIdDeleteResponse404PropErrorsItems",
         ),
-        ".group_1264": (
+        ".group_1271": (
             "AgentsReposOwnerRepoAutomationsAutomationIdDeleteResponse503",
             "AgentsReposOwnerRepoAutomationsAutomationIdDeleteResponse503PropErrorsItems",
         ),
-        ".group_1265": (
+        ".group_1272": (
             "AgentsReposOwnerRepoAutomationsAutomationIdPatchBody",
             "AgentsReposOwnerRepoAutomationsAutomationIdPatchBodyPropTriggers",
             "AgentsReposOwnerRepoAutomationsAutomationIdPatchBodyPropTriggersPropInterval",
@@ -13426,7 +13512,7 @@ else:
             "AgentsReposOwnerRepoAutomationsAutomationIdPatchBodyPropTriggersPropSecretScanningAlert",
             "AgentsReposOwnerRepoAutomationsAutomationIdPatchBodyPropTriggersPropDependabotAlert",
         ),
-        ".group_1266": (
+        ".group_1273": (
             "AgentsReposOwnerRepoAutomationsAutomationIdPatchResponse200",
             "AgentsReposOwnerRepoAutomationsAutomationIdPatchResponse200PropCreatedBy",
             "AgentsReposOwnerRepoAutomationsAutomationIdPatchResponse200PropTriggers",
@@ -13464,23 +13550,23 @@ else:
             "AgentsReposOwnerRepoAutomationsAutomationIdPatchResponse200PropTriggersPropSecretScanningAlert",
             "AgentsReposOwnerRepoAutomationsAutomationIdPatchResponse200PropTriggersPropDependabotAlert",
         ),
-        ".group_1267": (
+        ".group_1274": (
             "AgentsReposOwnerRepoAutomationsAutomationIdPatchResponse400",
             "AgentsReposOwnerRepoAutomationsAutomationIdPatchResponse400PropErrorsItems",
         ),
-        ".group_1268": (
+        ".group_1275": (
             "AgentsReposOwnerRepoAutomationsAutomationIdPatchResponse401",
             "AgentsReposOwnerRepoAutomationsAutomationIdPatchResponse401PropErrorsItems",
         ),
-        ".group_1269": (
+        ".group_1276": (
             "AgentsReposOwnerRepoAutomationsAutomationIdPatchResponse404",
             "AgentsReposOwnerRepoAutomationsAutomationIdPatchResponse404PropErrorsItems",
         ),
-        ".group_1270": (
+        ".group_1277": (
             "AgentsReposOwnerRepoAutomationsAutomationIdPatchResponse422",
             "AgentsReposOwnerRepoAutomationsAutomationIdPatchResponse422PropErrorsItems",
         ),
-        ".group_1271": (
+        ".group_1278": (
             "AgentsReposOwnerRepoAutomationsAutomationIdRevisionsGetResponse200",
             "AgentsReposOwnerRepoAutomationsAutomationIdRevisionsGetResponse200PropRevisionsItems",
             "AgentsReposOwnerRepoAutomationsAutomationIdRevisionsGetResponse200PropRevisionsItemsPropCreator",
@@ -13522,25 +13608,25 @@ else:
             "AgentsReposOwnerRepoAutomationsAutomationIdRevisionsGetResponse200PropRevisionsItemsPropSnapshotPropTriggersPropSecretScanningAlert",
             "AgentsReposOwnerRepoAutomationsAutomationIdRevisionsGetResponse200PropRevisionsItemsPropSnapshotPropTriggersPropDependabotAlert",
         ),
-        ".group_1272": (
+        ".group_1279": (
             "AgentsReposOwnerRepoAutomationsAutomationIdRevisionsGetResponse200PropRevisionsItemsPropCreatorAllof0",
         ),
-        ".group_1273": (
+        ".group_1280": (
             "AgentsReposOwnerRepoAutomationsAutomationIdRevisionsGetResponse200PropRevisionsItemsPropEditorAllof0",
         ),
-        ".group_1274": (
+        ".group_1281": (
             "AgentsReposOwnerRepoAutomationsAutomationIdRevisionsGetResponse400",
             "AgentsReposOwnerRepoAutomationsAutomationIdRevisionsGetResponse400PropErrorsItems",
         ),
-        ".group_1275": (
+        ".group_1282": (
             "AgentsReposOwnerRepoAutomationsAutomationIdRevisionsGetResponse401",
             "AgentsReposOwnerRepoAutomationsAutomationIdRevisionsGetResponse401PropErrorsItems",
         ),
-        ".group_1276": (
+        ".group_1283": (
             "AgentsReposOwnerRepoAutomationsAutomationIdRevisionsGetResponse404",
             "AgentsReposOwnerRepoAutomationsAutomationIdRevisionsGetResponse404PropErrorsItems",
         ),
-        ".group_1277": (
+        ".group_1284": (
             "AgentsReposOwnerRepoAutomationsAutomationIdRevisionsRevisionIdGetResponse200",
             "AgentsReposOwnerRepoAutomationsAutomationIdRevisionsRevisionIdGetResponse200PropCreator",
             "AgentsReposOwnerRepoAutomationsAutomationIdRevisionsRevisionIdGetResponse200PropEditor",
@@ -13581,98 +13667,98 @@ else:
             "AgentsReposOwnerRepoAutomationsAutomationIdRevisionsRevisionIdGetResponse200PropSnapshotPropTriggersPropSecretScanningAlert",
             "AgentsReposOwnerRepoAutomationsAutomationIdRevisionsRevisionIdGetResponse200PropSnapshotPropTriggersPropDependabotAlert",
         ),
-        ".group_1278": (
+        ".group_1285": (
             "AgentsReposOwnerRepoAutomationsAutomationIdRevisionsRevisionIdGetResponse200PropCreatorAllof0",
         ),
-        ".group_1279": (
+        ".group_1286": (
             "AgentsReposOwnerRepoAutomationsAutomationIdRevisionsRevisionIdGetResponse200PropEditorAllof0",
         ),
-        ".group_1280": (
+        ".group_1287": (
             "AgentsReposOwnerRepoAutomationsAutomationIdRevisionsRevisionIdGetResponse401",
             "AgentsReposOwnerRepoAutomationsAutomationIdRevisionsRevisionIdGetResponse401PropErrorsItems",
         ),
-        ".group_1281": (
+        ".group_1288": (
             "AgentsReposOwnerRepoAutomationsAutomationIdRevisionsRevisionIdGetResponse404",
             "AgentsReposOwnerRepoAutomationsAutomationIdRevisionsRevisionIdGetResponse404PropErrorsItems",
         ),
-        ".group_1282": ("AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdPutBody",),
-        ".group_1283": (
+        ".group_1289": ("AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdPutBody",),
+        ".group_1290": (
             "AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdPutResponse200",
         ),
-        ".group_1284": (
+        ".group_1291": (
             "AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdPutResponse400",
             "AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdPutResponse400PropErrorsItems",
         ),
-        ".group_1285": (
+        ".group_1292": (
             "AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdPutResponse401",
             "AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdPutResponse401PropErrorsItems",
         ),
-        ".group_1286": (
+        ".group_1293": (
             "AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdPutResponse403",
             "AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdPutResponse403PropErrorsItems",
         ),
-        ".group_1287": (
+        ".group_1294": (
             "AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdPutResponse404",
             "AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdPutResponse404PropErrorsItems",
         ),
-        ".group_1288": (
+        ".group_1295": (
             "AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdPutResponse408",
             "AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdPutResponse408PropErrorsItems",
         ),
-        ".group_1289": (
+        ".group_1296": (
             "AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdPutResponse409",
         ),
-        ".group_1290": (
+        ".group_1297": (
             "AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdPutResponse422",
             "AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdPutResponse422PropErrorsItems",
         ),
-        ".group_1291": (
+        ".group_1298": (
             "AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdPutResponse429",
             "AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdPutResponse429PropErrorsItems",
         ),
-        ".group_1292": (
+        ".group_1299": (
             "AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdPutResponse500",
             "AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdPutResponse500PropErrorsItems",
         ),
-        ".group_1293": (
+        ".group_1300": (
             "AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdDeleteResponse200",
         ),
-        ".group_1294": (
+        ".group_1301": (
             "AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdDeleteResponse400",
             "AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdDeleteResponse400PropErrorsItems",
         ),
-        ".group_1295": (
+        ".group_1302": (
             "AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdDeleteResponse401",
             "AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdDeleteResponse401PropErrorsItems",
         ),
-        ".group_1296": (
+        ".group_1303": (
             "AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdDeleteResponse403",
             "AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdDeleteResponse403PropErrorsItems",
         ),
-        ".group_1297": (
+        ".group_1304": (
             "AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdDeleteResponse404",
             "AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdDeleteResponse404PropErrorsItems",
         ),
-        ".group_1298": (
+        ".group_1305": (
             "AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdDeleteResponse408",
             "AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdDeleteResponse408PropErrorsItems",
         ),
-        ".group_1299": (
+        ".group_1306": (
             "AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdDeleteResponse409",
         ),
-        ".group_1300": (
+        ".group_1307": (
             "AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdDeleteResponse422",
             "AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdDeleteResponse422PropErrorsItems",
         ),
-        ".group_1301": (
+        ".group_1308": (
             "AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdDeleteResponse429",
             "AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdDeleteResponse429PropErrorsItems",
         ),
-        ".group_1302": (
+        ".group_1309": (
             "AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdDeleteResponse500",
             "AgentsReposOwnerRepoAutomationsAutomationIdTagsTagIdDeleteResponse500PropErrorsItems",
         ),
-        ".group_1303": (
+        ".group_1310": (
             "AgentsReposOwnerRepoAutomationsAutomationIdTasksGetResponse200",
             "AgentsReposOwnerRepoAutomationsAutomationIdTasksGetResponse200PropTasksItems",
             "AgentsReposOwnerRepoAutomationsAutomationIdTasksGetResponse200PropTasksItemsPropClientsItems",
@@ -13685,148 +13771,148 @@ else:
             "AgentsReposOwnerRepoAutomationsAutomationIdTasksGetResponse200PropTasksItemsPropArtifactsItemsPropDataOneof0",
             "AgentsReposOwnerRepoAutomationsAutomationIdTasksGetResponse200PropTasksItemsPropArtifactsItemsPropDataOneof1",
         ),
-        ".group_1304": (
+        ".group_1311": (
             "AgentsReposOwnerRepoAutomationsAutomationIdTasksGetResponse401",
             "AgentsReposOwnerRepoAutomationsAutomationIdTasksGetResponse401PropErrorsItems",
         ),
-        ".group_1305": (
+        ".group_1312": (
             "AgentsReposOwnerRepoAutomationsAutomationIdTasksGetResponse404",
             "AgentsReposOwnerRepoAutomationsAutomationIdTasksGetResponse404PropErrorsItems",
         ),
-        ".group_1306": (
+        ".group_1313": (
             "AgentsReposOwnerRepoAutomationsAutomationIdTasksGetResponse422",
             "AgentsReposOwnerRepoAutomationsAutomationIdTasksGetResponse422PropErrorsItems",
         ),
-        ".group_1307": ("AgentsReposOwnerRepoAutomationsAutomationIdTasksPostBody",),
-        ".group_1308": (
+        ".group_1314": ("AgentsReposOwnerRepoAutomationsAutomationIdTasksPostBody",),
+        ".group_1315": (
             "AgentsReposOwnerRepoAutomationsAutomationIdTasksPostResponse202",
         ),
-        ".group_1309": (
+        ".group_1316": (
             "AgentsReposOwnerRepoAutomationsAutomationIdTasksPostResponse400",
             "AgentsReposOwnerRepoAutomationsAutomationIdTasksPostResponse400PropErrorsItems",
         ),
-        ".group_1310": (
+        ".group_1317": (
             "AgentsReposOwnerRepoAutomationsAutomationIdTasksPostResponse401",
             "AgentsReposOwnerRepoAutomationsAutomationIdTasksPostResponse401PropErrorsItems",
         ),
-        ".group_1311": (
+        ".group_1318": (
             "AgentsReposOwnerRepoAutomationsAutomationIdTasksPostResponse403",
             "AgentsReposOwnerRepoAutomationsAutomationIdTasksPostResponse403PropErrorsItems",
         ),
-        ".group_1312": (
+        ".group_1319": (
             "AgentsReposOwnerRepoAutomationsAutomationIdTasksPostResponse404",
             "AgentsReposOwnerRepoAutomationsAutomationIdTasksPostResponse404PropErrorsItems",
         ),
-        ".group_1313": (
+        ".group_1320": (
             "AgentsReposOwnerRepoAutomationsAutomationIdTasksPostResponse409",
             "AgentsReposOwnerRepoAutomationsAutomationIdTasksPostResponse409PropErrorsItems",
         ),
-        ".group_1314": (
+        ".group_1321": (
             "AgentsReposOwnerRepoAutomationsAutomationIdTasksPostResponse422",
             "AgentsReposOwnerRepoAutomationsAutomationIdTasksPostResponse422PropErrorsItems",
         ),
-        ".group_1315": (
+        ".group_1322": (
             "AgentsReposOwnerRepoAutomationsAutomationIdTasksPostResponse503",
             "AgentsReposOwnerRepoAutomationsAutomationIdTasksPostResponse503PropErrorsItems",
         ),
-        ".group_1316": (
+        ".group_1323": (
             "AgentsReposOwnerRepoPullsPullNumberAgentMergeGetResponse200",
             "AgentsReposOwnerRepoPullsPullNumberAgentMergeGetResponse200PropUser",
         ),
-        ".group_1317": (
+        ".group_1324": (
             "AgentsReposOwnerRepoPullsPullNumberAgentMergeGetResponse401",
             "AgentsReposOwnerRepoPullsPullNumberAgentMergeGetResponse401PropErrorsItems",
         ),
-        ".group_1318": (
+        ".group_1325": (
             "AgentsReposOwnerRepoPullsPullNumberAgentMergeGetResponse403",
             "AgentsReposOwnerRepoPullsPullNumberAgentMergeGetResponse403PropErrorsItems",
         ),
-        ".group_1319": (
+        ".group_1326": (
             "AgentsReposOwnerRepoPullsPullNumberAgentMergeGetResponse404",
             "AgentsReposOwnerRepoPullsPullNumberAgentMergeGetResponse404PropErrorsItems",
         ),
-        ".group_1320": (
+        ".group_1327": (
             "AgentsReposOwnerRepoPullsPullNumberAgentMergeGetResponse422",
             "AgentsReposOwnerRepoPullsPullNumberAgentMergeGetResponse422PropErrorsItems",
         ),
-        ".group_1321": (
+        ".group_1328": (
             "AgentsReposOwnerRepoPullsPullNumberAgentMergeGetResponse429",
             "AgentsReposOwnerRepoPullsPullNumberAgentMergeGetResponse429PropErrorsItems",
         ),
-        ".group_1322": (
+        ".group_1329": (
             "AgentsReposOwnerRepoPullsPullNumberAgentMergeGetResponse503",
             "AgentsReposOwnerRepoPullsPullNumberAgentMergeGetResponse503PropErrorsItems",
         ),
-        ".group_1323": ("AgentsReposOwnerRepoPullsPullNumberAgentMergePutBody",),
-        ".group_1324": (
+        ".group_1330": ("AgentsReposOwnerRepoPullsPullNumberAgentMergePutBody",),
+        ".group_1331": (
             "AgentsReposOwnerRepoPullsPullNumberAgentMergePutResponse200",
             "AgentsReposOwnerRepoPullsPullNumberAgentMergePutResponse200PropUser",
         ),
-        ".group_1325": (
+        ".group_1332": (
             "AgentsReposOwnerRepoPullsPullNumberAgentMergePutResponse201",
             "AgentsReposOwnerRepoPullsPullNumberAgentMergePutResponse201PropUser",
         ),
-        ".group_1326": (
+        ".group_1333": (
             "AgentsReposOwnerRepoPullsPullNumberAgentMergePutResponse400",
             "AgentsReposOwnerRepoPullsPullNumberAgentMergePutResponse400PropErrorsItems",
         ),
-        ".group_1327": (
+        ".group_1334": (
             "AgentsReposOwnerRepoPullsPullNumberAgentMergePutResponse401",
             "AgentsReposOwnerRepoPullsPullNumberAgentMergePutResponse401PropErrorsItems",
         ),
-        ".group_1328": (
+        ".group_1335": (
             "AgentsReposOwnerRepoPullsPullNumberAgentMergePutResponse403",
             "AgentsReposOwnerRepoPullsPullNumberAgentMergePutResponse403PropErrorsItems",
         ),
-        ".group_1329": (
+        ".group_1336": (
             "AgentsReposOwnerRepoPullsPullNumberAgentMergePutResponse404",
             "AgentsReposOwnerRepoPullsPullNumberAgentMergePutResponse404PropErrorsItems",
         ),
-        ".group_1330": (
+        ".group_1337": (
             "AgentsReposOwnerRepoPullsPullNumberAgentMergePutResponse409",
             "AgentsReposOwnerRepoPullsPullNumberAgentMergePutResponse409PropErrorsItems",
         ),
-        ".group_1331": (
+        ".group_1338": (
             "AgentsReposOwnerRepoPullsPullNumberAgentMergePutResponse422",
             "AgentsReposOwnerRepoPullsPullNumberAgentMergePutResponse422PropErrorsItems",
         ),
-        ".group_1332": (
+        ".group_1339": (
             "AgentsReposOwnerRepoPullsPullNumberAgentMergePutResponse429",
             "AgentsReposOwnerRepoPullsPullNumberAgentMergePutResponse429PropErrorsItems",
         ),
-        ".group_1333": (
+        ".group_1340": (
             "AgentsReposOwnerRepoPullsPullNumberAgentMergePutResponse503",
             "AgentsReposOwnerRepoPullsPullNumberAgentMergePutResponse503PropErrorsItems",
         ),
-        ".group_1334": (
+        ".group_1341": (
             "AgentsReposOwnerRepoPullsPullNumberAgentMergeDeleteResponse401",
             "AgentsReposOwnerRepoPullsPullNumberAgentMergeDeleteResponse401PropErrorsItems",
         ),
-        ".group_1335": (
+        ".group_1342": (
             "AgentsReposOwnerRepoPullsPullNumberAgentMergeDeleteResponse403",
             "AgentsReposOwnerRepoPullsPullNumberAgentMergeDeleteResponse403PropErrorsItems",
         ),
-        ".group_1336": (
+        ".group_1343": (
             "AgentsReposOwnerRepoPullsPullNumberAgentMergeDeleteResponse404",
             "AgentsReposOwnerRepoPullsPullNumberAgentMergeDeleteResponse404PropErrorsItems",
         ),
-        ".group_1337": (
+        ".group_1344": (
             "AgentsReposOwnerRepoPullsPullNumberAgentMergeDeleteResponse409",
             "AgentsReposOwnerRepoPullsPullNumberAgentMergeDeleteResponse409PropErrorsItems",
         ),
-        ".group_1338": (
+        ".group_1345": (
             "AgentsReposOwnerRepoPullsPullNumberAgentMergeDeleteResponse422",
             "AgentsReposOwnerRepoPullsPullNumberAgentMergeDeleteResponse422PropErrorsItems",
         ),
-        ".group_1339": (
+        ".group_1346": (
             "AgentsReposOwnerRepoPullsPullNumberAgentMergeDeleteResponse429",
             "AgentsReposOwnerRepoPullsPullNumberAgentMergeDeleteResponse429PropErrorsItems",
         ),
-        ".group_1340": (
+        ".group_1347": (
             "AgentsReposOwnerRepoPullsPullNumberAgentMergeDeleteResponse503",
             "AgentsReposOwnerRepoPullsPullNumberAgentMergeDeleteResponse503PropErrorsItems",
         ),
-        ".group_1341": (
+        ".group_1348": (
             "AgentsReposOwnerRepoTasksGetResponse200",
             "AgentsReposOwnerRepoTasksGetResponse200PropTasksItems",
             "AgentsReposOwnerRepoTasksGetResponse200PropTasksItemsPropCreatorOneof0",
@@ -13838,28 +13924,28 @@ else:
             "AgentsReposOwnerRepoTasksGetResponse200PropTasksItemsPropArtifactsItemsPropDataOneof0",
             "AgentsReposOwnerRepoTasksGetResponse200PropTasksItemsPropArtifactsItemsPropDataOneof1",
         ),
-        ".group_1342": (
+        ".group_1349": (
             "AgentsReposOwnerRepoTasksGetResponse400",
             "AgentsReposOwnerRepoTasksGetResponse400PropErrorsItems",
         ),
-        ".group_1343": (
+        ".group_1350": (
             "AgentsReposOwnerRepoTasksGetResponse401",
             "AgentsReposOwnerRepoTasksGetResponse401PropErrorsItems",
         ),
-        ".group_1344": (
+        ".group_1351": (
             "AgentsReposOwnerRepoTasksGetResponse403",
             "AgentsReposOwnerRepoTasksGetResponse403PropErrorsItems",
         ),
-        ".group_1345": (
+        ".group_1352": (
             "AgentsReposOwnerRepoTasksGetResponse404",
             "AgentsReposOwnerRepoTasksGetResponse404PropErrorsItems",
         ),
-        ".group_1346": (
+        ".group_1353": (
             "AgentsReposOwnerRepoTasksGetResponse422",
             "AgentsReposOwnerRepoTasksGetResponse422PropErrorsItems",
         ),
-        ".group_1347": ("AgentsReposOwnerRepoTasksPostBody",),
-        ".group_1348": (
+        ".group_1354": ("AgentsReposOwnerRepoTasksPostBody",),
+        ".group_1355": (
             "AgentsReposOwnerRepoTasksPostResponse201",
             "AgentsReposOwnerRepoTasksPostResponse201PropCreatorOneof0",
             "AgentsReposOwnerRepoTasksPostResponse201PropUserCollaboratorsItems",
@@ -13870,38 +13956,38 @@ else:
             "AgentsReposOwnerRepoTasksPostResponse201PropArtifactsItemsPropDataOneof0",
             "AgentsReposOwnerRepoTasksPostResponse201PropArtifactsItemsPropDataOneof1",
         ),
-        ".group_1349": (
+        ".group_1356": (
             "AgentsReposOwnerRepoTasksPostResponse400",
             "AgentsReposOwnerRepoTasksPostResponse400PropErrorsItems",
         ),
-        ".group_1350": (
+        ".group_1357": (
             "AgentsReposOwnerRepoTasksPostResponse401",
             "AgentsReposOwnerRepoTasksPostResponse401PropErrorsItems",
         ),
-        ".group_1351": (
+        ".group_1358": (
             "AgentsReposOwnerRepoTasksPostResponse403",
             "AgentsReposOwnerRepoTasksPostResponse403PropErrorsItems",
         ),
-        ".group_1352": (
+        ".group_1359": (
             "AgentsReposOwnerRepoTasksPostResponse422",
             "AgentsReposOwnerRepoTasksPostResponse422PropErrorsItems",
         ),
-        ".group_1353": ("AgentsReposOwnerRepoTasksTaskIdGetResponse200",),
-        ".group_1354": ("AgentsReposOwnerRepoTasksTaskIdGetResponse200Allof0",),
-        ".group_1355": (
+        ".group_1360": ("AgentsReposOwnerRepoTasksTaskIdGetResponse200",),
+        ".group_1361": ("AgentsReposOwnerRepoTasksTaskIdGetResponse200Allof0",),
+        ".group_1362": (
             "AgentsReposOwnerRepoTasksTaskIdGetResponse200Allof0PropCreatorOneof0",
             "AgentsReposOwnerRepoTasksTaskIdGetResponse200Allof0PropUserCollaboratorsItems",
             "AgentsReposOwnerRepoTasksTaskIdGetResponse200Allof0PropRepository",
             "AgentsReposOwnerRepoTasksTaskIdGetResponse200Allof0PropCustomAgent",
         ),
-        ".group_1356": (
+        ".group_1363": (
             "AgentsReposOwnerRepoTasksTaskIdGetResponse200Allof0PropOwner",
             "AgentsReposOwnerRepoTasksTaskIdGetResponse200Allof0PropArtifactsItems",
             "AgentsReposOwnerRepoTasksTaskIdGetResponse200Allof0PropArtifactsItemsPropDataOneof0",
             "AgentsReposOwnerRepoTasksTaskIdGetResponse200Allof0PropArtifactsItemsPropDataOneof1",
         ),
-        ".group_1357": ("AgentsReposOwnerRepoTasksTaskIdGetResponse200Allof1",),
-        ".group_1358": (
+        ".group_1364": ("AgentsReposOwnerRepoTasksTaskIdGetResponse200Allof1",),
+        ".group_1365": (
             "AgentsReposOwnerRepoTasksTaskIdGetResponse200Allof1PropSessionsItems",
             "AgentsReposOwnerRepoTasksTaskIdGetResponse200Allof1PropSessionsItemsPropUser",
             "AgentsReposOwnerRepoTasksTaskIdGetResponse200Allof1PropSessionsItemsPropOwner",
@@ -13909,27 +13995,27 @@ else:
             "AgentsReposOwnerRepoTasksTaskIdGetResponse200Allof1PropSessionsItemsPropUsage",
             "AgentsReposOwnerRepoTasksTaskIdGetResponse200Allof1PropSessionsItemsPropError",
         ),
-        ".group_1359": (
+        ".group_1366": (
             "AgentsReposOwnerRepoTasksTaskIdGetResponse400",
             "AgentsReposOwnerRepoTasksTaskIdGetResponse400PropErrorsItems",
         ),
-        ".group_1360": (
+        ".group_1367": (
             "AgentsReposOwnerRepoTasksTaskIdGetResponse401",
             "AgentsReposOwnerRepoTasksTaskIdGetResponse401PropErrorsItems",
         ),
-        ".group_1361": (
+        ".group_1368": (
             "AgentsReposOwnerRepoTasksTaskIdGetResponse403",
             "AgentsReposOwnerRepoTasksTaskIdGetResponse403PropErrorsItems",
         ),
-        ".group_1362": (
+        ".group_1369": (
             "AgentsReposOwnerRepoTasksTaskIdGetResponse404",
             "AgentsReposOwnerRepoTasksTaskIdGetResponse404PropErrorsItems",
         ),
-        ".group_1363": (
+        ".group_1370": (
             "AgentsReposOwnerRepoTasksTaskIdGetResponse422",
             "AgentsReposOwnerRepoTasksTaskIdGetResponse422PropErrorsItems",
         ),
-        ".group_1364": (
+        ".group_1371": (
             "AgentsTasksGetResponse200",
             "AgentsTasksGetResponse200PropTasksItems",
             "AgentsTasksGetResponse200PropTasksItemsPropCreatorOneof0",
@@ -13941,38 +14027,38 @@ else:
             "AgentsTasksGetResponse200PropTasksItemsPropArtifactsItemsPropDataOneof0",
             "AgentsTasksGetResponse200PropTasksItemsPropArtifactsItemsPropDataOneof1",
         ),
-        ".group_1365": (
+        ".group_1372": (
             "AgentsTasksGetResponse400",
             "AgentsTasksGetResponse400PropErrorsItems",
         ),
-        ".group_1366": (
+        ".group_1373": (
             "AgentsTasksGetResponse401",
             "AgentsTasksGetResponse401PropErrorsItems",
         ),
-        ".group_1367": (
+        ".group_1374": (
             "AgentsTasksGetResponse403",
             "AgentsTasksGetResponse403PropErrorsItems",
         ),
-        ".group_1368": (
+        ".group_1375": (
             "AgentsTasksGetResponse422",
             "AgentsTasksGetResponse422PropErrorsItems",
         ),
-        ".group_1369": ("AgentsTasksTaskIdGetResponse200",),
-        ".group_1370": ("AgentsTasksTaskIdGetResponse200Allof0",),
-        ".group_1371": (
+        ".group_1376": ("AgentsTasksTaskIdGetResponse200",),
+        ".group_1377": ("AgentsTasksTaskIdGetResponse200Allof0",),
+        ".group_1378": (
             "AgentsTasksTaskIdGetResponse200Allof0PropCreatorOneof0",
             "AgentsTasksTaskIdGetResponse200Allof0PropUserCollaboratorsItems",
             "AgentsTasksTaskIdGetResponse200Allof0PropRepository",
             "AgentsTasksTaskIdGetResponse200Allof0PropCustomAgent",
         ),
-        ".group_1372": (
+        ".group_1379": (
             "AgentsTasksTaskIdGetResponse200Allof0PropOwner",
             "AgentsTasksTaskIdGetResponse200Allof0PropArtifactsItems",
             "AgentsTasksTaskIdGetResponse200Allof0PropArtifactsItemsPropDataOneof0",
             "AgentsTasksTaskIdGetResponse200Allof0PropArtifactsItemsPropDataOneof1",
         ),
-        ".group_1373": ("AgentsTasksTaskIdGetResponse200Allof1",),
-        ".group_1374": (
+        ".group_1380": ("AgentsTasksTaskIdGetResponse200Allof1",),
+        ".group_1381": (
             "AgentsTasksTaskIdGetResponse200Allof1PropSessionsItems",
             "AgentsTasksTaskIdGetResponse200Allof1PropSessionsItemsPropUser",
             "AgentsTasksTaskIdGetResponse200Allof1PropSessionsItemsPropOwner",
@@ -13980,301 +14066,312 @@ else:
             "AgentsTasksTaskIdGetResponse200Allof1PropSessionsItemsPropUsage",
             "AgentsTasksTaskIdGetResponse200Allof1PropSessionsItemsPropError",
         ),
-        ".group_1375": (
+        ".group_1382": (
             "AgentsTasksTaskIdGetResponse400",
             "AgentsTasksTaskIdGetResponse400PropErrorsItems",
         ),
-        ".group_1376": (
+        ".group_1383": (
             "AgentsTasksTaskIdGetResponse401",
             "AgentsTasksTaskIdGetResponse401PropErrorsItems",
         ),
-        ".group_1377": (
+        ".group_1384": (
             "AgentsTasksTaskIdGetResponse403",
             "AgentsTasksTaskIdGetResponse403PropErrorsItems",
         ),
-        ".group_1378": (
+        ".group_1385": (
             "AgentsTasksTaskIdGetResponse404",
             "AgentsTasksTaskIdGetResponse404PropErrorsItems",
         ),
-        ".group_1379": (
+        ".group_1386": (
             "AgentsTasksTaskIdGetResponse422",
             "AgentsTasksTaskIdGetResponse422PropErrorsItems",
         ),
-        ".group_1380": ("AppManifestsCodeConversionsPostResponse201",),
-        ".group_1381": ("AppManifestsCodeConversionsPostResponse201Allof1",),
-        ".group_1382": ("AppHookConfigPatchBody",),
-        ".group_1383": ("AppHookDeliveriesDeliveryIdAttemptsPostResponse202",),
-        ".group_1384": ("AppInstallationsInstallationIdAccessTokensPostBody",),
-        ".group_1385": ("ApplicationsClientIdGrantDeleteBody",),
-        ".group_1386": ("ApplicationsClientIdTokenPostBody",),
-        ".group_1387": ("ApplicationsClientIdTokenDeleteBody",),
-        ".group_1388": ("ApplicationsClientIdTokenPatchBody",),
-        ".group_1389": ("ApplicationsClientIdTokenScopedPostBody",),
-        ".group_1390": ("CredentialsRevokePostBody",),
-        ".group_1391": ("EmojisGetResponse200",),
-        ".group_1392": ("EnterprisesEnterpriseActionsHostedRunnersGetResponse200",),
-        ".group_1393": (
+        ".group_1387": ("AppGetResponse503",),
+        ".group_1388": ("AppManifestsCodeConversionsPostResponse201",),
+        ".group_1389": ("AppManifestsCodeConversionsPostResponse201Allof1",),
+        ".group_1390": ("AppHookConfigPatchBody",),
+        ".group_1391": ("AppHookDeliveriesDeliveryIdAttemptsPostResponse202",),
+        ".group_1392": ("AppInstallationsInstallationIdAccessTokensPostBody",),
+        ".group_1393": ("ApplicationsClientIdGrantDeleteBody",),
+        ".group_1394": ("ApplicationsClientIdTokenPostBody",),
+        ".group_1395": ("ApplicationsClientIdTokenDeleteBody",),
+        ".group_1396": ("ApplicationsClientIdTokenPatchBody",),
+        ".group_1397": ("ApplicationsClientIdTokenScopedPostBody",),
+        ".group_1398": ("CredentialsRevokePostBody",),
+        ".group_1399": ("EmojisGetResponse200",),
+        ".group_1400": ("EnterprisesEnterpriseActionsHostedRunnersGetResponse200",),
+        ".group_1401": (
             "EnterprisesEnterpriseActionsHostedRunnersPostBody",
             "EnterprisesEnterpriseActionsHostedRunnersPostBodyPropImage",
         ),
-        ".group_1394": (
+        ".group_1402": (
             "EnterprisesEnterpriseActionsHostedRunnersImagesCustomGetResponse200",
         ),
-        ".group_1395": (
+        ".group_1403": (
             "EnterprisesEnterpriseActionsHostedRunnersImagesCustomImageDefinitionIdVersionsGetResponse200",
         ),
-        ".group_1396": (
+        ".group_1404": (
             "EnterprisesEnterpriseActionsHostedRunnersImagesGithubOwnedGetResponse200",
         ),
-        ".group_1397": (
+        ".group_1405": (
             "EnterprisesEnterpriseActionsHostedRunnersImagesPartnerGetResponse200",
         ),
-        ".group_1398": (
+        ".group_1406": (
             "EnterprisesEnterpriseActionsHostedRunnersMachineSizesGetResponse200",
         ),
-        ".group_1399": (
+        ".group_1407": (
             "EnterprisesEnterpriseActionsHostedRunnersPlatformsGetResponse200",
         ),
-        ".group_1400": (
+        ".group_1408": (
             "EnterprisesEnterpriseActionsHostedRunnersHostedRunnerIdPatchBody",
         ),
-        ".group_1401": ("EnterprisesEnterpriseActionsPermissionsPutBody",),
-        ".group_1402": (
+        ".group_1409": ("EnterprisesEnterpriseActionsPermissionsPutBody",),
+        ".group_1410": (
             "EnterprisesEnterpriseActionsPermissionsOrganizationsGetResponse200",
         ),
-        ".group_1403": ("EnterprisesEnterpriseActionsPermissionsOrganizationsPutBody",),
-        ".group_1404": (
+        ".group_1411": ("EnterprisesEnterpriseActionsPermissionsOrganizationsPutBody",),
+        ".group_1412": (
             "EnterprisesEnterpriseActionsPermissionsSelfHostedRunnersGetResponse200",
         ),
-        ".group_1405": (
+        ".group_1413": (
             "EnterprisesEnterpriseActionsPermissionsSelfHostedRunnersPutBody",
         ),
-        ".group_1406": ("EnterprisesEnterpriseActionsPoliciesGetResponse200",),
-        ".group_1407": ("EnterprisesEnterpriseActionsPoliciesPostBody",),
-        ".group_1408": ("EnterprisesEnterpriseActionsPoliciesPolicyIdPutBody",),
-        ".group_1409": (
+        ".group_1414": ("EnterprisesEnterpriseActionsPoliciesGetResponse200",),
+        ".group_1415": ("EnterprisesEnterpriseActionsPoliciesPostBody",),
+        ".group_1416": ("EnterprisesEnterpriseActionsPoliciesPolicyIdPutBody",),
+        ".group_1417": (
             "EnterprisesEnterpriseActionsRunnerGroupsGetResponse200",
             "RunnerGroupsEnterprise",
         ),
-        ".group_1410": ("EnterprisesEnterpriseActionsRunnerGroupsPostBody",),
-        ".group_1411": (
+        ".group_1418": ("EnterprisesEnterpriseActionsRunnerGroupsPostBody",),
+        ".group_1419": (
             "EnterprisesEnterpriseActionsRunnerGroupsRunnerGroupIdPatchBody",
         ),
-        ".group_1412": (
+        ".group_1420": (
             "EnterprisesEnterpriseActionsRunnerGroupsRunnerGroupIdOrganizationsGetResponse200",
         ),
-        ".group_1413": (
+        ".group_1421": (
             "EnterprisesEnterpriseActionsRunnerGroupsRunnerGroupIdOrganizationsPutBody",
         ),
-        ".group_1414": (
+        ".group_1422": (
             "EnterprisesEnterpriseActionsRunnerGroupsRunnerGroupIdRunnersGetResponse200",
         ),
-        ".group_1415": (
+        ".group_1423": (
             "EnterprisesEnterpriseActionsRunnerGroupsRunnerGroupIdRunnersPutBody",
         ),
-        ".group_1416": ("EnterprisesEnterpriseActionsRunnersGetResponse200",),
-        ".group_1417": (
+        ".group_1424": ("EnterprisesEnterpriseActionsRunnersGetResponse200",),
+        ".group_1425": (
             "EnterprisesEnterpriseActionsRunnersDeprecationsVersionGetResponse200",
         ),
-        ".group_1418": (
+        ".group_1426": (
             "EnterprisesEnterpriseActionsRunnersGenerateJitconfigPostBody",
         ),
-        ".group_1419": (
+        ".group_1427": (
             "EnterprisesEnterpriseActionsRunnersGenerateJitconfigPostResponse201",
         ),
-        ".group_1420": (
+        ".group_1428": (
             "EnterprisesEnterpriseActionsRunnersRunnerIdLabelsGetResponse200",
         ),
-        ".group_1421": ("EnterprisesEnterpriseActionsRunnersRunnerIdLabelsPutBody",),
-        ".group_1422": ("EnterprisesEnterpriseActionsRunnersRunnerIdLabelsPostBody",),
-        ".group_1423": (
+        ".group_1429": ("EnterprisesEnterpriseActionsRunnersRunnerIdLabelsPutBody",),
+        ".group_1430": ("EnterprisesEnterpriseActionsRunnersRunnerIdLabelsPostBody",),
+        ".group_1431": (
             "EnterprisesEnterpriseActionsRunnersRunnerIdLabelsDeleteResponse200",
         ),
-        ".group_1424": (
+        ".group_1432": (
             "EnterprisesEnterpriseAppsOrganizationsOrgInstallationsPostBody",
         ),
-        ".group_1425": (
+        ".group_1433": (
             "EnterprisesEnterpriseAppsOrganizationsOrgInstallationsInstallationIdRepositoriesPatchBody",
         ),
-        ".group_1426": (
+        ".group_1434": (
             "EnterprisesEnterpriseAppsOrganizationsOrgInstallationsInstallationIdRepositoriesAddPatchBody",
         ),
-        ".group_1427": (
+        ".group_1435": (
             "EnterprisesEnterpriseAppsOrganizationsOrgInstallationsInstallationIdRepositoriesRemovePatchBody",
         ),
-        ".group_1428": ("EnterprisesEnterpriseAuditLogStreamsPostBody",),
-        ".group_1429": (
+        ".group_1436": ("EnterprisesEnterpriseAuditLogStreamsPostBody",),
+        ".group_1437": (
             "EnterprisesEnterpriseAuditLogStreamsStreamIdPutBody",
             "EnterprisesEnterpriseAuditLogStreamsStreamIdPutBodyPropVendorSpecificOneof8",
         ),
-        ".group_1430": ("EnterprisesEnterpriseAuditLogStreamsStreamIdPutResponse422",),
-        ".group_1431": ("EnterprisesEnterpriseCodeScanningAlertsGetResponse503",),
-        ".group_1432": (
+        ".group_1438": ("EnterprisesEnterpriseAuditLogStreamsStreamIdPutResponse422",),
+        ".group_1439": (
             "EnterprisesEnterpriseCodeSecurityConfigurationsPostBody",
             "EnterprisesEnterpriseCodeSecurityConfigurationsPostBodyPropDependencyGraphAutosubmitActionOptions",
         ),
-        ".group_1433": (
+        ".group_1440": (
             "EnterprisesEnterpriseCodeSecurityConfigurationsConfigurationIdPatchBody",
             "EnterprisesEnterpriseCodeSecurityConfigurationsConfigurationIdPatchBodyPropDependencyGraphAutosubmitActionOptions",
         ),
-        ".group_1434": (
+        ".group_1441": (
             "EnterprisesEnterpriseCodeSecurityConfigurationsConfigurationIdAttachPostBody",
         ),
-        ".group_1435": (
+        ".group_1442": (
             "EnterprisesEnterpriseCodeSecurityConfigurationsConfigurationIdDefaultsPutBody",
         ),
-        ".group_1436": (
+        ".group_1443": (
             "EnterprisesEnterpriseCodeSecurityConfigurationsConfigurationIdDefaultsPutResponse200",
         ),
-        ".group_1437": ("EnterprisesEnterpriseCodeSecurityAndAnalysisPatchBody",),
-        ".group_1438": (
+        ".group_1444": ("EnterprisesEnterpriseCodeSecurityAndAnalysisPatchBody",),
+        ".group_1445": (
             "EnterprisesEnterpriseCopilotAppsModelPoliciesGetResponse200",
             "EnterprisesEnterpriseCopilotAppsModelPoliciesGetResponse200PropModelsItems",
         ),
-        ".group_1439": (
+        ".group_1446": (
             "EnterprisesEnterpriseCopilotAppsModelPoliciesPatchBody",
             "EnterprisesEnterpriseCopilotAppsModelPoliciesPatchBodyPropModelsItems",
         ),
-        ".group_1440": (
+        ".group_1447": (
             "EnterprisesEnterpriseCopilotAppsModelPoliciesPatchResponse200",
             "EnterprisesEnterpriseCopilotAppsModelPoliciesPatchResponse200PropModelsItems",
         ),
-        ".group_1441": ("EnterprisesEnterpriseCopilotBillingSeatsGetResponse200",),
-        ".group_1442": (
+        ".group_1448": ("EnterprisesEnterpriseCopilotBillingSeatsGetResponse200",),
+        ".group_1449": (
             "EnterprisesEnterpriseCopilotBillingSelectedEnterpriseTeamsPostBody",
         ),
-        ".group_1443": (
+        ".group_1450": (
             "EnterprisesEnterpriseCopilotBillingSelectedEnterpriseTeamsPostResponse201",
         ),
-        ".group_1444": (
+        ".group_1451": (
             "EnterprisesEnterpriseCopilotBillingSelectedEnterpriseTeamsDeleteBody",
         ),
-        ".group_1445": (
+        ".group_1452": (
             "EnterprisesEnterpriseCopilotBillingSelectedEnterpriseTeamsDeleteResponse200",
         ),
-        ".group_1446": (
+        ".group_1453": (
             "EnterprisesEnterpriseCopilotBillingSelectedEnterpriseTeamsDeleteResponse202",
         ),
-        ".group_1447": ("EnterprisesEnterpriseCopilotBillingSelectedUsersPostBody",),
-        ".group_1448": (
+        ".group_1454": ("EnterprisesEnterpriseCopilotBillingSelectedUsersPostBody",),
+        ".group_1455": (
             "EnterprisesEnterpriseCopilotBillingSelectedUsersPostResponse201",
         ),
-        ".group_1449": ("EnterprisesEnterpriseCopilotBillingSelectedUsersDeleteBody",),
-        ".group_1450": (
+        ".group_1456": ("EnterprisesEnterpriseCopilotBillingSelectedUsersDeleteBody",),
+        ".group_1457": (
             "EnterprisesEnterpriseCopilotBillingSelectedUsersDeleteResponse200",
         ),
-        ".group_1451": ("EnterprisesEnterpriseCopilotContentExclusionPutBody",),
-        ".group_1452": ("EnterprisesEnterpriseCopilotContentExclusionPutResponse200",),
-        ".group_1453": (
+        ".group_1458": ("EnterprisesEnterpriseCopilotContentExclusionPutBody",),
+        ".group_1459": ("EnterprisesEnterpriseCopilotContentExclusionPutResponse200",),
+        ".group_1460": (
             "EnterprisesEnterpriseCopilotCustomAgentsGetResponse200",
             "EnterprisesEnterpriseCopilotCustomAgentsGetResponse200PropCustomAgentsItems",
         ),
-        ".group_1454": ("EnterprisesEnterpriseCopilotCustomAgentsGetResponse404",),
-        ".group_1455": (
+        ".group_1461": ("EnterprisesEnterpriseCopilotCustomAgentsGetResponse404",),
+        ".group_1462": (
             "EnterprisesEnterpriseCopilotCustomAgentsSourceGetResponse200",
             "EnterprisesEnterpriseCopilotCustomAgentsSourceGetResponse200PropOrganization",
             "EnterprisesEnterpriseCopilotCustomAgentsSourceGetResponse200PropRepository",
         ),
-        ".group_1456": ("EnterprisesEnterpriseCopilotCustomAgentsSourcePutBody",),
-        ".group_1457": (
+        ".group_1463": ("EnterprisesEnterpriseCopilotCustomAgentsSourcePutBody",),
+        ".group_1464": (
             "EnterprisesEnterpriseCopilotCustomAgentsSourcePutResponse200",
             "EnterprisesEnterpriseCopilotCustomAgentsSourcePutResponse200PropOrganization",
             "EnterprisesEnterpriseCopilotCustomAgentsSourcePutResponse200PropRepository",
             "EnterprisesEnterpriseCopilotCustomAgentsSourcePutResponse200PropRuleset",
         ),
-        ".group_1458": (
+        ".group_1465": (
             "EnterprisesEnterpriseCopilotCustomAgentsSourcePutResponse422",
         ),
-        ".group_1459": (
+        ".group_1466": (
             "EnterprisesEnterpriseCopilotFeaturePoliciesGetResponse200",
             "EnterprisesEnterpriseCopilotFeaturePoliciesGetResponse200PropDefaultAvailability",
         ),
-        ".group_1460": (
+        ".group_1467": (
             "EnterprisesEnterpriseCopilotFeaturePoliciesPatchBodyAnyof0",
             "EnterprisesEnterpriseCopilotFeaturePoliciesPatchBodyPropDefaultAvailability",
         ),
-        ".group_1461": (
+        ".group_1468": (
             "EnterprisesEnterpriseCopilotFeaturePoliciesPatchResponse200",
             "EnterprisesEnterpriseCopilotFeaturePoliciesPatchResponse200PropDefaultAvailability",
         ),
-        ".group_1462": (
+        ".group_1469": (
             "EnterprisesEnterpriseCopilotFusionModelPoliciesGetResponse200",
             "EnterprisesEnterpriseCopilotFusionModelPoliciesGetResponse200PropModelsItems",
         ),
-        ".group_1463": (
+        ".group_1470": (
             "EnterprisesEnterpriseCopilotFusionModelPoliciesPatchBody",
             "EnterprisesEnterpriseCopilotFusionModelPoliciesPatchBodyPropModelsItems",
         ),
-        ".group_1464": (
+        ".group_1471": (
             "EnterprisesEnterpriseCopilotFusionModelPoliciesPatchResponse200",
             "EnterprisesEnterpriseCopilotFusionModelPoliciesPatchResponse200PropModelsItems",
         ),
-        ".group_1465": (
+        ".group_1472": (
             "EnterprisesEnterpriseCopilotModelPoliciesGetResponse200",
             "EnterprisesEnterpriseCopilotModelPoliciesGetResponse200PropDefaultAvailability",
             "EnterprisesEnterpriseCopilotModelPoliciesGetResponse200PropModelsItems",
         ),
-        ".group_1466": (
+        ".group_1473": (
             "EnterprisesEnterpriseCopilotModelPoliciesPatchBody",
             "EnterprisesEnterpriseCopilotModelPoliciesPatchBodyPropDefaultAvailability",
             "EnterprisesEnterpriseCopilotModelPoliciesPatchBodyPropModelsItems",
         ),
-        ".group_1467": (
+        ".group_1474": (
             "EnterprisesEnterpriseCopilotModelPoliciesPatchResponse200",
             "EnterprisesEnterpriseCopilotModelPoliciesPatchResponse200PropDefaultAvailability",
             "EnterprisesEnterpriseCopilotModelPoliciesPatchResponse200PropModelsItems",
         ),
-        ".group_1468": ("EnterprisesEnterpriseCopilotPoliciesCodeReviewPutBody",),
-        ".group_1469": ("EnterprisesEnterpriseCopilotPoliciesCodingAgentPutBody",),
-        ".group_1470": (
+        ".group_1475": ("EnterprisesEnterpriseCopilotPoliciesCodeReviewPutBody",),
+        ".group_1476": ("EnterprisesEnterpriseCopilotPoliciesCodingAgentPutBody",),
+        ".group_1477": (
             "EnterprisesEnterpriseCopilotPoliciesCodingAgentOrganizationsPostBody",
             "EnterprisesEnterpriseCopilotPoliciesCodingAgentOrganizationsPostBodyPropCustomPropertiesItems",
         ),
-        ".group_1471": (
+        ".group_1478": (
             "EnterprisesEnterpriseCopilotPoliciesCodingAgentOrganizationsDeleteBody",
             "EnterprisesEnterpriseCopilotPoliciesCodingAgentOrganizationsDeleteBodyPropCustomPropertiesItems",
         ),
-        ".group_1472": ("EnterprisesEnterpriseCopilotUsageRecordsGetResponse200Items",),
-        ".group_1473": ("EnterprisesEnterpriseCredentialAuthorizationsPostBody",),
-        ".group_1474": (
-            "EnterprisesEnterpriseCredentialAuthorizationsPostResponse201Oneof0",
-        ),
-        ".group_1475": (
-            "EnterprisesEnterpriseCredentialAuthorizationsPostResponse201Oneof1",
-        ),
-        ".group_1476": (
-            "EnterprisesEnterpriseCredentialAuthorizationsDeleteResponse202",
-        ),
-        ".group_1477": (
-            "EnterprisesEnterpriseCredentialAuthorizationsRevokeAllPostBody",
-        ),
-        ".group_1478": (
-            "EnterprisesEnterpriseCredentialAuthorizationsRevokeAllPostResponse202",
-        ),
         ".group_1479": (
-            "EnterprisesEnterpriseCredentialAuthorizationsRevokeCredentialTypePostBody",
+            "EnterprisesEnterpriseCopilotPoliciesCopilotInTheCloudPutBody",
         ),
         ".group_1480": (
-            "EnterprisesEnterpriseCredentialAuthorizationsRevokeCredentialTypePostResponse202",
+            "EnterprisesEnterpriseCopilotPoliciesCopilotInTheCloudOrganizationsPostBody",
+            "EnterprisesEnterpriseCopilotPoliciesCopilotInTheCloudOrganizationsPostBodyPropCustomPropertiesItems",
         ),
         ".group_1481": (
-            "EnterprisesEnterpriseCredentialAuthorizationsUsernameRevokePostBody",
+            "EnterprisesEnterpriseCopilotPoliciesCopilotInTheCloudOrganizationsDeleteBody",
+            "EnterprisesEnterpriseCopilotPoliciesCopilotInTheCloudOrganizationsDeleteBodyPropCustomPropertiesItems",
         ),
-        ".group_1482": (
-            "EnterprisesEnterpriseCredentialAuthorizationsUsernameRevokePostResponse202",
-        ),
-        ".group_1483": (
-            "EnterprisesEnterpriseCredentialAuthorizationsUsernameRevokeCredentialTypePostBody",
-        ),
+        ".group_1482": ("EnterprisesEnterpriseCopilotUsageRecordsGetResponse200Items",),
+        ".group_1483": ("EnterprisesEnterpriseCredentialAuthorizationsPostBody",),
         ".group_1484": (
-            "EnterprisesEnterpriseCredentialAuthorizationsUsernameRevokeCredentialTypePostResponse202",
+            "EnterprisesEnterpriseCredentialAuthorizationsPostResponse201Oneof0",
         ),
-        ".group_1485": ("EnterprisesEnterpriseCredentialsExportsPostBody",),
-        ".group_1486": ("EnterprisesEnterpriseDependabotRepositoryAccessPatchBody",),
+        ".group_1485": (
+            "EnterprisesEnterpriseCredentialAuthorizationsPostResponse201Oneof1",
+        ),
+        ".group_1486": (
+            "EnterprisesEnterpriseCredentialAuthorizationsDeleteResponse202",
+        ),
         ".group_1487": (
-            "EnterprisesEnterpriseDependabotRepositoryAccessDefaultLevelPutBody",
+            "EnterprisesEnterpriseCredentialAuthorizationsRevokeAllPostBody",
         ),
         ".group_1488": (
+            "EnterprisesEnterpriseCredentialAuthorizationsRevokeAllPostResponse202",
+        ),
+        ".group_1489": (
+            "EnterprisesEnterpriseCredentialAuthorizationsRevokeCredentialTypePostBody",
+        ),
+        ".group_1490": (
+            "EnterprisesEnterpriseCredentialAuthorizationsRevokeCredentialTypePostResponse202",
+        ),
+        ".group_1491": (
+            "EnterprisesEnterpriseCredentialAuthorizationsUsernameRevokePostBody",
+        ),
+        ".group_1492": (
+            "EnterprisesEnterpriseCredentialAuthorizationsUsernameRevokePostResponse202",
+        ),
+        ".group_1493": (
+            "EnterprisesEnterpriseCredentialAuthorizationsUsernameRevokeCredentialTypePostBody",
+        ),
+        ".group_1494": (
+            "EnterprisesEnterpriseCredentialAuthorizationsUsernameRevokeCredentialTypePostResponse202",
+        ),
+        ".group_1495": ("EnterprisesEnterpriseCredentialsExportsPostBody",),
+        ".group_1496": ("EnterprisesEnterpriseDependabotRepositoryAccessPatchBody",),
+        ".group_1497": (
+            "EnterprisesEnterpriseDependabotRepositoryAccessDefaultLevelPutBody",
+        ),
+        ".group_1498": (
             "EnterprisesEnterpriseInnersourceVulnerabilitiesSyncPostBody",
             "OsvVulnerability",
             "OsvVulnerabilityPropSeverityItems",
@@ -14284,544 +14381,544 @@ else:
             "OsvVulnerabilityPropAffectedItemsPropRangesItems",
             "OsvVulnerabilityPropAffectedItemsPropRangesItemsPropEventsItems",
         ),
-        ".group_1489": (
+        ".group_1499": (
             "EnterprisesEnterpriseInnersourceVulnerabilitiesSyncStatusJobIdGetResponse200Oneof1",
         ),
-        ".group_1490": ("EnterprisesEnterpriseMembersUsernameCopilotGetResponse200",),
-        ".group_1491": ("EnterprisesEnterpriseNetworkConfigurationsGetResponse200",),
-        ".group_1492": ("EnterprisesEnterpriseNetworkConfigurationsPostBody",),
-        ".group_1493": (
+        ".group_1500": ("EnterprisesEnterpriseMembersUsernameCopilotGetResponse200",),
+        ".group_1501": ("EnterprisesEnterpriseNetworkConfigurationsGetResponse200",),
+        ".group_1502": ("EnterprisesEnterpriseNetworkConfigurationsPostBody",),
+        ".group_1503": (
             "EnterprisesEnterpriseNetworkConfigurationsNetworkConfigurationIdPatchBody",
         ),
-        ".group_1494": ("EnterprisesEnterpriseOrgPropertiesSchemaPatchBody",),
-        ".group_1495": ("EnterprisesEnterpriseOrgPropertiesValuesPatchBody",),
-        ".group_1496": ("EnterprisesEnterprisePropertiesSchemaPatchBody",),
-        ".group_1497": ("EnterprisesEnterpriseRulesetsPostBody",),
-        ".group_1498": ("EnterprisesEnterpriseRulesetsRulesetIdPutBody",),
-        ".group_1499": ("EnterprisesEnterpriseSecretScanningCustomPatternsPostBody",),
-        ".group_1500": (
+        ".group_1504": ("EnterprisesEnterpriseOrgPropertiesSchemaPatchBody",),
+        ".group_1505": ("EnterprisesEnterpriseOrgPropertiesValuesPatchBody",),
+        ".group_1506": ("EnterprisesEnterprisePropertiesSchemaPatchBody",),
+        ".group_1507": ("EnterprisesEnterpriseRulesetsPostBody",),
+        ".group_1508": ("EnterprisesEnterpriseRulesetsRulesetIdPutBody",),
+        ".group_1509": ("EnterprisesEnterpriseSecretScanningCustomPatternsPostBody",),
+        ".group_1510": (
             "EnterprisesEnterpriseSecretScanningCustomPatternsPostResponse201",
         ),
-        ".group_1501": (
+        ".group_1511": (
             "EnterprisesEnterpriseSecretScanningCustomPatternsPostResponse422",
             "EnterprisesEnterpriseSecretScanningCustomPatternsPostResponse422PropValidationErrors",
         ),
-        ".group_1502": ("EnterprisesEnterpriseSecretScanningCustomPatternsDeleteBody",),
-        ".group_1503": (
+        ".group_1512": ("EnterprisesEnterpriseSecretScanningCustomPatternsDeleteBody",),
+        ".group_1513": (
             "EnterprisesEnterpriseSecretScanningCustomPatternsDryRunsPostBody",
         ),
-        ".group_1504": (
+        ".group_1514": (
             "EnterprisesEnterpriseSecretScanningCustomPatternsDryRunsPostResponse202",
         ),
-        ".group_1505": (
+        ".group_1515": (
             "EnterprisesEnterpriseSecretScanningCustomPatternsDryRunsPostResponse422",
             "EnterprisesEnterpriseSecretScanningCustomPatternsDryRunsPostResponse422PropValidationErrors",
         ),
-        ".group_1506": (
+        ".group_1516": (
             "EnterprisesEnterpriseSecretScanningCustomPatternsDryRunsDryRunIdDeleteResponse202",
         ),
-        ".group_1507": (
+        ".group_1517": (
             "EnterprisesEnterpriseSecretScanningPatternConfigurationsPatchBody",
             "EnterprisesEnterpriseSecretScanningPatternConfigurationsPatchBodyPropProviderPatternSettingsItems",
             "EnterprisesEnterpriseSecretScanningPatternConfigurationsPatchBodyPropCustomPatternSettingsItems",
         ),
-        ".group_1508": (
+        ".group_1518": (
             "EnterprisesEnterpriseSecretScanningPatternConfigurationsPatchResponse200",
         ),
-        ".group_1509": (
+        ".group_1519": (
             "EnterprisesEnterpriseSecretScanningPublicMonitoringAlertsAlertNumberPatchBody",
         ),
-        ".group_1510": (
+        ".group_1520": (
             "EnterprisesEnterpriseSettingsBillingBudgetsPostBody",
             "EnterprisesEnterpriseSettingsBillingBudgetsPostBodyPropBudgetAlerting",
         ),
-        ".group_1511": (
+        ".group_1521": (
             "EnterprisesEnterpriseSettingsBillingBudgetsBudgetIdPatchBody",
             "EnterprisesEnterpriseSettingsBillingBudgetsBudgetIdPatchBodyPropBudgetAlerting",
         ),
-        ".group_1512": ("EnterprisesEnterpriseSettingsBillingCostCentersPostBody",),
-        ".group_1513": (
+        ".group_1522": ("EnterprisesEnterpriseSettingsBillingCostCentersPostBody",),
+        ".group_1523": (
             "EnterprisesEnterpriseSettingsBillingCostCentersPostResponse200",
             "EnterprisesEnterpriseSettingsBillingCostCentersPostResponse200PropResourcesItems",
             "EnterprisesEnterpriseSettingsBillingCostCentersPostResponse200PropAiCreditPoolState",
         ),
-        ".group_1514": (
+        ".group_1524": (
             "EnterprisesEnterpriseSettingsBillingCostCentersCostCenterIdPatchBodyAnyof0",
         ),
-        ".group_1515": (
+        ".group_1525": (
             "EnterprisesEnterpriseSettingsBillingCostCentersCostCenterIdPatchBodyAnyof1",
         ),
-        ".group_1516": (
+        ".group_1526": (
             "EnterprisesEnterpriseSettingsBillingCostCentersCostCenterIdResourcePostBody",
         ),
-        ".group_1517": (
+        ".group_1527": (
             "EnterprisesEnterpriseSettingsBillingCostCentersCostCenterIdResourcePostResponse200",
             "EnterprisesEnterpriseSettingsBillingCostCentersCostCenterIdResourcePostResponse200PropReassignedResourcesItems",
         ),
-        ".group_1518": (
+        ".group_1528": (
             "EnterprisesEnterpriseSettingsBillingCostCentersCostCenterIdResourceDeleteBody",
         ),
-        ".group_1519": (
+        ".group_1529": (
             "EnterprisesEnterpriseSettingsBillingCostCentersCostCenterIdResourceDeleteResponse200",
         ),
-        ".group_1520": ("EnterprisesEnterpriseTeamsPostBody",),
-        ".group_1521": (
+        ".group_1530": ("EnterprisesEnterpriseTeamsPostBody",),
+        ".group_1531": (
             "EnterprisesEnterpriseTeamsEnterpriseTeamMembershipsAddPostBody",
         ),
-        ".group_1522": (
+        ".group_1532": (
             "EnterprisesEnterpriseTeamsEnterpriseTeamMembershipsRemovePostBody",
         ),
-        ".group_1523": (
+        ".group_1533": (
             "EnterprisesEnterpriseTeamsEnterpriseTeamOrganizationsAddPostBody",
         ),
-        ".group_1524": (
+        ".group_1534": (
             "EnterprisesEnterpriseTeamsEnterpriseTeamOrganizationsRemovePostBody",
         ),
-        ".group_1525": (
+        ".group_1535": (
             "EnterprisesEnterpriseTeamsTeamIdCopilotModelPoliciesGetResponse200",
             "EnterprisesEnterpriseTeamsTeamIdCopilotModelPoliciesGetResponse200PropModelsItems",
         ),
-        ".group_1526": (
+        ".group_1536": (
             "EnterprisesEnterpriseTeamsTeamIdCopilotModelPoliciesPatchBody",
             "EnterprisesEnterpriseTeamsTeamIdCopilotModelPoliciesPatchBodyPropModelsItems",
         ),
-        ".group_1527": (
+        ".group_1537": (
             "EnterprisesEnterpriseTeamsTeamIdCopilotModelPoliciesPatchResponse200",
             "EnterprisesEnterpriseTeamsTeamIdCopilotModelPoliciesPatchResponse200PropModelsItems",
         ),
-        ".group_1528": ("EnterprisesEnterpriseTeamsTeamSlugPatchBody",),
-        ".group_1529": (
+        ".group_1538": ("EnterprisesEnterpriseTeamsTeamSlugPatchBody",),
+        ".group_1539": (
             "EnterprisesEnterpriseVisualStudioSubscriptionsGetResponse200",
             "VisualStudioSubscriptionAssignment",
         ),
-        ".group_1530": (
+        ".group_1540": (
             "EnterprisesEnterpriseVisualStudioSubscriptionsVisualStudioSubscriptionIdPutBody",
         ),
-        ".group_1531": (
+        ".group_1541": (
             "GistsPostBody",
             "GistsPostBodyPropFiles",
         ),
-        ".group_1532": (
+        ".group_1542": (
             "GistsGistIdGetResponse403",
             "GistsGistIdGetResponse403PropBlock",
         ),
-        ".group_1533": (
+        ".group_1543": (
             "GistsGistIdPatchBody",
             "GistsGistIdPatchBodyPropFiles",
         ),
-        ".group_1534": ("GistsGistIdCommentsPostBody",),
-        ".group_1535": ("GistsGistIdCommentsCommentIdPatchBody",),
-        ".group_1536": ("GistsGistIdStarGetResponse404",),
-        ".group_1537": (
+        ".group_1544": ("GistsGistIdCommentsPostBody",),
+        ".group_1545": ("GistsGistIdCommentsCommentIdPatchBody",),
+        ".group_1546": ("GistsGistIdStarGetResponse404",),
+        ".group_1547": (
             "InstallationRepositoriesGetResponse200PropRepositoriesItems",
             "InstallationRepositoriesGetResponse200",
         ),
-        ".group_1538": (
+        ".group_1548": (
             "InstallationRepositoriesGetResponse200PropRepositoriesItemsAllof1",
         ),
-        ".group_1539": (
+        ".group_1549": (
             "InstallationRepositoriesGetResponse200PropRepositoriesItemsAllof1PropCustomProperties",
         ),
-        ".group_1540": ("MarkdownPostBody",),
-        ".group_1541": ("NotificationsPutBody",),
-        ".group_1542": ("NotificationsPutResponse202",),
-        ".group_1543": ("NotificationsThreadsThreadIdSubscriptionPutBody",),
-        ".group_1544": ("OrganizationsOrganizationIdCustomRolesGetResponse200",),
-        ".group_1545": ("OrganizationsOrgOrgPropertiesValuesPatchBody",),
-        ".group_1546": ("OrgsOrgPatchBody",),
-        ".group_1547": (
+        ".group_1550": ("MarkdownPostBody",),
+        ".group_1551": ("NotificationsPutBody",),
+        ".group_1552": ("NotificationsPutResponse202",),
+        ".group_1553": ("NotificationsThreadsThreadIdSubscriptionPutBody",),
+        ".group_1554": ("OrganizationsOrganizationIdCustomRolesGetResponse200",),
+        ".group_1555": ("OrganizationsOrgOrgPropertiesValuesPatchBody",),
+        ".group_1556": ("OrgsOrgPatchBody",),
+        ".group_1557": (
             "OrgsOrgActionsCacheUsageByRepositoryGetResponse200",
             "ActionsCacheUsageByRepository",
         ),
-        ".group_1548": ("OrgsOrgActionsHostedRunnersGetResponse200",),
-        ".group_1549": (
+        ".group_1558": ("OrgsOrgActionsHostedRunnersGetResponse200",),
+        ".group_1559": (
             "OrgsOrgActionsHostedRunnersPostBody",
             "OrgsOrgActionsHostedRunnersPostBodyPropImage",
         ),
-        ".group_1550": ("OrgsOrgActionsHostedRunnersImagesCustomGetResponse200",),
-        ".group_1551": (
+        ".group_1560": ("OrgsOrgActionsHostedRunnersImagesCustomGetResponse200",),
+        ".group_1561": (
             "OrgsOrgActionsHostedRunnersImagesCustomImageDefinitionIdVersionsGetResponse200",
         ),
-        ".group_1552": ("OrgsOrgActionsHostedRunnersImagesGithubOwnedGetResponse200",),
-        ".group_1553": ("OrgsOrgActionsHostedRunnersImagesPartnerGetResponse200",),
-        ".group_1554": ("OrgsOrgActionsHostedRunnersMachineSizesGetResponse200",),
-        ".group_1555": ("OrgsOrgActionsHostedRunnersPlatformsGetResponse200",),
-        ".group_1556": ("OrgsOrgActionsHostedRunnersHostedRunnerIdPatchBody",),
-        ".group_1557": ("OrgsOrgActionsOidcCustomizationSubPutBody",),
-        ".group_1558": ("OrgsOrgActionsPermissionsPutBody",),
-        ".group_1559": ("OrgsOrgActionsPermissionsRepositoriesGetResponse200",),
-        ".group_1560": ("OrgsOrgActionsPermissionsRepositoriesPutBody",),
-        ".group_1561": ("OrgsOrgActionsPermissionsSelfHostedRunnersPutBody",),
-        ".group_1562": (
+        ".group_1562": ("OrgsOrgActionsHostedRunnersImagesGithubOwnedGetResponse200",),
+        ".group_1563": ("OrgsOrgActionsHostedRunnersImagesPartnerGetResponse200",),
+        ".group_1564": ("OrgsOrgActionsHostedRunnersMachineSizesGetResponse200",),
+        ".group_1565": ("OrgsOrgActionsHostedRunnersPlatformsGetResponse200",),
+        ".group_1566": ("OrgsOrgActionsHostedRunnersHostedRunnerIdPatchBody",),
+        ".group_1567": ("OrgsOrgActionsOidcCustomizationSubPutBody",),
+        ".group_1568": ("OrgsOrgActionsPermissionsPutBody",),
+        ".group_1569": ("OrgsOrgActionsPermissionsRepositoriesGetResponse200",),
+        ".group_1570": ("OrgsOrgActionsPermissionsRepositoriesPutBody",),
+        ".group_1571": ("OrgsOrgActionsPermissionsSelfHostedRunnersPutBody",),
+        ".group_1572": (
             "OrgsOrgActionsPermissionsSelfHostedRunnersRepositoriesGetResponse200",
         ),
-        ".group_1563": (
+        ".group_1573": (
             "OrgsOrgActionsPermissionsSelfHostedRunnersRepositoriesPutBody",
         ),
-        ".group_1564": ("OrgsOrgActionsPoliciesGetResponse200",),
-        ".group_1565": ("OrgsOrgActionsPoliciesPostBody",),
-        ".group_1566": ("OrgsOrgActionsPoliciesPolicyIdPutBody",),
-        ".group_1567": (
+        ".group_1574": ("OrgsOrgActionsPoliciesGetResponse200",),
+        ".group_1575": ("OrgsOrgActionsPoliciesPostBody",),
+        ".group_1576": ("OrgsOrgActionsPoliciesPolicyIdPutBody",),
+        ".group_1577": (
             "OrgsOrgActionsRunnerGroupsGetResponse200",
             "RunnerGroupsOrg",
         ),
-        ".group_1568": ("OrgsOrgActionsRunnerGroupsPostBody",),
-        ".group_1569": ("OrgsOrgActionsRunnerGroupsRunnerGroupIdPatchBody",),
-        ".group_1570": (
+        ".group_1578": ("OrgsOrgActionsRunnerGroupsPostBody",),
+        ".group_1579": ("OrgsOrgActionsRunnerGroupsRunnerGroupIdPatchBody",),
+        ".group_1580": (
             "OrgsOrgActionsRunnerGroupsRunnerGroupIdHostedRunnersGetResponse200",
         ),
-        ".group_1571": (
+        ".group_1581": (
             "OrgsOrgActionsRunnerGroupsRunnerGroupIdRepositoriesGetResponse200",
         ),
-        ".group_1572": ("OrgsOrgActionsRunnerGroupsRunnerGroupIdRepositoriesPutBody",),
-        ".group_1573": (
+        ".group_1582": ("OrgsOrgActionsRunnerGroupsRunnerGroupIdRepositoriesPutBody",),
+        ".group_1583": (
             "OrgsOrgActionsRunnerGroupsRunnerGroupIdRunnersGetResponse200",
         ),
-        ".group_1574": ("OrgsOrgActionsRunnerGroupsRunnerGroupIdRunnersPutBody",),
-        ".group_1575": ("OrgsOrgActionsRunnersGetResponse200",),
-        ".group_1576": ("OrgsOrgActionsRunnersDeprecationsVersionGetResponse200",),
-        ".group_1577": ("OrgsOrgActionsRunnersGenerateJitconfigPostBody",),
-        ".group_1578": ("OrgsOrgActionsRunnersRunnerIdLabelsPutBody",),
-        ".group_1579": ("OrgsOrgActionsRunnersRunnerIdLabelsPostBody",),
-        ".group_1580": ("OrgsOrgActionsSecretsGetResponse200",),
-        ".group_1581": ("OrgsOrgActionsSecretsSecretNamePutBody",),
-        ".group_1582": ("OrgsOrgActionsSecretsSecretNameRepositoriesGetResponse200",),
-        ".group_1583": ("OrgsOrgActionsSecretsSecretNameRepositoriesPutBody",),
-        ".group_1584": ("OrgsOrgActionsVariablesGetResponse200",),
-        ".group_1585": ("OrgsOrgActionsVariablesPostBody",),
-        ".group_1586": ("OrgsOrgActionsVariablesNamePatchBody",),
-        ".group_1587": ("OrgsOrgActionsVariablesNameRepositoriesGetResponse200",),
-        ".group_1588": ("OrgsOrgActionsVariablesNameRepositoriesPutBody",),
-        ".group_1589": ("OrgsOrgAgentsSecretsGetResponse200",),
-        ".group_1590": ("OrgsOrgAgentsSecretsSecretNamePutBody",),
-        ".group_1591": ("OrgsOrgAgentsSecretsSecretNameRepositoriesGetResponse200",),
-        ".group_1592": ("OrgsOrgAgentsSecretsSecretNameRepositoriesPutBody",),
-        ".group_1593": ("OrgsOrgAgentsVariablesGetResponse200",),
-        ".group_1594": ("OrgsOrgAgentsVariablesPostBody",),
-        ".group_1595": ("OrgsOrgAgentsVariablesNamePatchBody",),
-        ".group_1596": ("OrgsOrgAgentsVariablesNameRepositoriesGetResponse200",),
-        ".group_1597": ("OrgsOrgAgentsVariablesNameRepositoriesPutBody",),
-        ".group_1598": (
+        ".group_1584": ("OrgsOrgActionsRunnerGroupsRunnerGroupIdRunnersPutBody",),
+        ".group_1585": ("OrgsOrgActionsRunnersGetResponse200",),
+        ".group_1586": ("OrgsOrgActionsRunnersDeprecationsVersionGetResponse200",),
+        ".group_1587": ("OrgsOrgActionsRunnersGenerateJitconfigPostBody",),
+        ".group_1588": ("OrgsOrgActionsRunnersRunnerIdLabelsPutBody",),
+        ".group_1589": ("OrgsOrgActionsRunnersRunnerIdLabelsPostBody",),
+        ".group_1590": ("OrgsOrgActionsSecretsGetResponse200",),
+        ".group_1591": ("OrgsOrgActionsSecretsSecretNamePutBody",),
+        ".group_1592": ("OrgsOrgActionsSecretsSecretNameRepositoriesGetResponse200",),
+        ".group_1593": ("OrgsOrgActionsSecretsSecretNameRepositoriesPutBody",),
+        ".group_1594": ("OrgsOrgActionsVariablesGetResponse200",),
+        ".group_1595": ("OrgsOrgActionsVariablesPostBody",),
+        ".group_1596": ("OrgsOrgActionsVariablesNamePatchBody",),
+        ".group_1597": ("OrgsOrgActionsVariablesNameRepositoriesGetResponse200",),
+        ".group_1598": ("OrgsOrgActionsVariablesNameRepositoriesPutBody",),
+        ".group_1599": ("OrgsOrgAgentsSecretsGetResponse200",),
+        ".group_1600": ("OrgsOrgAgentsSecretsSecretNamePutBody",),
+        ".group_1601": ("OrgsOrgAgentsSecretsSecretNameRepositoriesGetResponse200",),
+        ".group_1602": ("OrgsOrgAgentsSecretsSecretNameRepositoriesPutBody",),
+        ".group_1603": ("OrgsOrgAgentsVariablesGetResponse200",),
+        ".group_1604": ("OrgsOrgAgentsVariablesPostBody",),
+        ".group_1605": ("OrgsOrgAgentsVariablesNamePatchBody",),
+        ".group_1606": ("OrgsOrgAgentsVariablesNameRepositoriesGetResponse200",),
+        ".group_1607": ("OrgsOrgAgentsVariablesNameRepositoriesPutBody",),
+        ".group_1608": (
             "OrgsOrgArtifactsMetadataDeploymentRecordPostBody",
             "OrgsOrgArtifactsMetadataDeploymentRecordPostBodyPropTags",
         ),
-        ".group_1599": ("OrgsOrgArtifactsMetadataDeploymentRecordPostResponse200",),
-        ".group_1600": (
+        ".group_1609": ("OrgsOrgArtifactsMetadataDeploymentRecordPostResponse200",),
+        ".group_1610": (
             "OrgsOrgArtifactsMetadataDeploymentRecordClusterClusterPostBody",
             "OrgsOrgArtifactsMetadataDeploymentRecordClusterClusterPostBodyPropDeploymentsItems",
             "OrgsOrgArtifactsMetadataDeploymentRecordClusterClusterPostBodyPropDeploymentsItemsPropTags",
         ),
-        ".group_1601": (
+        ".group_1611": (
             "OrgsOrgArtifactsMetadataDeploymentRecordClusterClusterPostResponse200",
         ),
-        ".group_1602": (
+        ".group_1612": (
             "OrgsOrgArtifactsMetadataDeploymentRecordClusterClusterPostResponse207",
             "OrgsOrgArtifactsMetadataDeploymentRecordClusterClusterPostResponse207PropErrorsItems",
             "OrgsOrgArtifactsMetadataDeploymentRecordClusterClusterPostResponse207PropErrorsItemsPropDeployment",
             "OrgsOrgArtifactsMetadataDeploymentRecordClusterClusterPostResponse207PropErrorsItemsPropDeploymentPropTags",
         ),
-        ".group_1603": (
+        ".group_1613": (
             "OrgsOrgArtifactsMetadataDeploymentRecordClusterClusterJobsPostBody",
             "OrgsOrgArtifactsMetadataDeploymentRecordClusterClusterJobsPostBodyPropDeploymentsItems",
             "OrgsOrgArtifactsMetadataDeploymentRecordClusterClusterJobsPostBodyPropDeploymentsItemsPropTags",
         ),
-        ".group_1604": (
+        ".group_1614": (
             "OrgsOrgArtifactsMetadataDeploymentRecordClusterClusterJobsPostResponse202",
             "OrgsOrgArtifactsMetadataDeploymentRecordClusterClusterJobsPostResponse202PropErrorsItems",
         ),
-        ".group_1605": (
+        ".group_1615": (
             "OrgsOrgArtifactsMetadataDeploymentRecordClusterClusterJobsJobIdGetResponse200",
             "OrgsOrgArtifactsMetadataDeploymentRecordClusterClusterJobsJobIdGetResponse200PropErrorsItems",
         ),
-        ".group_1606": ("OrgsOrgArtifactsMetadataStorageRecordPostBody",),
-        ".group_1607": (
+        ".group_1616": ("OrgsOrgArtifactsMetadataStorageRecordPostBody",),
+        ".group_1617": (
             "OrgsOrgArtifactsMetadataStorageRecordPostResponse200",
             "OrgsOrgArtifactsMetadataStorageRecordPostResponse200PropStorageRecordsItems",
         ),
-        ".group_1608": (
+        ".group_1618": (
             "OrgsOrgArtifactsSubjectDigestMetadataDeploymentRecordsGetResponse200",
         ),
-        ".group_1609": (
+        ".group_1619": (
             "OrgsOrgArtifactsSubjectDigestMetadataStorageRecordsGetResponse200",
             "OrgsOrgArtifactsSubjectDigestMetadataStorageRecordsGetResponse200PropStorageRecordsItems",
         ),
-        ".group_1610": ("OrgsOrgAttestationsBulkListPostBody",),
-        ".group_1611": (
+        ".group_1620": ("OrgsOrgAttestationsBulkListPostBody",),
+        ".group_1621": (
             "OrgsOrgAttestationsBulkListPostResponse200",
             "OrgsOrgAttestationsBulkListPostResponse200PropAttestationsSubjectDigests",
             "OrgsOrgAttestationsBulkListPostResponse200PropPageInfo",
         ),
-        ".group_1612": ("OrgsOrgAttestationsDeleteRequestPostBodyOneof0",),
-        ".group_1613": ("OrgsOrgAttestationsDeleteRequestPostBodyOneof1",),
-        ".group_1614": ("OrgsOrgAttestationsRepositoriesGetResponse200Items",),
-        ".group_1615": (
+        ".group_1622": ("OrgsOrgAttestationsDeleteRequestPostBodyOneof0",),
+        ".group_1623": ("OrgsOrgAttestationsDeleteRequestPostBodyOneof1",),
+        ".group_1624": ("OrgsOrgAttestationsRepositoriesGetResponse200Items",),
+        ".group_1625": (
             "OrgsOrgAttestationsSubjectDigestGetResponse200",
             "OrgsOrgAttestationsSubjectDigestGetResponse200PropAttestationsItems",
             "OrgsOrgAttestationsSubjectDigestGetResponse200PropAttestationsItemsPropBundle",
             "OrgsOrgAttestationsSubjectDigestGetResponse200PropAttestationsItemsPropBundlePropVerificationMaterial",
             "OrgsOrgAttestationsSubjectDigestGetResponse200PropAttestationsItemsPropBundlePropDsseEnvelope",
         ),
-        ".group_1616": ("OrgsOrgCampaignsPostBodyPropCodeScanningAlertsItems",),
-        ".group_1617": ("OrgsOrgCampaignsPostBodyOneof0",),
-        ".group_1618": ("OrgsOrgCampaignsPostBodyOneof1",),
-        ".group_1619": ("OrgsOrgCampaignsCampaignNumberPatchBody",),
-        ".group_1620": (
+        ".group_1626": ("OrgsOrgCampaignsPostBodyPropCodeScanningAlertsItems",),
+        ".group_1627": ("OrgsOrgCampaignsPostBodyOneof0",),
+        ".group_1628": ("OrgsOrgCampaignsPostBodyOneof1",),
+        ".group_1629": ("OrgsOrgCampaignsCampaignNumberPatchBody",),
+        ".group_1630": (
             "OrgsOrgCodeSecurityConfigurationsPostBody",
             "OrgsOrgCodeSecurityConfigurationsPostBodyPropDependencyGraphAutosubmitActionOptions",
             "OrgsOrgCodeSecurityConfigurationsPostBodyPropSecretScanningDelegatedBypassOptions",
             "OrgsOrgCodeSecurityConfigurationsPostBodyPropSecretScanningDelegatedBypassOptionsPropReviewersItems",
         ),
-        ".group_1621": ("OrgsOrgCodeSecurityConfigurationsDetachDeleteBody",),
-        ".group_1622": (
+        ".group_1631": ("OrgsOrgCodeSecurityConfigurationsDetachDeleteBody",),
+        ".group_1632": (
             "OrgsOrgCodeSecurityConfigurationsConfigurationIdPatchBody",
             "OrgsOrgCodeSecurityConfigurationsConfigurationIdPatchBodyPropDependencyGraphAutosubmitActionOptions",
             "OrgsOrgCodeSecurityConfigurationsConfigurationIdPatchBodyPropSecretScanningDelegatedBypassOptions",
             "OrgsOrgCodeSecurityConfigurationsConfigurationIdPatchBodyPropSecretScanningDelegatedBypassOptionsPropReviewersItems",
         ),
-        ".group_1623": (
+        ".group_1633": (
             "OrgsOrgCodeSecurityConfigurationsConfigurationIdAttachPostBody",
         ),
-        ".group_1624": (
+        ".group_1634": (
             "OrgsOrgCodeSecurityConfigurationsConfigurationIdDefaultsPutBody",
         ),
-        ".group_1625": (
+        ".group_1635": (
             "OrgsOrgCodeSecurityConfigurationsConfigurationIdDefaultsPutResponse200",
         ),
-        ".group_1626": ("OrgsOrgCodespacesGetResponse200",),
-        ".group_1627": ("OrgsOrgCodespacesAccessPutBody",),
-        ".group_1628": ("OrgsOrgCodespacesAccessSelectedUsersPostBody",),
-        ".group_1629": ("OrgsOrgCodespacesAccessSelectedUsersDeleteBody",),
-        ".group_1630": (
+        ".group_1636": ("OrgsOrgCodespacesGetResponse200",),
+        ".group_1637": ("OrgsOrgCodespacesAccessPutBody",),
+        ".group_1638": ("OrgsOrgCodespacesAccessSelectedUsersPostBody",),
+        ".group_1639": ("OrgsOrgCodespacesAccessSelectedUsersDeleteBody",),
+        ".group_1640": (
             "OrgsOrgCodespacesSecretsGetResponse200",
             "CodespacesOrgSecret",
         ),
-        ".group_1631": ("OrgsOrgCodespacesSecretsSecretNamePutBody",),
-        ".group_1632": (
+        ".group_1641": ("OrgsOrgCodespacesSecretsSecretNamePutBody",),
+        ".group_1642": (
             "OrgsOrgCodespacesSecretsSecretNameRepositoriesGetResponse200",
         ),
-        ".group_1633": ("OrgsOrgCodespacesSecretsSecretNameRepositoriesPutBody",),
-        ".group_1634": ("OrgsOrgCopilotSpacesGetResponse200",),
-        ".group_1635": (
+        ".group_1643": ("OrgsOrgCodespacesSecretsSecretNameRepositoriesPutBody",),
+        ".group_1644": ("OrgsOrgCopilotSpacesGetResponse200",),
+        ".group_1645": (
             "OrgsOrgCopilotSpacesPostBody",
             "OrgsOrgCopilotSpacesPostBodyPropResourcesAttributesItems",
             "OrgsOrgCopilotSpacesPostBodyPropResourcesAttributesItemsPropMetadata",
         ),
-        ".group_1636": (
+        ".group_1646": (
             "OrgsOrgCopilotSpacesSpaceNumberPutBody",
             "OrgsOrgCopilotSpacesSpaceNumberPutBodyPropResourcesAttributesItems",
             "OrgsOrgCopilotSpacesSpaceNumberPutBodyPropResourcesAttributesItemsPropMetadata",
         ),
-        ".group_1637": ("OrgsOrgCopilotSpacesSpaceNumberCollaboratorsGetResponse200",),
-        ".group_1638": ("OrgsOrgCopilotSpacesSpaceNumberCollaboratorsPostBody",),
-        ".group_1639": (
+        ".group_1647": ("OrgsOrgCopilotSpacesSpaceNumberCollaboratorsGetResponse200",),
+        ".group_1648": ("OrgsOrgCopilotSpacesSpaceNumberCollaboratorsPostBody",),
+        ".group_1649": (
             "OrgsOrgCopilotSpacesSpaceNumberCollaboratorsActorTypeActorIdentifierPutBody",
         ),
-        ".group_1640": ("OrgsOrgCopilotSpacesSpaceNumberResourcesGetResponse200",),
-        ".group_1641": (
+        ".group_1650": ("OrgsOrgCopilotSpacesSpaceNumberResourcesGetResponse200",),
+        ".group_1651": (
             "OrgsOrgCopilotSpacesSpaceNumberResourcesPostBody",
             "OrgsOrgCopilotSpacesSpaceNumberResourcesPostBodyPropMetadata",
         ),
-        ".group_1642": (
+        ".group_1652": (
             "OrgsOrgCopilotSpacesSpaceNumberResourcesSpaceResourceIdPutBody",
             "OrgsOrgCopilotSpacesSpaceNumberResourcesSpaceResourceIdPutBodyPropMetadata",
         ),
-        ".group_1643": ("OrgsOrgCopilotBillingSeatsGetResponse200",),
-        ".group_1644": ("OrgsOrgCopilotBillingSelectedTeamsPostBody",),
-        ".group_1645": ("OrgsOrgCopilotBillingSelectedTeamsPostResponse201",),
-        ".group_1646": ("OrgsOrgCopilotBillingSelectedTeamsDeleteBody",),
-        ".group_1647": ("OrgsOrgCopilotBillingSelectedTeamsDeleteResponse200",),
-        ".group_1648": ("OrgsOrgCopilotBillingSelectedUsersPostBody",),
-        ".group_1649": ("OrgsOrgCopilotBillingSelectedUsersPostResponse201",),
-        ".group_1650": ("OrgsOrgCopilotBillingSelectedUsersDeleteBody",),
-        ".group_1651": ("OrgsOrgCopilotBillingSelectedUsersDeleteResponse200",),
-        ".group_1652": ("OrgsOrgCopilotCodeReviewRunnerPutBody",),
-        ".group_1653": ("OrgsOrgCopilotCodeReviewSettingsPatchBody",),
-        ".group_1654": (
+        ".group_1653": ("OrgsOrgCopilotBillingSeatsGetResponse200",),
+        ".group_1654": ("OrgsOrgCopilotBillingSelectedTeamsPostBody",),
+        ".group_1655": ("OrgsOrgCopilotBillingSelectedTeamsPostResponse201",),
+        ".group_1656": ("OrgsOrgCopilotBillingSelectedTeamsDeleteBody",),
+        ".group_1657": ("OrgsOrgCopilotBillingSelectedTeamsDeleteResponse200",),
+        ".group_1658": ("OrgsOrgCopilotBillingSelectedUsersPostBody",),
+        ".group_1659": ("OrgsOrgCopilotBillingSelectedUsersPostResponse201",),
+        ".group_1660": ("OrgsOrgCopilotBillingSelectedUsersDeleteBody",),
+        ".group_1661": ("OrgsOrgCopilotBillingSelectedUsersDeleteResponse200",),
+        ".group_1662": ("OrgsOrgCopilotCodeReviewRunnerPutBody",),
+        ".group_1663": ("OrgsOrgCopilotCodeReviewSettingsPatchBody",),
+        ".group_1664": (
             "OrgsOrgCopilotCodeReviewSettingsPatchResponse409",
             "OrganizationCopilotCodeReviewSettings",
             "OrganizationCopilotCodeReviewSettingsPropDefaultReviewEffort",
         ),
-        ".group_1655": ("OrgsOrgCopilotCodingAgentPermissionsGetResponse200",),
-        ".group_1656": ("OrgsOrgCopilotCodingAgentPermissionsPutBody",),
-        ".group_1657": (
+        ".group_1665": ("OrgsOrgCopilotCodingAgentPermissionsGetResponse200",),
+        ".group_1666": ("OrgsOrgCopilotCodingAgentPermissionsPutBody",),
+        ".group_1667": (
             "OrgsOrgCopilotCodingAgentPermissionsRepositoriesGetResponse200",
         ),
-        ".group_1658": ("OrgsOrgCopilotCodingAgentPermissionsRepositoriesPutBody",),
-        ".group_1659": ("OrgsOrgCopilotContentExclusionPutBody",),
-        ".group_1660": ("OrgsOrgCopilotContentExclusionPutResponse200",),
-        ".group_1661": (
+        ".group_1668": ("OrgsOrgCopilotCodingAgentPermissionsRepositoriesPutBody",),
+        ".group_1669": ("OrgsOrgCopilotContentExclusionPutBody",),
+        ".group_1670": ("OrgsOrgCopilotContentExclusionPutResponse200",),
+        ".group_1671": (
             "OrgsOrgCopilotFeaturePoliciesGetResponse200",
             "OrgsOrgCopilotFeaturePoliciesGetResponse200PropDefaultAvailability",
         ),
-        ".group_1662": (
+        ".group_1672": (
             "OrgsOrgCopilotFeaturePoliciesPatchBodyAnyof0",
             "OrgsOrgCopilotFeaturePoliciesPatchBodyPropDefaultAvailability",
         ),
-        ".group_1663": (
+        ".group_1673": (
             "OrgsOrgCopilotFeaturePoliciesPatchResponse200",
             "OrgsOrgCopilotFeaturePoliciesPatchResponse200PropDefaultAvailability",
         ),
-        ".group_1664": (
+        ".group_1674": (
             "OrgsOrgCopilotModelPoliciesGetResponse200",
             "OrgsOrgCopilotModelPoliciesGetResponse200PropDefaultAvailability",
             "OrgsOrgCopilotModelPoliciesGetResponse200PropModelsItems",
         ),
-        ".group_1665": (
+        ".group_1675": (
             "OrgsOrgCopilotModelPoliciesPatchBody",
             "OrgsOrgCopilotModelPoliciesPatchBodyPropDefaultAvailability",
             "OrgsOrgCopilotModelPoliciesPatchBodyPropModelsItems",
         ),
-        ".group_1666": (
+        ".group_1676": (
             "OrgsOrgCopilotModelPoliciesPatchResponse200",
             "OrgsOrgCopilotModelPoliciesPatchResponse200PropDefaultAvailability",
             "OrgsOrgCopilotModelPoliciesPatchResponse200PropModelsItems",
         ),
-        ".group_1667": ("OrgsOrgCopilotPoliciesCodeReviewPutBody",),
-        ".group_1668": (
+        ".group_1677": ("OrgsOrgCopilotPoliciesCodeReviewPutBody",),
+        ".group_1678": (
             "OrgsOrgCopilotPoliciesCodeReviewPutResponse409",
             "OrganizationCopilotCodeReviewPolicy",
         ),
-        ".group_1669": ("OrgsOrgCredentialAuthorizationsRevokeAllPostResponse202",),
-        ".group_1670": ("OrgsOrgCredentialAuthorizationsRevokeCredentialTypePostBody",),
-        ".group_1671": (
+        ".group_1679": ("OrgsOrgCredentialAuthorizationsRevokeAllPostResponse202",),
+        ".group_1680": ("OrgsOrgCredentialAuthorizationsRevokeCredentialTypePostBody",),
+        ".group_1681": (
             "OrgsOrgCredentialAuthorizationsRevokeCredentialTypePostResponse202",
         ),
-        ".group_1672": (
+        ".group_1682": (
             "OrgsOrgCredentialAuthorizationsUsernameRevokePostResponse202",
         ),
-        ".group_1673": (
+        ".group_1683": (
             "OrgsOrgCredentialAuthorizationsUsernameRevokeCredentialTypePostBody",
         ),
-        ".group_1674": (
+        ".group_1684": (
             "OrgsOrgCredentialAuthorizationsUsernameRevokeCredentialTypePostResponse202",
         ),
-        ".group_1675": ("OrgsOrgCustomRepositoryRolesGetResponse200",),
-        ".group_1676": ("OrgsOrgDependabotRepositoryAccessPatchBody",),
-        ".group_1677": ("OrgsOrgDependabotRepositoryAccessDefaultLevelPutBody",),
-        ".group_1678": (
+        ".group_1685": ("OrgsOrgCustomRepositoryRolesGetResponse200",),
+        ".group_1686": ("OrgsOrgDependabotRepositoryAccessPatchBody",),
+        ".group_1687": ("OrgsOrgDependabotRepositoryAccessDefaultLevelPutBody",),
+        ".group_1688": (
             "OrgsOrgDependabotSecretsGetResponse200",
             "OrganizationDependabotSecret",
         ),
-        ".group_1679": ("OrgsOrgDependabotSecretsSecretNamePutBody",),
-        ".group_1680": (
+        ".group_1689": ("OrgsOrgDependabotSecretsSecretNamePutBody",),
+        ".group_1690": (
             "OrgsOrgDependabotSecretsSecretNameRepositoriesGetResponse200",
         ),
-        ".group_1681": ("OrgsOrgDependabotSecretsSecretNameRepositoriesPutBody",),
-        ".group_1682": (
+        ".group_1691": ("OrgsOrgDependabotSecretsSecretNameRepositoriesPutBody",),
+        ".group_1692": (
             "OrgsOrgHooksPostBody",
             "OrgsOrgHooksPostBodyPropConfig",
         ),
-        ".group_1683": (
+        ".group_1693": (
             "OrgsOrgHooksHookIdPatchBody",
             "OrgsOrgHooksHookIdPatchBodyPropConfig",
         ),
-        ".group_1684": ("OrgsOrgHooksHookIdConfigPatchBody",),
-        ".group_1685": ("OrgsOrgInstallationsGetResponse200",),
-        ".group_1686": ("OrgsOrgInteractionLimitsGetResponse200Anyof1",),
-        ".group_1687": ("OrgsOrgInteractionLimitsPullsCreationCapGetResponse200",),
-        ".group_1688": ("OrgsOrgInteractionLimitsPullsCreationCapPatchBody",),
-        ".group_1689": ("OrgsOrgInteractionLimitsPullsCreationCapPatchResponse200",),
-        ".group_1690": ("OrgsOrgInvitationsPostBody",),
-        ".group_1691": ("OrgsOrgMembersUsernameCodespacesGetResponse200",),
-        ".group_1692": ("OrgsOrgMembershipsUsernamePutBody",),
-        ".group_1693": ("OrgsOrgMigrationsPostBody",),
-        ".group_1694": ("OrgsOrgOutsideCollaboratorsUsernamePutBody",),
-        ".group_1695": ("OrgsOrgOutsideCollaboratorsUsernamePutResponse202",),
-        ".group_1696": ("OrgsOrgOutsideCollaboratorsUsernameDeleteResponse422",),
-        ".group_1697": ("OrgsOrgPersonalAccessTokenRequestsPostBody",),
-        ".group_1698": ("OrgsOrgPersonalAccessTokenRequestsPatRequestIdPostBody",),
-        ".group_1699": ("OrgsOrgPersonalAccessTokensPostBody",),
-        ".group_1700": ("OrgsOrgPersonalAccessTokensPatIdPostBody",),
-        ".group_1701": (
+        ".group_1694": ("OrgsOrgHooksHookIdConfigPatchBody",),
+        ".group_1695": ("OrgsOrgInstallationsGetResponse200",),
+        ".group_1696": ("OrgsOrgInteractionLimitsGetResponse200Anyof1",),
+        ".group_1697": ("OrgsOrgInteractionLimitsPullsCreationCapGetResponse200",),
+        ".group_1698": ("OrgsOrgInteractionLimitsPullsCreationCapPatchBody",),
+        ".group_1699": ("OrgsOrgInteractionLimitsPullsCreationCapPatchResponse200",),
+        ".group_1700": ("OrgsOrgInvitationsPostBody",),
+        ".group_1701": ("OrgsOrgMembersUsernameCodespacesGetResponse200",),
+        ".group_1702": ("OrgsOrgMembershipsUsernamePutBody",),
+        ".group_1703": ("OrgsOrgMigrationsPostBody",),
+        ".group_1704": ("OrgsOrgOutsideCollaboratorsUsernamePutBody",),
+        ".group_1705": ("OrgsOrgOutsideCollaboratorsUsernamePutResponse202",),
+        ".group_1706": ("OrgsOrgOutsideCollaboratorsUsernameDeleteResponse422",),
+        ".group_1707": ("OrgsOrgPersonalAccessTokenRequestsPostBody",),
+        ".group_1708": ("OrgsOrgPersonalAccessTokenRequestsPatRequestIdPostBody",),
+        ".group_1709": ("OrgsOrgPersonalAccessTokensPostBody",),
+        ".group_1710": ("OrgsOrgPersonalAccessTokensPatIdPostBody",),
+        ".group_1711": (
             "OrgsOrgPrivateRegistriesGetResponse200",
             "OrgPrivateRegistryConfiguration",
         ),
-        ".group_1702": ("OrgsOrgPrivateRegistriesPostBody",),
-        ".group_1703": ("OrgsOrgPrivateRegistriesPublicKeyGetResponse200",),
-        ".group_1704": ("OrgsOrgPrivateRegistriesSecretNamePatchBody",),
-        ".group_1705": ("OrgsOrgProjectsV2ProjectNumberDraftsPostBody",),
-        ".group_1706": ("OrgsOrgProjectsV2ProjectNumberFieldsPostBodyOneof0",),
-        ".group_1707": ("OrgsOrgProjectsV2ProjectNumberFieldsPostBodyOneof1",),
-        ".group_1708": ("OrgsOrgProjectsV2ProjectNumberFieldsPostBodyOneof2",),
-        ".group_1709": ("OrgsOrgProjectsV2ProjectNumberFieldsPostBodyOneof3",),
-        ".group_1710": ("OrgsOrgProjectsV2ProjectNumberItemsPostBodyOneof0",),
-        ".group_1711": ("OrgsOrgProjectsV2ProjectNumberItemsPostBodyOneof1",),
-        ".group_1712": (
+        ".group_1712": ("OrgsOrgPrivateRegistriesPostBody",),
+        ".group_1713": ("OrgsOrgPrivateRegistriesPublicKeyGetResponse200",),
+        ".group_1714": ("OrgsOrgPrivateRegistriesSecretNamePatchBody",),
+        ".group_1715": ("OrgsOrgProjectsV2ProjectNumberDraftsPostBody",),
+        ".group_1716": ("OrgsOrgProjectsV2ProjectNumberFieldsPostBodyOneof0",),
+        ".group_1717": ("OrgsOrgProjectsV2ProjectNumberFieldsPostBodyOneof1",),
+        ".group_1718": ("OrgsOrgProjectsV2ProjectNumberFieldsPostBodyOneof2",),
+        ".group_1719": ("OrgsOrgProjectsV2ProjectNumberFieldsPostBodyOneof3",),
+        ".group_1720": ("OrgsOrgProjectsV2ProjectNumberItemsPostBodyOneof0",),
+        ".group_1721": ("OrgsOrgProjectsV2ProjectNumberItemsPostBodyOneof1",),
+        ".group_1722": (
             "OrgsOrgProjectsV2ProjectNumberItemsItemIdPatchBody",
             "OrgsOrgProjectsV2ProjectNumberItemsItemIdPatchBodyPropFieldsItems",
         ),
-        ".group_1713": ("OrgsOrgProjectsV2ProjectNumberViewsPostBody",),
-        ".group_1714": ("OrgsOrgPropertiesInstallationsPostBody",),
-        ".group_1715": ("OrgsOrgPropertiesInstallationsValuesPatchBody",),
-        ".group_1716": (
+        ".group_1723": ("OrgsOrgProjectsV2ProjectNumberViewsPostBody",),
+        ".group_1724": ("OrgsOrgPropertiesInstallationsPostBody",),
+        ".group_1725": ("OrgsOrgPropertiesInstallationsValuesPatchBody",),
+        ".group_1726": (
             "OrgsOrgPropertiesInstallationsValuesPropertyNamePatchBody",
             "RepositoryExternalPropertyPayload",
         ),
-        ".group_1717": ("OrgsOrgPropertiesSchemaPatchBody",),
-        ".group_1718": ("OrgsOrgPropertiesValuesPatchBody",),
-        ".group_1719": (
+        ".group_1727": ("OrgsOrgPropertiesSchemaPatchBody",),
+        ".group_1728": ("OrgsOrgPropertiesValuesPatchBody",),
+        ".group_1729": (
             "OrgsOrgReposPostBody",
             "OrgsOrgReposPostBodyPropCustomProperties",
         ),
-        ".group_1720": ("OrgsOrgRulesetsPostBody",),
-        ".group_1721": ("OrgsOrgRulesetsRulesetIdPutBody",),
-        ".group_1722": ("OrgsOrgSecretScanningCustomPatternsPostBody",),
-        ".group_1723": ("OrgsOrgSecretScanningCustomPatternsPostResponse201",),
-        ".group_1724": (
+        ".group_1730": ("OrgsOrgRulesetsPostBody",),
+        ".group_1731": ("OrgsOrgRulesetsRulesetIdPutBody",),
+        ".group_1732": ("OrgsOrgSecretScanningCustomPatternsPostBody",),
+        ".group_1733": ("OrgsOrgSecretScanningCustomPatternsPostResponse201",),
+        ".group_1734": (
             "OrgsOrgSecretScanningCustomPatternsPostResponse422",
             "OrgsOrgSecretScanningCustomPatternsPostResponse422PropValidationErrors",
         ),
-        ".group_1725": ("OrgsOrgSecretScanningCustomPatternsDeleteBody",),
-        ".group_1726": ("OrgsOrgSecretScanningCustomPatternsDryRunsPostBody",),
-        ".group_1727": ("OrgsOrgSecretScanningCustomPatternsDryRunsPostResponse202",),
-        ".group_1728": (
+        ".group_1735": ("OrgsOrgSecretScanningCustomPatternsDeleteBody",),
+        ".group_1736": ("OrgsOrgSecretScanningCustomPatternsDryRunsPostBody",),
+        ".group_1737": ("OrgsOrgSecretScanningCustomPatternsDryRunsPostResponse202",),
+        ".group_1738": (
             "OrgsOrgSecretScanningCustomPatternsDryRunsPostResponse422",
             "OrgsOrgSecretScanningCustomPatternsDryRunsPostResponse422PropValidationErrors",
         ),
-        ".group_1729": (
+        ".group_1739": (
             "OrgsOrgSecretScanningCustomPatternsDryRunsDryRunIdDeleteResponse202",
         ),
-        ".group_1730": (
+        ".group_1740": (
             "OrgsOrgSecretScanningPatternConfigurationsPatchBody",
             "OrgsOrgSecretScanningPatternConfigurationsPatchBodyPropProviderPatternSettingsItems",
             "OrgsOrgSecretScanningPatternConfigurationsPatchBodyPropCustomPatternSettingsItems",
         ),
-        ".group_1731": ("OrgsOrgSecretScanningPatternConfigurationsPatchResponse200",),
-        ".group_1732": ("OrgsOrgSettingsImmutableReleasesPutBody",),
-        ".group_1733": ("OrgsOrgSettingsImmutableReleasesRepositoriesGetResponse200",),
-        ".group_1734": ("OrgsOrgSettingsImmutableReleasesRepositoriesPutBody",),
-        ".group_1735": ("OrgsOrgSettingsNetworkConfigurationsGetResponse200",),
-        ".group_1736": ("OrgsOrgSettingsNetworkConfigurationsPostBody",),
-        ".group_1737": (
+        ".group_1741": ("OrgsOrgSecretScanningPatternConfigurationsPatchResponse200",),
+        ".group_1742": ("OrgsOrgSettingsImmutableReleasesPutBody",),
+        ".group_1743": ("OrgsOrgSettingsImmutableReleasesRepositoriesGetResponse200",),
+        ".group_1744": ("OrgsOrgSettingsImmutableReleasesRepositoriesPutBody",),
+        ".group_1745": ("OrgsOrgSettingsNetworkConfigurationsGetResponse200",),
+        ".group_1746": ("OrgsOrgSettingsNetworkConfigurationsPostBody",),
+        ".group_1747": (
             "OrgsOrgSettingsNetworkConfigurationsNetworkConfigurationIdPatchBody",
         ),
-        ".group_1738": ("OrgsOrgTeamsPostBody",),
-        ".group_1739": ("OrgsOrgTeamsTeamSlugPatchBody",),
-        ".group_1740": (
+        ".group_1748": ("OrgsOrgTeamsPostBody",),
+        ".group_1749": ("OrgsOrgTeamsTeamSlugPatchBody",),
+        ".group_1750": (
             "OrgsOrgTeamsTeamSlugCopilotCustomizationsGetResponse200",
             "OrgsOrgTeamsTeamSlugCopilotCustomizationsGetResponse200PropPluginAssignments",
             "OrgsOrgTeamsTeamSlugCopilotCustomizationsGetResponse200PropExtraKnownMarketplaces",
         ),
-        ".group_1741": (
+        ".group_1751": (
             "OrgsOrgTeamsTeamSlugCopilotCustomizationsPutBody",
             "OrgsOrgTeamsTeamSlugCopilotCustomizationsPutBodyPropPluginAssignments",
             "OrgsOrgTeamsTeamSlugCopilotCustomizationsPutBodyPropExtraKnownMarketplaces",
         ),
-        ".group_1742": (
+        ".group_1752": (
             "OrgsOrgTeamsTeamSlugCopilotCustomizationsPutResponse200",
             "OrgsOrgTeamsTeamSlugCopilotCustomizationsPutResponse200PropPluginAssignments",
             "OrgsOrgTeamsTeamSlugCopilotCustomizationsPutResponse200PropExtraKnownMarketplaces",
         ),
-        ".group_1743": ("OrgsOrgTeamsTeamSlugExternalGroupsPatchBody",),
-        ".group_1744": ("OrgsOrgTeamsTeamSlugMembershipsUsernamePutBody",),
-        ".group_1745": ("OrgsOrgTeamsTeamSlugReposOwnerRepoPutBody",),
-        ".group_1746": (
+        ".group_1753": ("OrgsOrgTeamsTeamSlugExternalGroupsPatchBody",),
+        ".group_1754": ("OrgsOrgTeamsTeamSlugMembershipsUsernamePutBody",),
+        ".group_1755": ("OrgsOrgTeamsTeamSlugReposOwnerRepoPutBody",),
+        ".group_1756": (
             "OrgsOrgTeamsTeamSlugTeamSyncGroupMappingsPatchBody",
             "OrgsOrgTeamsTeamSlugTeamSyncGroupMappingsPatchBodyPropGroupsItems",
         ),
-        ".group_1747": ("OrgsOrgSecurityProductEnablementPostBody",),
-        ".group_1748": ("ReposOwnerRepoDeleteResponse403",),
-        ".group_1749": (
+        ".group_1757": ("OrgsOrgSecurityProductEnablementPostBody",),
+        ".group_1758": ("ReposOwnerRepoDeleteResponse403",),
+        ".group_1759": (
             "ReposOwnerRepoPatchBody",
             "ReposOwnerRepoPatchBodyPropSecurityAndAnalysis",
             "ReposOwnerRepoPatchBodyPropSecurityAndAnalysisPropAdvancedSecurity",
@@ -14836,68 +14933,68 @@ else:
             "ReposOwnerRepoPatchBodyPropSecurityAndAnalysisPropSecretScanningDelegatedBypassOptions",
             "ReposOwnerRepoPatchBodyPropSecurityAndAnalysisPropSecretScanningDelegatedBypassOptionsPropReviewersItems",
         ),
-        ".group_1750": ("ReposOwnerRepoActionsArtifactsGetResponse200",),
-        ".group_1751": ("ReposOwnerRepoActionsJobsJobIdRerunPostBody",),
-        ".group_1752": ("ReposOwnerRepoActionsOidcCustomizationSubPutBody",),
-        ".group_1753": ("ReposOwnerRepoActionsOrganizationSecretsGetResponse200",),
-        ".group_1754": ("ReposOwnerRepoActionsOrganizationVariablesGetResponse200",),
-        ".group_1755": ("ReposOwnerRepoActionsPermissionsPutBody",),
-        ".group_1756": ("ReposOwnerRepoActionsPoliciesGetResponse200",),
-        ".group_1757": ("ReposOwnerRepoActionsPoliciesPostBody",),
-        ".group_1758": ("ReposOwnerRepoActionsPoliciesPolicyIdPutBody",),
-        ".group_1759": ("ReposOwnerRepoActionsRunnersGetResponse200",),
-        ".group_1760": (
+        ".group_1760": ("ReposOwnerRepoActionsArtifactsGetResponse200",),
+        ".group_1761": ("ReposOwnerRepoActionsJobsJobIdRerunPostBody",),
+        ".group_1762": ("ReposOwnerRepoActionsOidcCustomizationSubPutBody",),
+        ".group_1763": ("ReposOwnerRepoActionsOrganizationSecretsGetResponse200",),
+        ".group_1764": ("ReposOwnerRepoActionsOrganizationVariablesGetResponse200",),
+        ".group_1765": ("ReposOwnerRepoActionsPermissionsPutBody",),
+        ".group_1766": ("ReposOwnerRepoActionsPoliciesGetResponse200",),
+        ".group_1767": ("ReposOwnerRepoActionsPoliciesPostBody",),
+        ".group_1768": ("ReposOwnerRepoActionsPoliciesPolicyIdPutBody",),
+        ".group_1769": ("ReposOwnerRepoActionsRunnersGetResponse200",),
+        ".group_1770": (
             "ReposOwnerRepoActionsRunnersDeprecationsVersionGetResponse200",
         ),
-        ".group_1761": ("ReposOwnerRepoActionsRunnersGenerateJitconfigPostBody",),
-        ".group_1762": ("ReposOwnerRepoActionsRunnersRunnerIdLabelsPutBody",),
-        ".group_1763": ("ReposOwnerRepoActionsRunnersRunnerIdLabelsPostBody",),
-        ".group_1764": ("ReposOwnerRepoActionsRunsGetResponse200",),
-        ".group_1765": ("ReposOwnerRepoActionsRunsRunIdArtifactsGetResponse200",),
-        ".group_1766": (
+        ".group_1771": ("ReposOwnerRepoActionsRunnersGenerateJitconfigPostBody",),
+        ".group_1772": ("ReposOwnerRepoActionsRunnersRunnerIdLabelsPutBody",),
+        ".group_1773": ("ReposOwnerRepoActionsRunnersRunnerIdLabelsPostBody",),
+        ".group_1774": ("ReposOwnerRepoActionsRunsGetResponse200",),
+        ".group_1775": ("ReposOwnerRepoActionsRunsRunIdArtifactsGetResponse200",),
+        ".group_1776": (
             "ReposOwnerRepoActionsRunsRunIdAttemptsAttemptNumberJobsGetResponse200",
         ),
-        ".group_1767": ("ReposOwnerRepoActionsRunsRunIdJobsGetResponse200",),
-        ".group_1768": ("ReposOwnerRepoActionsRunsRunIdPendingDeploymentsPostBody",),
-        ".group_1769": ("ReposOwnerRepoActionsRunsRunIdRerunPostBody",),
-        ".group_1770": ("ReposOwnerRepoActionsRunsRunIdRerunFailedJobsPostBody",),
-        ".group_1771": ("ReposOwnerRepoActionsSecretsGetResponse200",),
-        ".group_1772": ("ReposOwnerRepoActionsSecretsSecretNamePutBody",),
-        ".group_1773": ("ReposOwnerRepoActionsVariablesGetResponse200",),
-        ".group_1774": ("ReposOwnerRepoActionsVariablesPostBody",),
-        ".group_1775": ("ReposOwnerRepoActionsVariablesNamePatchBody",),
-        ".group_1776": (
+        ".group_1777": ("ReposOwnerRepoActionsRunsRunIdJobsGetResponse200",),
+        ".group_1778": ("ReposOwnerRepoActionsRunsRunIdPendingDeploymentsPostBody",),
+        ".group_1779": ("ReposOwnerRepoActionsRunsRunIdRerunPostBody",),
+        ".group_1780": ("ReposOwnerRepoActionsRunsRunIdRerunFailedJobsPostBody",),
+        ".group_1781": ("ReposOwnerRepoActionsSecretsGetResponse200",),
+        ".group_1782": ("ReposOwnerRepoActionsSecretsSecretNamePutBody",),
+        ".group_1783": ("ReposOwnerRepoActionsVariablesGetResponse200",),
+        ".group_1784": ("ReposOwnerRepoActionsVariablesPostBody",),
+        ".group_1785": ("ReposOwnerRepoActionsVariablesNamePatchBody",),
+        ".group_1786": (
             "ReposOwnerRepoActionsWorkflowsGetResponse200",
             "Workflow",
         ),
-        ".group_1777": (
+        ".group_1787": (
             "ReposOwnerRepoActionsWorkflowsWorkflowIdDispatchesPostBody",
             "ReposOwnerRepoActionsWorkflowsWorkflowIdDispatchesPostBodyPropInputs",
         ),
-        ".group_1778": ("ReposOwnerRepoActionsWorkflowsWorkflowIdRunsGetResponse200",),
-        ".group_1779": ("ReposOwnerRepoAgentsOrganizationSecretsGetResponse200",),
-        ".group_1780": ("ReposOwnerRepoAgentsOrganizationVariablesGetResponse200",),
-        ".group_1781": ("ReposOwnerRepoAgentsSecretsGetResponse200",),
-        ".group_1782": ("ReposOwnerRepoAgentsSecretsSecretNamePutBody",),
-        ".group_1783": ("ReposOwnerRepoAgentsVariablesGetResponse200",),
-        ".group_1784": ("ReposOwnerRepoAgentsVariablesPostBody",),
-        ".group_1785": ("ReposOwnerRepoAgentsVariablesNamePatchBody",),
-        ".group_1786": (
+        ".group_1788": ("ReposOwnerRepoActionsWorkflowsWorkflowIdRunsGetResponse200",),
+        ".group_1789": ("ReposOwnerRepoAgentsOrganizationSecretsGetResponse200",),
+        ".group_1790": ("ReposOwnerRepoAgentsOrganizationVariablesGetResponse200",),
+        ".group_1791": ("ReposOwnerRepoAgentsSecretsGetResponse200",),
+        ".group_1792": ("ReposOwnerRepoAgentsSecretsSecretNamePutBody",),
+        ".group_1793": ("ReposOwnerRepoAgentsVariablesGetResponse200",),
+        ".group_1794": ("ReposOwnerRepoAgentsVariablesPostBody",),
+        ".group_1795": ("ReposOwnerRepoAgentsVariablesNamePatchBody",),
+        ".group_1796": (
             "ReposOwnerRepoAttestationsPostBody",
             "ReposOwnerRepoAttestationsPostBodyPropBundle",
             "ReposOwnerRepoAttestationsPostBodyPropBundlePropVerificationMaterial",
             "ReposOwnerRepoAttestationsPostBodyPropBundlePropDsseEnvelope",
         ),
-        ".group_1787": ("ReposOwnerRepoAttestationsPostResponse201",),
-        ".group_1788": (
+        ".group_1797": ("ReposOwnerRepoAttestationsPostResponse201",),
+        ".group_1798": (
             "ReposOwnerRepoAttestationsSubjectDigestGetResponse200",
             "ReposOwnerRepoAttestationsSubjectDigestGetResponse200PropAttestationsItems",
             "ReposOwnerRepoAttestationsSubjectDigestGetResponse200PropAttestationsItemsPropBundle",
             "ReposOwnerRepoAttestationsSubjectDigestGetResponse200PropAttestationsItemsPropBundlePropVerificationMaterial",
             "ReposOwnerRepoAttestationsSubjectDigestGetResponse200PropAttestationsItemsPropBundlePropDsseEnvelope",
         ),
-        ".group_1789": ("ReposOwnerRepoAutolinksPostBody",),
-        ".group_1790": (
+        ".group_1799": ("ReposOwnerRepoAutolinksPostBody",),
+        ".group_1800": (
             "ReposOwnerRepoBranchesBranchProtectionPutBody",
             "ReposOwnerRepoBranchesBranchProtectionPutBodyPropRequiredStatusChecks",
             "ReposOwnerRepoBranchesBranchProtectionPutBodyPropRequiredStatusChecksPropChecksItems",
@@ -14906,253 +15003,255 @@ else:
             "ReposOwnerRepoBranchesBranchProtectionPutBodyPropRequiredPullRequestReviewsPropBypassPullRequestAllowances",
             "ReposOwnerRepoBranchesBranchProtectionPutBodyPropRestrictions",
         ),
-        ".group_1791": (
+        ".group_1801": (
             "ReposOwnerRepoBranchesBranchProtectionRequiredPullRequestReviewsPatchBody",
             "ReposOwnerRepoBranchesBranchProtectionRequiredPullRequestReviewsPatchBodyPropDismissalRestrictions",
             "ReposOwnerRepoBranchesBranchProtectionRequiredPullRequestReviewsPatchBodyPropBypassPullRequestAllowances",
         ),
-        ".group_1792": (
+        ".group_1802": (
             "ReposOwnerRepoBranchesBranchProtectionRequiredStatusChecksPatchBody",
             "ReposOwnerRepoBranchesBranchProtectionRequiredStatusChecksPatchBodyPropChecksItems",
         ),
-        ".group_1793": (
+        ".group_1803": (
             "ReposOwnerRepoBranchesBranchProtectionRequiredStatusChecksContextsPutBodyOneof0",
         ),
-        ".group_1794": (
+        ".group_1804": (
             "ReposOwnerRepoBranchesBranchProtectionRequiredStatusChecksContextsPostBodyOneof0",
         ),
-        ".group_1795": (
+        ".group_1805": (
             "ReposOwnerRepoBranchesBranchProtectionRequiredStatusChecksContextsDeleteBodyOneof0",
         ),
-        ".group_1796": (
+        ".group_1806": (
             "ReposOwnerRepoBranchesBranchProtectionRestrictionsAppsPutBody",
         ),
-        ".group_1797": (
+        ".group_1807": (
             "ReposOwnerRepoBranchesBranchProtectionRestrictionsAppsPostBody",
         ),
-        ".group_1798": (
+        ".group_1808": (
             "ReposOwnerRepoBranchesBranchProtectionRestrictionsAppsDeleteBody",
         ),
-        ".group_1799": (
+        ".group_1809": (
             "ReposOwnerRepoBranchesBranchProtectionRestrictionsTeamsPutBodyOneof0",
         ),
-        ".group_1800": (
+        ".group_1810": (
             "ReposOwnerRepoBranchesBranchProtectionRestrictionsTeamsPostBodyOneof0",
         ),
-        ".group_1801": (
+        ".group_1811": (
             "ReposOwnerRepoBranchesBranchProtectionRestrictionsTeamsDeleteBodyOneof0",
         ),
-        ".group_1802": (
+        ".group_1812": (
             "ReposOwnerRepoBranchesBranchProtectionRestrictionsUsersPutBody",
         ),
-        ".group_1803": (
+        ".group_1813": (
             "ReposOwnerRepoBranchesBranchProtectionRestrictionsUsersPostBody",
         ),
-        ".group_1804": (
+        ".group_1814": (
             "ReposOwnerRepoBranchesBranchProtectionRestrictionsUsersDeleteBody",
         ),
-        ".group_1805": ("ReposOwnerRepoBranchesBranchRenamePostBody",),
-        ".group_1806": (
+        ".group_1815": ("ReposOwnerRepoBranchesBranchRenamePostBody",),
+        ".group_1816": (
             "ReposOwnerRepoBypassRequestsSecretScanningBypassRequestNumberPatchBody",
         ),
-        ".group_1807": (
+        ".group_1817": (
             "ReposOwnerRepoBypassRequestsSecretScanningBypassRequestNumberPatchResponse200",
         ),
-        ".group_1808": (
+        ".group_1818": (
             "ReposOwnerRepoCheckRunsPostBodyPropOutput",
             "ReposOwnerRepoCheckRunsPostBodyPropOutputPropAnnotationsItems",
             "ReposOwnerRepoCheckRunsPostBodyPropOutputPropImagesItems",
             "ReposOwnerRepoCheckRunsPostBodyPropActionsItems",
         ),
-        ".group_1809": ("ReposOwnerRepoCheckRunsPostBodyOneof0",),
-        ".group_1810": ("ReposOwnerRepoCheckRunsPostBodyOneof1",),
-        ".group_1811": (
+        ".group_1819": ("ReposOwnerRepoCheckRunsPostBodyOneof0",),
+        ".group_1820": ("ReposOwnerRepoCheckRunsPostBodyOneof1",),
+        ".group_1821": (
             "ReposOwnerRepoCheckRunsCheckRunIdPatchBodyPropOutput",
             "ReposOwnerRepoCheckRunsCheckRunIdPatchBodyPropOutputPropAnnotationsItems",
             "ReposOwnerRepoCheckRunsCheckRunIdPatchBodyPropOutputPropImagesItems",
             "ReposOwnerRepoCheckRunsCheckRunIdPatchBodyPropActionsItems",
         ),
-        ".group_1812": ("ReposOwnerRepoCheckRunsCheckRunIdPatchBodyAnyof0",),
-        ".group_1813": ("ReposOwnerRepoCheckRunsCheckRunIdPatchBodyAnyof1",),
-        ".group_1814": ("ReposOwnerRepoCheckSuitesPostBody",),
-        ".group_1815": (
+        ".group_1822": ("ReposOwnerRepoCheckRunsCheckRunIdPatchBodyAnyof0",),
+        ".group_1823": ("ReposOwnerRepoCheckRunsCheckRunIdPatchBodyAnyof1",),
+        ".group_1824": ("ReposOwnerRepoCheckSuitesPostBody",),
+        ".group_1825": (
             "ReposOwnerRepoCheckSuitesPreferencesPatchBody",
             "ReposOwnerRepoCheckSuitesPreferencesPatchBodyPropAutoTriggerChecksItems",
         ),
-        ".group_1816": (
+        ".group_1826": (
             "ReposOwnerRepoCheckSuitesCheckSuiteIdCheckRunsGetResponse200",
         ),
-        ".group_1817": ("ReposOwnerRepoCodeScanningAlertsAlertNumberPatchBodyAnyof0",),
-        ".group_1818": ("ReposOwnerRepoCodeScanningAlertsAlertNumberPatchBodyAnyof1",),
-        ".group_1819": (
+        ".group_1827": ("ReposOwnerRepoCodeScanningAgenticAutofixesPostBody",),
+        ".group_1828": ("ReposOwnerRepoCodeScanningAlertsAlertNumberPatchBodyAnyof0",),
+        ".group_1829": ("ReposOwnerRepoCodeScanningAlertsAlertNumberPatchBodyAnyof1",),
+        ".group_1830": (
             "ReposOwnerRepoCodeScanningCodeqlVariantAnalysesPostBodyOneof0",
         ),
-        ".group_1820": (
+        ".group_1831": (
             "ReposOwnerRepoCodeScanningCodeqlVariantAnalysesPostBodyOneof1",
         ),
-        ".group_1821": (
+        ".group_1832": (
             "ReposOwnerRepoCodeScanningCodeqlVariantAnalysesPostBodyOneof2",
         ),
-        ".group_1822": ("ReposOwnerRepoCodeScanningSarifsPostBody",),
-        ".group_1823": ("ReposOwnerRepoCodespacesGetResponse200",),
-        ".group_1824": ("ReposOwnerRepoCodespacesPostBody",),
-        ".group_1825": (
+        ".group_1833": ("ReposOwnerRepoCodeScanningSarifsPostBody",),
+        ".group_1834": ("ReposOwnerRepoCodespacesGetResponse200",),
+        ".group_1835": ("ReposOwnerRepoCodespacesPostBody",),
+        ".group_1836": (
             "ReposOwnerRepoCodespacesDevcontainersGetResponse200",
             "ReposOwnerRepoCodespacesDevcontainersGetResponse200PropDevcontainersItems",
         ),
-        ".group_1826": ("ReposOwnerRepoCodespacesMachinesGetResponse200",),
-        ".group_1827": (
+        ".group_1837": ("ReposOwnerRepoCodespacesMachinesGetResponse200",),
+        ".group_1838": (
             "ReposOwnerRepoCodespacesNewGetResponse200",
             "ReposOwnerRepoCodespacesNewGetResponse200PropDefaults",
         ),
-        ".group_1828": (
+        ".group_1839": (
             "ReposOwnerRepoCodespacesSecretsGetResponse200",
             "RepoCodespacesSecret",
         ),
-        ".group_1829": ("ReposOwnerRepoCodespacesSecretsSecretNamePutBody",),
-        ".group_1830": ("ReposOwnerRepoCollaboratorsUsernamePutBody",),
-        ".group_1831": ("ReposOwnerRepoCommentsCommentIdPatchBody",),
-        ".group_1832": ("ReposOwnerRepoCommentsCommentIdReactionsPostBody",),
-        ".group_1833": ("ReposOwnerRepoCommitsCommitShaCommentsPostBody",),
-        ".group_1834": ("ReposOwnerRepoCommitsRefCheckRunsGetResponse200",),
-        ".group_1835": (
+        ".group_1840": ("ReposOwnerRepoCodespacesSecretsSecretNamePutBody",),
+        ".group_1841": ("ReposOwnerRepoCollaboratorsUsernamePutBody",),
+        ".group_1842": ("ReposOwnerRepoCommentsCommentIdPatchBody",),
+        ".group_1843": ("ReposOwnerRepoCommentsCommentIdReactionsPostBody",),
+        ".group_1844": ("ReposOwnerRepoCommitsCommitShaCommentsPostBody",),
+        ".group_1845": ("ReposOwnerRepoCommitsRefCheckRunsGetResponse200",),
+        ".group_1846": (
             "ReposOwnerRepoContentsPathPutBody",
             "ReposOwnerRepoContentsPathPutBodyPropCommitter",
             "ReposOwnerRepoContentsPathPutBodyPropAuthor",
         ),
-        ".group_1836": (
+        ".group_1847": (
             "ReposOwnerRepoContentsPathDeleteBody",
             "ReposOwnerRepoContentsPathDeleteBodyPropCommitter",
             "ReposOwnerRepoContentsPathDeleteBodyPropAuthor",
         ),
-        ".group_1837": (
+        ".group_1848": (
             "ReposOwnerRepoCopilotCloudAgentConfigurationGetResponse200",
             "ReposOwnerRepoCopilotCloudAgentConfigurationGetResponse200PropMcpConfiguration",
             "ReposOwnerRepoCopilotCloudAgentConfigurationGetResponse200PropEnabledTools",
         ),
-        ".group_1838": ("ReposOwnerRepoCopilotCodeReviewSettingsPatchBody",),
-        ".group_1839": (
+        ".group_1849": ("ReposOwnerRepoCopilotCodeReviewSettingsPatchBody",),
+        ".group_1850": (
             "ReposOwnerRepoDependabotAlertsAlertNumberPatchBodyPropAgentAssignment",
         ),
-        ".group_1840": ("ReposOwnerRepoDependabotAlertsAlertNumberPatchBodyAnyof0",),
-        ".group_1841": ("ReposOwnerRepoDependabotAlertsAlertNumberPatchBodyAnyof1",),
-        ".group_1842": (
+        ".group_1851": ("ReposOwnerRepoDependabotAlertsAlertNumberPatchBodyAnyof0",),
+        ".group_1852": ("ReposOwnerRepoDependabotAlertsAlertNumberPatchBodyAnyof1",),
+        ".group_1853": (
             "ReposOwnerRepoDependabotSecretsGetResponse200",
             "DependabotSecret",
         ),
-        ".group_1843": ("ReposOwnerRepoDependabotSecretsSecretNamePutBody",),
-        ".group_1844": (
+        ".group_1854": ("ReposOwnerRepoDependabotSecretsSecretNamePutBody",),
+        ".group_1855": ("ReposOwnerRepoDependabotUpdatesPostBody",),
+        ".group_1856": (
             "ReposOwnerRepoDependencyGraphSbomGenerateReportGetResponse201",
         ),
-        ".group_1845": ("ReposOwnerRepoDependencyGraphSnapshotsPostResponse201",),
-        ".group_1846": (
+        ".group_1857": ("ReposOwnerRepoDependencyGraphSnapshotsPostResponse201",),
+        ".group_1858": (
             "ReposOwnerRepoDeploymentsPostBody",
             "ReposOwnerRepoDeploymentsPostBodyPropPayloadOneof0",
         ),
-        ".group_1847": ("ReposOwnerRepoDeploymentsPostResponse202",),
-        ".group_1848": ("ReposOwnerRepoDeploymentsDeploymentIdStatusesPostBody",),
-        ".group_1849": (
+        ".group_1859": ("ReposOwnerRepoDeploymentsPostResponse202",),
+        ".group_1860": ("ReposOwnerRepoDeploymentsDeploymentIdStatusesPostBody",),
+        ".group_1861": (
             "ReposOwnerRepoDismissalRequestsCodeScanningAlertNumberPatchBody",
         ),
-        ".group_1850": (
+        ".group_1862": (
             "ReposOwnerRepoDismissalRequestsDependabotAlertNumberPostBody",
         ),
-        ".group_1851": (
+        ".group_1863": (
             "ReposOwnerRepoDismissalRequestsDependabotAlertNumberPatchBody",
         ),
-        ".group_1852": (
+        ".group_1864": (
             "ReposOwnerRepoDismissalRequestsDependabotAlertNumberPatchResponse200",
         ),
-        ".group_1853": (
+        ".group_1865": (
             "ReposOwnerRepoDismissalRequestsSecretScanningAlertNumberPatchBody",
         ),
-        ".group_1854": (
+        ".group_1866": (
             "ReposOwnerRepoDismissalRequestsSecretScanningAlertNumberPatchResponse200",
         ),
-        ".group_1855": (
+        ".group_1867": (
             "ReposOwnerRepoDispatchesPostBody",
             "ReposOwnerRepoDispatchesPostBodyPropClientPayload",
         ),
-        ".group_1856": (
+        ".group_1868": (
             "ReposOwnerRepoEnvironmentsEnvironmentNamePutBody",
             "ReposOwnerRepoEnvironmentsEnvironmentNamePutBodyPropReviewersItems",
         ),
-        ".group_1857": (
+        ".group_1869": (
             "ReposOwnerRepoEnvironmentsEnvironmentNameDeploymentBranchPoliciesGetResponse200",
             "DeploymentBranchPolicy",
         ),
-        ".group_1858": (
+        ".group_1870": (
             "ReposOwnerRepoEnvironmentsEnvironmentNameDeploymentProtectionRulesPostBody",
         ),
-        ".group_1859": (
+        ".group_1871": (
             "ReposOwnerRepoEnvironmentsEnvironmentNameDeploymentProtectionRulesAppsGetResponse200",
         ),
-        ".group_1860": (
+        ".group_1872": (
             "ReposOwnerRepoEnvironmentsEnvironmentNameSecretsGetResponse200",
         ),
-        ".group_1861": (
+        ".group_1873": (
             "ReposOwnerRepoEnvironmentsEnvironmentNameSecretsSecretNamePutBody",
         ),
-        ".group_1862": (
+        ".group_1874": (
             "ReposOwnerRepoEnvironmentsEnvironmentNameVariablesGetResponse200",
         ),
-        ".group_1863": ("ReposOwnerRepoEnvironmentsEnvironmentNameVariablesPostBody",),
-        ".group_1864": (
+        ".group_1875": ("ReposOwnerRepoEnvironmentsEnvironmentNameVariablesPostBody",),
+        ".group_1876": (
             "ReposOwnerRepoEnvironmentsEnvironmentNameVariablesNamePatchBody",
         ),
-        ".group_1865": ("ReposOwnerRepoForksPostBody",),
-        ".group_1866": ("ReposOwnerRepoGitBlobsPostBody",),
-        ".group_1867": (
+        ".group_1877": ("ReposOwnerRepoForksPostBody",),
+        ".group_1878": ("ReposOwnerRepoGitBlobsPostBody",),
+        ".group_1879": (
             "ReposOwnerRepoGitCommitsPostBody",
             "ReposOwnerRepoGitCommitsPostBodyPropAuthor",
             "ReposOwnerRepoGitCommitsPostBodyPropCommitter",
         ),
-        ".group_1868": ("ReposOwnerRepoGitRefsPostBody",),
-        ".group_1869": ("ReposOwnerRepoGitRefsRefPatchBody",),
-        ".group_1870": (
+        ".group_1880": ("ReposOwnerRepoGitRefsPostBody",),
+        ".group_1881": ("ReposOwnerRepoGitRefsRefPatchBody",),
+        ".group_1882": (
             "ReposOwnerRepoGitTagsPostBody",
             "ReposOwnerRepoGitTagsPostBodyPropTagger",
         ),
-        ".group_1871": (
+        ".group_1883": (
             "ReposOwnerRepoGitTreesPostBody",
             "ReposOwnerRepoGitTreesPostBodyPropTreeItems",
         ),
-        ".group_1872": (
+        ".group_1884": (
             "ReposOwnerRepoHooksPostBody",
             "ReposOwnerRepoHooksPostBodyPropConfig",
         ),
-        ".group_1873": ("ReposOwnerRepoHooksHookIdPatchBody",),
-        ".group_1874": ("ReposOwnerRepoHooksHookIdConfigPatchBody",),
-        ".group_1875": ("ReposOwnerRepoImportPutBody",),
-        ".group_1876": ("ReposOwnerRepoImportPatchBody",),
-        ".group_1877": ("ReposOwnerRepoImportAuthorsAuthorIdPatchBody",),
-        ".group_1878": ("ReposOwnerRepoImportLfsPatchBody",),
-        ".group_1879": ("ReposOwnerRepoInteractionLimitsGetResponse200Anyof1",),
-        ".group_1880": (
+        ".group_1885": ("ReposOwnerRepoHooksHookIdPatchBody",),
+        ".group_1886": ("ReposOwnerRepoHooksHookIdConfigPatchBody",),
+        ".group_1887": ("ReposOwnerRepoImportPutBody",),
+        ".group_1888": ("ReposOwnerRepoImportPatchBody",),
+        ".group_1889": ("ReposOwnerRepoImportAuthorsAuthorIdPatchBody",),
+        ".group_1890": ("ReposOwnerRepoImportLfsPatchBody",),
+        ".group_1891": ("ReposOwnerRepoInteractionLimitsGetResponse200Anyof1",),
+        ".group_1892": (
             "ReposOwnerRepoInteractionLimitsPullsCreationCapGetResponse200",
         ),
-        ".group_1881": ("ReposOwnerRepoInteractionLimitsPullsCreationCapPatchBody",),
-        ".group_1882": (
+        ".group_1893": ("ReposOwnerRepoInteractionLimitsPullsCreationCapPatchBody",),
+        ".group_1894": (
             "ReposOwnerRepoInteractionLimitsPullsCreationCapPatchResponse200",
         ),
-        ".group_1883": ("ReposOwnerRepoInvitationsInvitationIdPatchBody",),
-        ".group_1884": (
+        ".group_1895": ("ReposOwnerRepoInvitationsInvitationIdPatchBody",),
+        ".group_1896": (
             "ReposOwnerRepoIssuesPostBody",
             "ReposOwnerRepoIssuesPostBodyPropLabelsItemsOneof1",
             "ReposOwnerRepoIssuesPostBodyPropIssueFieldValuesItems",
         ),
-        ".group_1885": ("ReposOwnerRepoIssuesCommentsCommentIdPatchBody",),
-        ".group_1886": ("ReposOwnerRepoIssuesCommentsCommentIdReactionsPostBody",),
-        ".group_1887": (
+        ".group_1897": ("ReposOwnerRepoIssuesCommentsCommentIdPatchBody",),
+        ".group_1898": ("ReposOwnerRepoIssuesCommentsCommentIdReactionsPostBody",),
+        ".group_1899": (
             "ReposOwnerRepoIssuesIssueNumberPatchBody",
             "ReposOwnerRepoIssuesIssueNumberPatchBodyPropLabelsItemsOneof1",
             "ReposOwnerRepoIssuesIssueNumberPatchBodyPropAssigneesItemsOneof1",
             "ReposOwnerRepoIssuesIssueNumberPatchBodyPropIssueFieldValuesItems",
             "ReposOwnerRepoIssuesIssueNumberPatchBodyPropTypeOneof1",
         ),
-        ".group_1888": ("ReposOwnerRepoIssuesIssueNumberPatchResponse200",),
-        ".group_1889": ("ReposOwnerRepoIssuesIssueNumberPatchResponse200Allof1",),
-        ".group_1890": (
+        ".group_1900": ("ReposOwnerRepoIssuesIssueNumberPatchResponse200",),
+        ".group_1901": ("ReposOwnerRepoIssuesIssueNumberPatchResponse200Allof1",),
+        ".group_1902": (
             "ReposOwnerRepoIssuesIssueNumberPatchResponse200Allof1PropSuggestions",
             "ReposOwnerRepoIssuesIssueNumberPatchResponse200Allof1PropSuggestionsPropTypeItems",
             "ReposOwnerRepoIssuesIssueNumberPatchResponse200Allof1PropSuggestionsPropIssueFieldValuesItems",
@@ -15160,8 +15259,8 @@ else:
             "ReposOwnerRepoIssuesIssueNumberPatchResponse200Allof1PropSuggestionsPropAssigneesItems",
             "ReposOwnerRepoIssuesIssueNumberPatchResponse200Allof1PropSuggestionsPropStateItems",
         ),
-        ".group_1891": ("ReposOwnerRepoIssuesIssueNumberArtifactsPostBody",),
-        ".group_1892": (
+        ".group_1903": ("ReposOwnerRepoIssuesIssueNumberArtifactsPostBody",),
+        ".group_1904": (
             "ReposOwnerRepoIssuesIssueNumberArtifactsArtifactNumberGetResponse200Oneof1",
             "IssueArtifact",
             "IssueArtifactPropCreator",
@@ -15169,302 +15268,317 @@ else:
             "ReposOwnerRepoIssuesIssueNumberArtifactsArtifactNumberGetResponse200Oneof1PropVersionsItems",
             "ReposOwnerRepoIssuesIssueNumberArtifactsArtifactNumberGetResponse200Oneof1PropVersionsItemsPropActor",
         ),
-        ".group_1893": (
+        ".group_1905": (
             "ReposOwnerRepoIssuesIssueNumberArtifactsArtifactNumberPatchBodyAnyof0",
         ),
-        ".group_1894": (
+        ".group_1906": (
             "ReposOwnerRepoIssuesIssueNumberArtifactsArtifactNumberPatchBodyAnyof1",
         ),
-        ".group_1895": (
+        ".group_1907": (
             "ReposOwnerRepoIssuesIssueNumberAssigneesPostBody",
             "ReposOwnerRepoIssuesIssueNumberAssigneesPostBodyPropAssigneesItemsOneof1",
         ),
-        ".group_1896": ("ReposOwnerRepoIssuesIssueNumberAssigneesDeleteBody",),
-        ".group_1897": ("ReposOwnerRepoIssuesIssueNumberCommentsPostBody",),
-        ".group_1898": (
+        ".group_1908": ("ReposOwnerRepoIssuesIssueNumberAssigneesDeleteBody",),
+        ".group_1909": ("ReposOwnerRepoIssuesIssueNumberCommentsPostBody",),
+        ".group_1910": (
             "ReposOwnerRepoIssuesIssueNumberDependenciesBlockedByPostBody",
         ),
-        ".group_1899": (
+        ".group_1911": (
             "ReposOwnerRepoIssuesIssueNumberIssueFieldValuesPutBody",
             "ReposOwnerRepoIssuesIssueNumberIssueFieldValuesPutBodyPropIssueFieldValuesItems",
         ),
-        ".group_1900": (
+        ".group_1912": (
             "ReposOwnerRepoIssuesIssueNumberIssueFieldValuesPostBody",
             "ReposOwnerRepoIssuesIssueNumberIssueFieldValuesPostBodyPropIssueFieldValuesItems",
         ),
-        ".group_1901": ("ReposOwnerRepoIssuesIssueNumberLabelsPutBodyOneof0",),
-        ".group_1902": (
+        ".group_1913": ("ReposOwnerRepoIssuesIssueNumberLabelsPutBodyOneof0",),
+        ".group_1914": (
             "ReposOwnerRepoIssuesIssueNumberLabelsPutBodyOneof2",
             "ReposOwnerRepoIssuesIssueNumberLabelsPutBodyOneof2PropLabelsItems",
         ),
-        ".group_1903": ("ReposOwnerRepoIssuesIssueNumberLabelsPutBodyOneof3Items",),
-        ".group_1904": (
+        ".group_1915": ("ReposOwnerRepoIssuesIssueNumberLabelsPutBodyOneof3Items",),
+        ".group_1916": (
             "ReposOwnerRepoIssuesIssueNumberLabelsPostBodyOneof0",
             "ReposOwnerRepoIssuesIssueNumberLabelsPostBodyOneof0PropLabelsItemsOneof1",
         ),
-        ".group_1905": ("ReposOwnerRepoIssuesIssueNumberLabelsPostBodyOneof2Items",),
-        ".group_1906": ("ReposOwnerRepoIssuesIssueNumberLockPutBody",),
-        ".group_1907": ("ReposOwnerRepoIssuesIssueNumberReactionsPostBody",),
-        ".group_1908": ("ReposOwnerRepoIssuesIssueNumberRelatesToPostBody",),
-        ".group_1909": ("ReposOwnerRepoIssuesIssueNumberSubIssueDeleteBody",),
-        ".group_1910": ("ReposOwnerRepoIssuesIssueNumberSubIssuesPostBody",),
-        ".group_1911": ("ReposOwnerRepoIssuesIssueNumberSubIssuesPriorityPatchBody",),
-        ".group_1912": ("ReposOwnerRepoKeysPostBody",),
-        ".group_1913": ("ReposOwnerRepoLabelsPostBody",),
-        ".group_1914": ("ReposOwnerRepoLabelsNamePatchBody",),
-        ".group_1915": ("ReposOwnerRepoLicenseCompliancePackageChecksPostBody",),
-        ".group_1916": (
+        ".group_1917": ("ReposOwnerRepoIssuesIssueNumberLabelsPostBodyOneof2Items",),
+        ".group_1918": ("ReposOwnerRepoIssuesIssueNumberLockPutBody",),
+        ".group_1919": ("ReposOwnerRepoIssuesIssueNumberReactionsPostBody",),
+        ".group_1920": ("ReposOwnerRepoIssuesIssueNumberRelatesToPostBody",),
+        ".group_1921": ("ReposOwnerRepoIssuesIssueNumberSubIssueDeleteBody",),
+        ".group_1922": ("ReposOwnerRepoIssuesIssueNumberSubIssuesPostBody",),
+        ".group_1923": ("ReposOwnerRepoIssuesIssueNumberSubIssuesPriorityPatchBody",),
+        ".group_1924": ("ReposOwnerRepoKeysPostBody",),
+        ".group_1925": ("ReposOwnerRepoLabelsPostBody",),
+        ".group_1926": ("ReposOwnerRepoLabelsNamePatchBody",),
+        ".group_1927": ("ReposOwnerRepoLicenseCompliancePackageChecksPostBody",),
+        ".group_1928": (
             "ReposOwnerRepoLicenseCompliancePackageChecksPostResponse200",
             "ReposOwnerRepoLicenseCompliancePackageChecksPostResponse200PropPurls",
         ),
-        ".group_1917": ("ReposOwnerRepoMergeUpstreamPostBody",),
-        ".group_1918": ("ReposOwnerRepoMergesPostBody",),
-        ".group_1919": ("ReposOwnerRepoMilestonesPostBody",),
-        ".group_1920": ("ReposOwnerRepoMilestonesMilestoneNumberPatchBody",),
-        ".group_1921": ("ReposOwnerRepoNotificationsPutBody",),
-        ".group_1922": ("ReposOwnerRepoNotificationsPutResponse202",),
-        ".group_1923": ("ReposOwnerRepoPagesPutBodyPropSourceAnyof1",),
-        ".group_1924": ("ReposOwnerRepoPagesPutBodyAnyof0",),
-        ".group_1925": ("ReposOwnerRepoPagesPutBodyAnyof1",),
-        ".group_1926": ("ReposOwnerRepoPagesPutBodyAnyof2",),
-        ".group_1927": ("ReposOwnerRepoPagesPutBodyAnyof3",),
-        ".group_1928": ("ReposOwnerRepoPagesPutBodyAnyof4",),
-        ".group_1929": ("ReposOwnerRepoPagesPostBodyPropSource",),
-        ".group_1930": ("ReposOwnerRepoPagesPostBodyAnyof0",),
-        ".group_1931": ("ReposOwnerRepoPagesPostBodyAnyof1",),
-        ".group_1932": ("ReposOwnerRepoPagesDeploymentsPostBody",),
-        ".group_1933": ("ReposOwnerRepoPrivateVulnerabilityReportingGetResponse200",),
-        ".group_1934": ("ReposOwnerRepoPropertiesValuesPatchBody",),
-        ".group_1935": ("ReposOwnerRepoPullsPostBody",),
-        ".group_1936": ("ReposOwnerRepoPullsCommentsCommentIdPatchBody",),
-        ".group_1937": ("ReposOwnerRepoPullsCommentsCommentIdReactionsPostBody",),
-        ".group_1938": ("ReposOwnerRepoPullsPullNumberPatchBody",),
-        ".group_1939": ("ReposOwnerRepoPullsPullNumberCodespacesPostBody",),
-        ".group_1940": ("ReposOwnerRepoPullsPullNumberCommentsPostBody",),
-        ".group_1941": (
+        ".group_1929": ("ReposOwnerRepoMergeUpstreamPostBody",),
+        ".group_1930": ("ReposOwnerRepoMergesPostBody",),
+        ".group_1931": ("ReposOwnerRepoMilestonesPostBody",),
+        ".group_1932": ("ReposOwnerRepoMilestonesMilestoneNumberPatchBody",),
+        ".group_1933": ("ReposOwnerRepoNotificationsPutBody",),
+        ".group_1934": ("ReposOwnerRepoNotificationsPutResponse202",),
+        ".group_1935": ("ReposOwnerRepoPagesPutBodyPropSourceAnyof1",),
+        ".group_1936": ("ReposOwnerRepoPagesPutBodyAnyof0",),
+        ".group_1937": ("ReposOwnerRepoPagesPutBodyAnyof1",),
+        ".group_1938": ("ReposOwnerRepoPagesPutBodyAnyof2",),
+        ".group_1939": ("ReposOwnerRepoPagesPutBodyAnyof3",),
+        ".group_1940": ("ReposOwnerRepoPagesPutBodyAnyof4",),
+        ".group_1941": ("ReposOwnerRepoPagesPostBodyPropSource",),
+        ".group_1942": ("ReposOwnerRepoPagesPostBodyAnyof0",),
+        ".group_1943": ("ReposOwnerRepoPagesPostBodyAnyof1",),
+        ".group_1944": ("ReposOwnerRepoPagesDeploymentsPostBody",),
+        ".group_1945": ("ReposOwnerRepoPrivateVulnerabilityReportingGetResponse200",),
+        ".group_1946": ("ReposOwnerRepoPropertiesValuesPatchBody",),
+        ".group_1947": ("ReposOwnerRepoPullsPostBody",),
+        ".group_1948": ("ReposOwnerRepoPullsCommentsCommentIdPatchBody",),
+        ".group_1949": ("ReposOwnerRepoPullsCommentsCommentIdReactionsPostBody",),
+        ".group_1950": ("ReposOwnerRepoPullsPullNumberPatchBody",),
+        ".group_1951": (
+            "ReposOwnerRepoPullsPullNumberArtifactsIdentifierGetResponse200",
+            "PullRequestArtifact",
+            "PullRequestArtifactPropCreator",
+            "PullRequestArtifactPropUpdatedByActor",
+            "PullRequestArtifactVersion",
+            "PullRequestArtifactVersionPropActor",
+        ),
+        ".group_1952": ("ReposOwnerRepoPullsPullNumberArtifactsIdentifierPutBody",),
+        ".group_1953": (
+            "ReposOwnerRepoPullsPullNumberArtifactsIdentifierPatchBodyAnyof0",
+        ),
+        ".group_1954": (
+            "ReposOwnerRepoPullsPullNumberArtifactsIdentifierPatchBodyAnyof1",
+        ),
+        ".group_1955": ("ReposOwnerRepoPullsPullNumberCodespacesPostBody",),
+        ".group_1956": ("ReposOwnerRepoPullsPullNumberCommentsPostBody",),
+        ".group_1957": (
             "ReposOwnerRepoPullsPullNumberCommentsCommentIdRepliesPostBody",
         ),
-        ".group_1942": ("ReposOwnerRepoPullsPullNumberCopilotCodeReviewPostBody",),
-        ".group_1943": ("ReposOwnerRepoPullsPullNumberMergePutBody",),
-        ".group_1944": ("ReposOwnerRepoPullsPullNumberMergePutResponse405",),
-        ".group_1945": ("ReposOwnerRepoPullsPullNumberMergePutResponse409",),
-        ".group_1946": ("ReposOwnerRepoPullsPullNumberMergeAsyncPutBody",),
-        ".group_1947": (
+        ".group_1958": ("ReposOwnerRepoPullsPullNumberCopilotCodeReviewPostBody",),
+        ".group_1959": ("ReposOwnerRepoPullsPullNumberMergePutBody",),
+        ".group_1960": ("ReposOwnerRepoPullsPullNumberMergePutResponse405",),
+        ".group_1961": ("ReposOwnerRepoPullsPullNumberMergePutResponse409",),
+        ".group_1962": ("ReposOwnerRepoPullsPullNumberMergeAsyncPutBody",),
+        ".group_1963": (
             "ReposOwnerRepoPullsPullNumberRequestedReviewersPostBodyAnyof0",
         ),
-        ".group_1948": (
+        ".group_1964": (
             "ReposOwnerRepoPullsPullNumberRequestedReviewersPostBodyAnyof1",
         ),
-        ".group_1949": ("ReposOwnerRepoPullsPullNumberRequestedReviewersDeleteBody",),
-        ".group_1950": (
+        ".group_1965": ("ReposOwnerRepoPullsPullNumberRequestedReviewersDeleteBody",),
+        ".group_1966": (
             "ReposOwnerRepoPullsPullNumberRequestedReviewersRerequestPostBodyAnyof0",
         ),
-        ".group_1951": (
+        ".group_1967": (
             "ReposOwnerRepoPullsPullNumberRequestedReviewersRerequestPostBodyAnyof1",
         ),
-        ".group_1952": (
+        ".group_1968": (
             "ReposOwnerRepoPullsPullNumberReviewsPostBody",
             "ReposOwnerRepoPullsPullNumberReviewsPostBodyPropCommentsItems",
         ),
-        ".group_1953": ("ReposOwnerRepoPullsPullNumberReviewsReviewIdPutBody",),
-        ".group_1954": (
+        ".group_1969": ("ReposOwnerRepoPullsPullNumberReviewsReviewIdPutBody",),
+        ".group_1970": (
             "ReposOwnerRepoPullsPullNumberReviewsReviewIdDismissalsPutBody",
         ),
-        ".group_1955": ("ReposOwnerRepoPullsPullNumberReviewsReviewIdEventsPostBody",),
-        ".group_1956": ("ReposOwnerRepoPullsPullNumberUpdateBranchPutBody",),
-        ".group_1957": ("ReposOwnerRepoPullsPullNumberUpdateBranchPutResponse202",),
-        ".group_1958": ("ReposOwnerRepoReleasesPostBody",),
-        ".group_1959": ("ReposOwnerRepoReleasesAssetsAssetIdPatchBody",),
-        ".group_1960": ("ReposOwnerRepoReleasesGenerateNotesPostBody",),
-        ".group_1961": ("ReposOwnerRepoReleasesReleaseIdPatchBody",),
-        ".group_1962": ("ReposOwnerRepoReleasesReleaseIdReactionsPostBody",),
-        ".group_1963": ("ReposOwnerRepoRulesetsPostBody",),
-        ".group_1964": ("ReposOwnerRepoRulesetsRulesetIdPutBody",),
-        ".group_1965": (
+        ".group_1971": ("ReposOwnerRepoPullsPullNumberReviewsReviewIdEventsPostBody",),
+        ".group_1972": ("ReposOwnerRepoPullsPullNumberUpdateBranchPutBody",),
+        ".group_1973": ("ReposOwnerRepoPullsPullNumberUpdateBranchPutResponse202",),
+        ".group_1974": ("ReposOwnerRepoReleasesPostBody",),
+        ".group_1975": ("ReposOwnerRepoReleasesAssetsAssetIdPatchBody",),
+        ".group_1976": ("ReposOwnerRepoReleasesGenerateNotesPostBody",),
+        ".group_1977": ("ReposOwnerRepoReleasesReleaseIdPatchBody",),
+        ".group_1978": ("ReposOwnerRepoReleasesReleaseIdReactionsPostBody",),
+        ".group_1979": ("ReposOwnerRepoRulesetsPostBody",),
+        ".group_1980": ("ReposOwnerRepoRulesetsRulesetIdPutBody",),
+        ".group_1981": (
             "ReposOwnerRepoSecretScanningAlertsAlertNumberPatchBodyAnyof0",
         ),
-        ".group_1966": (
+        ".group_1982": (
             "ReposOwnerRepoSecretScanningAlertsAlertNumberPatchBodyAnyof1",
         ),
-        ".group_1967": (
+        ".group_1983": (
             "ReposOwnerRepoSecretScanningAlertsAlertNumberPatchBodyAnyof2",
         ),
-        ".group_1968": ("ReposOwnerRepoSecretScanningCustomPatternsPostBody",),
-        ".group_1969": ("ReposOwnerRepoSecretScanningCustomPatternsPostResponse201",),
-        ".group_1970": (
+        ".group_1984": ("ReposOwnerRepoSecretScanningCustomPatternsPostBody",),
+        ".group_1985": ("ReposOwnerRepoSecretScanningCustomPatternsPostResponse201",),
+        ".group_1986": (
             "ReposOwnerRepoSecretScanningCustomPatternsPostResponse422",
             "ReposOwnerRepoSecretScanningCustomPatternsPostResponse422PropValidationErrors",
         ),
-        ".group_1971": ("ReposOwnerRepoSecretScanningCustomPatternsDeleteBody",),
-        ".group_1972": ("ReposOwnerRepoSecretScanningCustomPatternsDryRunsPostBody",),
-        ".group_1973": (
+        ".group_1987": ("ReposOwnerRepoSecretScanningCustomPatternsDeleteBody",),
+        ".group_1988": ("ReposOwnerRepoSecretScanningCustomPatternsDryRunsPostBody",),
+        ".group_1989": (
             "ReposOwnerRepoSecretScanningCustomPatternsDryRunsPostResponse202",
         ),
-        ".group_1974": (
+        ".group_1990": (
             "ReposOwnerRepoSecretScanningCustomPatternsDryRunsPostResponse422",
             "ReposOwnerRepoSecretScanningCustomPatternsDryRunsPostResponse422PropValidationErrors",
         ),
-        ".group_1975": (
+        ".group_1991": (
             "ReposOwnerRepoSecretScanningCustomPatternsDryRunsDryRunIdDeleteResponse202",
         ),
-        ".group_1976": ("ReposOwnerRepoSecretScanningPushProtectionBypassesPostBody",),
-        ".group_1977": ("ReposOwnerRepoSecurityAdvisoriesGhsaIdCommentsPostBody",),
-        ".group_1978": (
+        ".group_1992": ("ReposOwnerRepoSecretScanningPushProtectionBypassesPostBody",),
+        ".group_1993": ("ReposOwnerRepoSecurityAdvisoriesGhsaIdCommentsPostBody",),
+        ".group_1994": (
             "ReposOwnerRepoSecurityAdvisoriesGhsaIdCommentsCommentIdPatchBody",
         ),
-        ".group_1979": ("ReposOwnerRepoStacksPostBody",),
-        ".group_1980": (
+        ".group_1995": ("ReposOwnerRepoStacksPostBody",),
+        ".group_1996": (
             "ReposOwnerRepoStacksPostResponse201",
             "ReposOwnerRepoStacksPostResponse201PropBase",
         ),
-        ".group_1981": (
+        ".group_1997": (
             "ReposOwnerRepoStacksPostResponse422",
             "ReposOwnerRepoStacksPostResponse422PropErrorsItems",
         ),
-        ".group_1982": (
+        ".group_1998": (
             "ReposOwnerRepoStacksStackNumberGetResponse200",
             "ReposOwnerRepoStacksStackNumberGetResponse200PropBase",
         ),
-        ".group_1983": ("ReposOwnerRepoStacksStackNumberAddPostBody",),
-        ".group_1984": (
+        ".group_1999": ("ReposOwnerRepoStacksStackNumberAddPostBody",),
+        ".group_2000": (
             "ReposOwnerRepoStacksStackNumberAddPostResponse200",
             "ReposOwnerRepoStacksStackNumberAddPostResponse200PropBase",
         ),
-        ".group_1985": (
+        ".group_2001": (
             "ReposOwnerRepoStacksStackNumberAddPostResponse422",
             "ReposOwnerRepoStacksStackNumberAddPostResponse422PropErrorsItems",
         ),
-        ".group_1986": (
+        ".group_2002": (
             "ReposOwnerRepoStacksStackNumberUnstackPostResponse200",
             "ReposOwnerRepoStacksStackNumberUnstackPostResponse200PropBase",
         ),
-        ".group_1987": ("ReposOwnerRepoStargazersCountGetResponse200",),
-        ".group_1988": ("ReposOwnerRepoStatusesShaPostBody",),
-        ".group_1989": ("ReposOwnerRepoSubscriptionPutBody",),
-        ".group_1990": ("ReposOwnerRepoTopicsPutBody",),
-        ".group_1991": (
+        ".group_2003": ("ReposOwnerRepoStargazersCountGetResponse200",),
+        ".group_2004": ("ReposOwnerRepoStatusesShaPostBody",),
+        ".group_2005": ("ReposOwnerRepoSubscriptionPutBody",),
+        ".group_2006": ("ReposOwnerRepoTopicsPutBody",),
+        ".group_2007": (
             "ReposOwnerRepoTransferPostBody",
             "ReposOwnerRepoTransferPostBodyPropCustomProperties",
         ),
-        ".group_1992": (
+        ".group_2008": (
             "ReposTemplateOwnerTemplateRepoGeneratePostBody",
             "ReposTemplateOwnerTemplateRepoGeneratePostBodyPropCustomProperties",
         ),
-        ".group_1993": (
+        ".group_2009": (
             "ScimV2OrganizationsOrgUsersPostBody",
             "ScimV2OrganizationsOrgUsersPostBodyPropName",
             "ScimV2OrganizationsOrgUsersPostBodyPropEmailsItems",
         ),
-        ".group_1994": (
+        ".group_2010": (
             "ScimV2OrganizationsOrgUsersScimUserIdPutBody",
             "ScimV2OrganizationsOrgUsersScimUserIdPutBodyPropName",
             "ScimV2OrganizationsOrgUsersScimUserIdPutBodyPropEmailsItems",
         ),
-        ".group_1995": (
+        ".group_2011": (
             "ScimV2OrganizationsOrgUsersScimUserIdPatchBody",
             "ScimV2OrganizationsOrgUsersScimUserIdPatchBodyPropOperationsItems",
             "ScimV2OrganizationsOrgUsersScimUserIdPatchBodyPropOperationsItemsPropValueOneof0",
             "ScimV2OrganizationsOrgUsersScimUserIdPatchBodyPropOperationsItemsPropValueOneof1Items",
         ),
-        ".group_1996": ("TeamsTeamIdPatchBody",),
-        ".group_1997": ("TeamsTeamIdMembershipsUsernamePutBody",),
-        ".group_1998": ("TeamsTeamIdReposOwnerRepoPutBody",),
-        ".group_1999": (
+        ".group_2012": ("TeamsTeamIdPatchBody",),
+        ".group_2013": ("TeamsTeamIdMembershipsUsernamePutBody",),
+        ".group_2014": ("TeamsTeamIdReposOwnerRepoPutBody",),
+        ".group_2015": (
             "TeamsTeamIdTeamSyncGroupMappingsPatchBody",
             "TeamsTeamIdTeamSyncGroupMappingsPatchBodyPropGroupsItems",
         ),
-        ".group_2000": ("UserPatchBody",),
-        ".group_2001": ("UserCodespacesGetResponse200",),
-        ".group_2002": ("UserCodespacesPostBodyOneof0",),
-        ".group_2003": (
+        ".group_2016": ("UserPatchBody",),
+        ".group_2017": ("UserCodespacesGetResponse200",),
+        ".group_2018": ("UserCodespacesPostBodyOneof0",),
+        ".group_2019": (
             "UserCodespacesPostBodyOneof1",
             "UserCodespacesPostBodyOneof1PropPullRequest",
         ),
-        ".group_2004": (
+        ".group_2020": (
             "UserCodespacesSecretsGetResponse200",
             "CodespacesSecret",
         ),
-        ".group_2005": ("UserCodespacesSecretsSecretNamePutBody",),
-        ".group_2006": ("UserCodespacesSecretsSecretNameRepositoriesGetResponse200",),
-        ".group_2007": ("UserCodespacesSecretsSecretNameRepositoriesPutBody",),
-        ".group_2008": ("UserCodespacesCodespaceNamePatchBody",),
-        ".group_2009": ("UserCodespacesCodespaceNameMachinesGetResponse200",),
-        ".group_2010": ("UserCodespacesCodespaceNamePublishPostBody",),
-        ".group_2011": ("UserEmailVisibilityPatchBody",),
-        ".group_2012": ("UserEmailsPostBodyOneof0",),
-        ".group_2013": ("UserEmailsDeleteBodyOneof0",),
-        ".group_2014": ("UserGpgKeysPostBody",),
-        ".group_2015": ("UserInstallationsGetResponse200",),
-        ".group_2016": (
+        ".group_2021": ("UserCodespacesSecretsSecretNamePutBody",),
+        ".group_2022": ("UserCodespacesSecretsSecretNameRepositoriesGetResponse200",),
+        ".group_2023": ("UserCodespacesSecretsSecretNameRepositoriesPutBody",),
+        ".group_2024": ("UserCodespacesCodespaceNamePatchBody",),
+        ".group_2025": ("UserCodespacesCodespaceNameMachinesGetResponse200",),
+        ".group_2026": ("UserCodespacesCodespaceNamePublishPostBody",),
+        ".group_2027": ("UserEmailVisibilityPatchBody",),
+        ".group_2028": ("UserEmailsPostBodyOneof0",),
+        ".group_2029": ("UserEmailsDeleteBodyOneof0",),
+        ".group_2030": ("UserGpgKeysPostBody",),
+        ".group_2031": ("UserInstallationsGetResponse200",),
+        ".group_2032": (
             "UserInstallationsInstallationIdRepositoriesGetResponse200PropRepositoriesItems",
             "UserInstallationsInstallationIdRepositoriesGetResponse200",
         ),
-        ".group_2017": (
+        ".group_2033": (
             "UserInstallationsInstallationIdRepositoriesGetResponse200PropRepositoriesItemsAllof1",
         ),
-        ".group_2018": (
+        ".group_2034": (
             "UserInstallationsInstallationIdRepositoriesGetResponse200PropRepositoriesItemsAllof1PropCustomProperties",
         ),
-        ".group_2019": ("UserInteractionLimitsGetResponse200Anyof1",),
-        ".group_2020": ("UserKeysPostBody",),
-        ".group_2021": ("UserMembershipsOrgsOrgPatchBody",),
-        ".group_2022": ("UserMigrationsPostBody",),
-        ".group_2023": ("UserReposPostBody",),
-        ".group_2024": ("UserSocialAccountsPostBody",),
-        ".group_2025": ("UserSocialAccountsDeleteBody",),
-        ".group_2026": ("UserSshSigningKeysPostBody",),
-        ".group_2027": ("UserUserIdProjectsV2ProjectNumberDraftsPostBody",),
-        ".group_2028": ("UsersUserIdProjectsV2ProjectNumberViewsPostBody",),
-        ".group_2029": ("UsersUsernameAttestationsBulkListPostBody",),
-        ".group_2030": (
+        ".group_2035": ("UserInteractionLimitsGetResponse200Anyof1",),
+        ".group_2036": ("UserKeysPostBody",),
+        ".group_2037": ("UserMembershipsOrgsOrgPatchBody",),
+        ".group_2038": ("UserMigrationsPostBody",),
+        ".group_2039": ("UserReposPostBody",),
+        ".group_2040": ("UserSocialAccountsPostBody",),
+        ".group_2041": ("UserSocialAccountsDeleteBody",),
+        ".group_2042": ("UserSshSigningKeysPostBody",),
+        ".group_2043": ("UserUserIdProjectsV2ProjectNumberDraftsPostBody",),
+        ".group_2044": ("UsersUserIdProjectsV2ProjectNumberViewsPostBody",),
+        ".group_2045": ("UsersUsernameAttestationsBulkListPostBody",),
+        ".group_2046": (
             "UsersUsernameAttestationsBulkListPostResponse200",
             "UsersUsernameAttestationsBulkListPostResponse200PropAttestationsSubjectDigests",
             "UsersUsernameAttestationsBulkListPostResponse200PropPageInfo",
         ),
-        ".group_2031": ("UsersUsernameAttestationsDeleteRequestPostBodyOneof0",),
-        ".group_2032": ("UsersUsernameAttestationsDeleteRequestPostBodyOneof1",),
-        ".group_2033": (
+        ".group_2047": ("UsersUsernameAttestationsDeleteRequestPostBodyOneof0",),
+        ".group_2048": ("UsersUsernameAttestationsDeleteRequestPostBodyOneof1",),
+        ".group_2049": (
             "UsersUsernameAttestationsSubjectDigestGetResponse200",
             "UsersUsernameAttestationsSubjectDigestGetResponse200PropAttestationsItems",
             "UsersUsernameAttestationsSubjectDigestGetResponse200PropAttestationsItemsPropBundle",
             "UsersUsernameAttestationsSubjectDigestGetResponse200PropAttestationsItemsPropBundlePropVerificationMaterial",
             "UsersUsernameAttestationsSubjectDigestGetResponse200PropAttestationsItemsPropBundlePropDsseEnvelope",
         ),
-        ".group_2034": ("UsersUsernameCopilotSpacesGetResponse200",),
-        ".group_2035": (
+        ".group_2050": ("UsersUsernameCopilotSpacesGetResponse200",),
+        ".group_2051": (
             "UsersUsernameCopilotSpacesPostBody",
             "UsersUsernameCopilotSpacesPostBodyPropResourcesAttributesItems",
             "UsersUsernameCopilotSpacesPostBodyPropResourcesAttributesItemsPropMetadata",
         ),
-        ".group_2036": (
+        ".group_2052": (
             "UsersUsernameCopilotSpacesSpaceNumberPutBody",
             "UsersUsernameCopilotSpacesSpaceNumberPutBodyPropResourcesAttributesItems",
             "UsersUsernameCopilotSpacesSpaceNumberPutBodyPropResourcesAttributesItemsPropMetadata",
         ),
-        ".group_2037": (
+        ".group_2053": (
             "UsersUsernameCopilotSpacesSpaceNumberCollaboratorsGetResponse200",
         ),
-        ".group_2038": ("UsersUsernameCopilotSpacesSpaceNumberCollaboratorsPostBody",),
-        ".group_2039": (
+        ".group_2054": ("UsersUsernameCopilotSpacesSpaceNumberCollaboratorsPostBody",),
+        ".group_2055": (
             "UsersUsernameCopilotSpacesSpaceNumberCollaboratorsActorTypeActorIdentifierPutBody",
         ),
-        ".group_2040": (
+        ".group_2056": (
             "UsersUsernameCopilotSpacesSpaceNumberResourcesGetResponse200",
         ),
-        ".group_2041": (
+        ".group_2057": (
             "UsersUsernameCopilotSpacesSpaceNumberResourcesPostBody",
             "UsersUsernameCopilotSpacesSpaceNumberResourcesPostBodyPropMetadata",
         ),
-        ".group_2042": (
+        ".group_2058": (
             "UsersUsernameCopilotSpacesSpaceNumberResourcesSpaceResourceIdPutBody",
             "UsersUsernameCopilotSpacesSpaceNumberResourcesSpaceResourceIdPutBodyPropMetadata",
         ),
-        ".group_2043": ("UsersUsernameProjectsV2ProjectNumberFieldsPostBodyOneof0",),
-        ".group_2044": ("UsersUsernameProjectsV2ProjectNumberFieldsPostBodyOneof1",),
-        ".group_2045": ("UsersUsernameProjectsV2ProjectNumberFieldsPostBodyOneof2",),
-        ".group_2046": ("UsersUsernameProjectsV2ProjectNumberItemsPostBodyOneof0",),
-        ".group_2047": ("UsersUsernameProjectsV2ProjectNumberItemsPostBodyOneof1",),
-        ".group_2048": (
+        ".group_2059": ("UsersUsernameProjectsV2ProjectNumberFieldsPostBodyOneof0",),
+        ".group_2060": ("UsersUsernameProjectsV2ProjectNumberFieldsPostBodyOneof1",),
+        ".group_2061": ("UsersUsernameProjectsV2ProjectNumberFieldsPostBodyOneof2",),
+        ".group_2062": ("UsersUsernameProjectsV2ProjectNumberItemsPostBodyOneof0",),
+        ".group_2063": ("UsersUsernameProjectsV2ProjectNumberItemsPostBodyOneof1",),
+        ".group_2064": (
             "UsersUsernameProjectsV2ProjectNumberItemsItemIdPatchBody",
             "UsersUsernameProjectsV2ProjectNumberItemsItemIdPatchBodyPropFieldsItems",
         ),

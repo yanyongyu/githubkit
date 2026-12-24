@@ -9,56 +9,75 @@ See https://github.com/github/rest-api-description for more information.
 
 from __future__ import annotations
 
-from typing import Literal
+from typing import Literal, Union
 
 from pydantic import Field
 
 from githubkit.compat import GitHubModel, model_rebuild
+from githubkit.typing import Missing
+from githubkit.utils import UNSET
 
 
-class OrgsOrgCopilotModelPoliciesGetResponse200(GitHubModel):
-    """OrgsOrgCopilotModelPoliciesGetResponse200"""
+class OrgsOrgCopilotCodeReviewSettingsPatchResponse409(GitHubModel):
+    """OrgsOrgCopilotCodeReviewSettingsPatchResponse409"""
 
-    default_availability: OrgsOrgCopilotModelPoliciesGetResponse200PropDefaultAvailability = Field(
-        description="The effective default availability for models reported as `delegate_to_default`."
+    message: str = Field()
+    documentation_url: Missing[str] = Field(default=UNSET)
+    status: Missing[str] = Field(default=UNSET)
+    code: Literal["SETTING_NOT_EDITABLE"] = Field()
+    settings: OrganizationCopilotCodeReviewSettings = Field(
+        title="Organization Copilot Code Review Settings",
+        description="The organization's Copilot code review settings.",
     )
-    models: list[OrgsOrgCopilotModelPoliciesGetResponse200PropModelsItems] = Field(
-        description="The effective policies for all models available to the organization."
-    )
 
 
-class OrgsOrgCopilotModelPoliciesGetResponse200PropDefaultAvailability(GitHubModel):
-    """OrgsOrgCopilotModelPoliciesGetResponse200PropDefaultAvailability
+class OrganizationCopilotCodeReviewSettings(GitHubModel):
+    """Organization Copilot Code Review Settings
 
-    The effective default availability for models reported as `delegate_to_default`.
+    The organization's Copilot code review settings.
     """
 
-    policy_state: Literal["enabled", "disabled"] = Field(
-        description="The effective default availability. The enterprise default is used when it\nis configured. Otherwise, the organization's default is used."
+    default_review_effort: OrganizationCopilotCodeReviewSettingsPropDefaultReviewEffort = Field(
+        description="The default review effort for repositories in the organization that do not choose their own. For more information, see [Review effort level](https://docs.github.com/enterprise-cloud@latest/copilot/concepts/agent-capabilities/agent-powered-workflows-and-operations/code-review#review-effort-level)."
+    )
+    available_review_efforts: list[str] = Field(
+        description="The review efforts that can currently be set for this organization, in display order."
+    )
+
+
+class OrganizationCopilotCodeReviewSettingsPropDefaultReviewEffort(GitHubModel):
+    """OrganizationCopilotCodeReviewSettingsPropDefaultReviewEffort
+
+    The default review effort for repositories in the organization that do not
+    choose their own. For more information, see [Review effort
+    level](https://docs.github.com/enterprise-cloud@latest/copilot/concepts/agent-
+    capabilities/agent-powered-workflows-and-operations/code-review#review-effort-
+    level).
+    """
+
+    configured: Union[str, None] = Field(
+        description="The review effort stored for the organization. Null means the organization inherits the default, or has stored a value that is not currently available."
+    )
+    effective: str = Field(
+        description="The review effort that repositories without their own setting use. When that effort is not currently available for the organization, this reports the fallback effort instead."
+    )
+    github_default: str = Field(
+        description="The review effort the organization inherits when it does not configure one. This is the enterprise default when one applies, otherwise GitHub's default."
     )
     editable: bool = Field(
-        description="Whether the organization can update its default availability."
+        description="Whether organization administrators can update the setting."
+    )
+    managed_by: Literal["enterprise", "organization"] = Field(
+        description="Whether the enterprise or the organization controls the setting."
     )
 
 
-class OrgsOrgCopilotModelPoliciesGetResponse200PropModelsItems(GitHubModel):
-    """OrgsOrgCopilotModelPoliciesGetResponse200PropModelsItems"""
-
-    model_name: str = Field(description="The public identifier of the model.")
-    display_name: str = Field(description="The human-readable name of the model.")
-    policy_state: Literal[
-        "enabled", "disabled", "delegate_to_default", "unconfigured"
-    ] = Field(
-        description="The policy state after applying inheritance. `enabled` and `disabled` are\nexplicit policies configured for the organization or inherited from its\nenterprise. `delegate_to_default` means the model has no explicit policy and\nfollows `default_availability`. `unconfigured` means the model has no explicit\npolicy and is not eligible for default availability, so it is disabled."
-    )
-
-
-model_rebuild(OrgsOrgCopilotModelPoliciesGetResponse200)
-model_rebuild(OrgsOrgCopilotModelPoliciesGetResponse200PropDefaultAvailability)
-model_rebuild(OrgsOrgCopilotModelPoliciesGetResponse200PropModelsItems)
+model_rebuild(OrgsOrgCopilotCodeReviewSettingsPatchResponse409)
+model_rebuild(OrganizationCopilotCodeReviewSettings)
+model_rebuild(OrganizationCopilotCodeReviewSettingsPropDefaultReviewEffort)
 
 __all__ = (
-    "OrgsOrgCopilotModelPoliciesGetResponse200",
-    "OrgsOrgCopilotModelPoliciesGetResponse200PropDefaultAvailability",
-    "OrgsOrgCopilotModelPoliciesGetResponse200PropModelsItems",
+    "OrganizationCopilotCodeReviewSettings",
+    "OrganizationCopilotCodeReviewSettingsPropDefaultReviewEffort",
+    "OrgsOrgCopilotCodeReviewSettingsPatchResponse409",
 )

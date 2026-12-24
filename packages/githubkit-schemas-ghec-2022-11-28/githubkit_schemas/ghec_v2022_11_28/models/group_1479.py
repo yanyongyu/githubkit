@@ -14,24 +14,19 @@ from typing import Literal
 from pydantic import Field
 
 from githubkit.compat import GitHubModel, model_rebuild
-from githubkit.typing import Missing
-from githubkit.utils import UNSET
 
 
-class EnterprisesEnterpriseCredentialAuthorizationsRevokeCredentialTypePostBody(
-    GitHubModel
-):
-    """EnterprisesEnterpriseCredentialAuthorizationsRevokeCredentialTypePostBody"""
+class EnterprisesEnterpriseCopilotPoliciesCopilotInTheCloudPutBody(GitHubModel):
+    """EnterprisesEnterpriseCopilotPoliciesCopilotInTheCloudPutBody"""
 
-    credential_type: Literal[
-        "classic_pat", "fine_grained_pat", "ssh_key", "oauth_app_token"
-    ] = Field(description="The type of credential to revoke across the enterprise.")
-    revoke_credentials: Missing[bool] = Field(
-        default=UNSET,
-        description="Whether to also destroy the actual credentials of this type owned by\nenterprise members. This option is only available for Enterprise Managed\nUser (EMU) enterprises. When set to `true`, all credentials of the given\ntype owned by enterprise members will be destroyed in addition to the\ncredential authorizations. Note that `oauth_app_token` credentials cannot\nbe destroyed; for that type only the credential authorizations are revoked.",
-    )
+    policy_state: Literal[
+        "enabled_for_all_orgs",
+        "disabled_for_all_orgs",
+        "configured_by_org_admins",
+        "enabled_for_selected_orgs",
+    ] = Field(description="The enterprise's Copilot in the cloud policy.")
 
 
-model_rebuild(EnterprisesEnterpriseCredentialAuthorizationsRevokeCredentialTypePostBody)
+model_rebuild(EnterprisesEnterpriseCopilotPoliciesCopilotInTheCloudPutBody)
 
-__all__ = ("EnterprisesEnterpriseCredentialAuthorizationsRevokeCredentialTypePostBody",)
+__all__ = ("EnterprisesEnterpriseCopilotPoliciesCopilotInTheCloudPutBody",)

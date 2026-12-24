@@ -12,52 +12,53 @@ from __future__ import annotations
 from typing import Literal
 from typing_extensions import NotRequired, TypedDict
 
-from .group_0003 import SimpleUserType, SimpleUserTypeForResponse
-from .group_0675 import EnterpriseWebhooksType, EnterpriseWebhooksTypeForResponse
-from .group_0676 import SimpleInstallationType, SimpleInstallationTypeForResponse
-from .group_0677 import (
-    OrganizationSimpleWebhooksType,
-    OrganizationSimpleWebhooksTypeForResponse,
+from githubkit.typing import UniqueList
+
+from .group_0774 import (
+    WebhookCodeScanningAnalysisCompletedPropCodeScanningAnalysisAllof0PropToolsItemsType,
+    WebhookCodeScanningAnalysisCompletedPropCodeScanningAnalysisAllof0PropToolsItemsTypeForResponse,
+    WebhookCodeScanningAnalysisCompletedPropCodeScanningAnalysisAllof0PropWorkflowRunType,
+    WebhookCodeScanningAnalysisCompletedPropCodeScanningAnalysisAllof0PropWorkflowRunTypeForResponse,
 )
 
 
-class WebhookCustomPropertyDeletedType(TypedDict):
-    """custom property deleted event"""
+class WebhookCodeScanningAnalysisCompletedPropCodeScanningAnalysisAllof0Type(TypedDict):
+    """WebhookCodeScanningAnalysisCompletedPropCodeScanningAnalysisAllof0"""
 
-    action: Literal["deleted"]
-    definition: WebhookCustomPropertyDeletedPropDefinitionType
-    enterprise: NotRequired[EnterpriseWebhooksType]
-    installation: NotRequired[SimpleInstallationType]
-    organization: NotRequired[OrganizationSimpleWebhooksType]
-    sender: NotRequired[SimpleUserType]
-
-
-class WebhookCustomPropertyDeletedTypeForResponse(TypedDict):
-    """custom property deleted event"""
-
-    action: Literal["deleted"]
-    definition: WebhookCustomPropertyDeletedPropDefinitionTypeForResponse
-    enterprise: NotRequired[EnterpriseWebhooksTypeForResponse]
-    installation: NotRequired[SimpleInstallationTypeForResponse]
-    organization: NotRequired[OrganizationSimpleWebhooksTypeForResponse]
-    sender: NotRequired[SimpleUserTypeForResponse]
+    conclusion: Literal["success", "failure"]
+    sarif_id: str
+    ref: str
+    commit_sha: str
+    tools: NotRequired[
+        UniqueList[
+            WebhookCodeScanningAnalysisCompletedPropCodeScanningAnalysisAllof0PropToolsItemsType
+        ]
+    ]
+    workflow_run: NotRequired[
+        WebhookCodeScanningAnalysisCompletedPropCodeScanningAnalysisAllof0PropWorkflowRunType
+    ]
 
 
-class WebhookCustomPropertyDeletedPropDefinitionType(TypedDict):
-    """WebhookCustomPropertyDeletedPropDefinition"""
+class WebhookCodeScanningAnalysisCompletedPropCodeScanningAnalysisAllof0TypeForResponse(
+    TypedDict
+):
+    """WebhookCodeScanningAnalysisCompletedPropCodeScanningAnalysisAllof0"""
 
-    property_name: str
-
-
-class WebhookCustomPropertyDeletedPropDefinitionTypeForResponse(TypedDict):
-    """WebhookCustomPropertyDeletedPropDefinition"""
-
-    property_name: str
+    conclusion: Literal["success", "failure"]
+    sarif_id: str
+    ref: str
+    commit_sha: str
+    tools: NotRequired[
+        UniqueList[
+            WebhookCodeScanningAnalysisCompletedPropCodeScanningAnalysisAllof0PropToolsItemsTypeForResponse
+        ]
+    ]
+    workflow_run: NotRequired[
+        WebhookCodeScanningAnalysisCompletedPropCodeScanningAnalysisAllof0PropWorkflowRunTypeForResponse
+    ]
 
 
 __all__ = (
-    "WebhookCustomPropertyDeletedPropDefinitionType",
-    "WebhookCustomPropertyDeletedPropDefinitionTypeForResponse",
-    "WebhookCustomPropertyDeletedType",
-    "WebhookCustomPropertyDeletedTypeForResponse",
+    "WebhookCodeScanningAnalysisCompletedPropCodeScanningAnalysisAllof0Type",
+    "WebhookCodeScanningAnalysisCompletedPropCodeScanningAnalysisAllof0TypeForResponse",
 )

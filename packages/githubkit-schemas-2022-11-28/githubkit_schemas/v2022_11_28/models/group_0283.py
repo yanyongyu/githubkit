@@ -114,7 +114,7 @@ class SecretScanningLocationDiscussionComment(GitHubModel):
     """
 
     discussion_comment_url: str = Field(
-        description="The API URL to get the discussion comment where the secret was detected."
+        description="The browser URL for the discussion comment where the secret was detected."
     )
 
 

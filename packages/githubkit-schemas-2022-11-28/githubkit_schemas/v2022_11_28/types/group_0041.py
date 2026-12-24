@@ -130,6 +130,7 @@ class DependabotAlertWithRepositoryPropReachabilityType(TypedDict):
             "unreachable_vulnerable_function_not_called",
             "potentially_reachable_unresolved_dynamic_call",
             "potentially_reachable_vulnerability_not_reviewable",
+            "potentially_reachable_minified_files_function",
         ]
     ]
 
@@ -161,6 +162,7 @@ class DependabotAlertWithRepositoryPropReachabilityTypeForResponse(TypedDict):
             "unreachable_vulnerable_function_not_called",
             "potentially_reachable_unresolved_dynamic_call",
             "potentially_reachable_vulnerability_not_reviewable",
+            "potentially_reachable_minified_files_function",
         ]
     ]
 

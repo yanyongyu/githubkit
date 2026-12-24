@@ -9,26 +9,63 @@ See https://github.com/github/rest-api-description for more information.
 
 from __future__ import annotations
 
+from typing import Any, TypeAlias
 from typing_extensions import NotRequired, TypedDict
 
 
-class UserCodespacesCodespaceNamePatchBodyType(TypedDict):
-    """UserCodespacesCodespaceNamePatchBody"""
+class ReposTemplateOwnerTemplateRepoGeneratePostBodyType(TypedDict):
+    """ReposTemplateOwnerTemplateRepoGeneratePostBody"""
 
-    machine: NotRequired[str]
-    display_name: NotRequired[str]
-    recent_folders: NotRequired[list[str]]
+    owner: NotRequired[str]
+    name: str
+    description: NotRequired[str]
+    include_all_branches: NotRequired[bool]
+    private: NotRequired[bool]
+    custom_properties: NotRequired[
+        ReposTemplateOwnerTemplateRepoGeneratePostBodyPropCustomPropertiesType
+    ]
 
 
-class UserCodespacesCodespaceNamePatchBodyTypeForResponse(TypedDict):
-    """UserCodespacesCodespaceNamePatchBody"""
+class ReposTemplateOwnerTemplateRepoGeneratePostBodyTypeForResponse(TypedDict):
+    """ReposTemplateOwnerTemplateRepoGeneratePostBody"""
 
-    machine: NotRequired[str]
-    display_name: NotRequired[str]
-    recent_folders: NotRequired[list[str]]
+    owner: NotRequired[str]
+    name: str
+    description: NotRequired[str]
+    include_all_branches: NotRequired[bool]
+    private: NotRequired[bool]
+    custom_properties: NotRequired[
+        ReposTemplateOwnerTemplateRepoGeneratePostBodyPropCustomPropertiesTypeForResponse
+    ]
+
+
+ReposTemplateOwnerTemplateRepoGeneratePostBodyPropCustomPropertiesType: TypeAlias = (
+    dict[str, Any]
+)
+"""ReposTemplateOwnerTemplateRepoGeneratePostBodyPropCustomProperties
+
+The custom properties for the new repository. The keys are the custom property
+names, and the values are the corresponding custom property values.
+This parameter is only supported for organization-owned repositories. Providing
+it when the owner is a user returns HTTP 422.
+"""
+
+
+ReposTemplateOwnerTemplateRepoGeneratePostBodyPropCustomPropertiesTypeForResponse: TypeAlias = dict[
+    str, Any
+]
+"""ReposTemplateOwnerTemplateRepoGeneratePostBodyPropCustomProperties
+
+The custom properties for the new repository. The keys are the custom property
+names, and the values are the corresponding custom property values.
+This parameter is only supported for organization-owned repositories. Providing
+it when the owner is a user returns HTTP 422.
+"""
 
 
 __all__ = (
-    "UserCodespacesCodespaceNamePatchBodyType",
-    "UserCodespacesCodespaceNamePatchBodyTypeForResponse",
+    "ReposTemplateOwnerTemplateRepoGeneratePostBodyPropCustomPropertiesType",
+    "ReposTemplateOwnerTemplateRepoGeneratePostBodyPropCustomPropertiesTypeForResponse",
+    "ReposTemplateOwnerTemplateRepoGeneratePostBodyType",
+    "ReposTemplateOwnerTemplateRepoGeneratePostBodyTypeForResponse",
 )
