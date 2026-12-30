@@ -28,12 +28,12 @@ else:
                 "GitHubKit requires httpx2 and its Hishel integration "
                 "to be installed.\n"
                 "You can install them with:\n"
-                '    $ pip install httpx2 "hishel[async,httpx2]>=1.4.0"\n'
+                '    $ pip install httpx2 "hishel[async,httpx2]>=2.0.0,<3.0.0"\n'
             ) from None
         else:
             warnings.warn(
                 "Using `httpx` with GitHubKit is deprecated; install `httpx2` "
-                "and `hishel[async,httpx2]>=1.4.0` instead.",
+                "and `hishel[async,httpx2]>=2.0.0,<3.0.0` instead.",
                 DeprecationWarning,
                 stacklevel=2,
             )

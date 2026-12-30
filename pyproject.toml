@@ -31,7 +31,7 @@ Documentation = "https://github.com/yanyongyu/githubkit"
 "Bug Tracker" = "https://github.com/yanyongyu/githubkit/issues"
 
 [dependency-groups]
-thirdparty = ["hishel[redis] >=2.0.0, <=3.0.0"]
+thirdparty = ["hishel[async,httpx2,redis] >=2.0.0, <3.0.0"]
 dev = [
   { include-group = "thirdparty" },
   { include-group = "codegen" },
