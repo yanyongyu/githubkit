@@ -143,6 +143,67 @@ class Paginator(Generic[RT]):
                 return httpx.URL(match.group(1))
         return None
 
+    def _is_from_cache(self, response: Response[Any]) -> bool:
+        caching = response.raw_response.extensions.get("caching")
+        return isinstance(caching, dict) and bool(caching.get("from_cache"))
+
+    def _try_get_per_page(self, response: Response[Any]) -> int | None:
+        per_page_param = response.raw_request.url.params.get("per_page")
+        if per_page_param is None:
+            return None
+        try:
+            per_page = int(per_page_param)
+        except ValueError:
+            return None
+        return per_page if per_page > 0 else None
+
+    def _should_refresh_before_parse(
+        self, response: Response[Any], next_link: httpx.URL | None
+    ) -> bool:
+        """Refresh a cached last page immediately when per_page is unknown."""
+        return (
+            next_link is None
+            and self._is_from_cache(response)
+            and self._try_get_per_page(response) is None
+        )
+
+    def _should_refresh_after_parse(
+        self, response: Response[Any], next_link: httpx.URL | None, data: list[RT]
+    ) -> bool:
+        """Refresh a cached last page when it is full and may have a new next link.
+
+        GitHub computes page ETags only over the items on that page and omits
+        the Link header on authenticated 304 responses.
+        """
+        if next_link is not None or not self._is_from_cache(response):
+            return False
+        per_page = self._try_get_per_page(response)
+        return per_page is None or len(data) >= per_page
+
+    def _refresh_response(self, response: Response[Any]) -> Response[Any]:
+        return cast(
+            Response[Any],
+            self.rest._github.request(
+                response.raw_request.method,
+                response.raw_request.url,
+                headers=self._headers,  # type: ignore
+                response_model=response._data_model,  # type: ignore
+                force_refresh=True,
+            ),
+        )
+
+    async def _arefresh_response(self, response: Response[Any]) -> Response[Any]:
+        return cast(
+            Response[Any],
+            await self.rest._github.arequest(
+                response.raw_request.method,
+                response.raw_request.url,
+                headers=self._headers,  # type: ignore
+                response_model=response._data_model,  # type: ignore
+                force_refresh=True,
+            ),
+        )
+
     def _apply_map_func(self, response: Response[Any]) -> list[RT]:
         if self.map_func is not None:
             result = self.map_func(response)
@@ -178,13 +239,27 @@ class Paginator(Generic[RT]):
                 ),
             )
 
+        next_link = self._find_next_link(response)
+        if refreshed := self._should_refresh_before_parse(response, next_link):
+            response = self._refresh_response(response)
+            next_link = self._find_next_link(response)
+
+        data = self._apply_map_func(response)
+
+        if not refreshed and self._should_refresh_after_parse(
+            response, next_link, data
+        ):
+            response = self._refresh_response(response)
+            next_link = self._find_next_link(response)
+            data = self._apply_map_func(response)
+
         self._state = PaginatorState(
             response=response,
-            next_link=self._find_next_link(response),
+            next_link=next_link,
             request_method=response.raw_request.method,
             response_model=response._data_model,
         )
-        self._fill_cache_data(self._apply_map_func(response))
+        self._fill_cache_data(data)
 
     async def _aget_next_page(self) -> None:
         if self._state is None:
@@ -208,10 +283,24 @@ class Paginator(Generic[RT]):
                 ),
             )
 
+        next_link = self._find_next_link(response)
+        if refreshed := self._should_refresh_before_parse(response, next_link):
+            response = await self._arefresh_response(response)
+            next_link = self._find_next_link(response)
+
+        data = self._apply_map_func(response)
+
+        if not refreshed and self._should_refresh_after_parse(
+            response, next_link, data
+        ):
+            response = await self._arefresh_response(response)
+            next_link = self._find_next_link(response)
+            data = self._apply_map_func(response)
+
         self._state = PaginatorState(
             response=response,
-            next_link=self._find_next_link(response),
+            next_link=next_link,
             request_method=response.raw_request.method,
             response_model=response._data_model,
         )
-        self._fill_cache_data(self._apply_map_func(response))
+        self._fill_cache_data(data)
