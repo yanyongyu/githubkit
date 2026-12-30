@@ -7,6 +7,7 @@ import pytest
 from githubkit import GitHub
 from githubkit._httpx import httpx
 from githubkit.cache.mem_cache import MemCache, MemCacheStrategy
+from githubkit.cache.redis import AsyncRedisCacheStrategy, RedisCacheStrategy
 from githubkit.exception import RequestFailed
 
 
@@ -253,3 +254,70 @@ def test_force_refresh_preserves_cache_on_error_and_respects_vary():
         }
     finally:
         cache.cleanup()
+
+
+def test_redis_cache_strategy_keep_unclosed():
+    class DummyRedis:
+        def __init__(self) -> None:
+            self.closed = 0
+
+        def zrangebyscore(self, *args, **kwargs):
+            return []
+
+        def set(self, *args, **kwargs):
+            return True
+
+        def close(self) -> None:
+            self.closed += 1
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        return httpx.Response(200, headers={"Cache-Control": "no-store"}, json={})
+
+    client = DummyRedis()
+    g = GitHub(
+        transport=httpx.MockTransport(handler),
+        cache_strategy=RedisCacheStrategy(client),  # type: ignore[arg-type]
+    )
+    g.request("GET", "/x")
+    assert client.closed == 0
+
+    g_close = GitHub(
+        transport=httpx.MockTransport(handler),
+        cache_strategy=RedisCacheStrategy(client, keep_unclosed=False),  # type: ignore[arg-type]
+    )
+    g_close.request("GET", "/x")
+    assert client.closed == 1
+
+
+@pytest.mark.anyio
+async def test_async_redis_cache_strategy_keep_unclosed():
+    class DummyAsyncRedis:
+        def __init__(self) -> None:
+            self.closed = 0
+
+        async def zrangebyscore(self, *args, **kwargs):
+            return []
+
+        async def set(self, *args, **kwargs):
+            return True
+
+        async def aclose(self) -> None:
+            self.closed += 1
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        return httpx.Response(200, headers={"Cache-Control": "no-store"}, json={})
+
+    client = DummyAsyncRedis()
+    g = GitHub(
+        async_transport=httpx.MockTransport(handler),
+        cache_strategy=AsyncRedisCacheStrategy(client),  # type: ignore[arg-type]
+    )
+    await g.arequest("GET", "/x")
+    assert client.closed == 0
+
+    g_close = GitHub(
+        async_transport=httpx.MockTransport(handler),
+        cache_strategy=AsyncRedisCacheStrategy(client, keep_unclosed=False),  # type: ignore[arg-type]
+    )
+    await g_close.arequest("GET", "/x")
+    assert client.closed == 1

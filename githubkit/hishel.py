@@ -1,6 +1,6 @@
 from collections.abc import AsyncIterator, Iterator
 import sqlite3
-from typing import Any
+from typing import TYPE_CHECKING, Any
 from typing_extensions import override
 import uuid
 
@@ -16,8 +16,18 @@ from hishel import (
     Response,
     SqliteStorage,
 )
+from hishel import (
+    AsyncRedisStorage as HishelAsyncRedisStorage,
+)
+from hishel import (
+    RedisStorage as HishelRedisStorage,
+)
 
 from ._httpx import AsyncCacheTransport, CacheTransport, httpx
+
+if TYPE_CHECKING:
+    from redis import Redis
+    from redis.asyncio import Redis as AsyncRedis
 
 
 def _vary_matches(request: Request, entry: Entry) -> bool:
@@ -297,4 +307,74 @@ class AsyncMemoryStorage(AsyncSqliteStorage):
 
     async def force_close(self) -> None:
         """Force close the connection, even if keep_unclosed is True."""
+        return await super().close()
+
+
+class SyncRedisStorage(HishelRedisStorage):
+    def __init__(
+        self,
+        client: "Redis",
+        *,
+        default_ttl: float | None = 3600,
+        default_tti: float | None = None,
+        max_stream_size: int | None = 10 * 1024 * 1024,
+        key_prefix: str = "hishel",
+        soft_delete_ttl: float = 180,
+        keep_unclosed: bool = False,
+    ) -> None:
+        super().__init__(
+            client=client,
+            default_ttl=default_ttl,
+            default_tti=default_tti,
+            max_stream_size=max_stream_size,
+            key_prefix=key_prefix,
+            soft_delete_ttl=soft_delete_ttl,
+        )
+        # NOTE: hishel closes the storage when the client transport is closed.
+        # When the Redis client is managed externally, keep it unclosed.
+        self.keep_unclosed = keep_unclosed
+
+    @override
+    def close(self) -> None:
+        if self.keep_unclosed:
+            return
+        return super().close()
+
+    def force_close(self) -> None:
+        """Force close the client, even if keep_unclosed is True."""
+        return super().close()
+
+
+class AsyncRedisStorage(HishelAsyncRedisStorage):
+    def __init__(
+        self,
+        client: "AsyncRedis",
+        *,
+        default_ttl: float | None = 3600,
+        default_tti: float | None = None,
+        max_stream_size: int | None = 10 * 1024 * 1024,
+        key_prefix: str = "hishel",
+        soft_delete_ttl: float = 180,
+        keep_unclosed: bool = False,
+    ) -> None:
+        super().__init__(
+            client=client,
+            default_ttl=default_ttl,
+            default_tti=default_tti,
+            max_stream_size=max_stream_size,
+            key_prefix=key_prefix,
+            soft_delete_ttl=soft_delete_ttl,
+        )
+        # NOTE: hishel closes the storage when the client transport is closed.
+        # When the Redis client is managed externally, keep it unclosed.
+        self.keep_unclosed = keep_unclosed
+
+    @override
+    async def close(self) -> None:
+        if self.keep_unclosed:
+            return
+        return await super().close()
+
+    async def force_close(self) -> None:
+        """Force close the client, even if keep_unclosed is True."""
         return await super().close()
