@@ -23,7 +23,12 @@ from .exception import (
     RequestTimeout,
     SecondaryRateLimitExceeded,
 )
-from .hishel import AsyncCacheClient, SyncCacheClient
+from .hishel import (
+    AsyncCacheClient,
+    AsyncForceRefreshStorage,
+    ForceRefreshStorage,
+    SyncCacheClient,
+)
 from .response import Response
 from .throttling import BaseThrottler
 from .typing import (
@@ -338,8 +343,19 @@ class GitHubCore(Generic[A]):
         headers: HeaderTypes | None = None,
         cookies: CookieTypes | None = None,
         stream: bool = False,
+        force_refresh: bool = False,
     ) -> httpx.Response:
         with self.get_sync_client() as client:
+            # config hishel caching extension if force_refresh is enabled
+            extensions = (
+                {"caching": {"storage": ForceRefreshStorage(client.storage)}}
+                if (
+                    force_refresh
+                    and isinstance(client, SyncCacheClient)
+                    and client.storage is not None
+                )
+                else None
+            )
             request = client.build_request(
                 method,
                 url,
@@ -350,6 +366,7 @@ class GitHubCore(Generic[A]):
                 json=to_jsonable_python(json),
                 headers=headers,
                 cookies=cookies,
+                extensions=extensions,
             )
             with self.config.throttler.acquire(request):
                 try:
@@ -373,10 +390,19 @@ class GitHubCore(Generic[A]):
         headers: HeaderTypes | None = None,
         cookies: CookieTypes | None = None,
         stream: bool = False,
+        force_refresh: bool = False,
     ) -> httpx.Response:
-        async with (
-            self.get_async_client() as client,
-        ):
+        async with self.get_async_client() as client:
+            # config hishel caching extension if force_refresh is enabled
+            extensions = (
+                {"caching": {"storage": AsyncForceRefreshStorage(client.storage)}}
+                if (
+                    force_refresh
+                    and isinstance(client, AsyncCacheClient)
+                    and client.storage is not None
+                )
+                else None
+            )
             request = client.build_request(
                 method,
                 url,
@@ -387,6 +413,7 @@ class GitHubCore(Generic[A]):
                 json=to_jsonable_python(json),
                 headers=headers,
                 cookies=cookies,
+                extensions=extensions,
             )
             async with self.config.throttler.async_acquire(request):
                 try:
@@ -511,6 +538,7 @@ class GitHubCore(Generic[A]):
         headers: HeaderTypes | None = None,
         cookies: CookieTypes | None = None,
         stream: bool = False,
+        force_refresh: bool = False,
         response_model: TypeForm[T],
         error_models: Mapping[str, Any] | None = None,
     ) -> Response[T]: ...
@@ -529,6 +557,7 @@ class GitHubCore(Generic[A]):
         headers: HeaderTypes | None = None,
         cookies: CookieTypes | None = None,
         stream: bool = False,
+        force_refresh: bool = False,
         response_model: UnsetType = UNSET,
         error_models: Mapping[str, Any] | None = None,
     ) -> Response[Any]: ...
@@ -546,6 +575,7 @@ class GitHubCore(Generic[A]):
         headers: HeaderTypes | None = None,
         cookies: CookieTypes | None = None,
         stream: bool = False,
+        force_refresh: bool = False,
         response_model: TypeForm[T] | UnsetType = UNSET,
         error_models: Mapping[str, Any] | None = None,
     ) -> Response[T] | Response[Any]:
@@ -568,6 +598,7 @@ class GitHubCore(Generic[A]):
                     headers=headers,
                     cookies=cookies,
                     stream=stream,
+                    force_refresh=force_refresh,
                 )
                 if self._check_is_error(raw_resp) and stream:
                     # if the response is an error and stream is True,
@@ -603,6 +634,7 @@ class GitHubCore(Generic[A]):
         headers: HeaderTypes | None = None,
         cookies: CookieTypes | None = None,
         stream: bool = False,
+        force_refresh: bool = False,
         response_model: TypeForm[T],
         error_models: Mapping[str, Any] | None = None,
     ) -> Response[T]: ...
@@ -621,6 +653,7 @@ class GitHubCore(Generic[A]):
         headers: HeaderTypes | None = None,
         cookies: CookieTypes | None = None,
         stream: bool = False,
+        force_refresh: bool = False,
         response_model: UnsetType = UNSET,
         error_models: Mapping[str, Any] | None = None,
     ) -> Response[Any]: ...
@@ -638,6 +671,7 @@ class GitHubCore(Generic[A]):
         headers: HeaderTypes | None = None,
         cookies: CookieTypes | None = None,
         stream: bool = False,
+        force_refresh: bool = False,
         response_model: TypeForm[T] | UnsetType = UNSET,
         error_models: Mapping[str, Any] | None = None,
     ) -> Response[T] | Response[Any]:
@@ -660,6 +694,7 @@ class GitHubCore(Generic[A]):
                     headers=headers,
                     cookies=cookies,
                     stream=stream,
+                    force_refresh=force_refresh,
                 )
                 if self._check_is_error(raw_resp) and stream:
                     # if the response is an error and stream is True,
