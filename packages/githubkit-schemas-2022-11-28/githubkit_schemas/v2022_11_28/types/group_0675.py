@@ -12,8 +12,6 @@ from __future__ import annotations
 from typing import Literal
 from typing_extensions import NotRequired, TypedDict
 
-from githubkit.typing import UniqueList
-
 from .group_0676 import (
     WebhookCodeScanningAnalysisCompletedPropCodeScanningAnalysisAllof0PropToolsItemsType,
     WebhookCodeScanningAnalysisCompletedPropCodeScanningAnalysisAllof0PropToolsItemsTypeForResponse,
@@ -30,7 +28,7 @@ class WebhookCodeScanningAnalysisCompletedPropCodeScanningAnalysisAllof0Type(Typ
     ref: str
     commit_sha: str
     tools: NotRequired[
-        UniqueList[
+        list[
             WebhookCodeScanningAnalysisCompletedPropCodeScanningAnalysisAllof0PropToolsItemsType
         ]
     ]
@@ -49,7 +47,7 @@ class WebhookCodeScanningAnalysisCompletedPropCodeScanningAnalysisAllof0TypeForR
     ref: str
     commit_sha: str
     tools: NotRequired[
-        UniqueList[
+        list[
             WebhookCodeScanningAnalysisCompletedPropCodeScanningAnalysisAllof0PropToolsItemsTypeForResponse
         ]
     ]
