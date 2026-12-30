@@ -2,9 +2,8 @@ from datetime import timedelta
 from typing import TYPE_CHECKING, Any, NoReturn
 from typing_extensions import override
 
-from hishel import AsyncBaseStorage, AsyncRedisStorage, RedisStorage
-
 from githubkit.exception import CacheUnsupportedError
+from githubkit.hishel import AsyncRedisStorage, SyncRedisStorage
 
 from .base import AsyncBaseCache, BaseCache, BaseCacheStrategy
 
@@ -65,9 +64,15 @@ class AsyncRedisCache(AsyncBaseCache):
 
 
 class RedisCacheStrategy(BaseCacheStrategy):
-    def __init__(self, client: "Redis", prefix: str | None = None) -> None:
+    def __init__(
+        self,
+        client: "Redis",
+        prefix: str | None = None,
+        keep_unclosed: bool = True,
+    ) -> None:
         self.client = client
         self.prefix = prefix.removesuffix(":") if prefix else None
+        self.keep_unclosed = keep_unclosed
 
     @override
     def get_cache_storage(self) -> RedisCache:
@@ -80,8 +85,12 @@ class RedisCacheStrategy(BaseCacheStrategy):
         )
 
     @override
-    def get_hishel_storage(self) -> RedisStorage:
-        return RedisStorage(client=self.client, key_prefix=self.prefix or "hishel")
+    def get_hishel_storage(self) -> SyncRedisStorage:
+        return SyncRedisStorage(
+            client=self.client,
+            key_prefix=self.prefix or "hishel",
+            keep_unclosed=self.keep_unclosed,
+        )
 
     @override
     async def get_async_hishel_storage(self) -> NoReturn:
@@ -91,9 +100,15 @@ class RedisCacheStrategy(BaseCacheStrategy):
 
 
 class AsyncRedisCacheStrategy(BaseCacheStrategy):
-    def __init__(self, client: "AsyncRedis", prefix: str | None = None) -> None:
+    def __init__(
+        self,
+        client: "AsyncRedis",
+        prefix: str | None = None,
+        keep_unclosed: bool = True,
+    ) -> None:
         self.client = client
         self.prefix = prefix.removesuffix(":") if prefix else None
+        self.keep_unclosed = keep_unclosed
 
     @override
     def get_cache_storage(self) -> NoReturn:
@@ -112,5 +127,9 @@ class AsyncRedisCacheStrategy(BaseCacheStrategy):
         )
 
     @override
-    async def get_async_hishel_storage(self) -> AsyncBaseStorage:
-        return AsyncRedisStorage(client=self.client, key_prefix=self.prefix or "hishel")
+    async def get_async_hishel_storage(self) -> AsyncRedisStorage:
+        return AsyncRedisStorage(
+            client=self.client,
+            key_prefix=self.prefix or "hishel",
+            keep_unclosed=self.keep_unclosed,
+        )
