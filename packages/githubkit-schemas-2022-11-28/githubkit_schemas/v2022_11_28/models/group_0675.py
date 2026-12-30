@@ -14,7 +14,7 @@ from typing import Literal
 from pydantic import Field
 
 from githubkit.compat import GitHubModel, model_rebuild
-from githubkit.typing import Missing, UniqueList
+from githubkit.typing import Missing
 from githubkit.utils import UNSET
 
 from .group_0676 import (
@@ -39,7 +39,7 @@ class WebhookCodeScanningAnalysisCompletedPropCodeScanningAnalysisAllof0(GitHubM
         description="The SHA of the commit analyzed by the uploaded SARIF file."
     )
     tools: Missing[
-        UniqueList[
+        list[
             WebhookCodeScanningAnalysisCompletedPropCodeScanningAnalysisAllof0PropToolsItems
         ]
     ] = Field(
