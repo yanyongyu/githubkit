@@ -72,7 +72,8 @@ class Paginator:
 
         for value in data.values():
             if isinstance(value, dict):
-                return self._extract_page_info(value)
+                if (page_info := self._extract_page_info(value)) is not None:
+                    return page_info
 
         # not found
         return None
